@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/API/">
+    <Project Path="RideAboveClouds.RAC.Api/RideAboveClouds.RAC.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="RideAboveClouds.RAC.Application/RideAboveClouds.RAC.Application.csproj" />
+    <Project Path="RideAboveClouds.RAC.Domain/RideAboveClouds.RAC.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastracture/">
+    <Project Path="RideAboveClouds.RAC.Infrastracture/RideAboveClouds.RAC.Infrastracture.csproj" />
+    <Project Path="RideAboveClouds.RAC.Persistence/RideAboveClouds.RAC.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/src/UI/">
+    <Project Path="RideAboveClouds.RAC.DashBord/RideAboveClouds.RAC.DashBord.csproj" />
+  </Folder>
+  <Folder Name="/test/" />
+</Solution>
