@@ -8,6 +8,7 @@
     <Project Path="RideAboveClouds.RAC.Domain/RideAboveClouds.RAC.Domain.csproj" />
   </Folder>
   <Folder Name="/src/Infrastracture/">
+    <Project Path="RideAboveClouds.RAC.Identity/RideAboveClouds.RAC.Identity.csproj" Id="fe8a1a9c-46f0-492d-8f00-c63e0315c7bc" />
     <Project Path="RideAboveClouds.RAC.Infrastracture/RideAboveClouds.RAC.Infrastracture.csproj" />
     <Project Path="RideAboveClouds.RAC.Persistence/RideAboveClouds.RAC.Persistence.csproj" />
   </Folder>
