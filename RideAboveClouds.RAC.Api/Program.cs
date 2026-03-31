@@ -1,3 +1,4 @@
+using RideAboveClouds.RAC.Api.Middleware;
 using RideAboveClouds.RAC.Application;
 using RideAboveClouds.RAC.Identity;
 
@@ -24,6 +25,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
