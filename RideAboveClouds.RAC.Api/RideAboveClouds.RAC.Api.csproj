@@ -23,6 +23,7 @@
     <ProjectReference Include="..\RideAboveClouds.RAC.Identity\RideAboveClouds.RAC.Identity.csproj" />
     <ProjectReference Include="..\RideAboveClouds.RAC.Infrastracture\RideAboveClouds.RAC.Infrastracture.csproj" />
     <ProjectReference Include="..\RideAboveClouds.RAC.Persistence\RideAboveClouds.RAC.Persistence.csproj" />
+    <ProjectReference Include="..\RideAboveClouds.RAC.SharedProject\RideAboveClouds.RAC.SharedProject.csproj" />
   </ItemGroup>
 
 </Project>

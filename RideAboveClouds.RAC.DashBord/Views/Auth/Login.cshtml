@@ -1,0 +1,174 @@
+﻿@model RideAboveClouds.RAC.DashBord.Models.Auth.AuthRequest
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI';
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 🔥 خلفية Bootstrap (primary + info) */
+            background: linear-gradient(135deg, #6f42c1, #0dcaf0);
+        }
+
+        .container {
+            /* 🔥 card داكن */
+            background: #212529;
+            padding: 40px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* 🔥 عنوان */
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #0dcaf0;
+            letter-spacing: 2px;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @@keyframes glowText {
+            from {
+                text-shadow: 0 0 5px #0dcaf0;
+            }
+
+            to {
+                text-shadow: 0 0 20px #0dcaf0, 0 0 30px #6f42c1;
+            }
+        }
+
+        .error-box {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6f42c1, #0dcaf0);
+            color: #842029;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid #f5c2c7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: fit-content;
+            max-width: 80%;
+            text-align: center;
+            z-index: 999;
+        }
+
+        /* 🔥 input */
+        .input-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+            .input-box input {
+                width: 100%;
+                padding: 12px 10px;
+                border: 2px solid #6c757d;
+                border-radius: 10px;
+                outline: none;
+                background: transparent;
+                font-size: 14px;
+                color: white;
+            }
+
+            .input-box label {
+                position: absolute;
+                top: 50%;
+                left: 10px;
+                transform: translateY(-50%);
+                color: #adb5bd;
+                font-size: 14px;
+                pointer-events: none;
+                transition: 0.3s;
+                padding: 0 5px;
+            }
+
+            .input-box input:focus + label,
+            .input-box input:valid + label {
+                top: -8px;
+                background: #212529;
+                font-size: 12px;
+                color: #0dcaf0;
+            }
+
+            .input-box input:focus {
+                border-color: #0dcaf0;
+                box-shadow: 0 0 10px rgba(13,202,240,0.5);
+            }
+
+        /* 🔥 زر Bootstrap style */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #6f42c1, #0dcaf0);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+                transition: 0.5s;
+            }
+
+            .btn:hover::before {
+                left: 100%;
+            }
+
+            .btn:hover {
+                box-shadow: 0 0 20px #0dcaf0, 0 0 40px #6f42c1;
+                transform: translateY(-2px);
+            }
+
+    </style>
+</head>
+
+<body>
+    <div class="error-box" asp-validation-summary="All"></div>
+
+    <div class="container">
+        <div class="title">LOGIN</div>
+
+        <form method="post">
+
+            <div class="input-box">
+                <input asp-for="Email" required />
+                <label>Email Address</label>
+            </div>
+
+            <div class="input-box">
+                <input asp-for="Password" type="password" required />
+                <label>Password</label>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

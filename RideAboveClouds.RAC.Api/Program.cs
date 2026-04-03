@@ -1,6 +1,10 @@
+using System.Reflection;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware;
 using RideAboveClouds.RAC.Application;
 using RideAboveClouds.RAC.Identity;
+using RideAboveClouds.RAC.SharedProject.Errors;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +12,27 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices();
 builder.Services.AddIdentityServices(builder.Configuration);
+
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var errors = context.ModelState.Where(x =>
+            x.Value.Errors.Count > 0)
+                                .ToDictionary(
+                                    x => x.Key,
+                                    x =>
+                        x.Value.Errors.Select(e => e.ErrorMessage).ToArray());
+
+        var problem = new ApiProblemDetails(errors)
+        {
+            Title = "Validation Failed",
+            Status = StatusCodes.Status400BadRequest
+        };
+
+        return new BadRequestObjectResult(problem);
+    };
+});
 
 builder.Services.AddCors(options =>
 {

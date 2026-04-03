@@ -4,6 +4,12 @@ namespace RideAboveClouds.RAC.Api.Middleware.Models
 {
     public class CustomValidationProblemDetails : ProblemDetails
     {
+        public CustomValidationProblemDetails() { }
+        public CustomValidationProblemDetails(IDictionary<string, string[]> errors)
+        {
+            Errors = errors;
+        }
+
         public IDictionary<string, string[]> Errors { get; set; } = new Dictionary<string, string[]>();
     }
 }

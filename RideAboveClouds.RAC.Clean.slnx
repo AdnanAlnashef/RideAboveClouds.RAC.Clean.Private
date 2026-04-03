@@ -3,6 +3,9 @@
   <Folder Name="/src/API/">
     <Project Path="RideAboveClouds.RAC.Api/RideAboveClouds.RAC.Api.csproj" />
   </Folder>
+  <Folder Name="/src/ContractsProject/">
+    <Project Path="RideAboveClouds.RAC.SharedProject/RideAboveClouds.RAC.SharedProject.csproj" Id="8d29226d-0f95-473e-8175-2ccac06ce8d8" />
+  </Folder>
   <Folder Name="/src/Core/">
     <Project Path="RideAboveClouds.RAC.Application/RideAboveClouds.RAC.Application.csproj" />
     <Project Path="RideAboveClouds.RAC.Domain/RideAboveClouds.RAC.Domain.csproj" />
