@@ -18,6 +18,11 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             return View();
         }
 
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
         public IActionResult Privacy()
         {
             return View();

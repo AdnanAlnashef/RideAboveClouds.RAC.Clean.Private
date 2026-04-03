@@ -1,7 +1,30 @@
+using RideAboveClouds.RAC.DashBord.Handlers;
+using RideAboveClouds.RAC.DashBord.Helpers;
+using RideAboveClouds.RAC.DashBord.Services;
+using RideAboveClouds.RAC.DashBord.Services.Auth;
+using RideAboveClouds.RAC.DashBord.Services.Base;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddScoped<TokenHelper>();
+
+builder.Services.AddScoped<BaseApiException>();
+
+builder.Services.AddTransient<AuthTokenHandler>();
+
+builder.Services.AddHttpClient<IClient, Client>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7034");
+}).AddHttpMessageHandler<AuthTokenHandler>();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+
 
 var app = builder.Build();
 

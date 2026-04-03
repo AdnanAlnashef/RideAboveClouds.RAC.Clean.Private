@@ -3,11 +3,15 @@
   <Folder Name="/src/API/">
     <Project Path="RideAboveClouds.RAC.Api/RideAboveClouds.RAC.Api.csproj" />
   </Folder>
+  <Folder Name="/src/ContractsProject/">
+    <Project Path="RideAboveClouds.RAC.SharedProject/RideAboveClouds.RAC.SharedProject.csproj" Id="8d29226d-0f95-473e-8175-2ccac06ce8d8" />
+  </Folder>
   <Folder Name="/src/Core/">
     <Project Path="RideAboveClouds.RAC.Application/RideAboveClouds.RAC.Application.csproj" />
     <Project Path="RideAboveClouds.RAC.Domain/RideAboveClouds.RAC.Domain.csproj" />
   </Folder>
   <Folder Name="/src/Infrastracture/">
+    <Project Path="RideAboveClouds.RAC.Identity/RideAboveClouds.RAC.Identity.csproj" Id="fe8a1a9c-46f0-492d-8f00-c63e0315c7bc" />
     <Project Path="RideAboveClouds.RAC.Infrastracture/RideAboveClouds.RAC.Infrastracture.csproj" />
     <Project Path="RideAboveClouds.RAC.Persistence/RideAboveClouds.RAC.Persistence.csproj" />
   </Folder>

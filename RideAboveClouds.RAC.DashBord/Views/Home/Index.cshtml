@@ -1,8 +1,90 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "RAC";
 }
 
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    .glow-title {
+        font-weight: bold;
+        color: #0dcaf0;
+        letter-spacing: 2px;
+        animation: glowText 2s infinite alternate;
+    }
+
+    @@keyframes glowText {
+        from {
+            text-shadow: 0 0 5px #0dcaf0;
+        }
+
+        to {
+            text-shadow: 0 0 20px #0dcaf0, 0 0 30px #6f42c1;
+        }
+    }
+
+    /* 🚴‍♂️ أيقونة احترافية */
+    .bike {
+        font-size: 100px; /* أكبر */
+        color: #0dcaf0;
+        display: inline-block;
+        position: relative;
+        animation: glowText 2s infinite alternate, moveBike 2s infinite ease-in-out;
+    }
+
+    @@keyframes moveBike {
+        0% {
+            transform: translateX(0);
+        }
+
+        50% {
+            transform: translateX(12px);
+        }
+
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    /* 💨 تشحيط */
+    .bike::after {
+        content: "";
+        position: absolute;
+        left: -70px;
+        top: 60%;
+        width: 60px;
+        height: 6px;
+        background: linear-gradient(to left, #0dcaf0, transparent);
+        transform: translateY(-50%);
+        filter: blur(3px);
+        animation: skid 1s infinite;
+    }
+
+    @@keyframes skid {
+        0% {
+            width: 20px;
+            opacity: 0.3;
+        }
+
+        50% {
+            width: 60px;
+            opacity: 1;
+        }
+
+        100% {
+            width: 20px;
+            opacity: 0.3;
+        }
+    }
+</style>
+
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4 glow-title">
+        Ride Above Clouds RAC
+    </h1>
+
+    <div class="mt-4">
+        <!-- 🚴‍♂️ راكب دراجة بخوذة -->
+        <i class="fa-solid fa-person-biking bike"></i>
+    </div>
 </div>
