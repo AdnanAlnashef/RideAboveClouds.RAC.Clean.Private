@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using RideAboveClouds.RAC.Domain.Common;
+using RideAboveClouds.RAC.Domain.Enums;
+
+namespace RideAboveClouds.RAC.Domain
+{
+    public class ProccesPayment : BaseEntity
+    {
+        public double PaidValue { get; set; }
+        public PaymentMethod PaymentMethod { get; set; }
+        public bool Status { get; set; }
+        public PaymentType PaymentType { get; set; }
+        public int UserId { get; set; }
+        [ForeignKey("UserId")]
+        public User User { get; set; }
+        public int RefrencesId { get; set; }
+        public int? CashPointId { get; set; }
+        [ForeignKey("CashPointId")]
+        public CashPoint CashPoint { get; set; }
+        public Guid? CashPointConfirmationCode { get; set; }
+        public string? BankTransactionId { get; set; }
+    }
+}
