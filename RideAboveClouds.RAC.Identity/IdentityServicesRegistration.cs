@@ -32,7 +32,7 @@ namespace RideAboveClouds.RAC.Identity
                 .AddDefaultTokenProviders();
 
             services.AddTransient<IAuthService, AuthService>();
-            services.AddTransient<ISuperAdminService, SuperAdminService>();
+            services.AddTransient<IIdentityService, IdentityService>();
             services.AddTransient<IUserService, UserService>();
 
             services.AddAuthentication(options =>

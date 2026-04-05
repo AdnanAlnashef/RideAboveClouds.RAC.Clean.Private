@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
+using RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCashPoint;
+using RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCompany;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Api.Controllers
@@ -10,10 +13,12 @@ namespace RideAboveClouds.RAC.Api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authenticationService;
+        private readonly IMediator _mediator;
 
-        public AuthController(IAuthService authenticationService)
+        public AuthController(IAuthService authenticationService, IMediator mediator)
         {
             _authenticationService = authenticationService;
+            _mediator = mediator;
         }
 
         [HttpPost("login")]
@@ -25,13 +30,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [HttpPost("register/company")]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] CompanyRegistrationRequest request)
         {
-            return Ok(await _authenticationService.Register(request));
+            var response = await _mediator.Send(new RegisterCompanyCommand());
+            return Ok(response);
         }
 
         [HttpPost("register/paymentpoint")]
         public async Task<ActionResult<RegistrationResponse>> Regiser([FromBody] PaymentPointRegistrationRequest request)
         {
-            return Ok(await _authenticationService.Register(request));
+            return Ok(await _mediator.Send(new RegisterPaymentPointCommand()));
         }
 
         [HttpPost("register")]

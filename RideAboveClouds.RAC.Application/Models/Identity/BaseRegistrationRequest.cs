@@ -30,5 +30,6 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         public string PhotoUrl { get; set; } = string.Empty;
         [Required]
         public int GovernorateId { get; set; }
+        public int ExperianceYears { get; set; }
     }
 }
