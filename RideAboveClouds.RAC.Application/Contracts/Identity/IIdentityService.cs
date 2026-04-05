@@ -7,9 +7,9 @@ using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Identity
 {
-    public interface ISuperAdminService
+    public interface IIdentityService
     {
-        Task<RegistrationResponse> CreateUserBySuperAdmin(CreateUserBySuperAdminRequest createUserBySuperAdminRequest);
+        Task<string> CreateUserAsync(CreateUserBySuperAdminRequest request);
         Task ChangeIsActiveForUser(string userId, bool isActive);
         Task ChangeBannedForUser(string userId, bool banned);
     }

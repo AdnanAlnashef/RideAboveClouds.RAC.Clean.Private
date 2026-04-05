@@ -12,11 +12,11 @@ using RideAboveClouds.RAC.Identity.Models;
 
 namespace RideAboveClouds.RAC.Identity.Services
 {
-    public class SuperAdminService : ISuperAdminService
+    public class IdentityService : IIdentityService
     {
         private readonly UserManager<ApplicationUser> _userManager;
 
-        public SuperAdminService(UserManager<ApplicationUser> userManager)
+        public IdentityService(UserManager<ApplicationUser> userManager)
         {
             _userManager = userManager;
         }
@@ -43,7 +43,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             await _userManager.UpdateAsync(user);
         }
 
-        public async Task<RegistrationResponse> CreateUserBySuperAdmin(CreateUserBySuperAdminRequest createUserBySuperAdminRequest)
+        public async Task<string> CreateUserAsync(CreateUserBySuperAdminRequest createUserBySuperAdminRequest)
         {
             var user = new ApplicationUser
             {
@@ -66,13 +66,13 @@ namespace RideAboveClouds.RAC.Identity.Services
                 switch(createUserBySuperAdminRequest.RegistrationType)
                 {
                     case RegistrationTypeForSuperAdmin.Admin:
-                        await _userManager.AddToRoleAsync(user, "Admin");
+                        await _userManager.AddToRoleAsync(user, "Administrator");
                         break;
                     case RegistrationTypeForSuperAdmin.Supervisor:
                         await _userManager.AddToRoleAsync(user, "Supervisor");
                         break;
                 }
-                return new RegistrationResponse { UserId = user.Id };
+                return user.Id;
             }
             else
             {

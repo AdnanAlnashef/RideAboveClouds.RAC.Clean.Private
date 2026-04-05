@@ -7,7 +7,7 @@ using RideAboveClouds.RAC.Domain.Common;
 
 namespace RideAboveClouds.RAC.Domain
 {
-    public class CashPoint : BaseEntity
+    public class PaymentPoint : BaseEntity
     {
         public string ChashPointName { get; set; }
         public double Longitude { get; set; }

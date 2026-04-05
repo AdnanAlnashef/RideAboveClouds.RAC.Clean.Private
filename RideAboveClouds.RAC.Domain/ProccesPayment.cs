@@ -19,9 +19,9 @@ namespace RideAboveClouds.RAC.Domain
         [ForeignKey("UserId")]
         public User User { get; set; }
         public int RefrencesId { get; set; }
-        public int? CashPointId { get; set; }
+        public int? PaymentPointId { get; set; }
         [ForeignKey("CashPointId")]
-        public CashPoint CashPoint { get; set; }
+        public PaymentPoint PaymentPoint { get; set; }
         public Guid? CashPointConfirmationCode { get; set; }
         public string? BankTransactionId { get; set; }
     }
