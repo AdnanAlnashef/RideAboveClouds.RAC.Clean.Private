@@ -13,12 +13,10 @@ namespace RideAboveClouds.RAC.Application.Features.User.Queries.GetUserDetails
 {
     public class GetUserDetailsQueryHandler : IRequestHandler<GetUserDetailsQuery, UserDto>
     {
-        private readonly IMapper _mapper;
         private readonly IUserService _userService;
 
-        public GetUserDetailsQueryHandler(IMapper mapper, IUserService userService)
+        public GetUserDetailsQueryHandler(IUserService userService)
         {
-            _mapper = mapper;
             _userService = userService;
         }
 
@@ -29,9 +27,7 @@ namespace RideAboveClouds.RAC.Application.Features.User.Queries.GetUserDetails
             if (user is null)
                 throw new NotFoundException("The User : ", request.Id);
 
-            var usrDto = _mapper.Map<UserDto>(user);
-
-            return usrDto;
+            return user;
         }
     }
 }

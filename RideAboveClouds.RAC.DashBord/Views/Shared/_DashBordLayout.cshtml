@@ -9,22 +9,118 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
-</head>
-
-<body>
 
     <style>
+        /* 🔥 خلفية عامة لكل الصفحات */
         body {
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             font-family: 'Segoe UI';
             display: flex;
             justify-content: center;
             align-items: center;
-            /* 🔥 خلفية Bootstrap (primary + info) */
             background: linear-gradient(135deg, #6f42c1, #0dcaf0);
         }
+
+        /* 🔥 كل النصوص Neon */
+        h1, h2, h3, h4, h5, h6, p, span, a {
+            color: #0dcaf0;
+            text-shadow: 0 0 5px #0dcaf0, 0 0 10px #0dcaf0;
+        }
+
+        /* 🔥 Wrapper */
+        .doc-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* 🔥 Sidebar */
+        .doc-sidebar {
+            width: 250px;
+            background: rgba(111, 66, 193, 0.9);
+            box-shadow: 0 0 15px #6f42c1;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .doc-sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+            .doc-sidebar-brand img {
+                width: 40px;
+            }
+
+        .doc-sidebar-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+            .doc-sidebar-nav li {
+                margin-bottom: 15px;
+            }
+
+            /* 🔥 روابط */
+            .doc-sidebar-nav a {
+                display: block;
+                padding: 10px;
+                border-radius: 10px;
+                color: #0dcaf0;
+                text-decoration: none;
+                box-shadow: 0 0 5px #0dcaf0;
+                transition: 0.3s;
+            }
+
+                /* 🔥 Hover */
+                .doc-sidebar-nav a:hover {
+                    transform: scale(1.1);
+                    box-shadow: 0 0 10px #0dcaf0, 0 0 20px #0dcaf0;
+                    background: rgba(13, 202, 240, 0.1);
+                }
+
+        /* 🔥 Main */
+        .doc-main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* 🔥 Mobile */
+        .doc-mobile-toggle {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #0dcaf0;
+            z-index: 1000;
+        }
+
+        .doc-sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+        }
+
+        .doc-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .doc-sidebar-overlay.open {
+            display: block;
+        }
     </style>
+</head>
+
+<body>
 
     <!-- Mobile toggle -->
     <button class="doc-mobile-toggle" id="mobileToggle">&#9776;</button>
@@ -50,7 +146,7 @@
         <main class="doc-main">
             <div class="doc-content">
 
-                🔥 @RenderBody()
+                @RenderBody()
 
             </div>
         </main>
