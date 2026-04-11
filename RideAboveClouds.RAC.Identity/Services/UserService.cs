@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Models.Identity;
@@ -48,13 +49,14 @@ namespace RideAboveClouds.RAC.Identity.Services
             };
         }
 
-        public async Task<List<UserDto>> GetUsers(string roleName)
+        public async Task<List<UserDto>> GetUsers()
         {
-            if (!await _roleManager.RoleExistsAsync(roleName))
-            {
-                throw new NotFoundException("Ther", roleName);
-            }
-            var users = await _userManager.GetUsersInRoleAsync(roleName);
+            //if (!await _roleManager.RoleExistsAsync(roleName))
+            //{
+            //    throw new NotFoundException("Ther", roleName);
+            //}
+
+            var users = await _userManager.Users.ToListAsync();
             return users.Select(q => new UserDto
             {
                 Id = q.Id,

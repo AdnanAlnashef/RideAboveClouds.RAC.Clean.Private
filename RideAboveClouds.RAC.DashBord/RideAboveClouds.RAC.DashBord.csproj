@@ -15,4 +15,8 @@
     <ProjectReference Include="..\RideAboveClouds.RAC.SharedProject\RideAboveClouds.RAC.SharedProject.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\User\" />
+  </ItemGroup>
+
 </Project>

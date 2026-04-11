@@ -3,10 +3,31 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Persistence.DatabaseContext;
+using RideAboveClouds.RAC.Persistence.Repositories;
 
 namespace RideAboveClouds.RAC.Persistence
 {
     public static class PersistenceServiceRegistration
     {
+        public static IServiceCollection AddPersistenceService(this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            services.AddDbContext<RACDatabaseContext>(options =>
+            {
+                options.UseSqlServer(configuration.GetConnectionString("RACDatabaseConnectionString"));
+            });
+
+            services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            services.AddScoped<ICompanyRepository, CompanyRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
+
+            return services;
+        }
     }
 }

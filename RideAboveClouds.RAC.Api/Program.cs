@@ -2,7 +2,9 @@ using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware;
 using RideAboveClouds.RAC.Application;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Identity;
+using RideAboveClouds.RAC.Persistence;
 using RideAboveClouds.RAC.SharedProject.Errors;
 
 
@@ -10,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+builder.Services.AddPersistenceService(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddIdentityServices(builder.Configuration);
 

@@ -9,7 +9,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Identity
 {
     public interface IUserService
     {
-        Task<List<UserDto>> GetUsers(string roleName);
+        Task<List<UserDto>> GetUsers();
         Task<UserDto> GetUserById(string userId);
         public string UserId { get; }
     }
