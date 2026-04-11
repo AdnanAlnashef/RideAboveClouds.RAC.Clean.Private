@@ -18,8 +18,8 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
             CreateMap<RegisterCompanyCommand, CompanyRegistrationRequest>().ReverseMap();
             CreateMap<RegisterCompanyCommand, SponsoringCompany>().ReverseMap();
 
-            CreateMap<RegisterCashPointCommand, PaymentPointRegistrationRequest>().ReverseMap();
-            CreateMap<RegisterCashPointCommand, PaymentPoint>().ReverseMap();
+            CreateMap<RegisterPaymentPointCommand, PaymentPointRegistrationRequest>().ReverseMap();
+            CreateMap<RegisterPaymentPointCommand, PaymentPoint>().ReverseMap();
         }
     }
 }

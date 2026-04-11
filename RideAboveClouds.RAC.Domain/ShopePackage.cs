@@ -8,7 +8,7 @@ using RideAboveClouds.RAC.Domain.Common;
 
 namespace RideAboveClouds.RAC.Domain
 {
-    public class ShpePackage : BaseEntity
+    public class ShopePackage : BaseEntity
     {
         public bool Status { get; set; }
         public int DurationInDays { get; set; }

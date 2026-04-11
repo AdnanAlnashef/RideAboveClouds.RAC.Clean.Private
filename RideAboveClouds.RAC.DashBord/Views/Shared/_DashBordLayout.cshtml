@@ -13,6 +13,19 @@
 
 <body>
 
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI';
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 🔥 خلفية Bootstrap (primary + info) */
+            background: linear-gradient(135deg, #6f42c1, #0dcaf0);
+        }
+    </style>
+
     <!-- Mobile toggle -->
     <button class="doc-mobile-toggle" id="mobileToggle">&#9776;</button>
     <div class="doc-sidebar-overlay" id="sidebarOverlay"></div>
@@ -28,7 +41,7 @@
 
             <ul class="doc-sidebar-nav" id="docNav">
                 <li><a asp-controller="Dashboard" asp-action="Index">Home</a></li>
-                <li><a href="#">Users</a></li>
+                <li><a asp-controller="User" asp-action="Index">Users</a></li>
                 <li><a href="#">Settings</a></li>
             </ul>
         </aside>

@@ -10,6 +10,5 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
     public interface IUserRepository : IGenericRepository<User>
     {
-        Task CreateUserBySuperAdmin(CreateUserBySuperAdminRequest request);
     }
 }
