@@ -10,15 +10,21 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class Shope : BaseEntity
     {
-        public string Name { get; set; }
-        public double Longitude { get; set; }
-        public double Latitude { get; set; }
-        public string PhoneNumber { get; set; }
-        public string? LinksSocialMedia { get; set; }
-        public string? LogoUrl { get; set; }
-        public string? ShopePhoto { get; set; }
-        public int AreaId { get; set; }
+        public string Name { get; private set; }
+        public double Longitude { get; private set; }
+        public double Latitude { get; private set; }
+        public string PhoneNumber { get; private set; }
+        public string? LinksSocialMedia { get; private set; }
+        public string? LogoUrl { get; private set; }
+        public string? ShopePhoto { get; private set; }
+        public int AreaId { get; private set; }
         [ForeignKey("AreaId")]
-        public Area Area { get; set; }
+        public Area Area { get; private set; }
+        public Shope(string name,double logitude,double latitude ,string phoneNamber,string?linksSocialMadia,
+            string? logoUrl,string?shopePhoto, int areaId,Area area)
+        {
+            
+        }
+
     }
 }

@@ -10,13 +10,18 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class SponsoringCompany : BaseEntity
     {
-        public string CompanyName { get; set; }
-        public string Address { get; set; }
-        public string EmailOfficial { get; set; }
-        public string TaxNumber { get; set; }
-        public string CommercialRegistrationNumber { get; set; }
-        public int CompanyActorId { get; set; }
+        public string CompanyName { get; private set; }
+        public string Address { get; private set; }
+        public string EmailOfficial { get; private set; }
+        public string TaxNumber { get; private set; }
+        public string CommercialRegistrationNumber { get; private set; }
+        public int CompanyActorId { get; private set; }
         [ForeignKey("CompanyActorId")]
-        public User CompanyActor { get; set; }
+        public User CompanyActor { get; private set; }
+        public SponsoringCompany(string companyName,string Address,string EmailOfficial,string taxNumber ,string commercialRegistrationNumber,
+            int companyActorId,User companyActor)
+        {
+            
+        }
     }
 }

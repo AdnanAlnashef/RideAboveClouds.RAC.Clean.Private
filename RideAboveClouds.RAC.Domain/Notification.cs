@@ -11,10 +11,14 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class Notification : BaseEntity
     {
-        public string Text { get; set; }
-        public NotificationType NotificationType { get; set; }
-        public int UserId { get; set; }
+        public string Text { get; private set; }
+        public NotificationType NotificationType { get; private set; }
+        public int UserId { get; private set; }
         [ForeignKey("UserId")]
-        public User User { get; set; }
+        public User User { get; private set; }
+        public Notification(string text,NotificationType notificationType,int userId,User user)
+        {
+            
+        }
     }
 }

@@ -9,6 +9,10 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class Governorate : BaseEntity
     {
-        public string Name { get; set; }
+        public string Name { get; private set; }
+        public Governorate(string name)
+        {
+            
+        }
     }
 }

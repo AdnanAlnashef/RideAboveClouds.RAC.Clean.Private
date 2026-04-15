@@ -9,15 +9,20 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class PaymentPoint : BaseEntity
     {
-        public string ChashPointName { get; set; }
-        public double Longitude { get; set; }
-        public double Latitude { get; set; }
-        public string PhoneNumber { get; set; }
-        public double WalletBalance { get; set; }
-        public double TotalCommissionEarned { get; set; }
-        public double CommissionRate { get; set; }
-        public string Address { get; set; }
-        public bool IsActive { get; set; }
+        public string ChashPointName { get; private set; }
+        public double Longitude { get; private set; }
+        public double Latitude { get; private set; }
+        public string PhoneNumber { get; private set; }
+        public double WalletBalance { get; private set; }
+        public double TotalCommissionEarned { get; private set; }
+        public double CommissionRate { get; private set; }
+        public string Address { get; private set; }
+        public bool IsActive { get; private set; }
+        public PaymentPoint(string chashPointName,double longitude,double latitude,string phoneNumber ,double walletBalance,
+            double totalCommissionEarned,double commissionRate,string address,bool isActive)
+        {
+            
+        }
 
     }
 }

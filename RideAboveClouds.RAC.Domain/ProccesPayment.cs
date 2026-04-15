@@ -11,18 +11,24 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class ProccesPayment : BaseEntity
     {
-        public double PaidValue { get; set; }
-        public PaymentMethod PaymentMethod { get; set; }
-        public bool Status { get; set; }
-        public PaymentType PaymentType { get; set; }
-        public int UserId { get; set; }
+        public double PaidValue { get; private set; }
+        public PaymentMethod PaymentMethod { get; private set; }
+        public bool Status { get; private set; }
+        public PaymentType PaymentType { get; private set; }
+        public int UserId { get; private set; }
         [ForeignKey("UserId")]
-        public User User { get; set; }
-        public int RefrencesId { get; set; }
-        public int? PaymentPointId { get; set; }
+        public User User { get; private set; }
+        public int RefrencesId { get; private set; }
+        public int? PaymentPointId { get; private set; }
         [ForeignKey("PaymentPointId")]
-        public PaymentPoint PaymentPoint { get; set; }
-        public Guid? CashPointConfirmationCode { get; set; }
-        public string? BankTransactionId { get; set; }
+        public PaymentPoint PaymentPoint { get; private set; }
+        public Guid? CashPointConfirmationCode { get; private set; }
+        public string? BankTransactionId { get; private set; }
+        public ProccesPayment(double paidValue,PaymentMethod paymentMethod,bool status,PaymentType paymentType,
+            int userId,User user,int refrencesId,int? paymentPointId,PaymentPoint paymentPoint,Guid? cashPointConfirmationCode
+            ,string? bankTransactionId)
+        {
+            
+        }
     }
 }

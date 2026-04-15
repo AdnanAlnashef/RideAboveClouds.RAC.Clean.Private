@@ -9,7 +9,11 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class User : BaseEntity
     {
-        public int ExperianceYears { get; set; }
-        public string ApplicationUserId { get; set; }
+        public int ExperianceYears { get; private set; }
+        public string ApplicationUserId { get; private set; }
+        public User(int experianceYears,string applicationUserId)
+        {
+            
+        }
     }
 }

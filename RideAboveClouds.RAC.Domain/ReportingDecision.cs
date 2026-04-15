@@ -10,12 +10,16 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class ReportingDecision : BaseEntity
     {
-        public string Decision { get; set; }
-        public int ReportId { get; set; }
+        public string Decision { get; private set; }
+        public int ReportId { get; private set; }
         [ForeignKey("ReportId")]
-        public Report Report { get; set; }
-        public int AdminId { get; set; }
+        public Report Report { get; private set; }
+        public int AdminId { get; private set; }
         [ForeignKey("AdminId")]
-        public User Admin { get; set; }
+        public User Admin { get; private set; }
+        public ReportingDecision(string decision,int reportId ,Report report , int adminId,User admin)
+        {
+            
+        }
     }
 }

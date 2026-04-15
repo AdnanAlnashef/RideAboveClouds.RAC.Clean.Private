@@ -10,13 +10,17 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class TripRequest : BaseEntity
     {
-        public bool Status { get; set; }
-        public string? ReasonForReject { get; set; }
-        public int AdminId { get; set; }
+        public bool Status { get; private set; }
+        public string? ReasonForReject { get; private set; }
+        public int AdminId { get; private set; }
         [ForeignKey("AdminId")]
-        public User Admin { get; set; }
-        public int TripId { get; set; }
+        public User Admin { get; private set; }
+        public int TripId { get; private set; }
         [ForeignKey("TripId")]
-        public Trip Trip { get; set; }
+        public Trip Trip { get; private set; }
+        public TripRequest(bool status,string? reasonForReject,int adminId,User admin ,int TripId,Trip trip)
+        {
+            
+        }
     }
 }

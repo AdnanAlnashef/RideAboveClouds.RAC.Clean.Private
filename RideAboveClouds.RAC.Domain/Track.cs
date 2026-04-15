@@ -10,15 +10,20 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class Track : BaseEntity
     {
-        public double Longitude { get; set; }
-        public double Latitude { get; set; }
-        public double TotalDistance { get; set; }
-        public double ExpectedTime { get; set; }
-        public int StartingPointId { get; set; }
+        public double Longitude { get; private set; }
+        public double Latitude { get; private set; }
+        public double TotalDistance { get; private set; }
+        public double ExpectedTime { get; private set; }
+        public int StartingPointId { get; private set; }
         [ForeignKey("StartingPointId")]
-        public Area StartingPoint { get; set; }
-        public int EndingPointId { get; set; }
+        public Area StartingPoint { get; private set; }
+        public int EndingPointId { get; private set; }
         [ForeignKey("EndingPointId")]
-        public Area EndingPoint { get; set; }
+        public Area EndingPoint { get; private set; }
+        public Track(double longitude,double latitude ,double totalDistance,double expectedTime,int startingPointId,
+            Area startingPoin,int endingPointId,Area endingPoint)
+        {
+            
+        }
     }
 }

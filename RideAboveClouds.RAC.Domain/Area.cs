@@ -10,9 +10,13 @@ namespace RideAboveClouds.RAC.Domain
 {
     public class Area : BaseEntity
     {
-        public string Name { get; set; }
-        public int GovernorateId { get; set; }
+        public string Name { get; private set; }
+        public int GovernorateId { get; private set; }
         [ForeignKey("GovernorateId")]
-        public Governorate Governorate { get; set; }
+        public Governorate Governorate { get; private set; }
+        public Area(string name,int governorateId,Governorate governorate)
+        {
+            
+        }
     }
 }
