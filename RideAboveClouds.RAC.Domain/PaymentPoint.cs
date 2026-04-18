@@ -21,7 +21,9 @@ namespace RideAboveClouds.RAC.Domain
         public PaymentPoint(string chashPointName,double longitude,double latitude,string phoneNumber ,double walletBalance,
             double totalCommissionEarned,double commissionRate,string address,bool isActive)
         {
-            
+            ChashPointName = chashPointName; Longitude = longitude;Latitude = latitude;PhoneNumber = phoneNumber;WalletBalance = walletBalance;
+            TotalCommissionEarned = totalCommissionEarned;CommissionRate = commissionRate;
+            Address = address;IsActive = isActive;
         }
 
     }

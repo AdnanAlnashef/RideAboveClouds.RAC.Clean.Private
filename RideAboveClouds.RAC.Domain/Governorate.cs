@@ -12,7 +12,7 @@ namespace RideAboveClouds.RAC.Domain
         public string Name { get; private set; }
         public Governorate(string name)
         {
-            
+            Name = name; 
         }
     }
 }
