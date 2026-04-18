@@ -16,44 +16,28 @@ namespace RideAboveClouds.RAC.Domain
         public PaymentMethod PaymentMethod { get; private set; }
         public int SubscriberId { get; private set; }
         [ForeignKey("SubscriberId")]
-        public User Subscriber { get; private set; }
+        public User Subscriber { get; set; }
         public int TripId { get; private set; }
         [ForeignKey("TripId")]
-        public Trip Trip { get; private set; }
+        public Trip Trip { get; set; }
         public SubscriptionTrip(
-    bool status,
-    PaymentMethod paymentMethod,
-    int subscriberId,
-    User subscriber,
-    int tripId,
-    Trip trip)
+            bool status,
+            PaymentMethod paymentMethod,
+            int subscriberId,
+            int tripId)
         {
             if (subscriberId <= 0)
                 throw new NegativeException("Subscriber Id");
 
-            if (subscriber is null)
-                throw new NullException("Subscriber");
-
-            if (subscriber.Id != subscriberId)
-                throw new NotMatchException("Subscriber Id ","User");
-
             if (tripId <= 0)
                 throw new NegativeException("Trip Id");
-
-            if (trip is null)
-                throw new NullException("Trip");
-
-            if (trip.Id != tripId)
-                throw new NotMatchException("Trip Id","Trip");
 
             Status = status;
             PaymentMethod = paymentMethod;
 
             SubscriberId = subscriberId;
-            Subscriber = subscriber;
 
             TripId = tripId;
-            Trip = trip;
         }
     }
 }

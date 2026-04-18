@@ -14,16 +14,15 @@ namespace RideAboveClouds.RAC.Domain
         public string Name { get; private set; }
         public int GovernorateId { get; private set; }
         [ForeignKey("GovernorateId")]
-        public Governorate Governorate { get; private set; }
-        public Area(string name,int governorateId,Governorate governorate)
+        public Governorate Governorate { get; set; }
+        public Area(string name,int governorateId)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new RequiredException("Name");
-            if (governorate == null)
+            if (governorateId == null)
                 throw new RequiredException(" Governorate");
             Name = name;
             GovernorateId = governorateId;
-            Governorate = governorate;
             
         }
     }

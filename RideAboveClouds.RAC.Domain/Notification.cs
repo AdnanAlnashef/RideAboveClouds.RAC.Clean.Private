@@ -16,8 +16,8 @@ namespace RideAboveClouds.RAC.Domain
         public NotificationType NotificationType { get; private set; }
         public int UserId { get; private set; }
         [ForeignKey("UserId")]
-        public User User { get; private set; }
-        public Notification(string text, NotificationType notificationType, int userId, User user)
+        public User User { get; set; }
+        public Notification(string text, NotificationType notificationType, int userId)
         {
             if (string.IsNullOrWhiteSpace(text))
                 throw new RequiredException("Notification.");
@@ -25,17 +25,10 @@ namespace RideAboveClouds.RAC.Domain
             if (userId <= 0)
                 throw new NegativeException("User Id");
 
-            if (user is null)
-                throw new NullException("User.");
-
-            if (user.Id != userId)
-                throw new NotMatchException("User Id","User");
-
             Text = text.Trim();
             NotificationType = notificationType;
 
             UserId = userId;
-            User = user;
         }
     }
 }

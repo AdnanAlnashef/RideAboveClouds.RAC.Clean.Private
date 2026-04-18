@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,6 +20,9 @@ namespace RideAboveClouds.RAC.Domain
         public double CommissionRate { get; private set; }
         public string Address { get; private set; }
         public bool IsActive { get; private set; }
+        public int UserId { get; private set; }
+        [ForeignKey("UserId")]
+        public User User { get; set; }
         public PaymentPoint(
             string chashPointName,
             double longitude,
@@ -28,7 +32,8 @@ namespace RideAboveClouds.RAC.Domain
             double totalCommissionEarned,
             double commissionRate,
             string address,
-            bool isActive)
+            bool isActive,
+            int userId)
         {
             if (string.IsNullOrWhiteSpace(chashPointName))
                 throw new RequiredException("Cash.");
@@ -53,6 +58,9 @@ namespace RideAboveClouds.RAC.Domain
 
             if (commissionRate < 0 || commissionRate > 100)
                 throw new DomainException("Commission rate must be between 0 and 100.");
+
+            if (userId <= 0)
+                throw new NegativeException("User Id");
 
             ChashPointName = chashPointName.Trim();
             Longitude = longitude;

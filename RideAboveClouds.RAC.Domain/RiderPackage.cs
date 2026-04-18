@@ -17,19 +17,17 @@ namespace RideAboveClouds.RAC.Domain
         public double Price { get; private set; }
         public int RiderId { get; private set; }
         [ForeignKey("RiderId")]
-        public User Rider { get; private set; }
+        public User Rider { get; set; }
         public int RiderPackagePlanId { get; private set; }
         [ForeignKey("RiderPackagePlanId")]
-        public RiderPackagePlan RiderPackagePlan { get; private set; }
+        public RiderPackagePlan RiderPackagePlan { get; set; }
         public RiderPackage(
-     bool status,
-     int durationInDays,
-     int tripNumber,
-     double price,
-     int riderId,
-     User rider,
-     int riderPackagePlanId,
-     RiderPackagePlan riderPackagePlan)
+             bool status,
+             int durationInDays,
+             int tripNumber,
+             double price,
+             int riderId,
+             int riderPackagePlanId)
         {
             if (durationInDays <= 0)
                 throw new NegativeException("Duration");
@@ -43,20 +41,8 @@ namespace RideAboveClouds.RAC.Domain
             if (riderId <= 0)
                 throw new NegativeException("Rider Id");
 
-            if (rider is null)
-                throw new NullException("Rider.");
-
-            if (rider.Id != riderId)
-                throw new NotMatchException("Rider Id"," Rider ");
-
             if (riderPackagePlanId <= 0)
                 throw new NegativeException("Rider Package Plan Id");
-
-            if (riderPackagePlan is null)
-                throw new NullException("Rider Package Plan.");
-
-            if (riderPackagePlan.Id != riderPackagePlanId)
-                throw new NotMatchException("Rider Package Plan Id "," ");
 
             Status = status;
             DurationInDays = durationInDays;
@@ -64,10 +50,8 @@ namespace RideAboveClouds.RAC.Domain
             Price = price;
 
             RiderId = riderId;
-            Rider = rider;
 
             RiderPackagePlanId = riderPackagePlanId;
-            RiderPackagePlan = riderPackagePlan;
         }
     }
 }

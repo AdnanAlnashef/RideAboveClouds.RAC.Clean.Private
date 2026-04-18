@@ -20,7 +20,7 @@ namespace RideAboveClouds.RAC.Domain
         public string? ShopePhoto { get; private set; }
         public int AreaId { get; private set; }
         [ForeignKey("AreaId")]
-        public Area Area { get; private set; }
+        public Area Area { get; set; }
         public Shope(
             string name,
             double longitude,
@@ -29,8 +29,7 @@ namespace RideAboveClouds.RAC.Domain
             string? linksSocialMedia,
             string? logoUrl,
             string? shopePhoto,
-            int areaId,
-            Area area)
+            int areaId)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new RequiredException("Shop.");
@@ -46,12 +45,6 @@ namespace RideAboveClouds.RAC.Domain
 
             if (areaId <= 0)
                 throw new NegativeException("Area Id");
-
-            if (area is null)
-                throw new NullException("Area.");
-
-            if (area.Id != areaId)
-                throw new NotMatchException("Area Id "," Area");
 
             Name = name.Trim();
             Longitude = longitude;
@@ -71,7 +64,6 @@ namespace RideAboveClouds.RAC.Domain
                 : shopePhoto.Trim();
 
             AreaId = areaId;
-            Area = area;
         }
 
     }

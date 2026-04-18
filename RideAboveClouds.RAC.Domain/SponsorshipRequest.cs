@@ -21,21 +21,18 @@ namespace RideAboveClouds.RAC.Domain
         public SponsoringCompany SponsoringCompany { get; private set; }
         public int TripId { get; private set; }
         [ForeignKey("TripId")]
-        public Trip Trip { get; private set; }
+        public Trip Trip { get; set; }
         public int AdminId { get; private set; }
         [ForeignKey("AdminId")]
-        public User Admin { get; private set; }
+        public User Admin { get; set; }
         public SponsorshipRequest(
-    SponsorshipLevel sponsorshipLevel,
-    double cost,
-    bool status,
-    string? reasonForReject,
-    int sponsoringCompanyId,
-    SponsoringCompany sponsoringCompany,
-    int tripId,
-    Trip trip,
-    int adminId,
-    User admin)
+            SponsorshipLevel sponsorshipLevel,
+            double cost,
+            bool status,
+            string? reasonForReject,
+            int sponsoringCompanyId,
+            int tripId,
+            int adminId)
         {
             if (cost <= 0)
                 throw new NegativeException("Cost");
@@ -43,26 +40,11 @@ namespace RideAboveClouds.RAC.Domain
             if (sponsoringCompanyId <= 0)
                 throw new NegativeException("Sponsoring Company Id ");
 
-            if (sponsoringCompany is null)
-                throw new NullException("SponsoringCompany");
-
-            if (sponsoringCompany.Id != sponsoringCompanyId)
-                throw new NotMatchException("Sponsoring Company Id ","");
-
             if (tripId <= 0)
                 throw new NegativeException("Trip Id");
 
-            if (trip is null)
-                throw new NullException("Trip");
-
-            if (trip.Id != tripId)
-                throw new NotMatchException("Trip Id "," Trip");
-
             if (adminId <= 0)
                 throw new NegativeException("Admin Id");
-
-            if (admin is null)
-                throw new NullException("Admin");
 
             SponsorshipLevel = sponsorshipLevel;
             Cost = cost;
@@ -73,13 +55,10 @@ namespace RideAboveClouds.RAC.Domain
                 : reasonForReject.Trim();
 
             SponsoringCompanyId = sponsoringCompanyId;
-            SponsoringCompany = sponsoringCompany;
 
             TripId = tripId;
-            Trip = trip;
 
             AdminId = adminId;
-            Admin = admin;
         }
     }
 }

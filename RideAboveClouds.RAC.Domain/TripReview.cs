@@ -15,17 +15,15 @@ namespace RideAboveClouds.RAC.Domain
         public string? Comment { get; private set; }
         public int SubscriberId { get; private set; }
         [ForeignKey("SubscriberId")]
-        public User Subscriber { get; private set; }
+        public User Subscriber { get; set; }
         public int TripId { get; private set; }
         [ForeignKey("TripId")]
-        public Trip Trip { get; private set; }
+        public Trip Trip { get; set; }
         public TripReview(
-    int starsNumber,
-    string? comment,
-    int subscriberId,
-    User subscriber,
-    int tripId,
-    Trip trip)
+                int starsNumber,
+                string? comment,
+                int subscriberId,
+                int tripId)
         {
             if (starsNumber < 1 || starsNumber > 5)
                 throw new DomainException("Stars number must be between 1 and 5.");
@@ -33,20 +31,8 @@ namespace RideAboveClouds.RAC.Domain
             if (subscriberId <= 0)
                 throw new NegativeException("Subscriber Id ");
 
-            if (subscriber is null)
-                throw new NullException("Subscriber");
-
-            if (subscriber.Id != subscriberId)
-                throw new NotMatchException("Subscriber Id","User");
-
             if (tripId <= 0)
                 throw new NegativeException("Trip Id ");
-
-            if (trip is null)
-                throw new NullException("Trip");
-
-            if (trip.Id != tripId)
-                throw new NotMatchException("Trip Id "," Trip ");
 
             StarsNumber = starsNumber;
 
@@ -55,10 +41,8 @@ namespace RideAboveClouds.RAC.Domain
                 : comment.Trim();
 
             SubscriberId = subscriberId;
-            Subscriber = subscriber;
 
             TripId = tripId;
-            Trip = trip;
         }
     }
 }

@@ -18,11 +18,11 @@ namespace RideAboveClouds.RAC.Domain
         public PaymentType PaymentType { get; private set; }
         public int UserId { get; private set; }
         [ForeignKey("UserId")]
-        public User User { get; private set; }
+        public User User { get; set; }
         public int RefrencesId { get; private set; }
         public int? PaymentPointId { get; private set; }
         [ForeignKey("PaymentPointId")]
-        public PaymentPoint PaymentPoint { get; private set; }
+        public PaymentPoint PaymentPoint { get; set; }
         public Guid? CashPointConfirmationCode { get; private set; }
         public string? BankTransactionId { get; private set; }
         public ProccesPayment(
@@ -31,10 +31,8 @@ namespace RideAboveClouds.RAC.Domain
             bool status,
             PaymentType paymentType,
             int userId,
-            User user,
             int refrencesId,
             int? paymentPointId,
-            PaymentPoint paymentPoint,
             Guid? cashPointConfirmationCode,
             string? bankTransactionId)
         {
@@ -44,26 +42,9 @@ namespace RideAboveClouds.RAC.Domain
             if (userId <= 0)
                 throw new NegativeException("User Id ");
 
-            if (user is null)
-                throw new NullException("User");
-
-            if (user.Id != userId)
-                throw new NotMatchException("User Id","User");
-
             if (refrencesId <= 0)
                 throw new NegativeException("References Id");
 
-         
-            if (paymentPointId.HasValue)
-            {
-                if (paymentPoint is null)
-                    throw new NullException("Payment Point");
-
-                if (paymentPoint.Id != paymentPointId.Value)
-                    throw new NotMatchException("Payment Point Id","");
-            }
-
-           
             if (  string.IsNullOrWhiteSpace(bankTransactionId))
             {
                 throw new NullException("Bank Transaction Id ");
@@ -81,12 +62,10 @@ namespace RideAboveClouds.RAC.Domain
             PaymentType = paymentType;
 
             UserId = userId;
-            User = user;
 
             RefrencesId = refrencesId;
 
             PaymentPointId = paymentPointId;
-            PaymentPoint = paymentPoint;
 
             CashPointConfirmationCode = cashPointConfirmationCode;
             BankTransactionId = bankTransactionId;

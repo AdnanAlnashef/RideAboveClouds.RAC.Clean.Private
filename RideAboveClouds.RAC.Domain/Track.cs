@@ -17,19 +17,17 @@ namespace RideAboveClouds.RAC.Domain
         public double ExpectedTime { get; private set; }
         public int StartingPointId { get; private set; }
         [ForeignKey("StartingPointId")]
-        public Area StartingPoint { get; private set; }
+        public Area StartingPoint { get; set; }
         public int EndingPointId { get; private set; }
         [ForeignKey("EndingPointId")]
-        public Area EndingPoint { get; private set; }
+        public Area EndingPoint { get; set; }
         public Track(
             double longitude,
             double latitude,
             double totalDistance,
             double expectedTime,
             int startingPointId,
-            Area startingPoint,
-            int endingPointId,
-            Area endingPoint)
+            int endingPointId)
         {
             if (totalDistance <= 0)
                 throw new NegativeException("Total ");
@@ -40,20 +38,8 @@ namespace RideAboveClouds.RAC.Domain
             if (startingPointId <= 0)
                 throw new NegativeException("Starting Point Id ");
 
-            if (startingPoint is null)
-                throw new NullException("Starting Point");
-
-            if (startingPoint.Id != startingPointId)
-                throw new NotMatchException("Starting Point Id","");
-
             if (endingPointId <= 0)
                 throw new NegativeException("Ending Point Id");
-
-            if (endingPoint is null)
-                throw new NullException("Ending Point");
-
-            if (endingPoint.Id != endingPointId)
-                throw new NotMatchException("Ending Point Id","");
 
             Longitude = longitude;
             Latitude = latitude;
@@ -62,10 +48,8 @@ namespace RideAboveClouds.RAC.Domain
             ExpectedTime = expectedTime;
 
             StartingPointId = startingPointId;
-            StartingPoint = startingPoint;
 
             EndingPointId = endingPointId;
-            EndingPoint = endingPoint;
         }
     }
 }

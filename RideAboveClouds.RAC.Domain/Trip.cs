@@ -20,21 +20,19 @@ namespace RideAboveClouds.RAC.Domain
         public Guid ConfirmationCode { get; private set; }
         public int OrginatorId { get; private set; }
         [ForeignKey("OrginatorId")]
-        public User User { get; private set; }
+        public User User { get; set; }
         public int TrackId { get; private set; }
         [ForeignKey("TrackId")]
-        public Track Track { get; private set; }
+        public Track Track { get; set; }
         public Trip(
-     int rangeRiders,
-     double cost,
-     DateTime dateTime,
-     bool status,
-     TripType tripType,
-     Guid confirmationCode,
-     int originatorId,
-     User user,
-     int trackId,
-     Track track)
+             int rangeRiders,
+             double cost,
+             DateTime dateTime,
+             bool status,
+             TripType tripType,
+             Guid confirmationCode,
+             int originatorId,
+             int trackId)
         {
             if (rangeRiders <= 0)
                 throw new NegativeException("Range");
@@ -51,20 +49,8 @@ namespace RideAboveClouds.RAC.Domain
             if (originatorId <= 0)
                 throw new NegativeException("Originator Id");
 
-            if (user is null)
-                throw new NullException("User");
-
-            if (user.Id != originatorId)
-                throw new NotMatchException("Originator Id ","");
-
             if (trackId <= 0)
                 throw new NegativeException("Track Id");
-
-            if (track is null)
-                throw new NullException("Track");
-
-            if (track.Id != trackId)
-                throw new NotMatchException("Track Id ","");
 
             RangeRiders = rangeRiders;
             Cost = cost;
@@ -74,10 +60,8 @@ namespace RideAboveClouds.RAC.Domain
             ConfirmationCode = confirmationCode;
 
             OrginatorId = originatorId;
-            User = user;
 
             TrackId = trackId;
-            Track = track;
         }
     }
 }

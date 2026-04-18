@@ -16,18 +16,16 @@ namespace RideAboveClouds.RAC.Domain
         public double Price { get; private set; }
         public int ShopeId { get; private set; }
         [ForeignKey("ShopeId")]
-        public Shope Shope { get; private set; }
+        public Shope Shope { get; set; }
         public int ShopePachagePlanId { get; private set; }
         [ForeignKey("ShopePachagePlanId")]
-        public ShopePachagePlan ShopePachagePlan { get; private set; }
+        public ShopePachagePlan ShopePachagePlan { get; set; }
         public ShopePackage(
-      bool status,
-      int durationInDays,
-      double price,
-      int shopeId,
-      Shope shope,
-      int shopePachagePlanId,
-      ShopePachagePlan shopePachagePlan)
+              bool status,
+              int durationInDays,
+              double price,
+              int shopeId,
+              int shopePachagePlanId)
         {
             if (durationInDays <= 0)
                 throw new NegativeException("Duration");
@@ -38,30 +36,16 @@ namespace RideAboveClouds.RAC.Domain
             if (shopeId <= 0)
                 throw new NegativeException("Shope Id");
 
-            if (shope is null)
-                throw new NullException("Shope");
-
-            if (shope.Id != shopeId)
-                throw new NotMatchException("Shope Id"," Shope");
-
             if (shopePachagePlanId <= 0)
                 throw new DomainException("ShopePackagePlanId must be greater than 0.");
-
-            if (shopePachagePlan is null)
-                throw new NullException("Shope Package Plan");
-
-            if (shopePachagePlan.Id != shopePachagePlanId)
-                throw new NotMatchException("Shope Package Plan Id"," ");
 
             Status = status;
             DurationInDays = durationInDays;
             Price = price;
 
             ShopeId = shopeId;
-            Shope = shope;
 
             ShopePachagePlanId = shopePachagePlanId;
-            ShopePachagePlan = shopePachagePlan;
         }
     }
 }

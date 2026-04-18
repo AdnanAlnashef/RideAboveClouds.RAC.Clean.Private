@@ -18,15 +18,14 @@ namespace RideAboveClouds.RAC.Domain
         public string CommercialRegistrationNumber { get; private set; }
         public int CompanyActorId { get; private set; }
         [ForeignKey("CompanyActorId")]
-        public User CompanyActor { get; private set; }
+        public User CompanyActor { get; set; }
         public SponsoringCompany(
-     string companyName,
-     string address,
-     string emailOfficial,
-     string taxNumber,
-     string commercialRegistrationNumber,
-     int companyActorId,
-     User companyActor)
+             string companyName,
+             string address,
+             string emailOfficial,
+             string taxNumber,
+             string commercialRegistrationNumber,
+             int companyActorId)
         {
             if (string.IsNullOrWhiteSpace(companyName))
                 throw new RequiredException("Company.");
@@ -46,12 +45,6 @@ namespace RideAboveClouds.RAC.Domain
             if (companyActorId <= 0)
                 throw new NegativeException("Company Actor Id ");
 
-            if (companyActor is null)
-                throw new NullException("CompanyActor");
-
-            if (companyActor.Id != companyActorId)
-                throw new NotMatchException("Company Actor Id "," User");
-
             CompanyName = companyName.Trim();
             Address = address.Trim();
             EmailOfficial = emailOfficial.Trim();
@@ -59,7 +52,6 @@ namespace RideAboveClouds.RAC.Domain
             CommercialRegistrationNumber = commercialRegistrationNumber.Trim();
 
             CompanyActorId = companyActorId;
-            CompanyActor = companyActor;
         }
     }
 }

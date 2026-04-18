@@ -17,12 +17,12 @@ namespace RideAboveClouds.RAC.Domain
         public Guid ConfirmationCode { get; private set; }
         public bool IsActive { get; private set; }
         public RiderPackagePlan(
-     string name,
-     int durationInDays,
-     int tripNumber,
-     double price,
-     Guid confirmationCode,
-     bool isActive)
+             string name,
+             int durationInDays,
+             int tripNumber,
+             double price,
+             Guid confirmationCode,
+             bool isActive)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new RequiredException("Plan.");

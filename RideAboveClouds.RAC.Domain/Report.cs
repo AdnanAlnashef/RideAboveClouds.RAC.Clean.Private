@@ -18,18 +18,16 @@ namespace RideAboveClouds.RAC.Domain
         public bool Status { get; private set; }
         public int ReportingId { get; private set; }
         [ForeignKey("ReportingId")]
-        public User Reporting { get; private set; }
+        public User Reporting { get; set; }
         public int ReportedId { get; private set; }
         [ForeignKey("ReportedId")]
-        public User Reported { get; private set; }
+        public User Reported { get; set; }
         public Report(
-    string text,
-    ReportType reportType,
-    bool status,
-    int reportingId,
-    User reporting,
-    int reportedId,
-    User reported)
+                string text,
+                ReportType reportType,
+                bool status,
+                int reportingId,
+                int reportedId)
         {
             if (string.IsNullOrWhiteSpace(text))
                 throw new RequiredException("Text.");
@@ -40,18 +38,6 @@ namespace RideAboveClouds.RAC.Domain
             if (reportedId <= 0)
                 throw new NegativeException("Reported Id");
 
-            if (reporting is null)
-                throw new NullException("Reporting .");
-
-            if (reported is null)
-                throw new NullException("Reported.");
-
-            if (reporting.Id != reportingId)
-                throw new NotMatchException("Reporting Id "," Reporting");
-
-            if (reported.Id != reportedId)
-                throw new NotMatchException("Reported Id ","Reported");
-
             if (reportingId == reportedId)
                 throw new DomainException("User cannot report himself.");
 
@@ -60,10 +46,8 @@ namespace RideAboveClouds.RAC.Domain
             Status = status;
 
             ReportingId = reportingId;
-            Reporting = reporting;
 
             ReportedId = reportedId;
-            Reported = reported;
         }
     }
 }
