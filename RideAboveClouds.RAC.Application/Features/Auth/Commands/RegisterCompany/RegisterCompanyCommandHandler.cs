@@ -36,16 +36,12 @@ namespace RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCompany
 
             var response = await _authService.Register(company);
 
-            var user = new Domain.User
-            {
-                ExperianceYears = request.ExperianceYears,
-                ApplicationUserId = response.UserId
-            };
+            var user = new Domain.User(request.ExperianceYears, response.UserId);
 
             await _userRepository.CreateAsync(user);
 
             var sponsoringCompany = _mapper.Map<SponsoringCompany>(request);
-            sponsoringCompany.CompanyActorId = user.Id;
+            sponsoringCompany.AddCompanyActorId(user.Id);
 
             await _companyRepository.CreateAsync(sponsoringCompany);
 

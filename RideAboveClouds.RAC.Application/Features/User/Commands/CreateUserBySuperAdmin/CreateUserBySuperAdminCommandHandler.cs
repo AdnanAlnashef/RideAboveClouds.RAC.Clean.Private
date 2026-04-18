@@ -33,11 +33,7 @@ namespace RideAboveClouds.RAC.Application.Features.User.Commands.CreateUserBySup
 
             var userId = await _identityService.CreateUserAsync(createRequest);
 
-            var user = new Domain.User
-            {
-                ApplicationUserId = userId,
-                ExperianceYears = request.ExperianceYears
-            };
+            var user = new Domain.User(request.ExperianceYears, userId);
 
             await _userRepository.CreateAsync(user);
 

@@ -34,10 +34,7 @@ namespace RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCashPoi
 
             var applicationUser = await _authService.Register(cashPointRequest);
 
-            var user = new Domain.User
-            {
-                ApplicationUserId = applicationUser.UserId
-            };
+            var user = new Domain.User(0, applicationUser.UserId);
 
             await _userRepository.CreateAsync(user);
 

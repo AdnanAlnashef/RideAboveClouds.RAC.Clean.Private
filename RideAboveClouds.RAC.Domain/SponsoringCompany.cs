@@ -19,6 +19,15 @@ namespace RideAboveClouds.RAC.Domain
         public int CompanyActorId { get; private set; }
         [ForeignKey("CompanyActorId")]
         public User CompanyActor { get; set; }
+
+        public void AddCompanyActorId(int id)
+        {
+            if (id <= 0)
+                throw new NegativeException("Company Actor Id ");
+
+            CompanyActorId = id;
+        }
+
         public SponsoringCompany(
              string companyName,
              string address,
