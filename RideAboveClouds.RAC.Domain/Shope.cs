@@ -33,10 +33,10 @@ namespace RideAboveClouds.RAC.Domain
             Area area)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Shop name cannot be empty.");
+                throw new RequiredException("Shop.");
 
             if (string.IsNullOrWhiteSpace(phoneNumber))
-                throw new DomainException("Phone number cannot be empty.");
+                throw new RequiredException("Phone.");
 
             if (longitude < -180 || longitude > 180)
                 throw new DomainException("Longitude must be between -180 and 180.");
@@ -45,13 +45,13 @@ namespace RideAboveClouds.RAC.Domain
                 throw new DomainException("Latitude must be between -90 and 90.");
 
             if (areaId <= 0)
-                throw new DomainException("AreaId must be greater than 0.");
+                throw new NegativeException("Area Id");
 
             if (area is null)
-                throw new DomainException("Area cannot be null.");
+                throw new NullException("Area.");
 
             if (area.Id != areaId)
-                throw new DomainException("AreaId does not match Area entity.");
+                throw new NotMatchException("Area Id "," Area");
 
             Name = name.Trim();
             Longitude = longitude;

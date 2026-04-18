@@ -38,31 +38,31 @@ namespace RideAboveClouds.RAC.Domain
     User admin)
         {
             if (cost <= 0)
-                throw new DomainException("Cost must be greater than 0.");
+                throw new NegativeException("Cost");
 
             if (sponsoringCompanyId <= 0)
-                throw new DomainException("SponsoringCompanyId must be greater than 0.");
+                throw new NegativeException("Sponsoring Company Id ");
 
             if (sponsoringCompany is null)
-                throw new DomainException("SponsoringCompany cannot be null.");
+                throw new NullException("SponsoringCompany");
 
             if (sponsoringCompany.Id != sponsoringCompanyId)
-                throw new DomainException("SponsoringCompanyId does not match entity.");
+                throw new NotMatchException("Sponsoring Company Id ","");
 
             if (tripId <= 0)
-                throw new DomainException("TripId must be greater than 0.");
+                throw new NegativeException("Trip Id");
 
             if (trip is null)
-                throw new DomainException("Trip cannot be null.");
+                throw new NullException("Trip");
 
             if (trip.Id != tripId)
-                throw new DomainException("TripId does not match Trip entity.");
+                throw new NotMatchException("Trip Id "," Trip");
 
             if (adminId <= 0)
-                throw new DomainException("AdminId must be greater than 0.");
+                throw new NegativeException("Admin Id");
 
             if (admin is null)
-                throw new DomainException("Admin cannot be null.");
+                throw new NullException("Admin");
 
             SponsorshipLevel = sponsorshipLevel;
             Cost = cost;

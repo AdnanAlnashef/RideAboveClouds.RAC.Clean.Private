@@ -18,11 +18,11 @@ namespace RideAboveClouds.RAC.Domain
                 throw new DomainException("Experience years cannot be negative.");
 
             if (string.IsNullOrWhiteSpace(applicationUserId))
-                throw new DomainException("ApplicationUserId cannot be empty.");
+                throw new RequiredException("ApplicationUserId.");
 
             ExperianceYears = experianceYears;
             ApplicationUserId = applicationUserId.Trim();
         }
 
-    }
 }
+    }

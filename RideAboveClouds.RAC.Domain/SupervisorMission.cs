@@ -35,31 +35,31 @@ namespace RideAboveClouds.RAC.Domain
       User admin)
         {
             if (tripId <= 0)
-                throw new DomainException("TripId must be greater than 0.");
+                throw new NegativeException("Trip Id");
 
             if (trip is null)
-                throw new DomainException("Trip cannot be null.");
+                throw new NullException("Trip");
 
             if (trip.Id != tripId)
-                throw new DomainException("TripId does not match Trip entity.");
+                throw new NotMatchException("Trip Id","Trip");
 
             if (supervisorId <= 0)
-                throw new DomainException("SupervisorId must be greater than 0.");
+                throw new NegativeException("Supervisor Id");
 
             if (supervisor is null)
-                throw new DomainException("Supervisor cannot be null.");
+                throw new NullException("Supervisor");
 
             if (supervisor.Id != supervisorId)
-                throw new DomainException("SupervisorId does not match Supervisor entity.");
+                throw new NotMatchException("Supervisor Id "," Supervisor");
 
             if (adminId <= 0)
-                throw new DomainException("AdminId must be greater than 0.");
+                throw new NegativeException("Admin Id");
 
             if (admin is null)
-                throw new DomainException("Admin cannot be null.");
+                throw new NullException("Admin");
 
             if (admin.Id != adminId)
-                throw new DomainException("AdminId does not match Admin entity.");
+                throw new NotMatchException("Admin Id "," Admin");
 
             Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim();
             ReasonForReject = string.IsNullOrWhiteSpace(reasonForReject) ? null : reasonForReject.Trim();

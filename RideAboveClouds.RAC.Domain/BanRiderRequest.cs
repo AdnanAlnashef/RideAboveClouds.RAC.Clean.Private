@@ -35,36 +35,36 @@ namespace RideAboveClouds.RAC.Domain
        User admin)
         {
             if (string.IsNullOrWhiteSpace(reason))
-                throw new DomainException("Reason cannot be empty.");
+                throw new RequiredException("Reason");
 
             if (rider is null)
-                throw new DomainException("Rider cannot be null.");
+                throw new NullException("Rider");
 
             if (supervisor is null)
-                throw new DomainException("Supervisor cannot be null.");
+                throw new NullException("Supervisor.");
 
             if (admin is null)
-                throw new DomainException("Admin cannot be null.");
+                throw new NullException("Admin.");
 
             if (riderId <= 0)
-                throw new DomainException("RiderId must be greater than 0.");
+                throw new NegativeException("Rider Id");
 
             if (supervisorId <= 0)
-                throw new DomainException("SupervisorId must be greater than 0.");
+                throw new NegativeException("Supervisor Id");
 
             if (adminId <= 0)
-                throw new DomainException("AdminId must be greater than 0.");
+                throw new NegativeException("Admin Id ");
 
             if (rider.Id != riderId)
-                throw new DomainException("RiderId does not match Rider entity.");
+                throw new NotMatchException("Rider Id"," Rider");
 
             if (supervisor.Id != supervisorId)
-                throw new DomainException("SupervisorId does not match Supervisor entity.");
+                throw new NotMatchException("Supervisor Id ","Supervisor ");
 
             if (admin.Id != adminId)
-                throw new DomainException("AdminId does not match Admin entity.");
+                throw new NotMatchException("Admin Id"," Admin ");
 
-            // تثبيت القيم (Assignment النهائي)
+           
             Reason = reason.Trim();
             Status = status;
             ReasonForReject = string.IsNullOrWhiteSpace(reasonForReject)

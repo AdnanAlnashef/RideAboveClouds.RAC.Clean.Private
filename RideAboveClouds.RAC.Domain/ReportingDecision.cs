@@ -26,22 +26,22 @@ namespace RideAboveClouds.RAC.Domain
     User admin)
         {
             if (string.IsNullOrWhiteSpace(decision))
-                throw new DomainException("Decision cannot be empty.");
+                throw new RequiredException("Decision.");
 
             if (reportId <= 0)
-                throw new DomainException("ReportId must be greater than 0.");
+                throw new NegativeException("Report Id");
 
             if (report is null)
-                throw new DomainException("Report cannot be null.");
+                throw new NullException("Report.");
 
             if (adminId <= 0)
-                throw new DomainException("AdminId must be greater than 0.");
+                throw new NegativeException("Admin Id");
 
             if (admin is null)
-                throw new DomainException("Admin cannot be null.");
+                throw new NullException("Admin.");
 
             if (report.Id != reportId)
-                throw new DomainException("ReportId does not match Report entity.");
+                throw new NotMatchException("Report Id","Report ");
 
             Decision = decision.Trim();
 

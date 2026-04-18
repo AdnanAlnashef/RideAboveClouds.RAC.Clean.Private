@@ -32,31 +32,31 @@ namespace RideAboveClouds.RAC.Domain
      RiderPackagePlan riderPackagePlan)
         {
             if (durationInDays <= 0)
-                throw new DomainException("Duration must be greater than 0.");
+                throw new NegativeException("Duration");
 
             if (tripNumber < 0)
                 throw new DomainException("Trip number cannot be negative.");
 
             if (price <= 0)
-                throw new DomainException("Price must be greater than 0.");
+                throw new NegativeException("Price");
 
             if (riderId <= 0)
-                throw new DomainException("RiderId must be greater than 0.");
+                throw new NegativeException("Rider Id");
 
             if (rider is null)
-                throw new DomainException("Rider cannot be null.");
+                throw new NullException("Rider.");
 
             if (rider.Id != riderId)
-                throw new DomainException("RiderId does not match Rider entity.");
+                throw new NotMatchException("Rider Id"," Rider ");
 
             if (riderPackagePlanId <= 0)
-                throw new DomainException("RiderPackagePlanId must be greater than 0.");
+                throw new NegativeException("Rider Package Plan Id");
 
             if (riderPackagePlan is null)
-                throw new DomainException("RiderPackagePlan cannot be null.");
+                throw new NullException("Rider Package Plan.");
 
             if (riderPackagePlan.Id != riderPackagePlanId)
-                throw new DomainException("RiderPackagePlanId does not match entity.");
+                throw new NotMatchException("Rider Package Plan Id "," ");
 
             Status = status;
             DurationInDays = durationInDays;

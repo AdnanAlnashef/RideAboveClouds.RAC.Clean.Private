@@ -37,10 +37,10 @@ namespace RideAboveClouds.RAC.Domain
      Track track)
         {
             if (rangeRiders <= 0)
-                throw new DomainException("Range riders must be greater than 0.");
+                throw new NegativeException("Range");
 
             if (cost <= 0)
-                throw new DomainException("Cost must be greater than 0.");
+                throw new NegativeException("Cost");
 
             if (dateTime == default)
                 throw new DomainException("Invalid date and time.");
@@ -49,22 +49,22 @@ namespace RideAboveClouds.RAC.Domain
                 throw new DomainException("Confirmation code cannot be empty.");
 
             if (originatorId <= 0)
-                throw new DomainException("OriginatorId must be greater than 0.");
+                throw new NegativeException("Originator Id");
 
             if (user is null)
-                throw new DomainException("User cannot be null.");
+                throw new NullException("User");
 
             if (user.Id != originatorId)
-                throw new DomainException("OriginatorId does not match User entity.");
+                throw new NotMatchException("Originator Id ","");
 
             if (trackId <= 0)
-                throw new DomainException("TrackId must be greater than 0.");
+                throw new NegativeException("Track Id");
 
             if (track is null)
-                throw new DomainException("Track cannot be null.");
+                throw new NullException("Track");
 
             if (track.Id != trackId)
-                throw new DomainException("TrackId does not match Track entity.");
+                throw new NotMatchException("Track Id ","");
 
             RangeRiders = rangeRiders;
             Cost = cost;

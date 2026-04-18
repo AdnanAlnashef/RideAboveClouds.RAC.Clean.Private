@@ -26,20 +26,55 @@ namespace RideAboveClouds.RAC.Domain
         public Guid? CashPointConfirmationCode { get; private set; }
         public string? BankTransactionId { get; private set; }
         public ProccesPayment(
-    double paidValue,
-    PaymentMethod paymentMethod,
-    bool status,
-    PaymentType paymentType,
-    int userId,
-    User user,
-    int refrencesId,
-    int? paymentPointId,
-    PaymentPoint paymentPoint,
-    Guid? cashPointConfirmationCode,
-    string? bankTransactionId)
+            double paidValue,
+            PaymentMethod paymentMethod,
+            bool status,
+            PaymentType paymentType,
+            int userId,
+            User user,
+            int refrencesId,
+            int? paymentPointId,
+            PaymentPoint paymentPoint,
+            Guid? cashPointConfirmationCode,
+            string? bankTransactionId)
         {
+            if (paidValue <= 0)
+                throw new NegativeException("Paid ");
+
+            if (userId <= 0)
+                throw new NegativeException("User Id ");
+
+            if (user is null)
+                throw new NullException("User");
+
+            if (user.Id != userId)
+                throw new NotMatchException("User Id","User");
+
+            if (refrencesId <= 0)
+                throw new NegativeException("References Id");
+
+         
+            if (paymentPointId.HasValue)
+            {
+                if (paymentPoint is null)
+                    throw new NullException("Payment Point");
+
+                if (paymentPoint.Id != paymentPointId.Value)
+                    throw new NotMatchException("Payment Point Id","");
+            }
+
            
-           
+            if (  string.IsNullOrWhiteSpace(bankTransactionId))
+            {
+                throw new NullException("Bank Transaction Id ");
+            }
+
+          
+            if ( cashPointConfirmationCode == null)
+            {
+                throw new NullException("Cash Point Confirmation Code ");
+            }
+
             PaidValue = paidValue;
             PaymentMethod = paymentMethod;
             Status = status;

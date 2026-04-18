@@ -31,22 +31,22 @@ namespace RideAboveClouds.RAC.Domain
                 throw new DomainException("Stars number must be between 1 and 5.");
 
             if (subscriberId <= 0)
-                throw new DomainException("SubscriberId must be greater than 0.");
+                throw new NegativeException("Subscriber Id ");
 
             if (subscriber is null)
-                throw new DomainException("Subscriber cannot be null.");
+                throw new NullException("Subscriber");
 
             if (subscriber.Id != subscriberId)
-                throw new DomainException("SubscriberId does not match User entity.");
+                throw new NotMatchException("Subscriber Id","User");
 
             if (tripId <= 0)
-                throw new DomainException("TripId must be greater than 0.");
+                throw new NegativeException("Trip Id ");
 
             if (trip is null)
-                throw new DomainException("Trip cannot be null.");
+                throw new NullException("Trip");
 
             if (trip.Id != tripId)
-                throw new DomainException("TripId does not match Trip entity.");
+                throw new NotMatchException("Trip Id "," Trip ");
 
             StarsNumber = starsNumber;
 

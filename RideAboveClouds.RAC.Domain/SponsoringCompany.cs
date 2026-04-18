@@ -29,28 +29,28 @@ namespace RideAboveClouds.RAC.Domain
      User companyActor)
         {
             if (string.IsNullOrWhiteSpace(companyName))
-                throw new DomainException("Company name cannot be empty.");
+                throw new RequiredException("Company.");
 
             if (string.IsNullOrWhiteSpace(address))
-                throw new DomainException("Address cannot be empty.");
+                throw new RequiredException("Address.");
 
             if (string.IsNullOrWhiteSpace(emailOfficial))
-                throw new DomainException("Email cannot be empty.");
+                throw new RequiredException("Email.");
 
             if (string.IsNullOrWhiteSpace(taxNumber))
-                throw new DomainException("Tax number cannot be empty.");
+                throw new RequiredException("Tax number.");
 
             if (string.IsNullOrWhiteSpace(commercialRegistrationNumber))
-                throw new DomainException("Commercial registration number cannot be empty.");
+                throw new RequiredException("Commercial.");
 
             if (companyActorId <= 0)
-                throw new DomainException("CompanyActorId must be greater than 0.");
+                throw new NegativeException("Company Actor Id ");
 
             if (companyActor is null)
-                throw new DomainException("CompanyActor cannot be null.");
+                throw new NullException("CompanyActor");
 
             if (companyActor.Id != companyActorId)
-                throw new DomainException("CompanyActorId does not match User entity.");
+                throw new NotMatchException("Company Actor Id "," User");
 
             CompanyName = companyName.Trim();
             Address = address.Trim();

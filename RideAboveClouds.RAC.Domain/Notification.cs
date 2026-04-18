@@ -20,16 +20,16 @@ namespace RideAboveClouds.RAC.Domain
         public Notification(string text, NotificationType notificationType, int userId, User user)
         {
             if (string.IsNullOrWhiteSpace(text))
-                throw new DomainException("Notification text cannot be empty.");
+                throw new RequiredException("Notification.");
 
             if (userId <= 0)
-                throw new DomainException("UserId must be greater than 0.");
+                throw new NegativeException("User Id");
 
             if (user is null)
-                throw new DomainException("User cannot be null.");
+                throw new NullException("User.");
 
             if (user.Id != userId)
-                throw new DomainException("UserId does not match User entity.");
+                throw new NotMatchException("User Id","User");
 
             Text = text.Trim();
             NotificationType = notificationType;

@@ -25,16 +25,16 @@ namespace RideAboveClouds.RAC.Domain
      bool isActive)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Plan name cannot be empty.");
+                throw new RequiredException("Plan.");
 
             if (durationInDays <= 0)
-                throw new DomainException("Duration must be greater than 0.");
+                throw new NegativeException("Duration");
 
             if (tripNumber <= 0)
-                throw new DomainException("Trip number must be greater than 0.");
+                throw new NegativeException("Trip");
 
             if (price <= 0)
-                throw new DomainException("Price must be greater than 0.");
+                throw new NegativeException("Price");
 
             if (confirmationCode == Guid.Empty)
                 throw new DomainException("Confirmation code cannot be empty.");

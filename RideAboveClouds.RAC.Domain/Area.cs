@@ -18,9 +18,9 @@ namespace RideAboveClouds.RAC.Domain
         public Area(string name,int governorateId,Governorate governorate)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Required Name");
+                throw new RequiredException("Name");
             if (governorate == null)
-                throw new DomainException("Required Governorate");
+                throw new RequiredException(" Governorate");
             Name = name;
             GovernorateId = governorateId;
             Governorate = governorate;

@@ -30,28 +30,28 @@ namespace RideAboveClouds.RAC.Domain
       ShopePachagePlan shopePachagePlan)
         {
             if (durationInDays <= 0)
-                throw new DomainException("Duration must be greater than 0.");
+                throw new NegativeException("Duration");
 
             if (price <= 0)
-                throw new DomainException("Price must be greater than 0.");
+                throw new NegativeException("Price");
 
             if (shopeId <= 0)
-                throw new DomainException("ShopeId must be greater than 0.");
+                throw new NegativeException("Shope Id");
 
             if (shope is null)
-                throw new DomainException("Shope cannot be null.");
+                throw new NullException("Shope");
 
             if (shope.Id != shopeId)
-                throw new DomainException("ShopeId does not match Shope entity.");
+                throw new NotMatchException("Shope Id"," Shope");
 
             if (shopePachagePlanId <= 0)
                 throw new DomainException("ShopePackagePlanId must be greater than 0.");
 
             if (shopePachagePlan is null)
-                throw new DomainException("ShopePackagePlan cannot be null.");
+                throw new NullException("Shope Package Plan");
 
             if (shopePachagePlan.Id != shopePachagePlanId)
-                throw new DomainException("ShopePackagePlanId does not match entity.");
+                throw new NotMatchException("Shope Package Plan Id"," ");
 
             Status = status;
             DurationInDays = durationInDays;

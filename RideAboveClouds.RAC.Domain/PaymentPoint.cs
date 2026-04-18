@@ -31,13 +31,13 @@ namespace RideAboveClouds.RAC.Domain
             bool isActive)
         {
             if (string.IsNullOrWhiteSpace(chashPointName))
-                throw new DomainException("Cash point name cannot be empty.");
+                throw new RequiredException("Cash.");
 
             if (string.IsNullOrWhiteSpace(phoneNumber))
-                throw new DomainException("Phone number cannot be empty.");
+                throw new RequiredException("Phone.");
 
             if (string.IsNullOrWhiteSpace(address))
-                throw new DomainException("Address cannot be empty.");
+                throw new RequiredException("Address.");
 
             if (longitude < -180 || longitude > 180)
                 throw new DomainException("Longitude must be between -180 and 180.");

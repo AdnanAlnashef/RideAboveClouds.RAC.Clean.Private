@@ -32,25 +32,25 @@ namespace RideAboveClouds.RAC.Domain
     User reported)
         {
             if (string.IsNullOrWhiteSpace(text))
-                throw new DomainException("Report text cannot be empty.");
+                throw new RequiredException("Text.");
 
             if (reportingId <= 0)
-                throw new DomainException("ReportingId must be greater than 0.");
+                throw new NegativeException("Reporting Id");
 
             if (reportedId <= 0)
-                throw new DomainException("ReportedId must be greater than 0.");
+                throw new NegativeException("Reported Id");
 
             if (reporting is null)
-                throw new DomainException("Reporting user cannot be null.");
+                throw new NullException("Reporting .");
 
             if (reported is null)
-                throw new DomainException("Reported user cannot be null.");
+                throw new NullException("Reported.");
 
             if (reporting.Id != reportingId)
-                throw new DomainException("ReportingId does not match Reporting user.");
+                throw new NotMatchException("Reporting Id "," Reporting");
 
             if (reported.Id != reportedId)
-                throw new DomainException("ReportedId does not match Reported user.");
+                throw new NotMatchException("Reported Id ","Reported");
 
             if (reportingId == reportedId)
                 throw new DomainException("User cannot report himself.");

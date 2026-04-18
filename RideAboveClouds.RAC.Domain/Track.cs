@@ -32,28 +32,28 @@ namespace RideAboveClouds.RAC.Domain
             Area endingPoint)
         {
             if (totalDistance <= 0)
-                throw new DomainException("Total distance must be greater than 0.");
+                throw new NegativeException("Total ");
 
             if (expectedTime <= 0)
-                throw new DomainException("Expected time must be greater than 0.");
+                throw new NegativeException("Expected");
 
             if (startingPointId <= 0)
-                throw new DomainException("StartingPointId must be greater than 0.");
+                throw new NegativeException("Starting Point Id ");
 
             if (startingPoint is null)
-                throw new DomainException("StartingPoint cannot be null.");
+                throw new NullException("Starting Point");
 
             if (startingPoint.Id != startingPointId)
-                throw new DomainException("StartingPointId does not match entity.");
+                throw new NotMatchException("Starting Point Id","");
 
             if (endingPointId <= 0)
-                throw new DomainException("EndingPointId must be greater than 0.");
+                throw new NegativeException("Ending Point Id");
 
             if (endingPoint is null)
-                throw new DomainException("EndingPoint cannot be null.");
+                throw new NullException("Ending Point");
 
             if (endingPoint.Id != endingPointId)
-                throw new DomainException("EndingPointId does not match entity.");
+                throw new NotMatchException("Ending Point Id","");
 
             Longitude = longitude;
             Latitude = latitude;

@@ -14,7 +14,7 @@ namespace RideAboveClouds.RAC.Domain
         public Governorate(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("name cannot be empty.");
+                throw new RequiredException("name.");
 
             Name = name; 
         }
