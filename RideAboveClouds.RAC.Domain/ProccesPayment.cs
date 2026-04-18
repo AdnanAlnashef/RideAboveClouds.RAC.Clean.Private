@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Domain.Common;
 using RideAboveClouds.RAC.Domain.Enums;
+using RideAboveClouds.RAC.Domain.Exceptions;
 
 namespace RideAboveClouds.RAC.Domain
 {
@@ -24,11 +25,36 @@ namespace RideAboveClouds.RAC.Domain
         public PaymentPoint PaymentPoint { get; private set; }
         public Guid? CashPointConfirmationCode { get; private set; }
         public string? BankTransactionId { get; private set; }
-        public ProccesPayment(double paidValue,PaymentMethod paymentMethod,bool status,PaymentType paymentType,
-            int userId,User user,int refrencesId,int? paymentPointId,PaymentPoint paymentPoint,Guid? cashPointConfirmationCode
-            ,string? bankTransactionId)
+        public ProccesPayment(
+    double paidValue,
+    PaymentMethod paymentMethod,
+    bool status,
+    PaymentType paymentType,
+    int userId,
+    User user,
+    int refrencesId,
+    int? paymentPointId,
+    PaymentPoint paymentPoint,
+    Guid? cashPointConfirmationCode,
+    string? bankTransactionId)
         {
-            
+           
+           
+            PaidValue = paidValue;
+            PaymentMethod = paymentMethod;
+            Status = status;
+            PaymentType = paymentType;
+
+            UserId = userId;
+            User = user;
+
+            RefrencesId = refrencesId;
+
+            PaymentPointId = paymentPointId;
+            PaymentPoint = paymentPoint;
+
+            CashPointConfirmationCode = cashPointConfirmationCode;
+            BankTransactionId = bankTransactionId;
         }
     }
 }

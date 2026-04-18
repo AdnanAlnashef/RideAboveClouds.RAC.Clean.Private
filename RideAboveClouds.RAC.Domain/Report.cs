@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Domain.Common;
 using RideAboveClouds.RAC.Domain.Enums;
+using RideAboveClouds.RAC.Domain.Exceptions;
 
 namespace RideAboveClouds.RAC.Domain
 {
@@ -21,10 +22,48 @@ namespace RideAboveClouds.RAC.Domain
         public int ReportedId { get; private set; }
         [ForeignKey("ReportedId")]
         public User Reported { get; private set; }
-        public Report(string Text,ReportType reportType,bool status,int reportingId,User reporting ,int reprtedId
-           , User reported)
+        public Report(
+    string text,
+    ReportType reportType,
+    bool status,
+    int reportingId,
+    User reporting,
+    int reportedId,
+    User reported)
         {
-            
+            if (string.IsNullOrWhiteSpace(text))
+                throw new DomainException("Report text cannot be empty.");
+
+            if (reportingId <= 0)
+                throw new DomainException("ReportingId must be greater than 0.");
+
+            if (reportedId <= 0)
+                throw new DomainException("ReportedId must be greater than 0.");
+
+            if (reporting is null)
+                throw new DomainException("Reporting user cannot be null.");
+
+            if (reported is null)
+                throw new DomainException("Reported user cannot be null.");
+
+            if (reporting.Id != reportingId)
+                throw new DomainException("ReportingId does not match Reporting user.");
+
+            if (reported.Id != reportedId)
+                throw new DomainException("ReportedId does not match Reported user.");
+
+            if (reportingId == reportedId)
+                throw new DomainException("User cannot report himself.");
+
+            Text = text.Trim();
+            ReportType = reportType;
+            Status = status;
+
+            ReportingId = reportingId;
+            Reporting = reporting;
+
+            ReportedId = reportedId;
+            Reported = reported;
         }
     }
 }
