@@ -5,20 +5,66 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Domain.Common;
+using RideAboveClouds.RAC.Domain.Exceptions;
 
 namespace RideAboveClouds.RAC.Domain
 {
     public class Shope : BaseEntity
     {
-        public string Name { get; set; }
-        public double Longitude { get; set; }
-        public double Latitude { get; set; }
-        public string PhoneNumber { get; set; }
-        public string? LinksSocialMedia { get; set; }
-        public string? LogoUrl { get; set; }
-        public string? ShopePhoto { get; set; }
-        public int AreaId { get; set; }
+        public string Name { get; private set; }
+        public double Longitude { get; private set; }
+        public double Latitude { get; private set; }
+        public string PhoneNumber { get; private set; }
+        public string? LinksSocialMedia { get; private set; }
+        public string? LogoUrl { get; private set; }
+        public string? ShopePhoto { get; private set; }
+        public int AreaId { get; private set; }
         [ForeignKey("AreaId")]
         public Area Area { get; set; }
+        public Shope(
+            string name,
+            double longitude,
+            double latitude,
+            string phoneNumber,
+            string? linksSocialMedia,
+            string? logoUrl,
+            string? shopePhoto,
+            int areaId)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new RequiredException("Shop.");
+
+            if (string.IsNullOrWhiteSpace(phoneNumber))
+                throw new RequiredException("Phone.");
+
+            if (longitude < -180 || longitude > 180)
+                throw new DomainException("Longitude must be between -180 and 180.");
+
+            if (latitude < -90 || latitude > 90)
+                throw new DomainException("Latitude must be between -90 and 90.");
+
+            if (areaId <= 0)
+                throw new NegativeException("Area Id");
+
+            Name = name.Trim();
+            Longitude = longitude;
+            Latitude = latitude;
+            PhoneNumber = phoneNumber.Trim();
+
+            LinksSocialMedia = string.IsNullOrWhiteSpace(linksSocialMedia)
+                ? null
+                : linksSocialMedia.Trim();
+
+            LogoUrl = string.IsNullOrWhiteSpace(logoUrl)
+                ? null
+                : logoUrl.Trim();
+
+            ShopePhoto = string.IsNullOrWhiteSpace(shopePhoto)
+                ? null
+                : shopePhoto.Trim();
+
+            AreaId = areaId;
+        }
+
     }
 }
