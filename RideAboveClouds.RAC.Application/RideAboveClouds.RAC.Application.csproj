@@ -16,12 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Auth\Queries\" />
-    <Folder Include="Features\User\Commands\DeleteUser\" />
-    <Folder Include="Features\User\Commands\UpdateUser\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\RideAboveClouds.RAC.Domain\RideAboveClouds.RAC.Domain.csproj" />
   </ItemGroup>
 

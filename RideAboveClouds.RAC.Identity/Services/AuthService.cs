@@ -18,7 +18,7 @@ using RideAboveClouds.RAC.Identity.Models;
 
 namespace RideAboveClouds.RAC.Identity.Services
 {
-    public class AuthService : IAuthService
+    public class AuthService : IAuthServiceIdentity
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManger;

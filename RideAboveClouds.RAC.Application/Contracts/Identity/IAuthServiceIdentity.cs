@@ -7,7 +7,7 @@ using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Identity
 {
-    public interface IAuthService
+    public interface IAuthServiceIdentity
     {
         Task<AuthResponse> Login(AuthRequest authRequest);
         Task<RegistrationResponse> Register(RegistrationRequset registrationRequset);

@@ -1,0 +1,87 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AutoMapper;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.Models.Identity;
+using RideAboveClouds.RAC.Domain;
+
+namespace RideAboveClouds.RAC.Application.Services
+{
+    public class AuthService : IAuthService
+    {
+        private readonly IAuthServiceIdentity _authServiceIdentity;
+        private readonly ICompanyRepository _companyRepository;
+        private readonly IPaymentPointRepository _paymentPointRepository;
+        private readonly IUserRepository _userRepository;
+        private readonly IMapper _mapper;
+
+        public AuthService(IAuthServiceIdentity authServiceIdentity, ICompanyRepository companyRepository,
+            IPaymentPointRepository paymentPointRepository, IUserRepository userRepository, IMapper mapper)
+        {
+            _authServiceIdentity = authServiceIdentity;
+            _companyRepository = companyRepository;
+            _paymentPointRepository = paymentPointRepository;
+            _userRepository = userRepository;
+            _mapper = mapper;
+        }
+
+        public async Task<AuthResponse> Login(AuthRequest authRequest)
+        {
+            var response = await _authServiceIdentity.Login(authRequest);
+
+            return response;
+        }
+
+        public async Task<RegistrationResponse> Register(RegistrationRequset registrationRequset)
+        {
+            var response = await _authServiceIdentity.Register(registrationRequset);
+
+            return response;
+        }
+
+        public async Task<RegistrationResponse> Register(CompanyRegistrationRequest companyRegistrationRequest)
+        {
+            var response = await _authServiceIdentity.Register(companyRegistrationRequest);
+
+            var user = new User
+            {
+                ApplicationUserId = response.UserId,
+                ExperianceYears = companyRegistrationRequest.ExperianceYears
+            };
+
+            await _userRepository.CreateAsync(user);
+
+            var sponsoringCompany = _mapper.Map<SponsoringCompany>(companyRegistrationRequest);
+            sponsoringCompany.CompanyActorId = user.Id;
+
+            await _companyRepository.CreateAsync(sponsoringCompany);
+
+            return response;
+        }
+
+        public async Task<RegistrationResponse> Register(PaymentPointRegistrationRequest paymentRegistrationRequest)
+        {
+            var response = await _authServiceIdentity.Register(paymentRegistrationRequest);
+
+            var user = new User
+            {
+                ApplicationUserId = response.UserId,
+                ExperianceYears = paymentRegistrationRequest.ExperianceYears
+            };
+
+            await _userRepository.CreateAsync(user);
+
+            var paymentPoint = _mapper.Map<PaymentPoint>(paymentRegistrationRequest);
+            paymentPoint.UserId = user.Id;
+
+            await _paymentPointRepository.CreateAsync(paymentPoint);
+
+            return response;
+        }
+    }
+}
