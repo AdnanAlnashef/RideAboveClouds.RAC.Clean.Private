@@ -4,11 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
-using RideAboveClouds.RAC.Application.Features.User.Commands.ChangeBannedForUser;
-using RideAboveClouds.RAC.Application.Features.User.Commands.ChangeIsActiveForUser;
-using RideAboveClouds.RAC.Application.Features.User.Commands.CreateUserBySuperAdmin;
-using RideAboveClouds.RAC.Application.Features.User.Queries.GetUserDetails;
-using RideAboveClouds.RAC.Application.Features.User.Queries.GetUsers;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Api.Controllers
@@ -18,24 +14,24 @@ namespace RideAboveClouds.RAC.Api.Controllers
     //[Authorize(Roles = "SuperAdmin,Administrator")]
     public class UserController : ControllerBase
     {
-        private readonly IMediator _mediator;
+        private readonly IUserService _userService;
 
-        public UserController(IMediator mediator)
+        public UserController(IUserService userService)
         {
-           _mediator = mediator;
+           _userService = userService;
         }
 
         [HttpGet]
         public async Task<ActionResult<List<UserDto>>> GetAll()
         {
-            var users = await _mediator.Send(new GetUserListQuery());
+            var users = await _userService.GetUsersAsync();
             return Ok(users);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<UserDto>> Get(string id)
         {
-            var response = await _mediator.Send(new GetUserDetailsQuery(id));
+            var response = await _userService.GetUserByIdAsync(id);
             return Ok(response);
         }
 
@@ -44,9 +40,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         //[Authorize(Roles = "SuperAdmin")]
-        public async Task<ActionResult<RegistrationResponse>> CreateUserBySuperAdmin([FromBody] CreateUserBySuperAdminCommand request)
+        public async Task<ActionResult<RegistrationResponse>> CreateUserBySuperAdmin([FromBody] CreateUserBySuperAdminRequest request)
         {
-            var response = await _mediator.Send(request);
+            var response = await _userService.CreateUserBySuperAdminAsync(request);
             return CreatedAtAction(nameof(Get), new {id = response}, response);
         }
 
@@ -55,9 +51,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeIsActiveForUser([FromBody] ChangeIsActiveForUserCommand request)
+        public async Task<ActionResult> ChangeIsActiveForUser([FromBody] int userId, bool isActive)
         {
-            await _mediator.Send(request);
+            await _userService.ChangeIsActiveForUserAsync(userId, isActive);
             return NoContent();
         }
 
@@ -66,9 +62,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeBannedForUser([FromBody] ChangeBannedForUserCommand request)
+        public async Task<ActionResult> ChangeBannedForUser([FromBody] int userId, bool isBanned)
         {
-            await _mediator.Send(request);
+            await _userService.ChangeBannedForUserAsync(userId, isBanned);
             return NoContent();
         }
     }

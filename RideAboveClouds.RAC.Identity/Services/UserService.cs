@@ -14,7 +14,7 @@ using RideAboveClouds.RAC.Identity.Models;
 
 namespace RideAboveClouds.RAC.Identity.Services
 {
-    public class UserService : IUserService
+    public class UserService : IUserServiceIdentity
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IHttpContextAccessor _contextAccessor;
@@ -30,7 +30,7 @@ namespace RideAboveClouds.RAC.Identity.Services
 
         public string UserId { get => _contextAccessor.HttpContext?.User?.FindFirstValue("uid"); }
 
-        public async Task<UserDto> GetUserById(string userId)
+        public async Task<UserDto> GetUserByIdAsync(string userId)
         {
             var user = await _userManager.FindByIdAsync(userId);
             return new UserDto
@@ -49,7 +49,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             };
         }
 
-        public async Task<List<UserDto>> GetUsers()
+        public async Task<List<UserDto>> GetUsersAsync()
         {
             //if (!await _roleManager.RoleExistsAsync(roleName))
             //{

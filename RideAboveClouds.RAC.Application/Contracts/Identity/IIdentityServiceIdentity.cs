@@ -7,7 +7,7 @@ using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Identity
 {
-    public interface IIdentityService
+    public interface IIdentityServiceIdentity
     {
         Task<string> CreateUserAsync(CreateUserBySuperAdminRequest request);
         Task ChangeIsActiveForUser(string userId, bool isActive);

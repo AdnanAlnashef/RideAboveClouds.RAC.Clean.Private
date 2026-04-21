@@ -12,9 +12,9 @@ namespace RideAboveClouds.RAC.Persistence.DatabaseContext
 {
     public class RACDatabaseContext : DbContext
     {
-        private readonly IUserService _userService;
+        private readonly IUserServiceIdentity _userService;
 
-        public RACDatabaseContext(DbContextOptions<RACDatabaseContext> options, IUserService userService) : base(options)
+        public RACDatabaseContext(DbContextOptions<RACDatabaseContext> options, IUserServiceIdentity userService) : base(options)
         {
             _userService = userService;
         }

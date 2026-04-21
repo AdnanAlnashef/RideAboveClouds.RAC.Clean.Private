@@ -31,9 +31,9 @@ namespace RideAboveClouds.RAC.Identity
                 .AddEntityFrameworkStores<RACIdentityDbContext>()
                 .AddDefaultTokenProviders();
 
-            services.AddTransient<IAuthService, AuthService>();
-            services.AddTransient<IIdentityService, IdentityService>();
-            services.AddTransient<IUserService, UserService>();
+            services.AddTransient<IAuthServiceIdentity, AuthService>();
+            services.AddTransient<IIdentityServiceIdentity, IdentityService>();
+            services.AddTransient<IUserServiceIdentity, UserService>();
 
             services.AddAuthentication(options =>
             {

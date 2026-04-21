@@ -6,7 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using RideAboveClouds.RAC.Application.Features.User.Queries.GetUsers;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.Services;
 
 namespace RideAboveClouds.RAC.Application
 {
@@ -16,16 +17,14 @@ namespace RideAboveClouds.RAC.Application
         {
             services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IUserService, UserService>();
+
             //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
 
             //zain and rayan were here  :);
 
             //services.AddMediatR(typeof(GetUserListQueryHandler).Assembly);
-
-            services.AddMediatR(cfg =>
-            {
-                cfg.RegisterServicesFromAssembly(typeof(GetUserListQueryHandler).Assembly);
-            });
 
             return services;
         }

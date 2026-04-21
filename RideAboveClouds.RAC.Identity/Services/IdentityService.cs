@@ -12,7 +12,7 @@ using RideAboveClouds.RAC.Identity.Models;
 
 namespace RideAboveClouds.RAC.Identity.Services
 {
-    public class IdentityService : IIdentityService
+    public class IdentityService : IIdentityServiceIdentity
     {
         private readonly UserManager<ApplicationUser> _userManager;
 

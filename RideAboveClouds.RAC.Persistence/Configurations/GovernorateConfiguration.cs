@@ -14,76 +14,20 @@ namespace RideAboveClouds.RAC.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Governorate> builder)
         {
             builder.HasData(
-                new Governorate
-                {
-                    Id = 1,
-                    Name = "Damascus"
-                },
-                new Governorate
-                {
-                    Id = 2,
-                    Name = "Rif Dimashq"
-                },
-                new Governorate
-                {
-                    Id = 3,
-                    Name = "Aleppo"
-                },
-                new Governorate
-                {
-                    Id = 4,
-                    Name = "Idlib"
-                },
-                new Governorate
-                {
-                    Id = 5,
-                    Name = "Latakia"
-                },
-                new Governorate
-                {
-                    Id = 6,
-                    Name = "Tartus"
-                },
-                new Governorate
-                {
-                    Id = 7,
-                    Name = "Homs"
-                },
-                new Governorate
-                {
-                    Id = 8,
-                    Name = "Hama"
-                },
-                new Governorate
-                {
-                    Id = 9,
-                    Name = "Raqqa"
-                },
-                new Governorate
-                {
-                    Id = 10,
-                    Name = "Deir ez-Zor"
-                },
-                new Governorate
-                {
-                    Id = 11,
-                    Name = "Hasakah"
-                },
-                new Governorate
-                {
-                    Id = 12,
-                    Name = "Quneitra"
-                },
-                new Governorate
-                {
-                    Id = 13,
-                    Name = "As-Suwayda"
-                },
-                new Governorate
-                {
-                    Id = 14,
-                    Name = "Daraa"
-                }
+                new Governorate("Damascus"),
+                new Governorate("Rif Dimashq"),
+                new Governorate("Aleppo"),
+                new Governorate("Idlib"),
+                new Governorate("Latakia"),
+                new Governorate("Tartus"),
+                new Governorate("Homs"),
+                new Governorate("Hama"),
+                new Governorate("Raqqa"),
+                new Governorate("Deir ez-Zor"),
+                new Governorate("Hasakah"),
+                new Governorate("Quneitra"),
+                new Governorate("As-Suwayda"),
+                new Governorate("Daraa")
             );
         }
     }

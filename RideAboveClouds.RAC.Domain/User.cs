@@ -4,25 +4,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Domain.Common;
-using RideAboveClouds.RAC.Domain.Exceptions;
 
 namespace RideAboveClouds.RAC.Domain
 {
     public class User : BaseEntity
     {
-        public int ExperianceYears { get; private set; }
-        public string ApplicationUserId { get; private set; }
+        public int ExperianceYears { get; set; }
+        public string ApplicationUserId { get; set; }
+
         public User(int experianceYears, string applicationUserId)
         {
-            if (experianceYears < 0)
-                throw new DomainException("Experience years cannot be negative.");
-
-            if (string.IsNullOrWhiteSpace(applicationUserId))
-                throw new RequiredException("ApplicationUserId.");
-
             ExperianceYears = experianceYears;
-            ApplicationUserId = applicationUserId.Trim();
+            ApplicationUserId = applicationUserId;
         }
 
-}
+        public User() { }
     }
+}

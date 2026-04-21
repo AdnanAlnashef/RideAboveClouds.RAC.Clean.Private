@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
-using RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCashPoint;
-using RideAboveClouds.RAC.Application.Features.Auth.Commands.RegisterCompany;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Api.Controllers
@@ -12,38 +11,36 @@ namespace RideAboveClouds.RAC.Api.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly IAuthService _authenticationService;
-        private readonly IMediator _mediator;
+        private readonly IAuthService _authService;
 
-        public AuthController(IAuthService authenticationService, IMediator mediator)
+        public AuthController(IAuthService authService)
         {
-            _authenticationService = authenticationService;
-            _mediator = mediator;
+            _authService = authService;
         }
 
         [HttpPost("login")]
         public async Task<ActionResult<AuthResponse>> Login([FromBody] AuthRequest request)
         {
-            return Ok(await _authenticationService.Login(request));
+            return Ok(await _authService.Login(request));
         }
 
         [HttpPost("register/company")]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] CompanyRegistrationRequest request)
         {
-            var response = await _mediator.Send(new RegisterCompanyCommand());
+            var response = await _authService.Register(request);
             return Ok(response);
         }
 
         [HttpPost("register/paymentpoint")]
         public async Task<ActionResult<RegistrationResponse>> Regiser([FromBody] PaymentPointRegistrationRequest request)
         {
-            return Ok(await _mediator.Send(new RegisterPaymentPointCommand()));
+            return Ok(await _authService.Register(request));
         }
 
         [HttpPost("register")]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] RegistrationRequset request)
         {
-            return Ok(await _authenticationService.Register(request));
+            return Ok(await _authService.Register(request));
         }
     }
 }

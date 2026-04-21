@@ -7,10 +7,10 @@ using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Identity
 {
-    public interface IUserService
+    public interface IUserServiceIdentity
     {
-        Task<List<UserDto>> GetUsers();
-        Task<UserDto> GetUserById(string userId);
+        Task<List<UserDto>> GetUsersAsync();
+        Task<UserDto> GetUserByIdAsync(string userId);
         public string UserId { get; }
     }
 }
