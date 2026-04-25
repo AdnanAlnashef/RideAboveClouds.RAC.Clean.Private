@@ -14,20 +14,20 @@ namespace RideAboveClouds.RAC.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Governorate> builder)
         {
             builder.HasData(
-                new Governorate("Damascus"),
-                new Governorate("Rif Dimashq"),
-                new Governorate("Aleppo"),
-                new Governorate("Idlib"),
-                new Governorate("Latakia"),
-                new Governorate("Tartus"),
-                new Governorate("Homs"),
-                new Governorate("Hama"),
-                new Governorate("Raqqa"),
-                new Governorate("Deir ez-Zor"),
-                new Governorate("Hasakah"),
-                new Governorate("Quneitra"),
-                new Governorate("As-Suwayda"),
-                new Governorate("Daraa")
+                new Governorate(1, "Damascus"),
+                new Governorate(2, "Rif Dimashq"),
+                new Governorate(3,"Aleppo"),
+                new Governorate(4, "Idlib"),
+                new Governorate(5, "Latakia"),
+                new Governorate(6, "Tartus"),
+                new Governorate(7, "Homs"),
+                new Governorate(8, "Hama"),
+                new Governorate(9, "Raqqa"),
+                new Governorate(10, "Deir ez-Zor"),
+                new Governorate(11, "Hasakah"),
+                new Governorate(12, "Quneitra"),
+                new Governorate(13, "As-Suwayda"),
+                new Governorate(14, "Daraa")
             );
         }
     }

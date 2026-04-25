@@ -12,8 +12,9 @@ namespace RideAboveClouds.RAC.Domain
         public int ExperianceYears { get; set; }
         public string ApplicationUserId { get; set; }
 
-        public User(int experianceYears, string applicationUserId)
+        public User(int id, int experianceYears, string applicationUserId)
         {
+            Id = id;
             ExperianceYears = experianceYears;
             ApplicationUserId = applicationUserId;
         }

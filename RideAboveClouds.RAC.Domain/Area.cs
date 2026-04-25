@@ -15,8 +15,9 @@ namespace RideAboveClouds.RAC.Domain
         [ForeignKey("GovernorateId")]
         public Governorate Governorate { get; set; }
 
-        public Area(string name, int governorateId)
+        public Area(int id, string name, int governorateId)
         {
+            Id = id;
             Name = name;
             GovernorateId = governorateId;
         }
