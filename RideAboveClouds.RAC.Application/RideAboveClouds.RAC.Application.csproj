@@ -19,4 +19,9 @@
     <ProjectReference Include="..\RideAboveClouds.RAC.Domain\RideAboveClouds.RAC.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\" />
+    <Folder Include="Profiles\" />
+  </ItemGroup>
+
 </Project>
