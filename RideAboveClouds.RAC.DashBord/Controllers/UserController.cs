@@ -4,7 +4,7 @@ using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
-    [AuthorizeRole("Administrator")]
+    //[AuthorizeRole("Administrator")]
     public class UserController : BaseController
     {
         private readonly IClient _client;

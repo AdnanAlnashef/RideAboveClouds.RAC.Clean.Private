@@ -1,119 +1,191 @@
 ﻿@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.UserDto>
 
 @{
-	Layout = "_DashBordLayout";
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
 }
 
-<div class="container-fluid mt-5">
+<style>
+    :root {
+        --primary-bg: #0b0f19;
+        --card-bg: #111827;
+        --accent-rose: #f43f5e;
+        --accent-blue: #1e3a8a;
+        --border-color: #1f2937;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --success: #22c55e;
+        --danger: #ef4444;
+    }
 
-	<div class="card shadow-lg border-0 neon-card">
+    .page {
+        padding: 20px;
+    }
 
-		<div class="card-header text-center">
-			<h1>Users In My App</h1>
-		</div>
+    /* HEADER */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
 
-		<div class="card-body p-3">
+        .page-header h2 {
+            margin: 0;
+        }
 
-			<!-- 🔥 Scroll فقط عمودي عند الحاجة -->
-			<div class="table-scroll">
+    .btn {
+        background: var(--accent-rose);
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
 
-				<table class="table table-hover text-center align-middle neon-table">
+    /* STATS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
 
-					<thead>
-						<tr>
-							<th>First Name</th>
-							<th>Last Name</th>
-							<th>Email</th>
-							<th>User Name</th>
-							<th>Display Name</th>
-							<th>National Id</th>
-							<th>Is Active</th>
-							<th>Banned</th>
-						</tr>
-					</thead>
+    .card {
+        background: var(--card-bg);
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
 
-					<tbody>
-						@foreach (var user in Model)
-						{
-							<tr>
-								<td>@user.FirstName</td>
-								<td>@user.LastName</td>
-								<td>@user.Email</td>
-								<td>@user.UserName</td>
-								<td>@user.DisplayName</td>
-								<td>@user.NationalId</td>
-								<td>@user.IsActive</td>
-								<td>@user.Banned</td>
-							</tr>
-						}
-					</tbody>
+        .card h3 {
+            margin: 0;
+        }
 
-				</table>
+        .card span {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
 
-			</div>
+    /* TABLE */
+    .table-container {
+        background: var(--card-bg);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        overflow-x: auto;
+    }
 
-		</div>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-	</div>
+    th, td {
+        padding: 14px;
+        text-align: left;
+    }
+
+    th {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    tr {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+        tr:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+    /* STATUS */
+    .status-true {
+        color: var(--success);
+        font-weight: bold;
+    }
+
+    .status-false {
+        color: var(--danger);
+        font-weight: bold;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width: 900px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2>Users Management</h2>
+            <span style="color: var(--text-muted)">Manage system users</span>
+        </div>
+
+        <button class="btn">+ Add User</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="card">
+            <h3>@Model.Count()</h3>
+            <span>Total Users</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(u => u.IsActive)</h3>
+            <span>Active</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(u => u.Banned)</h3>
+            <span>Banned</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(u => !u.IsActive)</h3>
+            <span>Inactive</span>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>User Name</th>
+                    <th>Display Name</th>
+                    <th>National Id</th>
+                    <th>Is Active</th>
+                    <th>Banned</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.FirstName</td>
+                        <td>@user.LastName</td>
+                        <td>@user.Email</td>
+                        <td>@user.UserName</td>
+                        <td>@user.DisplayName</td>
+                        <td>@user.NationalId</td>
+
+                        <td class="@(user.IsActive ? "status-true" : "status-false")">
+                            @(user.IsActive ? "Active" : "Inactive")
+                        </td>
+
+                        <td class="@(user.Banned ? "status-false" : "status-true")">
+                            @(user.Banned ? "Banned" : "OK")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 
 </div>
-
-<style>
-
-	/* ===== CARD (🔥 أعرض بشكل واضح) ===== */
-	.neon-card {
-		background: rgba(111, 66, 193, 0.18);
-		border-radius: 20px;
-		box-shadow: 0 0 10px #6f42c1, 0 0 25px #6f42c1, 0 0 40px rgba(13, 202, 240, 0.25);
-		backdrop-filter: blur(12px);
-		width: 98%; /* 🔥 يجعلها أعرض */
-		max-width: 2000px; /* 🔥 يزيد الحد الأقصى للعرض */
-		margin: 20px auto;
-	}
-
-	/* ===== SCROLL (فقط عمودي) ===== */
-	.table-scroll {
-		max-height: 75vh; /* 🔥 يمنع طول الصفحة */
-		overflow-y: auto; /* Scroll عمودي فقط */
-		overflow-x: hidden; /* ❌ لا Scroll أفقي */
-		border-radius: 12px;
-	}
-
-	/* ===== TABLE ===== */
-	.neon-table {
-		width: 100%;
-		color: #ffffff;
-		background: rgba(20, 16, 40, 0.35);
-	}
-
-		/* Header */
-		.neon-table thead th {
-			background: rgba(111, 66, 193, 0.45);
-			color: #ffffff;
-			border-bottom: 2px solid #0dcaf0;
-			text-shadow: 0 0 6px #0dcaf0;
-		}
-
-		/* Rows */
-		.neon-table tbody tr {
-			transition: 0.3s;
-			background: rgba(10, 8, 20, 0.25);
-			color: #ffffff;
-		}
-
-			.neon-table tbody tr:hover {
-				background: rgba(13, 202, 240, 0.12);
-				box-shadow: 0 0 15px #0dcaf0;
-				color: #0dcaf0;
-				transform: scale(1.01);
-			}
-
-		/* Cells */
-		.neon-table td {
-			padding: 10px;
-			/* ✅ السماح بنزول سطرين أو أكثر */
-			white-space: normal;
-			word-break: break-word;
-		}
-
-</style>
