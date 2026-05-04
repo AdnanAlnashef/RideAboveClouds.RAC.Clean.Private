@@ -8,9 +8,9 @@ using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Validations
 {
-    public class CreateUserBySuperAdminRequestValidator : AbstractValidator<BaseRegistrationRequest>
+    public class BaseRegistrationRequestValidator : AbstractValidator<BaseRegistrationRequest>
     {
-        public CreateUserBySuperAdminRequestValidator()
+        public BaseRegistrationRequestValidator()
         {
             RuleFor(x => x.FirstName)
                 .NotEmpty().WithMessage("FirstName is required.")

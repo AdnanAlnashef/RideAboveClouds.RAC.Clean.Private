@@ -68,11 +68,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<string> CreateUserBySuperAdminAsync(CreateUserBySuperAdminRequest request)
         {
-            var createUserValidator = new CreateUserBySuperAdminRequestValidator();
+            var createUserValidator = new BaseRegistrationRequestValidator();
             var validatorResult = await createUserValidator.ValidateAsync(request);
 
             if (validatorResult.Errors.Any())
-                throw new BadRequestException("Invalid User Data");
+                throw new BadRequestException("Invalid User Data", validatorResult);
 
             var userId = await _identityServiceIdentity.CreateUserAsync(request);
 
