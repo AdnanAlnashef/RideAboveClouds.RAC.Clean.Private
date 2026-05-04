@@ -8,7 +8,7 @@ namespace RideAboveClouds.RAC.Application.Validations
 {
     using FluentValidation;
     using RideAboveClouds.RAC.Application.DTOs;
-    using RideAboveClouds.RAC.Application.Models.TripDtos;
+    using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
     public class CreateTripDtoValidator : AbstractValidator<CreateTripDto>
     {

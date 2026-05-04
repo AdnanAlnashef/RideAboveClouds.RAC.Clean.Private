@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using FluentValidation;
 using RideAboveClouds.RAC.Application;
-using RideAboveClouds.RAC.Application.Models.TripDtos;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
 namespace RideAboveClouds.RAC.Application.Validations
 {

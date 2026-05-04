@@ -5,11 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
-using RideAboveClouds.RAC.Application.Models.TripDtos;
 using RideAboveClouds.RAC.Domain;
 using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
 namespace RideAboveClouds.RAC.Identity.Services
 {

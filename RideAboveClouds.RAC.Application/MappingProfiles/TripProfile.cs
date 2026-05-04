@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
-using RideAboveClouds.RAC.Application.Models.TripDtos;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.Application.MappingProfiles

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RideAboveClouds.RAC.Application.Models.TripDtos;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
