@@ -61,7 +61,7 @@ namespace RideAboveClouds.RAC.Api.Middleware
                         Title = ex.Message,
                         Status = (int)statusCode,
                         Type = nameof(HttpStatusCode.InternalServerError),
-                        Detail = ex.StackTrace
+                        Detail = ex.InnerException?.Message ?? ex.Message
                     };
                     break;
             }

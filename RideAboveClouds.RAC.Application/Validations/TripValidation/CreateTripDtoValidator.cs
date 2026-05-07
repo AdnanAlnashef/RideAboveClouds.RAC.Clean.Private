@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FluentValidation;
+using RideAboveClouds.RAC.Application.DTOs;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
-namespace RideAboveClouds.RAC.Application.Validations
+namespace RideAboveClouds.RAC.Application.Validations.TripValidation
 {
-    using FluentValidation;
-    using RideAboveClouds.RAC.Application.DTOs;
-    using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
     public class CreateTripDtoValidator : AbstractValidator<CreateTripDto>
     {
@@ -23,14 +23,8 @@ namespace RideAboveClouds.RAC.Application.Validations
             RuleFor(x => x.DateTime)
                 .NotEmpty().WithMessage("DateTime is required");
 
-            RuleFor(x => x.Status)
-                .NotEmpty().WithMessage("Status is required");
-
-            RuleFor(x => x.TripType)
-                .NotEmpty().WithMessage("TripType is required");
-
-            RuleFor(x => x.OriginatorId)
-                .GreaterThan(0).WithMessage("OriginatorId must be valid");
+            RuleFor(x => x.OrginatorId)
+                .GreaterThan(0).WithMessage("OrginatorId must be valid");
 
             RuleFor(x => x.TrackId)
                 .GreaterThan(0).WithMessage("TrackId must be valid");

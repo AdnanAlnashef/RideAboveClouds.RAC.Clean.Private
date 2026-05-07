@@ -18,6 +18,6 @@ namespace RideAboveClouds.RAC.Domain
         public Shope Shope { get; set; }
         public int ShopePachagePlanId { get; set; }
         [ForeignKey("ShopePachagePlanId")]
-        public ShopePachagePlan ShopePachagePlan { get; set; }
+        public ShopePackagePlan ShopePachagePlan { get; set; }
     }
 }

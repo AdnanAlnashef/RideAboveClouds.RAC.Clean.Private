@@ -1,0 +1,12 @@
+﻿
+namespace RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos
+{
+    public class ShopePackagePlanDto
+    {
+        public string Name { get; set; }
+        public int DurationInDays { get; set; }
+        public double Price { get; set; }
+        public Guid ConfirmationCode { get; set; }
+        public bool IsActive { get; set; }
+    }
+}

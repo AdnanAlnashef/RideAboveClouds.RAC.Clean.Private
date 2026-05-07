@@ -9,7 +9,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
     public interface ITripService
     {
-        Task AddTripAsync(CreateTripDto dto);
+        Task<int> AddTripAsync(CreateTripDto dto);
         Task UpdateTripAsync(UpdateTripDto dto);
         Task DeleteTripAsync(int id);
         Task<List<TripDto>> GetAllTripsAsync();

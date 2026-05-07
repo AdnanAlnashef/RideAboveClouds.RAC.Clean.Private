@@ -24,6 +24,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _authService.Login(request));
         }
 
+        [CheckAccountStatus]
         [HttpPost("register/company")]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] CompanyRegistrationRequest request)
         {
@@ -31,12 +32,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(response);
         }
 
+        [CheckAccountStatus]
         [HttpPost("register/paymentpoint")]
         public async Task<ActionResult<RegistrationResponse>> Regiser([FromBody] PaymentPointRegistrationRequest request)
         {
             return Ok(await _authService.Register(request));
         }
 
+        [CheckAccountStatus]
         [HttpPost("register")]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] RegistrationRequset request)
         {

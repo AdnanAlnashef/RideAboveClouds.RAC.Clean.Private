@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\RideAboveClouds.RAC.Application\RideAboveClouds.RAC.Application.csproj" />
     <ProjectReference Include="..\RideAboveClouds.RAC.SharedProject\RideAboveClouds.RAC.SharedProject.csproj" />
   </ItemGroup>
 

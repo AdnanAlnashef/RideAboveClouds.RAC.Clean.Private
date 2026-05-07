@@ -5,10 +5,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     //[Authorize(Roles = "SuperAdmin,Administrator")]
@@ -21,6 +23,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
            _userService = userService;
         }
 
+        [CheckAccountStatus]
         [HttpGet]
         public async Task<ActionResult<List<UserDto>>> GetAll()
         {
@@ -46,25 +49,36 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new {id = response}, response);
         }
 
-        [HttpPatch("users/{userId}/is-active")]
+        [HttpPatch("users/is-active")]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeIsActiveForUser([FromBody] int userId, bool isActive)
+        public async Task<ActionResult> ChangeIsActiveForUser([FromQuery] string userId, bool isActive)
         {
             await _userService.ChangeIsActiveForUserAsync(userId, isActive);
             return NoContent();
         }
 
-        [HttpPatch("users/{userId}/banned")]
+        [HttpPatch("users/banned")]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeBannedForUser([FromBody] int userId, bool isBanned)
+        public async Task<ActionResult> ChangeBannedForUser([FromQuery] string userId, bool isBanned)
         {
             await _userService.ChangeBannedForUserAsync(userId, isBanned);
+            return NoContent();
+        }
+
+        [HttpPut]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> Put([FromBody] UpdateUserDto userDto)
+        {
+            await _userService.UpdateUserAsync(userDto);
             return NoContent();
         }
     }

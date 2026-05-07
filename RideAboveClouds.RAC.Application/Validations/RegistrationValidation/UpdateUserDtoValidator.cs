@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using FluentValidation;
-using RideAboveClouds.RAC.Application.Models.Identity;
+using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 
-namespace RideAboveClouds.RAC.Application.Validations
+namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 {
-    public class BaseRegistrationRequestValidator : AbstractValidator<BaseRegistrationRequest>
+    public class UpdateUserDtoValidator : AbstractValidator<UpdateUserDto>
     {
-        public BaseRegistrationRequestValidator()
+        public UpdateUserDtoValidator()
         {
             RuleFor(x => x.FirstName)
                 .NotEmpty().WithMessage("FirstName is required.")
@@ -46,6 +46,11 @@ namespace RideAboveClouds.RAC.Application.Validations
 
             RuleFor(x => x.GovernorateId)
                 .NotEmpty().WithMessage("Gevernorate is required.");
+
+            RuleFor(x => x.PhoneNumber)
+                .NotEmpty().WithMessage("Phone number is required.")
+                .MinimumLength(9).WithMessage("Phone number must be 9 number or more.")
+                .MaximumLength(20).WithMessage("Phone number is too long.");
         }
     }
 }

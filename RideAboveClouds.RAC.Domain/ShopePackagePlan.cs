@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Domain.Common;
+﻿using RideAboveClouds.RAC.Domain.Common;
 
 namespace RideAboveClouds.RAC.Domain
 {
-    public class ShopePachagePlan : BaseEntity
+    public class ShopePackagePlan : BaseEntity
     {
         public string Name { get; set; }
         public int DurationInDays { get; set; }

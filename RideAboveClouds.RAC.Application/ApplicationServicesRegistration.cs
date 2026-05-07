@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using MediatR;
+﻿using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.MappingProfiles;
 using RideAboveClouds.RAC.Application.Services;
+using RideAboveClouds.RAC.Identity.Services;
 
 namespace RideAboveClouds.RAC.Application
 {
@@ -17,10 +12,14 @@ namespace RideAboveClouds.RAC.Application
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             services.AddAutoMapper(Assembly.GetExecutingAssembly());
-            services.AddAutoMapper(typeof(TripProfile));
+            //services.AddAutoMapper(typeof(TripProfile));
 
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ITripService, TripService>();
+            services.AddScoped<ITrackService, TrackService>();
+            services.AddScoped<IShopePackagePlanService, ShopePackagePlanService>();
+            services.AddScoped<IGovernorateService, GovernorateService>();
 
             //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
 

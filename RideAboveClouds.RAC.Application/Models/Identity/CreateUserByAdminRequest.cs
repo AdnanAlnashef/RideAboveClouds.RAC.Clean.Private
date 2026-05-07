@@ -13,8 +13,8 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         [Required]
         public RegistrationTypeForSuperAdmin RegistrationType { get; set; }
         [Required]
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
         [Required]
-        public bool Banned { get; set; }
+        public bool Banned { get; set; } = false;
     }
 }

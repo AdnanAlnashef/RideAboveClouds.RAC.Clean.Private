@@ -2,7 +2,7 @@
 using FluentValidation;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
-namespace RideAboveClouds.RAC.Application.Validations
+namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 {
     public class PaymentPointRegistrationRequestValidator : AbstractValidator<PaymentPointRegistrationRequest>
     {

@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using FluentValidation;
-using RideAboveClouds.RAC.Application;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
-namespace RideAboveClouds.RAC.Application.Validations
+namespace RideAboveClouds.RAC.Application.Validations.TripValidation
 {
   
     public class UpdateTripDtoValidator : AbstractValidator<UpdateTripDto>

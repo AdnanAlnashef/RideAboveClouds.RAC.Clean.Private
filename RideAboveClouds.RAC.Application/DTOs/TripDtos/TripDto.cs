@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
 
 namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
 {
@@ -17,5 +18,6 @@ namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
         public Guid ConfirmationCode { get; set; }
         public int OriginatorId { get; set; }
         public int TrackId { get; set; }
+        public TrackDto Track { get; set; }
     }
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RideAboveClouds.RAC.Application.Models.Identity
+namespace RideAboveClouds.RAC.Application.DTOs.UserDtos
 {
     public class UserDto
     {

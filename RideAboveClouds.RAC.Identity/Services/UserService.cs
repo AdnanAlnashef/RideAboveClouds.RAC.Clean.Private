@@ -8,8 +8,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
+using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
-using RideAboveClouds.RAC.Application.Models.Identity;
 using RideAboveClouds.RAC.Identity.Models;
 
 namespace RideAboveClouds.RAC.Identity.Services
@@ -71,6 +71,44 @@ namespace RideAboveClouds.RAC.Identity.Services
                 NationalId = q.NationalId,
                 Email = q.Email
             }).ToList();
+        }
+
+        public async Task<List<string>> GetRolesForUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            return (await _userManager.GetRolesAsync(user)).ToList();
+        }
+
+        public async Task<bool> GetBannedStatus(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user is null)
+                throw new NotFoundException("This User not found.", userId);
+
+            return user.Banned;
+        }
+
+        public async Task<bool> GetIsActiveStatus(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            return user.IsActive;
+        }
+
+        public async Task UpdateUserAsync(UpdateUserDto userDto, string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            user.PhoneNumber = userDto.PhoneNumber;
+            user.UserName = userDto.UserName;
+            user.Email = userDto.Email;
+            user.FirstName = userDto.FirstName;
+            user.LastName = userDto.LastName;
+            user.DisplayName = userDto.DisplayName;
+            user.NationalId = userDto.NationalId;
+            user.GovernorateId = userDto.GovernorateId;
+            user.PhotoUrl = userDto.PhotoUrl;
+
+            await _userManager.UpdateAsync(user);
         }
     }
 }

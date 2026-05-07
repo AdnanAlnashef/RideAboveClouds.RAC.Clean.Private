@@ -34,7 +34,7 @@ namespace RideAboveClouds.RAC.Persistence.DatabaseContext
         public DbSet<RiderPackage> RiderPackages { get; set; }
         public DbSet<RiderPackagePlan> RiderPackagePlans { get; set; }
         public DbSet<Shope> Shopes { get; set; }
-        public DbSet<ShopePachagePlan> ShopePachagePlans { get; set; }
+        public DbSet<ShopePackagePlan> ShopePachagePlans { get; set; }
         public DbSet<ShopePackage> ShopePackages { get; set; }
         public DbSet<ProccesPayment> ProccesPayments { get; set; }
         public DbSet<SupervisorMission> SupervisorMissions { get; set; }

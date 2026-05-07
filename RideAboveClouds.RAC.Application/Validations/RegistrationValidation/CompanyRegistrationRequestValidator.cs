@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using FluentValidation;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
-namespace RideAboveClouds.RAC.Application.Validations
+namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 {
     public class CompanyRegistrationRequestValidator : AbstractValidator<CompanyRegistrationRequest>
     {

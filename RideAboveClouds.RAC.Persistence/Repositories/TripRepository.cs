@@ -5,31 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
 namespace RideAboveClouds.RAC.Persistence.Repositories
 {
-    public class TripRepository : ITripRepository
+    public class TripRepository : GenericRepository<Trip>, ITripRepository
     {
-        public async Task AddAsync(Trip trip)
+        public TripRepository(RACDatabaseContext dbContext) : base(dbContext)
         {
-        }
-
-        public async Task UpdateAsync(Trip trip)
-        {
-        }
-
-        public async Task DeleteAsync(int id)
-        {
-        }
-
-        public async Task<List<Trip>> GetAllAsync()
-        {
-            return new List<Trip>();
-        }
-
-        public async Task<Trip> GetByIdAsync(int id)
-        {
-            return null;
         }
     }
 }
