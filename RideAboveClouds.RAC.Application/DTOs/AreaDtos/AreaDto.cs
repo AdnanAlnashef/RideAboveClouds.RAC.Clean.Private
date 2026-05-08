@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RideAboveClouds.RAC.Application.DTOs.GovernorateDtos;
+using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Application.DTOs.AreaDtos
 {

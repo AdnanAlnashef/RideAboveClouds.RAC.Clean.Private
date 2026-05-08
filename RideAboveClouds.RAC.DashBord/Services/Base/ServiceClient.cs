@@ -3034,6 +3034,9 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
     public partial class GovernorateDto
     {
 
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public int Id { get; set; }
+
         [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 

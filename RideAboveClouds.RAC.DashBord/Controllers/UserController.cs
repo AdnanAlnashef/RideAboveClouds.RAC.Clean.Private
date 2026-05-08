@@ -39,7 +39,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateUser()
         {
-            ViewBag.governorates = (await _client.GovernorateAsync())?.ToList();
+            ViewBag.governorates = await _client.GovernorateAsync();
             return View();
         }
 
