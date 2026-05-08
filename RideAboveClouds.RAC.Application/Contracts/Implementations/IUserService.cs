@@ -17,5 +17,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task ChangeIsActiveForUserAsync(string userId, bool isActive);
         Task<string> CreateUserBySuperAdminAsync(CreateUserBySuperAdminRequest request);
         Task UpdateUserAsync(UpdateUserDto user);
+        Task DeleteUserAsync(string userId);
     }
 }

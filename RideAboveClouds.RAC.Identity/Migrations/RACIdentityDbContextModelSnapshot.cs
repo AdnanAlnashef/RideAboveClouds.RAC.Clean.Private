@@ -314,7 +314,6 @@ namespace RideAboveClouds.RAC.Identity.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhotoUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasDiscriminator().HasValue("ApplicationUser");
@@ -324,15 +323,15 @@ namespace RideAboveClouds.RAC.Identity.Migrations
                         {
                             Id = "be95b123-31f7-4311-ae7d-5ebd2199651c",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "bf4e765d-e4b1-45e9-9999-694a6ff9e79d",
+                            ConcurrencyStamp = "f24c933f-1eaa-462b-8b6f-019ad2e397ba",
                             Email = "superadmin@rac.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "SUPERADMIN@RAC.COM",
                             NormalizedUserName = "SUPERADMIN@RAC.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIifgB+sLO51w7cDS0qIgriAiyKKnPNaxqguAB7P8doT20Eqi+RJtAro3XusNvy8fQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBm9C/8FgPCzNodO7tvgm9IqOR7P0hlyPhN7ntbERhujrcqOAEKPnzMQWdsT224r3g==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "ad7708c8-d894-416e-a5c9-71961163ba92",
+                            SecurityStamp = "2b66d0f7-a087-4d7e-8438-0c9e5c3f4e4f",
                             TwoFactorEnabled = false,
                             UserName = "superadmin@rac.com",
                             Banned = false,
@@ -348,15 +347,15 @@ namespace RideAboveClouds.RAC.Identity.Migrations
                         {
                             Id = "74a0a61f-0efc-4fb8-8d56-13a63b01cd2c",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "066f299e-b5ef-4bc6-af24-4de2e8fcb9fe",
+                            ConcurrencyStamp = "61fe8139-1ae2-4dcc-a4c7-e30f0909c8f5",
                             Email = "admin@rac.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@RAC.COM",
                             NormalizedUserName = "ADMIN@RAC.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOuRfWQABFfNCdjhBfDAlFg7VyMEgXmUAnyVPaeqzU7I3YWcqnkhrGNwyOb+xgY3ww==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJ8D850ueTwEJ3brASoS0lWuIpnpLvLXkXnBPyHVd8yPX8Isl59yWyjJuvcs84fZrQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "1b27e1e4-ed28-41a7-a1dc-d3aa857d1200",
+                            SecurityStamp = "238ebb0a-27fc-4fff-a79b-1ce215044b5b",
                             TwoFactorEnabled = false,
                             UserName = "admin@rac.com",
                             Banned = false,
@@ -372,15 +371,15 @@ namespace RideAboveClouds.RAC.Identity.Migrations
                         {
                             Id = "bf5a6e63-bed7-46fb-9445-6d1131ee5066",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "fac057e2-561e-4a46-b661-ea9769c32ffb",
+                            ConcurrencyStamp = "32d3fe81-ef30-4a26-bdb6-1a80d2d6e22f",
                             Email = "rider@rac.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "RIDER@RAC.COM",
                             NormalizedUserName = "RIDER@RAC.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKEd6QGnllkA1HwlNK0yjixEA4axWBGaT/oKNwnBvaBvrJEOOhynAeJBGc/xbfBr5g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEA1w27T4bOsVjmJvAudzsoAhJhElFZnQq3nTi4U1Y/y2eWnhGVo+GFTCwbTjjCgU8w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "7426a77b-9c19-494d-8b1b-752556efc87d",
+                            SecurityStamp = "b80d3783-f71f-485d-bc1c-b3d76c9f16e4",
                             TwoFactorEnabled = false,
                             UserName = "rider@rac.com",
                             Banned = false,

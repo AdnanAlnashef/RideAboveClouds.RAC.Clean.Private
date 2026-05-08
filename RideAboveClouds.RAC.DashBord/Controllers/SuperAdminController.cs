@@ -4,7 +4,7 @@ using RideAboveClouds.RAC.DashBord.Attributes;
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
     [AuthorizeRole("SuperAdmin")]
-    public class SuperAdminController : BaseController
+    public class SuperAdminController : Controller
     {
         public IActionResult Index()
         {

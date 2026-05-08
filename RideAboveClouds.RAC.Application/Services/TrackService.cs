@@ -31,10 +31,6 @@ namespace RideAboveClouds.RAC.Application.Services
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed.", validationResult);
 
-            if (await _userServiceIdentity.GetIsActiveStatus(_userServiceIdentity.UserId) == false || 
-                    await _userServiceIdentity.GetBannedStatus(_userServiceIdentity.UserId) == true)
-                throw new BadRequestException("You can't create Track because your account is not active or you are banned.");
-
             var trackDomainModel = _mapper.Map<Track>(track);
 
             await _trackRepository.CreateAsync(trackDomainModel);

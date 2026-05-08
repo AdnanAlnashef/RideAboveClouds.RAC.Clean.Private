@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
@@ -19,19 +20,22 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [ProducesResponseType(typeof(List<TrackDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<TrackDto>>> GetAll()
         {
-            return Ok(await _trackService.GetllTracksAsync());
+            var tracks = await _trackService.GetllTracksAsync();
+            return Ok(tracks);
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get([FromRoute] int id)
+        [ProducesResponseType(typeof(TrackDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<TrackDto>> Get([FromRoute] int id)
         {
             return Ok(await _trackService.GetTrackByIdAsync(id));
         }
 
         [HttpPost]
-        [ProducesResponseType(200)]
+        [ProducesResponseType(201)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Post([FromBody] TrackDto track)

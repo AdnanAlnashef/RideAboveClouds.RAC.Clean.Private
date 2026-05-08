@@ -1,6 +1,6 @@
-﻿@* @using RideAboveClouds.RAC.Application.DTOs.GovernorateDots *@
-@using RideAboveClouds.RAC.Application.Models.Identity.Enums
-@model RideAboveClouds.RAC.Application.Models.Identity.CreateUserBySuperAdminRequest
+﻿@using RideAboveClouds.RAC.Application.DTOs.GovernorateDots
+@using RideAboveClouds.RAC.DashBord.Services.Base
+@model RideAboveClouds.RAC.DashBord.Services.Base.CreateUserBySuperAdminRequest
 
 @{
 	Layout = "~/Views/Shared/_DashBordLayout.cshtml";
@@ -742,6 +742,17 @@
 		height: 13px;
 		flex-shrink: 0;
 	}
+	/* Error box */
+	.error {
+		background: rgba(239,68,68,0.15);
+		border: 1px solid rgba(239,68,68,0.4);
+		color: #f87171;
+		font-size: 11px;
+		padding: 10px;
+		border-radius: 6px;
+		text-align: left;
+		margin-bottom: 15px;
+	}
 
 	/* ════════════════════════
 			   RESPONSIVE
@@ -799,6 +810,7 @@
 
 <form asp-controller="User" asp-action="CreateUser" method="post">
 
+	<div class="error" asp-validation-summary="All"></div>
 	<!-- ══════════════════════════════
 		 SECTION 01 — ACCOUNT IDENTITY
 	══════════════════════════════ -->
@@ -839,17 +851,6 @@
 					<div class="strength-seg"></div>
 				</div>
 			</div>
-			<div class="field">
-				<label>Confirm Password</label>
-				<div class="input-wrap">
-					<input type="password" asp-for="Password" placeholder="••••••••••••" />
-					<div class="tick">
-						<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-							<polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</div>
-				</div>
-			</div>
 		</div>
 
 		<div class="form-row trio">
@@ -876,12 +877,12 @@
 				<div class="section-label">02 &nbsp; Role &nbsp; Assignment</div>
 			</div>
 
-			<input type="hidden" name="Role" value="SuperAdmin" />
+			<input type="hidden" asp-for="RegistrationType" />
 
 			<div class="role-grid">
 
 				<!-- SUPERVISOR -->
-				<div class="role-card" onclick="selectRole(this, '@RegistrationTypeForSuperAdmin.Supervisor')">
+				<div class="role-card" onclick="selectRole(this, @( (int)RegistrationTypeForSuperAdmin.Supervisor ))">
 					<div class="role-icon">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 							<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
@@ -893,7 +894,7 @@
 				</div>
 
 				<!-- ADMINISTRATOR -->
-				<div class="role-card" onclick="selectRole(this, '@RegistrationTypeForSuperAdmin.Admin')">
+				<div class="role-card" onclick="selectRole(this, @( (int)RegistrationTypeForSuperAdmin.Admin ))">
 					<div class="role-icon">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 							<rect x="2" y="3" width="20" height="14" rx="2" />
@@ -1021,16 +1022,13 @@
 </form>
 
 <script>
-	function selectRole(card, role) {
+		function selectRole(card, role) {
 
-		// إزالة التحديد القديم
 		document.querySelectorAll('.role-card')
 			.forEach(c => c.classList.remove('selected'));
 
-		// تحديد الكرت الحالي
 		card.classList.add('selected');
 
-		// تحديث قيمة الـ hidden input
-		document.querySelector('input[name="Role"]').value = role;
+		document.querySelector('[name="RegistrationType"]').value = Number(role);
 	}
 </script>

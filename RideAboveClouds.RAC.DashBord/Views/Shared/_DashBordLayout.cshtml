@@ -573,13 +573,16 @@
                     </svg>
                     <span>Users</span>
                 </a>
-                <a href="#">
+                <a asp-controller="Track" asp-action="Index">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7" />
-                        <rect x="14" y="3" width="7" height="7" />
-                        <rect x="3" y="14" width="18" height="7" />
+                        <path d="M4 6h16" />
+                        <path d="M4 12h16" />
+                        <path d="M4 18h16" />
+                        <circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none" />
+                        <circle cx="14" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                        <circle cx="18" cy="18" r="1.5" fill="currentColor" stroke="none" />
                     </svg>
-                    <span>Routes</span>
+                    <span>Tracks</span>
                 </a>
                 <a href="#">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -631,7 +634,8 @@
         <div class="main-col">
             <!-- Page Content -->
             <main class="page">
-                @RenderBody();
+                @RenderBody()
+                @RenderSection("Scripts", required: false)
             </main>
         </div><!-- /main-col -->
 

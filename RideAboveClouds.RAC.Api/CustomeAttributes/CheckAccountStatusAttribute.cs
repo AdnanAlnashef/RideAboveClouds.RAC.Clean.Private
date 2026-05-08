@@ -11,34 +11,37 @@ public class CheckAccountStatusAttribute : Attribute, IAsyncAuthorizationFilter
 
         var userId = userServiceIdentity.UserId;
 
-        var isBanned = await userServiceIdentity.GetBannedStatus(userId);
-
-        if (isBanned)
+        if (userId is not null)
         {
-            context.Result = new ObjectResult(new
-            {
-                Message = "User is banned",
-                Code = "USER_BANNED"
-            })
-            {
-                StatusCode = StatusCodes.Status403Forbidden
-            };
-            return;
-        }
+            var isBanned = await userServiceIdentity.GetBannedStatus(userId);
 
-        var isActive = await userServiceIdentity.GetIsActiveStatus(userId);
+            if (isBanned)
+            {
+                context.Result = new ObjectResult(new
+                {
+                    Message = "User is banned",
+                    Code = "USER_BANNED"
+                })
+                {
+                    StatusCode = StatusCodes.Status403Forbidden
+                };
+                return;
+            }
 
-        if (!isActive)
-        {
-            context.Result = new ObjectResult(new
+            var isActive = await userServiceIdentity.GetIsActiveStatus(userId);
+
+            if (!isActive)
             {
-                Message = "User account is not active",
-                Code = "USER_NOT_ACTIVE"
-            })
-            {
-                StatusCode = StatusCodes.Status403Forbidden
-            };
-            return;
+                context.Result = new ObjectResult(new
+                {
+                    Message = "User account is not active",
+                    Code = "USER_NOT_ACTIVE"
+                })
+                {
+                    StatusCode = StatusCodes.Status403Forbidden
+                };
+                return;
+            }
         }
     }
 }

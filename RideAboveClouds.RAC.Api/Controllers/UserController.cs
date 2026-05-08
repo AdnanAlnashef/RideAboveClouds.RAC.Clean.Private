@@ -1,9 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
-using RideAboveClouds.RAC.Application.Contracts.Identity;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
@@ -39,7 +34,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType(200)]
+        [ProducesResponseType(201)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         //[Authorize(Roles = "SuperAdmin")]
@@ -79,6 +74,16 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<IActionResult> Put([FromBody] UpdateUserDto userDto)
         {
             await _userService.UpdateUserAsync(userDto);
+            return NoContent();
+        }
+
+        [HttpDelete("{userId}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> RemoveUser([FromRoute] string userId)
+        {
+            await _userService.DeleteUserAsync(userId);
             return NoContent();
         }
     }

@@ -5,6 +5,6 @@ namespace RideAboveClouds.RAC.DashBord.Services.Auth
 {
     public interface IAuthService
     {
-        Task<(AuthResponse data, ApiProblemDetails problem)> LoginAsync(AuthRequest loginDto);
+        Task<AuthResponse> LoginAsync(AuthRequest loginDto);
     }
 }

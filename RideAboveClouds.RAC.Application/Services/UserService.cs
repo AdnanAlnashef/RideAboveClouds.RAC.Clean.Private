@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Models.Identity;
-using RideAboveClouds.RAC.Application.Validations;
 using RideAboveClouds.RAC.Application.Validations.RegistrationValidation;
 using RideAboveClouds.RAC.Domain;
 
@@ -109,6 +103,15 @@ namespace RideAboveClouds.RAC.Application.Services
             var entityUser = _mapper.Map<User>(user);
 
             await _userRepository.UpdateAsync(entityUser);
+        }
+
+        public async Task DeleteUserAsync(string userId)
+        {
+            var users = await _userRepository.GetAllAsync();
+            var user = users.FirstOrDefault(x => x.ApplicationUserId == userId);
+
+            await _userServiceIdentity.DeleteUserAsync(userId);
+            await _userRepository.DeleteAsync(user);
         }
     }
 }

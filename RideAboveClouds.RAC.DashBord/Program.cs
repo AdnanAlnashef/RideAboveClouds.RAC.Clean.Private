@@ -1,20 +1,28 @@
-using RideAboveClouds.RAC.Application;
+using RideAboveClouds.RAC.DashBord.Auth;
+using RideAboveClouds.RAC.DashBord.Filters;
 using RideAboveClouds.RAC.DashBord.Handlers;
 using RideAboveClouds.RAC.DashBord.Helpers;
-using RideAboveClouds.RAC.DashBord.Services;
+using RideAboveClouds.RAC.DashBord.Middleware;
 using RideAboveClouds.RAC.DashBord.Services.Auth;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+// έν builder.Services.AddControllersWithViews()
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<ApiExceptionFilter>();
+});
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<TokenHelper>();
 
-builder.Services.AddScoped<BaseApiException>();
+//builder.Services.AddScoped<BaseApiException>();
 
 builder.Services.AddTransient<AuthTokenHandler>();
 
@@ -28,6 +36,8 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

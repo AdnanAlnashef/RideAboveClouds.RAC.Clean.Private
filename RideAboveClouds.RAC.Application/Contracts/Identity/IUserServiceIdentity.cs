@@ -16,5 +16,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Identity
         Task<bool> GetBannedStatus(string userId);
         Task<bool> GetIsActiveStatus(string userId);
         Task UpdateUserAsync(UpdateUserDto userDto, string userId);
+        Task DeleteUserAsync(string userId);
     }
 }

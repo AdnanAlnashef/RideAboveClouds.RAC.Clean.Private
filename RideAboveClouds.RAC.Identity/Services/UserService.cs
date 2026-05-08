@@ -110,5 +110,11 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             await _userManager.UpdateAsync(user);
         }
+
+        public async Task DeleteUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            await _userManager.DeleteAsync(user);
+        }
     }
 }

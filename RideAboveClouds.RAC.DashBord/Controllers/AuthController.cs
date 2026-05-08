@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using RideAboveClouds.RAC.DashBord.Models;
 using RideAboveClouds.RAC.DashBord.Models.Auth;
 using RideAboveClouds.RAC.DashBord.Services.Auth;
 
+
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
-    public class AuthController : BaseController
+    public class AuthController : Controller
     {
         private readonly IAuthService _authService;
 
@@ -29,12 +28,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(AuthRequest authRequest)
         {
-            var (response, problem) = await _authService.LoginAsync(authRequest);
-
-            if (problem is not null)
-            {
-                return HandleError(problem);
-            }
+            var response = await _authService.LoginAsync(authRequest);
 
             Response.Cookies.Append("AccessToken", response.Token, new CookieOptions
             {
@@ -50,7 +44,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         {
             Response.Cookies.Delete("AccessToken");
 
-            // إعادة التوجيه لصفحة تسجيل الدخول
             return RedirectToAction("Index", "Home");
         }
     }

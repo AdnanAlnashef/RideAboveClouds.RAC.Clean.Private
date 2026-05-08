@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <Folder Include="Models\User\" />
-    <Folder Include="Middleware\" />
   </ItemGroup>
 
 </Project>

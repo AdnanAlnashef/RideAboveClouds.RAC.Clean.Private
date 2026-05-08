@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
 using RideAboveClouds.RAC.Domain;
 
@@ -13,7 +8,10 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
     {
         public TrackProfile()
         {
-            CreateMap<Track, TrackDto>().ReverseMap();
+            CreateMap<TrackDto, Track>()
+                .ForMember(d => d.StartingPoint, o => o.Ignore())
+                .ForMember(d => d.EndingPoint, o => o.Ignore())
+                .ReverseMap();
             CreateMap<Track, UpdateTrackDto>().ReverseMap();
         }
     }

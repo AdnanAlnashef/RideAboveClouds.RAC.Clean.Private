@@ -4,6 +4,7 @@ using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.MappingProfiles;
 using RideAboveClouds.RAC.Application.Services;
 using RideAboveClouds.RAC.Identity.Services;
+using Unchase.Swashbuckle.AspNetCore.Extensions.Extensions;
 
 namespace RideAboveClouds.RAC.Application
 {
@@ -26,6 +27,11 @@ namespace RideAboveClouds.RAC.Application
             //zain and rayan were here  :);
 
             //services.AddMediatR(typeof(GetUserListQueryHandler).Assembly);
+
+            services.AddSwaggerGen(options =>
+            {
+                options.AddEnumsWithValuesFixFilters();
+            });
 
             return services;
         }
