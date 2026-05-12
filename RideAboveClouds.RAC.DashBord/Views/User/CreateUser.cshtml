@@ -1,6 +1,6 @@
 ﻿@using RideAboveClouds.RAC.Application.DTOs.GovernorateDots
 @using RideAboveClouds.RAC.DashBord.Services.Base
-@model RideAboveClouds.RAC.DashBord.Services.Base.CreateUserBySuperAdminRequest
+@model RideAboveClouds.RAC.DashBord.ViewModels.CreateUserBySuperAdminVM
 
 @{
 	Layout = "~/Views/Shared/_DashBordLayout.cshtml";
@@ -808,7 +808,7 @@
 	</div>
 }
 
-<form asp-controller="User" asp-action="CreateUser" method="post">
+<form asp-controller="User" asp-action="CreateUser" method="post" enctype="multipart/form-data">
 
 	<div class="error" asp-validation-summary="All"></div>
 	<!-- ══════════════════════════════

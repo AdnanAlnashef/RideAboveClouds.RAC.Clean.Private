@@ -9,6 +9,7 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
         public GovernorateProfile()
         {
             CreateMap<Governorate, GovernorateDto>().ReverseMap();
+            CreateMap<Governorate, CreateGovernorateDto>().ReverseMap();
         }
     }
 }

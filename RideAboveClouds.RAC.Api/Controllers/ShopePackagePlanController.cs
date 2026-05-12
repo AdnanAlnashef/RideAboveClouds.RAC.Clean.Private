@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos;
 
@@ -19,13 +17,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [ProducesResponseType(typeof(List<ShopePackagePlanDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ShopePackagePlanDto>> GetAll()
         {
             return Ok(await _shopePackagePlanService.GetAllShopePackagePlansAsync());
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get([FromRoute] int id)
+        [ProducesResponseType(typeof(List<ShopePackagePlanDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ShopePackagePlanDto>> Get([FromRoute] int id)
         {
             return Ok(await _shopePackagePlanService.GetShopePackgePlanByIdAsync(id));
         }

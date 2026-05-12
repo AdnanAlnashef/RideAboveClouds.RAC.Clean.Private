@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
@@ -29,7 +31,42 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateTrack()
         {
+            ViewBag.Areas = await _client.AreaAllAsync();
             return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateTrack(TrackDto track)
+        {
+            ViewBag.Areas = await _client.AreaAllAsync();
+            await _client.TrackPOSTAsync(track);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditTrack(int id)
+        {
+            ViewBag.Areas = await _client.AreaAllAsync();
+            var track = await _client.TrackGETAsync(id);
+            var updateDto = new UpdateTrackDto
+            {
+                Id = track.Id,
+                Longitude = track.Longitude,
+                Latitude = track.Latitude,
+                TotalDistance = track.TotalDistance,
+                ExpectedTime = track.ExpectedTime,
+                StartingPointId = track.StartingPointId,
+                EndingPointId = track.EndingPointId
+            };
+            return View(updateDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditTrack(UpdateTrackDto track)
+        {
+            ViewBag.Areas = await _client.AreaAllAsync();
+            await _client.TrackPUTAsync(track);
+            return RedirectToAction("Index");
         }
     }
 }

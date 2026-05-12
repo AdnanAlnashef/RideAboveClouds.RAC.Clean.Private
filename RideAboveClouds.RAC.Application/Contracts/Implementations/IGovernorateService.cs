@@ -11,5 +11,9 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
     public interface IGovernorateService
     {
         Task<List<GovernorateDto>> GetAllGovernoratesAsync();
+        Task<int> AddGovernorateAsync(CreateGovernorateDto governorate);
+        Task UpdateGovernorateAsync(GovernorateDto governorate);
+        Task DeleteGovernorateAsync(int id);
+        Task<GovernorateDto> GetGovernorateByIdAsync(int id);
     }
 }

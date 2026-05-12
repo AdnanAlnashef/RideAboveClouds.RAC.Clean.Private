@@ -50,7 +50,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<List<TrackDto>> GetllTracksAsync()
         {
-            var tracks = await _trackRepository.GetAllAsync();
+            var tracks = await _trackRepository.GetAllTracksWithAreasAsync();
             
             var tracksDto = _mapper.Map<List<TrackDto>>(tracks);
 
@@ -59,7 +59,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<TrackDto> GetTrackByIdAsync(int trackId)
         {
-            var track = await _trackRepository.GetByIdAsync(trackId);
+            var track = await _trackRepository.GetTrackByIdWithAreaAsync(trackId);
 
             var trackDto = _mapper.Map<TrackDto>(track);
 
@@ -69,6 +69,7 @@ namespace RideAboveClouds.RAC.Application.Services
         public async Task UpdateTrackAsync(UpdateTrackDto track)
         {
             var t = await _trackRepository.GetByIdAsync(track.Id);
+
             if (t is null)
                 throw new NotFoundException("This track not found.", track.Id);
 
@@ -78,9 +79,9 @@ namespace RideAboveClouds.RAC.Application.Services
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed.", validationResult);
 
-            var trackDomainModel = _mapper.Map<Track>(track);
+            _mapper.Map(track, t);
 
-            await _trackRepository.UpdateAsync(trackDomainModel);
+            await _trackRepository.UpdateAsync(t);
         }
     }
 }

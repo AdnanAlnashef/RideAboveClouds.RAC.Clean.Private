@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace RideAboveClouds.RAC.Application.Models.Identity
 {
@@ -27,7 +28,7 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         [Required]
         [StringLength(11, MinimumLength = 6, ErrorMessage = "The national Id number must consist of 11 digits.")]
         public string NationalId { get; set; }
-        public string PhotoUrl { get; set; } = string.Empty;
+        public string? PhotoUrl { get; set; }
         [Required]
         public int GovernorateId { get; set; }
         public int ExperianceYears { get; set; }

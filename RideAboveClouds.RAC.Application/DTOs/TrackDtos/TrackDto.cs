@@ -17,8 +17,8 @@ namespace RideAboveClouds.RAC.Application.DTOs.TrackDtos
         public double TotalDistance { get; set; }
         public double ExpectedTime { get; set; }
         public int StartingPointId { get; set; }
-        public AreaDto StartingPoint { get; set; }
+        public AreaDto? StartingPoint { get; set; }
         public int EndingPointId { get; set; }
-        public AreaDto EndingPoint { get; set; }
+        public AreaDto? EndingPoint { get; set; }
     }
 }

@@ -270,12 +270,13 @@
                     </label>
 
                     <select asp-for="StartingPointId"
-                            class="form-control"
-                            asp-items="ViewBag.Areas">
-
-                        <option value="">
-                            Select starting area
-                        </option>
+                            class="form-control">
+                            @foreach(var item in ViewBag.Areas)
+                                {
+                            <option value="@item.Id">
+                                @item.Name
+                            </option>
+                                }
 
                     </select>
 
@@ -292,12 +293,13 @@
                     </label>
 
                     <select asp-for="EndingPointId"
-                            class="form-control"
-                            asp-items="ViewBag.Areas">
-
-                        <option value="">
-                            Select ending area
-                        </option>
+                            class="form-control">
+                        @foreach (var item in ViewBag.Areas)
+                        {
+                            <option value="@item.Id">
+                                @item.Name
+                            </option>
+                        }
 
                     </select>
 

@@ -34,14 +34,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType(201)]
-        [ProducesResponseType(400)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        //[Authorize(Roles = "SuperAdmin")]
+        [ProducesResponseType(typeof(RegistrationResponse), 201)]
         public async Task<ActionResult<RegistrationResponse>> CreateUserBySuperAdmin([FromBody] CreateUserBySuperAdminRequest request)
         {
-            var response = await _userService.CreateUserBySuperAdminAsync(request);
-            return CreatedAtAction(nameof(Get), new {id = response}, response);
+            var userId = await _userService.CreateUserBySuperAdminAsync(request);
+
+            var response = new RegistrationResponse { UserId = userId };
+
+            return CreatedAtAction(nameof(Get), new { id = userId }, response);
         }
 
         [HttpPatch("users/is-active")]

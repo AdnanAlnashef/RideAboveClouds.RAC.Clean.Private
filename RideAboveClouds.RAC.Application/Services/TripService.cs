@@ -38,7 +38,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             var user = await _userRepository.GetByIdAsync(dto.OrginatorId);
             var applicationUser = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
-            if (await _userService.GetIsActiveStatus(applicationUser.Id) == false || await _userService.GetBannedStatus(applicationUser.Id) == true)
+            if (await _userService.GetIsActiveStatus(applicationUser.ApplicationUserId) == false || await _userService.GetBannedStatus(applicationUser.ApplicationUserId) == true)
                 throw new BadRequestException("You can't create trip because your account is not active or you are banned.");
 
             var tripValidator = new CreateTripDtoValidator();
@@ -47,7 +47,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed", validationResult);
 
-            var roles = await _userService.GetRolesForUserAsync(applicationUser.Id);
+            var roles = await _userService.GetRolesForUserAsync(applicationUser.ApplicationUserId);
 
             var trip = _mapper.Map<Trip>(dto);
 

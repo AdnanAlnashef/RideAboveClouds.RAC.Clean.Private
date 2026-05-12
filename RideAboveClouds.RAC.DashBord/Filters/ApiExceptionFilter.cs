@@ -1,8 +1,6 @@
 ﻿using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.SharedProject.Errors;
 
@@ -12,13 +10,13 @@ namespace RideAboveClouds.RAC.DashBord.Filters
     {
         public Task OnExceptionAsync(ExceptionContext context)
         {
-            // إذا ليست ApiException تجاهلها
+            // إذا لم يكن ApiException تجاهله
             if (context.Exception is not ApiException apiEx)
                 return Task.CompletedTask;
 
             ApiProblemDetails problem;
 
-            // محاولة قراءة الـ response القادم من الـ API
+            // محاولة قراءة Response القادم من الـ API
             if (!string.IsNullOrWhiteSpace(apiEx.Response))
             {
                 try
@@ -49,27 +47,24 @@ namespace RideAboveClouds.RAC.DashBord.Filters
                 };
             }
 
-            // إضافة الأخطاء إلى ModelState
-            context.ModelState.AddModelError(string.Empty, problem.Title ?? "API Error");
+            // تخزين رسالة الخطأ داخل TempData
+            context.HttpContext.Session.SetString(
+                "ErrorMessage",
+                problem.Detail ??
+                problem.Title ??
+                "API Error"
+            );
 
-            if (problem.Errors != null)
-            {
-                foreach (var error in problem.Errors)
-                {
-                    foreach (var msg in error.Value)
-                    {
-                        context.ModelState.AddModelError(error.Key, msg);
-                    }
-                }
-            }
+            // اسم الكنترولر الحالي
+            var controllerName =
+                context.RouteData.Values["controller"]?.ToString();
 
-            // إرجاع نفس الصفحة مع الأخطاء
-            context.Result = new ViewResult
-            {
-                ViewData = new ViewDataDictionary(
-                    new EmptyModelMetadataProvider(),
-                    context.ModelState)
-            };
+            // إعادة التوجيه لنفس الكنترولر
+            context.Result = new RedirectToActionResult(
+                "Index",
+                controllerName,
+                null
+            );
 
             context.ExceptionHandled = true;
 

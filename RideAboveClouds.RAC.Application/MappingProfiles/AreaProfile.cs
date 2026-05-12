@@ -14,6 +14,7 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
         public AreaProfile()
         {
             CreateMap<AreaDto, Area>().ReverseMap();
+            CreateMap<Area, CreateAreaDto>().ReverseMap();
         }
     }
 }

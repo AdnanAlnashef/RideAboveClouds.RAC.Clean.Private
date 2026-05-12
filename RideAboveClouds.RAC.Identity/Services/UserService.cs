@@ -35,7 +35,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             var user = await _userManager.FindByIdAsync(userId);
             return new UserDto
             {
-                Id = user.Id,
+                ApplicationUserId = user.Id,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
                 Email = user.Email,
@@ -59,7 +59,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             var users = await _userManager.Users.ToListAsync();
             return users.Select(q => new UserDto
             {
-                Id = q.Id,
+                ApplicationUserId = q.Id,
                 FirstName = q.FirstName,
                 LastName = q.LastName,
                 UserName = q.UserName,

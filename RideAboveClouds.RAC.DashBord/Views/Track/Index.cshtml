@@ -65,6 +65,8 @@
         border-radius: 14px;
         border: 1px solid var(--border-color);
         overflow-x: auto;
+        overflow-y: auto;
+        max-height: calc(100vh - 260px);
     }
 
     table {
@@ -80,7 +82,11 @@
     th {
         color: var(--text-muted);
         font-size: 13px;
-        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--card-bg);
+        box-shadow: 0 1px 0 var(--border-color);
     }
 
     tr {
@@ -242,7 +248,21 @@
             + Add Track
         </a>
     </div>
+    @if (Context.Session.GetString("ErrorMessage") != null)
+    {
+        <div style="
+                background:#7f1d1d;
+                color:white;
+                padding:14px;
+                border-radius:10px;
+                margin-bottom:15px;">
 
+            @Context.Session.GetString("ErrorMessage")
+
+        </div>
+
+        Context.Session.Remove("ErrorMessage");
+    }
     <!-- STATS -->
     <div class="stats">
 
@@ -291,8 +311,8 @@
                         <td>@track.Latitude</td>
                         <td>@track.TotalDistance</td>
                         <td>@track.ExpectedTime</td>
-                        <td>@track.StartingPointId</td>
-                        <td>@track.EndingPointId</td>
+                        <td>@track.StartingPoint.Name</td>
+                        <td>@track.EndingPoint.Name</td>
 
                         <!-- EDIT -->
 

@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
+using RideAboveClouds.RAC.DashBord.ViewModels;
+using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
@@ -37,27 +39,38 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateUser()
         {
-            ViewBag.governorates = await _client.GovernorateAsync();
+            ViewBag.governorates = await _client.GovernorateAllAsync();
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateUser(CreateUserBySuperAdminRequest request)
+        public async Task<IActionResult> CreateUser(CreateUserBySuperAdminVM request)
         {
-            request.Banned = false;
-            request.IsActive = true;
-            request.PhotoUrl = "null";
-            try
+            CreateUserBySuperAdminRequest req = new CreateUserBySuperAdminRequest()
             {
-                await _client.UserPOSTAsync(request);
-                return RedirectToAction("Index");
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                DisplayName = request.DisplayName,
+                Banned = request.Banned,
+                IsActive = request.IsActive,
+                Password = request.Password,
+                Email = request.Email,
+                NationalId = request.NationalId,
+                ExperianceYears = request.ExperianceYears,
+                RegistrationType = request.RegistrationType,
+                GovernorateId = request.GovernorateId,
+                UserName = request.UserName
+            };
+            if (request.PhotoUrl is not null)
+            {
+                using var memoryStream = new MemoryStream();
+                await request.PhotoUrl.CopyToAsync(memoryStream);
+                byte[] imageBytes = memoryStream.ToArray();
+                req.PhotoUrl = Convert.ToBase64String(imageBytes);
             }
-            catch (ApiException ex)
-            {
-                ViewBag.governorates = await _client.GovernorateAsync();
 
-                return View();
-            }
+            await _client.UserPOSTAsync(req);
+            return RedirectToAction("Index");
         }
 
         [HttpGet]

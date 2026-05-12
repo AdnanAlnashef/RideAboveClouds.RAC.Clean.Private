@@ -30,6 +30,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [CheckAccountStatus]
         [HttpPost("register/company")]
         [ProducesResponseType(201)]
+        [ProducesResponseType(200)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] CompanyRegistrationRequest request)
@@ -41,6 +42,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [CheckAccountStatus]
         [HttpPost("register/paymentpoint")]
         [ProducesResponseType(201)]
+        [ProducesResponseType(200)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<RegistrationResponse>> Regiser([FromBody] PaymentPointRegistrationRequest request)
@@ -51,6 +53,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [CheckAccountStatus]
         [HttpPost("register")]
         [ProducesResponseType(201)]
+        [ProducesResponseType(200)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<RegistrationResponse>> Register([FromBody] RegistrationRequset request)

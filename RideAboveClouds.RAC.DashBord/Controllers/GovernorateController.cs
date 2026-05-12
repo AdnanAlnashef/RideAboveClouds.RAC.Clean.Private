@@ -12,17 +12,45 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             _client = client;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
+        {
+            var govs = await _client.GovernorateAllAsync();
+            return View(govs);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AddGovernorate()
         {
             return View();
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpPost]
+        public async Task<IActionResult> AddGovernorate(CreateGovernorateDto governorate)
         {
-            var govs = _client.GovernorateAsync();
-            ViewBag.Governorates = govs;
-            return View();
+            await _client.GovernoratePOSTAsync(governorate);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteGovernorate(int id)
+        {
+            await _client.GovernorateDELETEAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditeGovernorate(int id)
+        {
+            var governorate = await _client.GovernorateGETAsync(id);
+            return View(governorate);
+        }
+
+        [ActionName("EditeGovernorate")]
+        [HttpPost]
+        public async Task<IActionResult> EditeGovernoratePost(GovernorateDto governorate)
+        {
+            await _client.GovernoratePUTAsync(governorate);
+            return RedirectToAction("Index");
         }
     }
 }

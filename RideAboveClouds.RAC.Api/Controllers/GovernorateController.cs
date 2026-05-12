@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
@@ -23,6 +24,46 @@ namespace RideAboveClouds.RAC.Api.Controllers
             var governorates = await _governorateService.GetAllGovernoratesAsync();
 
             return Ok(governorates);
+        }
+
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(GovernorateDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<GovernorateDto>> Get([FromRoute] int id)
+        {
+            var governorate = await _governorateService.GetGovernorateByIdAsync(id);
+
+            return Ok(governorate);
+        }
+
+        [HttpPost]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Post([FromBody] CreateGovernorateDto governorate)
+        {
+            int id = await _governorateService.AddGovernorateAsync(governorate);
+            return CreatedAtAction(nameof(Get), new { id }, governorate);
+        }
+
+        [HttpPut]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async  Task<IActionResult> Put([FromBody] GovernorateDto governorate)
+        {
+            await _governorateService.UpdateGovernorateAsync(governorate);
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> Delete([FromRoute] int id)
+        {
+            await _governorateService.DeleteGovernorateAsync(id);
+            return NoContent();
         }
     }
 }

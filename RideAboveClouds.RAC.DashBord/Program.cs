@@ -10,13 +10,22 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+
+    options.Cookie.HttpOnly = true;
+
+    options.Cookie.IsEssential = true;
+});
+
 // έν builder.Services.AddControllersWithViews()
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add<ApiExceptionFilter>();
 });
-
-builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpContextAccessor();
 
@@ -28,7 +37,7 @@ builder.Services.AddTransient<AuthTokenHandler>();
 
 builder.Services.AddHttpClient<IClient, Client>(client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7034");
+    client.BaseAddress = new Uri("https://localhost:7034/");
 }).AddHttpMessageHandler<AuthTokenHandler>();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -51,6 +60,10 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseSession();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

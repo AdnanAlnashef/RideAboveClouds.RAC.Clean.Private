@@ -21,6 +21,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<ITrackService, TrackService>();
             services.AddScoped<IShopePackagePlanService, ShopePackagePlanService>();
             services.AddScoped<IGovernorateService, GovernorateService>();
+            services.AddScoped<IAreaService, AreaService>();
 
             //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
 
