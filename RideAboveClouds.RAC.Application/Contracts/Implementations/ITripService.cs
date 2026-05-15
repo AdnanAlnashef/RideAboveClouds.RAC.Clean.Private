@@ -14,5 +14,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task DeleteTripAsync(int id);
         Task<List<TripDto>> GetAllTripsAsync();
         Task<TripDto> GetTripByIdAsync(int id);
+        Task ChangeStatusTripAsync(int id, bool status);
     }
 }

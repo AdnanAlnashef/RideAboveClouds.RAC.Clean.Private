@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
-using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
@@ -23,16 +22,16 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> BnnedUser(string id, bool isBanned)
+        public async Task<IActionResult> BnnedUser(int id, bool isBanned)
         {
-            await _client.BannedAsync(id, isBanned);
+            await _client.ChangeUserBannedStatusAsync(id, isBanned);
             return RedirectToAction("Index");
         }
 
         [HttpGet]
-        public async Task<IActionResult> ActiveUser(string id, bool isActive)
+        public async Task<IActionResult> ActiveUser(int id, bool isActive)
         {
-            await _client.IsActiveAsync(id, isActive);
+            await _client.ChangeUserActiveStatusAsync(id, isActive);
             return RedirectToAction("Index");
         }
 
@@ -74,7 +73,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> DeleteUser(string id)
+        public async Task<IActionResult> DeleteUser(int id)
         {
             await _client.UserDELETEAsync(id);
 

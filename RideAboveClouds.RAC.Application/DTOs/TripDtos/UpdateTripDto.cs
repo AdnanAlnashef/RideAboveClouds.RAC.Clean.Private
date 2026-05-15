@@ -15,6 +15,8 @@ namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
         public bool Status { get; set; }
         public string TripType { get; set; }
         public int TrackId { get; set; }
+        public Guid ConfirmationCode { get; set; }
+        public int OriginatorId { get; set; }
     }
 
 }

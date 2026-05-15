@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
+using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 
 namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
 {
@@ -16,8 +17,9 @@ namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
         public bool Status { get; set; }
         public string TripType { get; set; }
         public Guid ConfirmationCode { get; set; }
-        public int OriginatorId { get; set; }
+        public int OrginatorId { get; set; }
         public int TrackId { get; set; }
         public TrackDto Track { get; set; }
+        public UserDto User { get; set; }
     }
 }

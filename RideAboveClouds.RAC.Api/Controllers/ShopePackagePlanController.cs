@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -24,7 +25,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(List<ShopePackagePlanDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ShopePackagePlanDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ShopePackagePlanDto>> Get([FromRoute] int id)
         {
             return Ok(await _shopePackagePlanService.GetShopePackgePlanByIdAsync(id));
@@ -40,14 +41,17 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, shopePackagePlanDto);
         }
 
-        [HttpPatch("{id}")]
-        [ProducesResponseType(400)]
+        [HttpPatch("{id}/change-shope-package-plan-status")]
+        [SwaggerOperation(OperationId = "ChangeShopePackagePlanStatus")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] bool isActive)
+        public async Task<IActionResult> ChangeShopePackagePlanStatus([FromRoute] int id, [FromBody] bool isActive)
         {
-            await _shopePackagePlanService.ChangeIsActiveShopePackagePlanAsync(id, isActive);
+            await _shopePackagePlanService
+                .ChangeIsActiveShopePackagePlanAsync(id, isActive);
+
             return NoContent();
         }
 
@@ -56,9 +60,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> Put([FromBody] UpdateShopePackagePlanDto updateShopePackagePlan)
+        public async Task<IActionResult> Put([FromBody] UpdateShopePackagePlanDto updateShopePackagePlanDto)
         {
-            await _shopePackagePlanService.UpdateShopePackagePlanAsync(updateShopePackagePlan);
+            await _shopePackagePlanService.UpdateShopePackagePlanAsync(updateShopePackagePlanDto);
             return NoContent();
         }
 

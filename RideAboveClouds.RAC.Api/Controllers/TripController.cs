@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
+using RideAboveClouds.RAC.Identity.Services;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -18,13 +20,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [ProducesResponseType(typeof(List<TripDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<TripDto>>> GetAll()
         {
             return Ok(await _tripService.GetAllTripsAsync());
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get([FromRoute] int id)
+        [ProducesResponseType(typeof(TripDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<TripDto>> Get([FromRoute] int id)
         {
             return Ok(await _tripService.GetTripByIdAsync(id));
         }
@@ -57,6 +61,18 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
             await _tripService.DeleteTripAsync(id);
+            return NoContent();
+        }
+
+        [HttpPatch("{id}/change-trip-status")]
+        [SwaggerOperation(OperationId = "ChangeTripStatus")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> ChangeTripStatus([FromRoute] int id, [FromQuery] bool status)
+        {
+            await _tripService.ChangeStatusTripAsync(id, status);
             return NoContent();
         }
     }

@@ -28,41 +28,58 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public string UserId { get; }
 
-        public async Task<UserDto> GetUserByIdAsync(string userId)
+        public async Task<UserDto> GetUserByIdAsync(int userId)
         {
-            var user = await _userServiceIdentity.GetUserByIdAsync(userId);
+            var userDomain = await _userRepository.GetByIdAsync(userId);
 
-            if (user == null)
+            if (userDomain is null)
                 throw new NotFoundException("The User : ", userId);
+
+            var user = await _userServiceIdentity.GetUserByIdAsync(userDomain.ApplicationUserId);
+            user.ExperianceYears = userDomain.ExperianceYears;
+            user.Id = userId;
 
             return user;
         }
 
         public async Task<List<UserDto>> GetUsersAsync()
         {
+            var usersDomain = await _userRepository.GetAllAsync();
+
             var users = await _userServiceIdentity.GetUsersAsync();
+
+            for (int i = 0; i < usersDomain.Count(); i++)
+            {
+                for (int j = 0; j < users.Count(); j++)
+                    if (usersDomain[i].ApplicationUserId == users[j].ApplicationUserId)
+                    {
+                        users[j].ExperianceYears = usersDomain[i].ExperianceYears;
+                        users[j].Id = usersDomain[i].Id;
+                        break;
+                    }
+            }
 
             return users;
         }
 
-        public async Task ChangeBannedForUserAsync(string userId, bool isBanned)
+        public async Task ChangeBannedForUserAsync(int userId, bool isBanned)
         {
-            //var user = await _userRepository.GetByIdAsync(userId);
+            var user = await _userRepository.GetByIdAsync(userId);
 
-            //if (user is null)
-            //    throw new NotFoundException("The User : ", userId);
+            if (user is null)
+                throw new NotFoundException("The User : ", userId);
 
-            await _identityServiceIdentity.ChangeBannedForUser(userId, isBanned);
+            await _identityServiceIdentity.ChangeBannedForUser(user.ApplicationUserId, isBanned);
         }
 
-        public async Task ChangeIsActiveForUserAsync(string userId, bool isActive)
+        public async Task ChangeIsActiveForUserAsync(int userId, bool isActive)
         {
-            //var user = await _userRepository.GetByIdAsync(userId);
+            var user = await _userRepository.GetByIdAsync(userId);
 
-            //if (user is null)
-            //    throw new NotFoundException("The User : ", userId);
+            if (user is null)
+                throw new NotFoundException("The User : ", userId);
 
-            await _identityServiceIdentity.ChangeIsActiveForUser(userId, isActive);
+            await _identityServiceIdentity.ChangeIsActiveForUser(user.ApplicationUserId, isActive);
         }
 
         public async Task<string> CreateUserBySuperAdminAsync(CreateUserBySuperAdminRequest request)
@@ -105,12 +122,14 @@ namespace RideAboveClouds.RAC.Application.Services
             await _userRepository.UpdateAsync(entityUser);
         }
 
-        public async Task DeleteUserAsync(string userId)
+        public async Task DeleteUserAsync(int userId)
         {
-            var users = await _userRepository.GetAllAsync();
-            var user = users.FirstOrDefault(x => x.ApplicationUserId == userId);
+            var user = await _userRepository.GetByIdAsync(userId);
 
-            await _userServiceIdentity.DeleteUserAsync(userId);
+            if (user is null)
+                throw new NotFoundException("This User not found.", userId);
+
+            await _userServiceIdentity.DeleteUserAsync(user.ApplicationUserId);
             await _userRepository.DeleteAsync(user);
         }
     }

@@ -55,7 +55,7 @@
         background: var(--card-bg);
         border-radius: 12px;
         border: 1px solid var(--border-color);
-        overflow-x: auto;
+        overflow-x: hidden;
         overflow-y: auto;
         max-height: calc(100vh - 260px);
     }
@@ -63,16 +63,25 @@
     table {
         width: 100%;
         border-collapse: collapse;
+        /* تقليل الحجم الكلي للجدول ليتلاءم مع العرض المتاح */
+        font-size: 11px;
     }
 
     th, td {
-        padding: 8px 10px;
+        /* تقليل الـ padding لتوفير مساحة أفقية */
+        padding: 6px 6px;
         text-align: left;
+        /* منع كسر الكلمات الطويلة */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        /* تحديد حد أقصى لعرض الخلية */
+        max-width: 100px;
     }
 
     th {
         color: var(--text-muted);
-        font-size: 11px;
+        font-size: 10px;
         position: sticky;
         top: 0;
         z-index: 1;
@@ -131,12 +140,13 @@
 
     .icon-btn {
         text-decoration: none;
-        font-size: 16px;
+        /* تصغير حجم الأيقونات */
+        font-size: 13px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
         border-radius: 6px;
         transition: 0.2s;
     }
@@ -267,16 +277,17 @@
         <table>
             <thead>
                 <tr>
-                    <th>Photo</th>
+                    <th style="width:36px;">Photo</th>
                     <th>First Name</th>
                     <th>Last Name</th>
                     <th>Email</th>
                     <th>User Name</th>
                     <th>Display Name</th>
                     <th>National Id</th>
-                    <th>Is Active</th>
-                    <th>Banned</th>
-                    <th>Delete</th>
+                    <th style="width:60px;">Exp. Years</th>
+                    <th style="width:50px;">Active</th>
+                    <th style="width:50px;">Banned</th>
+                    <th style="width:40px;">Delete</th>
                 </tr>
             </thead>
 
@@ -285,32 +296,34 @@
                 {
                     <tr>
 
-                        <td>
+                        <td style="width:36px; padding: 4px 6px;">
                             @if (!string.IsNullOrEmpty(user.PhotoUrl))
                             {
                                 <img src="data:image/png;base64,@user.PhotoUrl"
                                      alt="Profile Photo"
                                      style="
-                                                             width:38px;
-                                                             height:38px;
-                                                             border-radius:50%;
-                                                             object-fit:cover;
-                                                             border:2px solid #ccc;
-                                                         " />
+                                                 width:28px;
+                                                 height:28px;
+                                                 border-radius:50%;
+                                                 object-fit:cover;
+                                                 border:2px solid #ccc;
+                                                 display:block;
+                                             " />
                             }
                             else
                             {
                                 <div style="
-                                                            width:38px;
-                                                            height:38px;
-                                                            border-radius:50%;
-                                                            background:#ddd;
-                                                            display:flex;
-                                                            align-items:center;
-                                                            justify-content:center;
-                                                            font-size:10px;
-                                                         ">
-                                    No Image
+                                            width:28px;
+                                            height:28px;
+                                            border-radius:50%;
+                                            background:#ddd;
+                                            display:flex;
+                                            align-items:center;
+                                            justify-content:center;
+                                            font-size:7px;
+                                            color:#555;
+                                        ">
+                                    N/A
                                 </div>
                             }
                         </td>
@@ -321,11 +334,12 @@
                         <td>@user.UserName</td>
                         <td>@user.DisplayName</td>
                         <td>@user.NationalId</td>
+                        <td>@user.ExperianceYears</td>
 
-                        <td>
+                        <td style="text-align:center;">
                             <a asp-controller="User"
                                asp-action="ActiveUser"
-                               asp-route-id="@user.ApplicationUserId"
+                               asp-route-id="@user.Id"
                                asp-route-isActive="@(user.IsActive ? false : true)"
                                class="icon-btn @(user.IsActive ? "active-icon" : "inactive-icon")"
                                onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to change activation status?');">
@@ -333,10 +347,10 @@
                             </a>
                         </td>
 
-                        <td>
+                        <td style="text-align:center;">
                             <a asp-controller="User"
                                asp-action="BnnedUser"
-                               asp-route-id="@user.ApplicationUserId"
+                               asp-route-id="@user.Id"
                                asp-route-isBanned="@(user.Banned ? false : true)"
                                class="icon-btn @(user.Banned ? "ban-icon" : "ok-icon")"
                                onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to change ban status?');">
@@ -344,10 +358,10 @@
                             </a>
                         </td>
 
-                        <td>
+                        <td style="text-align:center;">
                             <a asp-controller="User"
                                asp-action="DeleteUser"
-                               asp-route-id="@user.ApplicationUserId"
+                               asp-route-id="@user.Id"
                                class="icon-btn delete-icon"
                                onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to delete this user?');">
                                 🗑

@@ -9,5 +9,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
     public interface ITripRepository : IGenericRepository<Trip>
     {
+        Task<List<Trip>> GetAllTripsWithDetailsAsync();
+        Task<Trip> GetTripWithDetailsByIdAsync(int tripeId);
     }
 }

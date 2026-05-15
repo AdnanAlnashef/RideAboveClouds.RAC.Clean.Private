@@ -1,4 +1,570 @@
 ﻿@{
-    Layout = "_DashBordLayout";
-    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+<style>
+    /* ─── SHARED CARD BASE ─── */
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: border-color .2s;
+    }
+
+        .card:hover {
+            border-color: var(--border3);
+        }
+
+    /* ─── PAGE HEADER ─── */
+    .page-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text);
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .page-sub {
+        font-size: 11.5px;
+        color: var(--text2);
+        font-family: var(--mono);
+    }
+
+    .live-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--text2);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        font-family: var(--mono);
+    }
+
+    .live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 8px var(--green);
+        animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    /* ─── GRID ROW 1 ─── */
+    .grid-row1 {
+        display: grid;
+        grid-template-columns: 1fr 290px;
+        gap: 16px;
+    }
+
+    /* Network / bar-chart card */
+    .net-card {
+        padding: 20px 22px 0;
+    }
+
+    .net-card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+
+    .net-label {
+        font-size: 8.5px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        margin-bottom: 5px;
+        font-family: var(--mono);
+    }
+
+    .net-value {
+        font-size: 38px;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1;
+        letter-spacing: -2px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .net-unit {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text3);
+        margin-left: 5px;
+        letter-spacing: 1px;
+        font-family: var(--mono);
+    }
+
+    .net-delta {
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--cyan);
+        padding: 4px 9px;
+        background: rgba(6,182,212,.1);
+        border: 1px solid rgba(6,182,212,.2);
+        border-radius: 5px;
+        font-family: var(--mono);
+    }
+
+    /* Bar chart */
+    .bar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 100px;
+        padding: 12px 0 16px;
+    }
+
+    .bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        background: var(--surface3);
+        transition: all .2s;
+        cursor: pointer;
+        min-height: 8px;
+        border-top: 1px solid transparent;
+    }
+
+        .bar:hover {
+            background: var(--surface4);
+            border-top-color: var(--border3);
+            transform: scaleY(1.04);
+            transform-origin: bottom;
+        }
+
+        .bar.accent {
+            background: linear-gradient(180deg, var(--accent), var(--accent-dim));
+            border-top-color: rgba(244,63,94,.5);
+        }
+
+            .bar.accent:hover {
+                filter: brightness(1.1);
+            }
+
+    /* Region card */
+    .region-card {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .region-label {
+        font-size: 8.5px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        padding: 14px 16px 10px;
+        flex-shrink: 0;
+        font-family: var(--mono);
+    }
+
+    .region-map {
+        flex: 1;
+        min-height: 120px;
+        background: radial-gradient(ellipse at 60% 40%, rgba(16,185,129,.15) 0%, transparent 55%), radial-gradient(ellipse at 25% 65%, rgba(6,182,212,.1) 0%, transparent 45%), linear-gradient(145deg, #0c1a2e 0%, #081220 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .region-map svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+    .region-name-bar {
+        padding: 9px 16px;
+        background: rgba(0,0,0,.25);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: .4px;
+        flex-shrink: 0;
+    }
+
+    .region-name-sub {
+        font-size: 8.5px;
+        color: var(--text3);
+        margin-top: 1px;
+        font-family: var(--mono);
+    }
+
+    .region-latency {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 16px;
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+    }
+
+    .region-lat-label {
+        font-size: 8.5px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-family: var(--mono);
+    }
+
+    .region-lat-val {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--green);
+        font-family: var(--mono);
+    }
+
+    /* ─── GRID ROW 2 ─── */
+    .grid-row2 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .mission-card {
+        padding: 17px 19px;
+    }
+
+    .mc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 13px;
+    }
+
+    .mc-tag {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 8px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-family: var(--mono);
+    }
+
+        .mc-tag.live {
+            color: var(--accent);
+        }
+
+        .mc-tag.sched {
+            color: var(--text2);
+        }
+
+        .mc-tag.last {
+            color: var(--text3);
+        }
+
+    .mc-id {
+        font-size: 7.5px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        background: var(--surface3);
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-family: var(--mono);
+    }
+
+    .mc-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: .4px;
+        margin-bottom: 3px;
+        text-transform: uppercase;
+        line-height: 1.1;
+    }
+
+    .mc-sup {
+        font-size: 10px;
+        color: var(--text3);
+        margin-bottom: 14px;
+    }
+
+    .mc-divider {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 12px;
+    }
+
+    .mc-stats {
+        display: flex;
+        gap: 22px;
+    }
+
+    .mc-stat-label {
+        font-size: 7.5px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        margin-bottom: 3px;
+        font-family: var(--mono);
+    }
+
+    .mc-stat-val {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+        .mc-stat-val.accent {
+            color: var(--accent);
+        }
+
+        .mc-stat-val.green {
+            color: var(--green);
+        }
+
+    .intensity-dots {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .idot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+
+        .idot.on {
+            background: var(--accent);
+            box-shadow: 0 0 4px var(--accent);
+        }
+
+        .idot.off {
+            background: var(--surface3);
+            border: 1px solid var(--border2);
+        }
+
+    .status-chip {
+        display: inline-block;
+        font-size: 7.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: var(--mono);
+    }
+
+    .chip-archive {
+        background: rgba(6,182,212,.1);
+        color: var(--cyan);
+        border: 1px solid rgba(6,182,212,.2);
+    }
+
+    .live-flash {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 5px var(--accent);
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Responsive overrides for rows */
+    @@media (max-width: 900px) {
+        .grid-row1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-row2 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-head">
+    <div>
+        <div class="page-title">Dashboard Overview</div>
+        <div class="page-sub">MON, 15 JUL 2025 &nbsp;·&nbsp; ALL SYSTEMS NOMINAL</div>
+    </div>
+    <div class="live-badge">
+        <span class="live-dot"></span>
+        LIVE FEED
+    </div>
+</div>
+
+<!-- ROW 1 -->
+<div class="grid-row1">
+
+    <!-- Riders / Bar Chart -->
+    <div class="card net-card">
+        <div class="net-card-head">
+            <div>
+                <div class="net-label">Active Riders / Network Load</div>
+                <div style="display:flex;align-items:baseline">
+                    <span class="net-value" id="rider-count">1,284</span>
+                    <span class="net-unit">RIDERS</span>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                <div class="net-delta">↑ 12.4%</div>
+                <div style="display:flex;gap:5px">
+                    <button class="chart-btn" style="background:var(--surface3);border:1px solid var(--border2);border-radius:5px;color:var(--text3);width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+                        <svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+                    </button>
+                    <button class="chart-btn" style="background:var(--surface3);border:1px solid var(--border2);border-radius:5px;color:var(--text3);width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+                        <svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="bar-chart" id="bar-chart"></div>
+    </div>
+
+    <!-- Active Region -->
+    <div class="card region-card">
+        <div class="region-label">Active Region</div>
+        <div class="region-map">
+            <svg viewBox="0 0 290 120" preserveAspectRatio="none">
+                <defs>
+                    <radialGradient id="glow1" cx="50%" cy="50%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity=".3" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+                <path d="M20 90 Q60 40 110 55 T200 35 Q230 28 268 45"
+                      fill="none" stroke="rgba(16,185,129,.25)" stroke-width="1.5" stroke-dasharray="4 3" />
+                <path d="M40 100 Q85 60 140 70 T230 55 Q250 50 275 60"
+                      fill="none" stroke="rgba(6,182,212,.15)" stroke-width="1" stroke-dasharray="3 4" />
+                <circle cx="145" cy="52" r="30" fill="url(#glow1)" />
+                <circle cx="145" cy="52" r="5" fill="#10b981" opacity=".9" />
+                <circle cx="145" cy="52" r="9" fill="none" stroke="#10b981" stroke-width=".8" opacity=".5" />
+                <circle cx="200" cy="38" r="3.5" fill="#06b6d4" opacity=".8" />
+                <circle cx="95" cy="65" r="3" fill="#10b981" opacity=".6" />
+            </svg>
+        </div>
+        <div class="region-name-bar">
+            MENA — Ride Network
+            <div class="region-name-sub">SECTOR 7 · NODE CLUSTER ALPHA</div>
+        </div>
+        <div class="region-latency">
+            <div class="region-lat-label">Network Latency</div>
+            <div class="region-lat-val">18ms ▼</div>
+        </div>
+    </div>
+</div>
+
+<!-- ROW 2 -->
+<div class="grid-row2">
+
+    <!-- Mission 1 — LIVE -->
+    <div class="card mission-card">
+        <div class="mc-header">
+            <div class="mc-tag live"><span class="live-flash"></span>LIVE</div>
+            <div class="mc-id">OP-2284</div>
+        </div>
+        <div class="mc-title">Mountain Circuit</div>
+        <div class="mc-sup">Northern Highland Zone · Tier 3</div>
+        <div class="mc-divider"></div>
+        <div class="mc-stats">
+            <div>
+                <div class="mc-stat-label">Riders</div>
+                <div class="mc-stat-val accent">142</div>
+            </div>
+            <div>
+                <div class="mc-stat-label">Intensity</div>
+                <div class="intensity-dots">
+                    <span class="idot on"></span><span class="idot on"></span><span class="idot on"></span>
+                    <span class="idot off"></span><span class="idot off"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission 2 — SCHEDULED -->
+    <div class="card mission-card">
+        <div class="mc-header">
+            <div class="mc-tag sched">
+                <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                SCHEDULED
+            </div>
+            <div class="mc-id">OP-2291</div>
+        </div>
+        <div class="mc-title">Coastal Sprint</div>
+        <div class="mc-sup">Western Shoreline · Tier 2</div>
+        <div class="mc-divider"></div>
+        <div class="mc-stats">
+            <div>
+                <div class="mc-stat-label">Registered</div>
+                <div class="mc-stat-val green">89</div>
+            </div>
+            <div>
+                <div class="mc-stat-label">Intensity</div>
+                <div class="intensity-dots">
+                    <span class="idot on"></span><span class="idot on"></span>
+                    <span class="idot off"></span><span class="idot off"></span><span class="idot off"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission 3 — ARCHIVED -->
+    <div class="card mission-card">
+        <div class="mc-header">
+            <div class="mc-tag last">
+                <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-3.5" /></svg>
+                ARCHIVED
+            </div>
+            <div class="mc-id">OP-2271</div>
+        </div>
+        <div class="mc-title">Desert Endurance</div>
+        <div class="mc-sup">Southern Basin · Tier 5</div>
+        <div class="mc-divider"></div>
+        <div class="mc-stats">
+            <div>
+                <div class="mc-stat-label">Finished</div>
+                <div class="mc-stat-val">204</div>
+            </div>
+            <div>
+                <div class="mc-stat-label">Result</div>
+                <span class="status-chip chip-archive">COMPLETE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        /* ─── Bar chart generation ─── */
+        const bars = [28,42,55,38,65,44,50,72,48,61,35,80,58,45,90,63,52,70,41,85];
+        const chart = document.getElementById('bar-chart');
+        bars.forEach((v, i) => {
+            const d = document.createElement('div');
+            d.className = 'bar' + (i === bars.length - 1 ? ' accent' : '');
+            d.style.height = (v / 90 * 80) + 'px';
+            chart.appendChild(d);
+        });
+
+        /* ─── Live rider counter ─── */
+        const el = document.getElementById('rider-count');
+        setInterval(() => {
+            const v = 1284 + Math.floor((Math.random() - .45) * 8);
+            el.textContent = v.toLocaleString();
+        }, 3200);
+    </script>
 }

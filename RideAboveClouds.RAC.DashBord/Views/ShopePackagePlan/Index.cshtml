@@ -341,7 +341,7 @@
                             <td>
                                 <a asp-controller="ShopePackagePlan"
                                    asp-action="ToggleActive"
-                                   asp-route-confirmationCode="@plan.ConfirmationCode"
+                                   asp-route-id="@plan.Id"
                                    asp-route-isActive="@(plan.IsActive ? false : true)"
                                    class="icon-btn @(plan.IsActive ? "active-icon" : "inactive-icon")"
                                    onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to change the activation status of this plan?');">

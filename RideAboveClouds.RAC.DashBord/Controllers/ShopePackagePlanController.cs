@@ -32,5 +32,42 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             await _client.ShopePackagePlanPOSTAsync(plan);
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public async Task<IActionResult> DeletePackagePlan(int id)
+        {
+            await _client.ShopePackagePlanDELETEAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditPackagePlan(int id)
+        {
+            var plan = await _client.ShopePackagePlanGETAsync(id);
+            UpdateShopePackagePlanDto updDto = new UpdateShopePackagePlanDto
+            {
+                Id = id,
+                Name = plan.Name,
+                DurationInDays = plan.DurationInDays,
+                Price = plan.Price,
+                IsActive = plan.IsActive,
+                ConfirmationCode = plan.ConfirmationCode
+            };
+            return View(updDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditPackagePlan(UpdateShopePackagePlanDto plan)
+        {
+            await _client.ShopePackagePlanPUTAsync(plan);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ToggleActive(int id, bool isActive)
+        {
+            await _client.ChangeShopePackagePlanStatusAsync(id, isActive);
+            return RedirectToAction("Index");
+        }
     }
 }

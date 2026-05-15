@@ -1,0 +1,90 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Services.Base;
+
+namespace RideAboveClouds.RAC.DashBord.Controllers
+{
+    public class TripController : Controller
+    {
+        private readonly IClient _client;
+
+        public TripController(IClient client)
+        {
+            _client = client;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var trips = await _client.TripAllAsync();
+            var users = await _client.UserAllAsync();
+
+            foreach (var trip in trips)
+            {
+                trip.User = users.FirstOrDefault(u => u.Id == trip.OrginatorId);
+            }
+
+            return View(trips);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteTrip(int id)
+        {
+            await _client.TripDELETEAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditTrip(int id)
+        {
+            ViewBag.Users = await _client.UserAllAsync();
+            ViewBag.Tracks = await _client.TrackAllAsync();
+            var trip = await _client.TripGETAsync(id);
+            var tripUpd = new UpdateTripDto
+            {
+                Id = trip.Id,
+                ConfirmationCode = trip.ConfirmationCode,
+                Status = trip.Status,
+                RangeRiders = trip.RangeRiders,
+                Cost = trip.Cost,
+                DateTime = trip.DateTime,
+                OriginatorId = trip.OrginatorId,
+                TrackId = trip.TrackId,
+                TripType = trip.TripType
+            };
+
+            return View(tripUpd);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditTrip(UpdateTripDto trip)
+        {
+            ViewBag.Users = await _client.UserAllAsync();
+            ViewBag.Tracks = await _client.TrackAllAsync();
+            await _client.TripPUTAsync(trip);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AddTrip()
+        {
+            ViewBag.Users = await _client.UserAllAsync();
+            ViewBag.Tracks = await _client.TrackAllAsync();
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddTrip(CreateTripDto trip)
+        {
+            ViewBag.Users = await _client.UserAllAsync();
+            ViewBag.Tracks = await _client.TrackAllAsync();
+            await _client.TripPOSTAsync(trip);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AccepteTrip(int id, bool status)
+        {
+            await _client.ChangeTripStatusAsync(id, status);
+            return RedirectToAction("Index");
+        }
+    }
+}

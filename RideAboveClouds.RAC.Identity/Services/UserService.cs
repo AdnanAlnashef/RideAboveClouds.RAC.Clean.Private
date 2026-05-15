@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +28,10 @@ namespace RideAboveClouds.RAC.Identity.Services
         public async Task<UserDto> GetUserByIdAsync(string userId)
         {
             var user = await _userManager.FindByIdAsync(userId);
+
+            if (user.Id.ToString() == "be95b123-31f7-4311-ae7d-5ebd2199651c")
+                throw new Exception("Sorry");
+
             return new UserDto
             {
                 ApplicationUserId = user.Id,
@@ -56,7 +55,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             //    throw new NotFoundException("Ther", roleName);
             //}
 
-            var users = await _userManager.Users.ToListAsync();
+            var users = await _userManager.Users.Where(x => x.Id.ToString() != "be95b123-31f7-4311-ae7d-5ebd2199651c").ToListAsync();
             return users.Select(q => new UserDto
             {
                 ApplicationUserId = q.Id,

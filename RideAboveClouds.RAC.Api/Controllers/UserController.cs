@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Text.Json.Serialization.Metadata;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -27,7 +29,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<UserDto>> Get(string id)
+        public async Task<ActionResult<UserDto>> Get([FromRoute] int id)
         {
             var response = await _userService.GetUserByIdAsync(id);
             return Ok(response);
@@ -44,29 +46,31 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id = userId }, response);
         }
 
-        [HttpPatch("users/is-active")]
-        [ProducesResponseType(400)]
+        [HttpPatch("{id}/change-user-active-status")]
+        [SwaggerOperation(OperationId = "ChangeUserActiveStatus")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeIsActiveForUser([FromQuery] string userId, bool isActive)
+        public async Task<IActionResult> ChangeUserActiveStatus([FromRoute] int id, [FromQuery] bool isActive)
         {
-            await _userService.ChangeIsActiveForUserAsync(userId, isActive);
+            await _userService.ChangeIsActiveForUserAsync(id, isActive);
             return NoContent();
         }
 
-        [HttpPatch("users/banned")]
-        [ProducesResponseType(400)]
+        [HttpPatch("{userId}/change-user-banned-status")]
+        [SwaggerOperation(OperationId = "ChangeUserBannedStatus")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> ChangeBannedForUser([FromQuery] string userId, bool isBanned)
+        public async Task<IActionResult> ChangeUserBannedStatus([FromRoute] int userId, [FromQuery] bool isBanned)
         {
             await _userService.ChangeBannedForUserAsync(userId, isBanned);
             return NoContent();
         }
 
-        [HttpPut]
+    [HttpPut]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -81,7 +85,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> RemoveUser([FromRoute] string userId)
+        public async Task<IActionResult> RemoveUser([FromRoute] int userId)
         {
             await _userService.DeleteUserAsync(userId);
             return NoContent();
