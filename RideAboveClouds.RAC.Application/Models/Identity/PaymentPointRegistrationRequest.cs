@@ -16,5 +16,6 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         public double TotalCommissionEarned { get; set; }
         public double CommissionRate { get; set; }
         public string Address { get; set; }
+        public string CashPointName { get; set; }
     }
 }

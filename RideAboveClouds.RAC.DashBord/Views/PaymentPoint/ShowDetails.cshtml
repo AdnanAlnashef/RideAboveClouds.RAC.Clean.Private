@@ -1,0 +1,665 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.PaymentPointDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var initials = (Model.FirstName?.Length > 0 ? Model.FirstName[0].ToString() : "")
+                 + (Model.LastName?.Length > 0 ? Model.LastName[0].ToString() : "");
+}
+
+<style>
+    :root {
+        --primary-bg: #0b0f19;
+        --card-bg: #111827;
+        --border-color: #1f2937;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --input-bg: #0d1424;
+        --input-border: #263148;
+        --accent-rose: #f43f5e;
+        --accent-rose-light: #fb7185;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --purple: #a78bfa;
+        --blue: #60a5fa;
+        --teal: #34d399;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .page {
+        padding: 28px 20px;
+        min-height: 100vh;
+    }
+
+    .detail-container {
+        max-width: 780px;
+        margin: auto;
+        animation: fadeUp 0.4s ease;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ── Hero ── */
+    .detail-hero {
+        background: linear-gradient(135deg, #0f1929 0%, #111827 60%, #150d1a 100%);
+        border: 1px solid var(--border-color);
+        border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        padding: 24px 30px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .detail-hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(244,63,94,0.55), transparent);
+        }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(251,113,133,0.08));
+        border: 1px solid rgba(244,63,94,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent-rose-light);
+        flex-shrink: 0;
+        letter-spacing: -0.02em;
+        overflow: hidden;
+    }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+    .hero-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .hero-info h2 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hero-info p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+    .hero-badges {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+    }
+
+    /* ── Body ── */
+    .detail-body {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-top: none;
+        border-radius: 0 0 20px 20px;
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    /* ── Section ── */
+    .section-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .section-icon {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(251,113,133,0.08));
+        border: 1px solid rgba(244,63,94,0.28);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .section-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-rose-light);
+    }
+
+    .section-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, rgba(244,63,94,0.3), transparent);
+    }
+
+    /* ── Fields ── */
+    .fields-grid {
+        display: grid;
+        gap: 10px;
+    }
+
+        .fields-grid.col-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .fields-grid.col-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+    .field {
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .field.span-2 {
+            grid-column: span 2;
+        }
+
+        .field.span-3 {
+            grid-column: span 3;
+        }
+
+    .field-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4d6480;
+    }
+
+    .field-value {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--text-light);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+        .field-value.teal {
+            color: var(--teal);
+        }
+
+        .field-value.amber {
+            color: var(--warning);
+        }
+
+        .field-value.purple {
+            color: var(--purple);
+        }
+
+        .field-value.blue {
+            color: var(--blue);
+        }
+
+        .field-value.muted {
+            color: #4d6480;
+            font-style: italic;
+        }
+
+    /* ── Finance Cards ── */
+    .finance-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+
+    .finance-card {
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .fc-icon {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .fc-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4d6480;
+    }
+
+    .fc-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-light);
+    }
+
+    .finance-card.wallet .fc-value {
+        color: var(--teal);
+    }
+
+    .finance-card.commiss .fc-value {
+        color: var(--warning);
+    }
+
+    .finance-card.rate .fc-value {
+        color: var(--purple);
+    }
+
+    /* ── Status Cards ── */
+    .status-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+
+    .status-card {
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .sc-label {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    /* ── Badge ── */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    .badge-green {
+        background: rgba(34,197,94,0.12);
+        color: #22c55e;
+        border: 1px solid rgba(34,197,94,0.25);
+    }
+
+    .badge-red {
+        background: rgba(239,68,68,0.12);
+        color: #ef4444;
+        border: 1px solid rgba(239,68,68,0.25);
+    }
+
+    /* ── Footer ── */
+    .detail-footer {
+        border-top: 1px solid var(--border-color);
+        padding: 18px 30px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        background: var(--card-bg);
+        border-radius: 0 0 20px 20px;
+        margin-top: -20px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+    .btn-back {
+        background: #141e2e;
+        border: 1px solid var(--input-border);
+        color: var(--text-muted);
+    }
+
+        .btn-back:hover {
+            background: #1a2538;
+            border-color: var(--danger);
+            color: #fca5a5;
+        }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        color: white;
+    }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(244,63,94,0.4);
+        }
+
+    .btn:link, .btn:visited, .btn:hover, .btn:active {
+        text-decoration: none;
+    }
+
+    @@media (max-width: 680px) {
+        .fields-grid.col-3 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .field.span-3 {
+            grid-column: span 2;
+        }
+
+        .finance-row, .status-row {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-badges {
+            display: none;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .fields-grid.col-2,
+        .fields-grid.col-3 {
+            grid-template-columns: 1fr;
+        }
+
+        .field.span-2, .field.span-3 {
+            grid-column: span 1;
+        }
+
+        .finance-row, .status-row {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-hero {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="page">
+    <div class="detail-container">
+
+        <!-- ── Hero ── -->
+        <div class="detail-hero">
+            <div class="avatar">
+                @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                {
+                    <img src="data:image/png;base64, @Model.PhotoUrl" alt="@Model.DisplayName" />
+                }
+                else
+                {
+                    @initials.ToUpper()
+                }
+            </div>
+
+            <div class="hero-info">
+                <h2>@Model.FirstName @Model.LastName</h2>
+                <p>@Model.ChashPointName &nbsp;·&nbsp; @Model.Email</p>
+            </div>
+
+            <div class="hero-badges">
+                @if (Model.IsActive)
+                {
+                    <span class="badge badge-green">● Account Active</span>
+                }
+                else
+                {
+                    <span class="badge badge-red">● Account Inactive</span>
+                }
+
+                @if (Model.IsActivePoint)
+                {
+                    <span class="badge badge-green">● Point Active</span>
+                }
+                else
+                {
+                    <span class="badge badge-red">● Point Inactive</span>
+                }
+
+                @if (Model.Banned)
+                {
+                    <span class="badge badge-red">⊘ Banned</span>
+                }
+            </div>
+        </div>
+
+        <!-- ── Body ── -->
+        <div class="detail-body">
+
+            <!-- Section 1: Personal Info -->
+            <div>
+                <div class="section-head">
+                    <div class="section-icon">👤</div>
+                    <span class="section-title">Personal Information</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="fields-grid col-3">
+                    <div class="field">
+                        <div class="field-label">First Name</div>
+                        <div class="field-value">@Model.FirstName</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Last Name</div>
+                        <div class="field-value">@Model.LastName</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Display Name</div>
+                        <div class="field-value">@Model.DisplayName</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">National ID</div>
+                        <div class="field-value blue">@Model.NationalId</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Phone Number</div>
+                        <div class="field-value">@Model.PhoneNumber</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Experience Years</div>
+                        <div class="field-value purple">@Model.ExperianceYears years</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Account Credentials -->
+            <div>
+                <div class="section-head">
+                    <div class="section-icon">🔐</div>
+                    <span class="section-title">Account Credentials</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="fields-grid col-2">
+                    <div class="field">
+                        <div class="field-label">Email Address</div>
+                        <div class="field-value blue">@Model.Email</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Username</div>
+                        <div class="field-value">@Model.UserName</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Point Details -->
+            <div>
+                <div class="section-head">
+                    <div class="section-icon">🏪</div>
+                    <span class="section-title">Point Details</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="fields-grid col-3">
+                    <div class="field span-2">
+                        <div class="field-label">Cash Point Name</div>
+                        <div class="field-value">@Model.ChashPointName</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Governorate ID</div>
+                        <div class="field-value">@Model.GovernorateId</div>
+                    </div>
+                    <div class="field span-3">
+                        <div class="field-label">Address</div>
+                        <div class="field-value" style="white-space:normal;">@Model.Address</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Longitude</div>
+                        <div class="field-value teal">@Model.Longitude</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Latitude</div>
+                        <div class="field-value teal">@Model.Latitude</div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label">Profile Photo</div>
+                        @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                        {
+                            <div class="field-value blue" style="white-space:normal; word-break:break-all; font-size:11px;">
+                                <img src="data:image/png;base64, @Model.PhotoUrl" />
+                        
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="field-value muted">No photo uploaded</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Financial Settings -->
+            <div>
+                <div class="section-head">
+                    <div class="section-icon">💰</div>
+                    <span class="section-title">Financial Settings</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="finance-row">
+                    <div class="finance-card wallet">
+                        <div class="fc-icon">💵</div>
+                        <div class="fc-label">Wallet Balance</div>
+                        <div class="fc-value">@Model.WalletBalance.ToString("N2")</div>
+                    </div>
+                    <div class="finance-card commiss">
+                        <div class="fc-icon">📈</div>
+                        <div class="fc-label">Total Commission Earned</div>
+                        <div class="fc-value">@Model.TotalCommissionEarned.ToString("N2")</div>
+                    </div>
+                    <div class="finance-card rate">
+                        <div class="fc-icon">⚙️</div>
+                        <div class="fc-label">Commission Rate</div>
+                        <div class="fc-value">@Model.CommissionRate.ToString("P1")</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Account Status -->
+            <div>
+                <div class="section-head">
+                    <div class="section-icon">🛡</div>
+                    <span class="section-title">Account Status</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="status-row">
+                    <div class="status-card">
+                        <span class="sc-label">Account Active</span>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge badge-green">● Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-red">● Inactive</span>
+                        }
+                    </div>
+                    <div class="status-card">
+                        <span class="sc-label">Point Operational</span>
+                        @if (Model.IsActivePoint)
+                        {
+                            <span class="badge badge-green">● Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-red">● Inactive</span>
+                        }
+                    </div>
+                    <div class="status-card">
+                        <span class="sc-label">Banned</span>
+                        @if (Model.Banned)
+                        {
+                            <span class="badge badge-red">⊘ Banned</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-green">✔ Clear</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── Footer ── -->
+        <div class="detail-footer">
+            <a asp-controller="PaymentPoint"
+               asp-action="Index"
+               class="btn btn-back">
+                ← Back to List
+            </a>
+        </div>
+
+    </div>
+</div>

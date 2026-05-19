@@ -1,90 +1,550 @@
-﻿@{
-    ViewData["Title"] = "RAC";
-}
-
-<!-- Font Awesome -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+﻿
 <style>
-    .glow-title {
-        font-weight: bold;
-        color: #0dcaf0;
-        letter-spacing: 2px;
-        animation: glowText 2s infinite alternate;
+    @@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+    #rac2 {
+        width: 100%;
+        min-height: 420px;
+        background: #080c14;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Arial Black', Arial, sans-serif;
     }
 
-    @@keyframes glowText {
+    #rac2-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .ground-glow {
+        position: absolute;
+        bottom: 90px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent 0%, #e01035 20%, #ff2050 50%, #e01035 80%, transparent 100%);
+        box-shadow: 0 0 18px 6px rgba(220,20,60,0.5), 0 0 60px 20px rgba(220,20,60,0.15);
+        z-index: 2;
+    }
+
+    .floor-lines {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 90px;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .rac2-title {
+        position: relative;
+        z-index: 10;
+        font-size: clamp(28px, 4.5vw, 52px);
+        font-weight: 900;
+        letter-spacing: 4px;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 4px;
+        margin-top: 28px;
+        text-transform: uppercase;
+    }
+
+        .rac2-title .red {
+            color: #ff1a42;
+            animation: titleGlow 2.5s infinite alternate;
+        }
+    @@keyframes titleGlow {
         from {
-            text-shadow: 0 0 5px #0dcaf0;
+            text-shadow: 0 0 10px rgba(255,30,60,0.5);
         }
 
         to {
-            text-shadow: 0 0 20px #0dcaf0, 0 0 30px #6f42c1;
+            text-shadow: 0 0 35px rgba(255,30,60,0.95), 0 0 70px rgba(255,30,60,0.4);
         }
     }
 
-    /* 🚴‍♂️ أيقونة احترافية */
-    .bike {
-        font-size: 100px; /* أكبر */
-        color: #0dcaf0;
-        display: inline-block;
+    .est-badge {
         position: relative;
-        animation: glowText 2s infinite alternate, moveBike 2s infinite ease-in-out;
+        z-index: 10;
+        border: 1.5px solid #ff1a42;
+        border-radius: 20px;
+        padding: 3px 14px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
     }
 
-    @@keyframes moveBike {
-        0% {
-            transform: translateX(0);
-        }
-
-        50% {
-            transform: translateX(12px);
-        }
-
-        100% {
-            transform: translateX(0);
-        }
-    }
-
-    /* 💨 تشحيط */
-    .bike::after {
-        content: "";
-        position: absolute;
-        left: -70px;
-        top: 60%;
-        width: 60px;
+    .est-dot {
+        width: 6px;
         height: 6px;
-        background: linear-gradient(to left, #0dcaf0, transparent);
-        transform: translateY(-50%);
-        filter: blur(3px);
-        animation: skid 1s infinite;
+        border-radius: 50%;
+        background: #ff1a42;
+        display: inline-block;
     }
 
-    @@keyframes skid {
+    .rac2-sub {
+        position: relative;
+        z-index: 10;
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: #8a9ab5;
+        text-align: center;
+        margin-bottom: 18px;
+        text-transform: uppercase;
+    }
+
+    .scene {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        max-width: 680px;
+        height: 190px;
+        margin: 0 auto;
+    }
+
+    /* SMOKE */
+    .smoke-wrap {
+        position: absolute;
+        left: 20px;
+        bottom: 32px;
+        width: 200px;
+        height: 60px;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .smoke-cloud {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(200,20,50,0.35) 0%, rgba(180,10,35,0.15) 50%, transparent 80%);
+        filter: blur(10px);
+        animation: smokeAnim 2.2s ease-out infinite;
+    }
+
+    .s1 {
+        width: 90px;
+        height: 50px;
+        left: 0;
+        top: 10px;
+        animation-delay: 0s;
+    }
+
+    .s2 {
+        width: 70px;
+        height: 40px;
+        left: 40px;
+        top: 18px;
+        animation-delay: 0.4s;
+    }
+
+    .s3 {
+        width: 55px;
+        height: 35px;
+        left: 80px;
+        top: 22px;
+        animation-delay: 0.8s;
+    }
+
+    .s4 {
+        width: 40px;
+        height: 28px;
+        left: 110px;
+        top: 26px;
+        animation-delay: 1.2s;
+    }
+    @@keyframes smokeAnim {
         0% {
-            width: 20px;
-            opacity: 0.3;
+            opacity: 0;
+            transform: translateX(0) scaleX(0.5) scaleY(0.6);
         }
 
-        50% {
-            width: 60px;
+        30% {
             opacity: 1;
         }
 
         100% {
-            width: 20px;
+            opacity: 0;
+            transform: translateX(-70px) scaleX(1.5) scaleY(1.2);
+        }
+    }
+
+    /* SPEED LINES */
+    .speed-lines {
+        position: absolute;
+        left: 10px;
+        bottom: 52px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sl {
+        height: 2px;
+        background: linear-gradient(to left, rgba(255,30,60,0.7), transparent);
+        border-radius: 2px;
+        animation: slAnim 0.6s ease-in-out infinite alternate;
+        box-shadow: 0 0 6px rgba(255,30,60,0.4);
+    }
+
+        .sl:nth-child(1) {
+            width: 170px;
+            animation-delay: 0s;
+        }
+
+        .sl:nth-child(2) {
+            width: 130px;
+            animation-delay: 0.1s;
+        }
+
+        .sl:nth-child(3) {
+            width: 100px;
+            animation-delay: 0.2s;
+        }
+
+        .sl:nth-child(4) {
+            width: 75px;
+            animation-delay: 0.3s;
+        }
+
+        .sl:nth-child(5) {
+            width: 55px;
+            animation-delay: 0.4s;
+        }
+
+        .sl:nth-child(6) {
+            width: 35px;
+            animation-delay: 0.5s;
+        }
+    @@keyframes slAnim {
+        from {
+            transform: scaleX(0.6);
             opacity: 0.3;
         }
+
+        to {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+    }
+
+    /* BIKE — Font Awesome icon like original */
+    .bike-wrap {
+        position: absolute;
+        left: 160px;
+        bottom: 14px;
+        animation: bikeEnter 1.1s cubic-bezier(.22,1,.36,1) forwards, bikeRide 2.8s ease-in-out 1.1s infinite;
+        z-index: 6;
+        filter: drop-shadow(0 0 14px rgba(255,30,60,0.85)) drop-shadow(0 0 35px rgba(255,30,60,0.35));
+        color: #ff2050;
+        font-size: 105px;
+        line-height: 1;
+    }
+    @@keyframes bikeEnter {
+        0% {
+            transform: translateX(-300px) scale(0.75) skewX(-8deg);
+            opacity: 0;
+            filter: blur(8px);
+        }
+
+        70% {
+            transform: translateX(15px) scale(1.04) skewX(0deg);
+            filter: blur(0);
+        }
+
+        100% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    @@keyframes bikeRide {
+        0% {
+            transform: translateX(0) translateY(0);
+        }
+
+        20% {
+            transform: translateX(8px) translateY(-4px);
+        }
+
+        40% {
+            transform: translateX(14px) translateY(-2px);
+        }
+
+        60% {
+            transform: translateX(8px) translateY(-5px);
+        }
+
+        80% {
+            transform: translateX(3px) translateY(-1px);
+        }
+
+        100% {
+            transform: translateX(0) translateY(0);
+        }
+    }
+
+    /* FINISH GATE — bigger */
+    .finish-wrap {
+        position: absolute;
+        right: 14px;
+        bottom: 0;
+        width: 115px;
+        height: 190px;
+        z-index: 7;
+        animation: finishPulse 1.8s ease-in-out infinite alternate;
+    }
+    @@keyframes finishPulse {
+        from {
+            filter: drop-shadow(0 0 8px rgba(255,30,60,0.5)) drop-shadow(0 0 20px rgba(255,30,60,0.2));
+        }
+
+        to {
+            filter: drop-shadow(0 0 26px rgba(255,30,60,0.95)) drop-shadow(0 0 60px rgba(255,30,60,0.5));
+        }
+    }
+
+    /* STATS */
+    .rac2-stats {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+        margin-bottom: 18px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 0 28px;
+    }
+
+        .stat-item:not(:last-child) {
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+
+    .stat-num {
+        font-size: 26px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: 1px;
+        line-height: 1.1;
+    }
+
+    .stat-lbl {
+        font-size: 10px;
+        letter-spacing: 4px;
+        color: #8a9ab5;
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    .stat-line {
+        width: 30px;
+        height: 2px;
+        background: #ff1a42;
+        margin: 6px auto 0;
+        border-radius: 2px;
+    }
+
+    #rac2-light {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
     }
 </style>
 
-<div class="text-center">
-    <h1 class="display-4 glow-title">
-        Ride Above Clouds RAC
-    </h1>
+<div id="rac2">
 
-    <div class="mt-4">
-        <!-- 🚴‍♂️ راكب دراجة بخوذة -->
-        <i class="fa-solid fa-person-biking bike"></i>
+    <svg id="rac2-grid" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="g2" width="55" height="55" patternUnits="userSpaceOnUse">
+                <path d="M55 0 L0 0 0 55" stroke="#182030" stroke-width="0.7" fill="none" />
+            </pattern>
+            <radialGradient id="gridFade" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#182030" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#080c14" stop-opacity="0" />
+            </radialGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#g2)" opacity="0.5" />
+        <rect width="100%" height="100%" fill="url(#gridFade)" opacity="0.4" />
+    </svg>
+
+    <div id="rac2-light"></div>
+    <div class="ground-glow"></div>
+
+    <div class="floor-lines">
+        <svg width="100%" height="90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#cc1030" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#cc1030" stop-opacity="0.0" />
+                </linearGradient>
+            </defs>
+            <line x1="50%" y1="0" x2="0%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="12%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="25%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="38%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="50%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="62%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="75%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="88%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="50%" y1="0" x2="100%" y2="90" stroke="url(#floorG)" stroke-width="0.8" opacity="0.5" />
+            <line x1="0" y1="20" x2="100%" y2="20" stroke="#cc1030" stroke-width="0.5" opacity="0.25" />
+            <line x1="0" y1="45" x2="100%" y2="45" stroke="#cc1030" stroke-width="0.5" opacity="0.18" />
+            <line x1="0" y1="68" x2="100%" y2="68" stroke="#cc1030" stroke-width="0.5" opacity="0.12" />
+        </svg>
     </div>
+
+    <div class="est-badge">
+        <span class="est-dot"></span>
+        EST. 2024
+    </div>
+
+    <h1 class="rac2-title">RIDE ABOVE <span class="red">CLOUDS</span></h1>
+    <p class="rac2-sub">RAC &mdash; BORN TO RIDE</p>
+
+    <div class="scene">
+
+        <div class="smoke-wrap">
+            <div class="smoke-cloud s1"></div>
+            <div class="smoke-cloud s2"></div>
+            <div class="smoke-cloud s3"></div>
+            <div class="smoke-cloud s4"></div>
+        </div>
+
+        <div class="speed-lines">
+            <div class="sl"></div>
+            <div class="sl"></div>
+            <div class="sl"></div>
+            <div class="sl"></div>
+            <div class="sl"></div>
+            <div class="sl"></div>
+        </div>
+
+        <!-- Bike icon from Font Awesome like original code -->
+        <div class="bike-wrap">
+            <i class="fa-solid fa-person-biking"></i>
+        </div>
+
+        <!-- FINISH GATE — bigger, pink & gray checkerboard -->
+        <div class="finish-wrap">
+            <svg width="115" height="190" viewBox="0 0 115 190" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="poleGlowV2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ff2050" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="#ff2050" stop-opacity="0.15" />
+                    </linearGradient>
+                    <linearGradient id="poleGlowH2" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#ff2050" stop-opacity="0.2" />
+                        <stop offset="40%" stop-color="#ff2050" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="#ff2050" stop-opacity="0.2" />
+                    </linearGradient>
+                    <filter id="glow2" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+                        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Pink & gray checkerboard top flag -->
+                <!-- Row 1 -->
+                <rect x="6" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <rect x="15" y="0" width="9" height="9" fill="#7a7a8a" opacity="0.9" />
+                <rect x="24" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <rect x="33" y="0" width="9" height="9" fill="#7a7a8a" opacity="0.9" />
+                <rect x="42" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <rect x="51" y="0" width="9" height="9" fill="#7a7a8a" opacity="0.9" />
+                <rect x="60" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <rect x="69" y="0" width="9" height="9" fill="#7a7a8a" opacity="0.9" />
+                <rect x="78" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <rect x="87" y="0" width="9" height="9" fill="#7a7a8a" opacity="0.9" />
+                <rect x="96" y="0" width="9" height="9" fill="#e75480" opacity="0.95" />
+                <!-- Row 2 -->
+                <rect x="6" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+                <rect x="15" y="9" width="9" height="8" fill="#e75480" opacity="0.95" />
+                <rect x="24" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+                <rect x="33" y="9" width="9" height="8" fill="#e75480" opacity="0.95" />
+                <rect x="42" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+                <rect x="51" y="9" width="9" height="8" fill="#e75480" opacity="0.95" />
+                <rect x="60" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+                <rect x="69" y="9" width="9" height="8" fill="#e75480" opacity="0.95" />
+                <rect x="78" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+                <rect x="87" y="9" width="9" height="8" fill="#e75480" opacity="0.95" />
+                <rect x="96" y="9" width="9" height="8" fill="#7a7a8a" opacity="0.9" />
+
+                <!-- Left vertical pole -->
+                <rect x="3" y="10" width="6" height="160" rx="3" fill="url(#poleGlowV2)" filter="url(#glow2)" />
+                <rect x="3" y="10" width="6" height="160" rx="3" fill="none" stroke="#ff6080" stroke-width="0.7" opacity="0.7" />
+
+                <!-- Top horizontal bar -->
+                <rect x="3" y="10" width="106" height="6" rx="3" fill="url(#poleGlowH2)" filter="url(#glow2)" />
+                <rect x="3" y="10" width="106" height="6" rx="3" fill="none" stroke="#ff6080" stroke-width="0.7" opacity="0.7" />
+
+                <!-- Right pole (perspective) -->
+                <rect x="103" y="10" width="6" height="115" rx="3" fill="url(#poleGlowV2)" filter="url(#glow2)" opacity="0.75" />
+                <rect x="103" y="10" width="6" height="115" rx="3" fill="none" stroke="#ff6080" stroke-width="0.5" opacity="0.5" />
+
+                <!-- Corner glow orbs -->
+                <circle cx="6" cy="10" r="9" fill="#ff2050" opacity="0.9" filter="url(#glow2)" />
+                <circle cx="106" cy="10" r="8" fill="#ff2050" opacity="0.8" filter="url(#glow2)" />
+
+                <!-- FINISH label on bar -->
+                <text x="55" y="9" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="11" fill="#fff" letter-spacing="2.5" opacity="0.95">FINISH</text>
+
+                <!-- Floor checker strip — pink & gray -->
+                <rect x="3" y="170" width="9" height="9" fill="#e75480" opacity="0.55" />
+                <rect x="12" y="170" width="9" height="9" fill="#7a7a8a" opacity="0.5" />
+                <rect x="21" y="170" width="9" height="9" fill="#e75480" opacity="0.55" />
+                <rect x="30" y="170" width="9" height="9" fill="#7a7a8a" opacity="0.5" />
+                <rect x="39" y="170" width="9" height="9" fill="#e75480" opacity="0.55" />
+                <rect x="48" y="170" width="9" height="9" fill="#7a7a8a" opacity="0.5" />
+                <rect x="57" y="170" width="9" height="9" fill="#e75480" opacity="0.55" />
+
+                <!-- Ground glow -->
+                <ellipse cx="55" cy="178" rx="50" ry="9" fill="#ff2050" opacity="0.18" filter="url(#glow2)" />
+                <ellipse cx="55" cy="182" rx="35" ry="6" fill="#ff2050" opacity="0.28" />
+            </svg>
+        </div>
+
+    </div>
+
+    <div class="rac2-stats">
+        <div class="stat-item">
+            <div class="stat-num">12K+</div>
+            <div class="stat-lbl">Riders</div>
+            <div class="stat-line"></div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">340</div>
+            <div class="stat-lbl">Routes</div>
+            <div class="stat-line"></div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">Rated</div>
+            <div class="stat-line"></div>
+        </div>
+    </div>
+
 </div>
+
+<script>
+    const root = document.getElementById('rac2');
+    const light = document.getElementById('rac2-light');
+    root.addEventListener('mousemove', e => {
+      const r = root.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      light.style.background = `radial-gradient(circle 260px at ${x}px ${y}px, rgba(255,30,60,0.10), transparent 70%)`;
+    });
+</script>

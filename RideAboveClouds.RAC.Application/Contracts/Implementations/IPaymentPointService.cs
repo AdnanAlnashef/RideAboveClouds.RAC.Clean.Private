@@ -1,0 +1,15 @@
+﻿
+using AutoMapper.Configuration.Conventions;
+using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
+
+namespace RideAboveClouds.RAC.Application.Contracts.Implementations
+{
+    public interface IPaymentPointService
+    {
+        Task<List<PaymentPointDto>> GetAllPaymentPointsAsync();
+        Task<PaymentPointDto> GetPaymentPointByIdAsync(int pointId);
+        Task<int> CreatePaymentPointAsync(CreatePaymentPointDto paymentPoint);
+        Task UdpdatePaymentPointAsync(UpdatePaymentPointDto paymentPoint);
+        Task DeletePaymentPointAsync(int pointId);
+    }
+}

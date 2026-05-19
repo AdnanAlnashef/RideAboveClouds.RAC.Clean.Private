@@ -1,0 +1,156 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Services.Base;
+using RideAboveClouds.RAC.DashBord.ViewModels;
+
+namespace RideAboveClouds.RAC.DashBord.Controllers
+{
+    public class PaymentPointController : Controller
+    {
+        private readonly IClient _client;
+
+        public PaymentPointController(IClient client)
+        {
+            _client = client;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var points = await _client.PaymentPointAllAsync();
+            return View(points);
+        }
+
+        public async Task<IActionResult> AddPaymentPoint()
+        {
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddPaymentPoint(CreatePaymentPointVM paymentPoint)
+        {
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            var paymentPointDto = new CreatePaymentPointDto
+            {
+                FirstName = paymentPoint.FirstName,
+                LastName = paymentPoint.LastName,
+                DisplayName = paymentPoint.DisplayName,
+                UserName = paymentPoint.UserName,
+                Email = paymentPoint.Email,
+                Password = paymentPoint.Password,
+                Address = paymentPoint.Address,
+                ChashPointName = paymentPoint.ChashPointName,
+                PhoneNumber = paymentPoint.PhoneNumber,
+                TotalCommissionEarned = paymentPoint.TotalCommissionEarned,
+                CommissionRate = paymentPoint.CommissionRate,
+                WalletBalance = paymentPoint.WalletBalance,
+                ExperianceYears = paymentPoint.ExperianceYears,
+                GovernorateId = paymentPoint.GovernorateId,
+                Longitude = paymentPoint.Longitude,
+                Latitude = paymentPoint.Latitude,
+                IsActivePoint = paymentPoint.IsActivePoint,
+                NationalId = paymentPoint.NationalId
+            };
+            if (paymentPoint.PhotoUrl is not null)
+            {
+                using var memoryStream = new MemoryStream();
+                await paymentPoint.PhotoUrl.CopyToAsync(memoryStream);
+                byte[] imageBytes = memoryStream.ToArray();
+                paymentPointDto.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
+            await _client.PaymentPointPOSTAsync(paymentPointDto);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditPaymentPoint(int id)
+        {
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+
+            var paymentPoint = await _client.PaymentPointGETAsync(id);
+            var paymentPointDto = new UpdatePaymentPointVM
+            {
+                Id = paymentPoint.Id,
+                ApplicationUserId = paymentPoint.ApplicationUserId,
+                FirstName = paymentPoint.FirstName,
+                LastName = paymentPoint.LastName,
+                Email = paymentPoint.Email,
+                Password = paymentPoint.Password,
+                ExperianceYears = paymentPoint.ExperianceYears,
+                PhoneNumber = paymentPoint.PhoneNumber,
+                NationalId = paymentPoint.NationalId,
+                UserId = paymentPoint.UserId,
+                ChashPointName = paymentPoint.ChashPointName,
+                Address = paymentPoint.Address,
+                PhotoUrl = paymentPoint.PhotoUrl,
+                Banned = paymentPoint.Banned,
+                IsActive = paymentPoint.IsActive,
+                IsActivePoint = paymentPoint.IsActivePoint,
+                WalletBalance = paymentPoint.WalletBalance,
+                TotalCommissionEarned = paymentPoint.TotalCommissionEarned,
+                CommissionRate = paymentPoint.CommissionRate,
+                Longitude = paymentPoint.Longitude,
+                Latitude = paymentPoint.Latitude,
+                DisplayName = paymentPoint.DisplayName,
+                UserName = paymentPoint.UserName
+            };
+
+            return View(paymentPointDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditPaymentPoint(UpdatePaymentPointVM paymentPoint)
+        {
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            var paymentPointDto = new UpdatePaymentPointDto
+            {
+                FirstName = paymentPoint.FirstName,
+                LastName = paymentPoint.LastName,
+                DisplayName = paymentPoint.DisplayName,
+                UserName = paymentPoint.UserName,
+                Email = paymentPoint.Email,
+                Password = paymentPoint.Password,
+                Address = paymentPoint.Address,
+                ChashPointName = paymentPoint.ChashPointName,
+                PhoneNumber = paymentPoint.PhoneNumber,
+                TotalCommissionEarned = paymentPoint.TotalCommissionEarned,
+                CommissionRate = paymentPoint.CommissionRate,
+                WalletBalance = paymentPoint.WalletBalance,
+                ExperianceYears = paymentPoint.ExperianceYears,
+                GovernorateId = paymentPoint.GovernorateId,
+                Longitude = paymentPoint.Longitude,
+                Latitude = paymentPoint.Latitude,
+                IsActivePoint = paymentPoint.IsActivePoint,
+                NationalId = paymentPoint.NationalId,
+                Id = paymentPoint.Id,
+                ApplicationUserId = paymentPoint.ApplicationUserId,
+                UserId = paymentPoint.UserId,
+                Banned = paymentPoint.Banned,
+                IsActive = paymentPoint.IsActive
+            };
+            if (paymentPoint.PhotoFile is not null)
+            {
+                using var memoryStream = new MemoryStream();
+                await paymentPoint.PhotoFile.CopyToAsync(memoryStream);
+                byte[] imageBytes = memoryStream.ToArray();
+                paymentPointDto.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
+            await _client.PaymentPointPUTAsync(paymentPointDto);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeletePaymentPoint(int id)
+        {
+            await _client.PaymentPointDELETEAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ShowDetails(int id)
+        {
+            var point = await _client.PaymentPointGETAsync(id);
+            return View(point);
+        }
+    }
+}

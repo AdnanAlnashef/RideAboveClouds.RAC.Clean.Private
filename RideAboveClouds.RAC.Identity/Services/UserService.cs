@@ -44,7 +44,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 GovernorateId = user.GovernorateId,
                 IsActive = user.IsActive,
                 Banned = user.Banned,
-                PhotoUrl = user.PhotoUrl
+                PhotoUrl = user.PhotoUrl,
+                Password = user.PasswordHash
             };
         }
 
@@ -68,7 +69,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = q.Banned,
                 PhotoUrl = q.PhotoUrl,
                 NationalId = q.NationalId,
-                Email = q.Email
+                Email = q.Email,
+                Password = q.PasswordHash
             }).ToList();
         }
 

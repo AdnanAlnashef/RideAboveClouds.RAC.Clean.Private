@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using RideAboveClouds.RAC.Domain.Common;
 
 namespace RideAboveClouds.RAC.Domain
@@ -18,7 +13,7 @@ namespace RideAboveClouds.RAC.Domain
         public double TotalCommissionEarned { get; set; }
         public double CommissionRate { get; set; }
         public string Address { get; set; }
-        public bool IsActive { get; set; }
+        public bool IsActivePoint { get; set; }
         public int UserId { get; set; }
         [ForeignKey("UserId")]
         public User User { get; set; }
