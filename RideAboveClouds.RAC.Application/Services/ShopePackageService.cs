@@ -24,7 +24,6 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddShopePackageAsync(CreateShopePackageDto shopePackageDto)
         {
-            //sdkjfhskjdf
             var shopePackageValidator = new CreateShopePackageDtoValidator();
             var validationResult = await shopePackageValidator.ValidateAsync(shopePackageDto);
 
