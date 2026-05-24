@@ -22,7 +22,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddAreaAsync(CreateAreaDto area)
         {
-            var areaValidator = new CreateAreaDtoValidator();
+            var areaValidator = new CreateAreaDtoValidator(_areaRepository);
             var validationResult = await areaValidator.ValidateAsync(area);
 
             if (validationResult.Errors.Any())
@@ -71,7 +71,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (areaDomainModel is null)
                 throw new NotFoundException("This area not found.", area.Id);
 
-            var areaValidator = new UpdateAreaValidator();
+            var areaValidator = new UpdateAreaValidator(_areaRepository);
             var validationResult = await areaValidator.ValidateAsync(area);
 
             if (validationResult.Errors.Any())

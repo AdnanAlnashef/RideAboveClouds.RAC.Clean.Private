@@ -1,12 +1,21 @@
-﻿using FluentValidation;
+﻿using System.Xml.Linq;
+using FluentValidation;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
 
 namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
 {
     public class CreatePaymentPointValidator : AbstractValidator<CreatePaymentPointDto>
     {
-        public CreatePaymentPointValidator()
+        private readonly IPaymentPointRepository _paymentPointRepository;
+        private readonly IUserServiceIdentity _userServiceIdentity;
+
+        public CreatePaymentPointValidator(IPaymentPointRepository paymentPointRepository, IUserServiceIdentity userServiceIdentity)
         {
+            _paymentPointRepository = paymentPointRepository;
+            _userServiceIdentity = userServiceIdentity;
+
             RuleFor(x => x.Latitude)
                 .NotEmpty().WithMessage("Latitude is required.")
                 .InclusiveBetween(-90, 90)
@@ -20,7 +29,8 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MaximumLength(20)
-                .WithMessage("Phone number is too long.");
+                .WithMessage("Phone number is too long.")
+                .MustAsync(PhoneNumberIsExist).WithMessage("Phone number was exists.");
 
             RuleFor(x => x.CommissionRate)
                 .NotEmpty().WithMessage("Commission rate is required.")
@@ -35,7 +45,8 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
             RuleFor(x => x.ChashPointName)
                 .NotEmpty().WithMessage("Payment Point Name is required.")
                 .MaximumLength(50).WithMessage("The Maximum Length for payment point name is 50")
-                .MinimumLength(4).WithMessage("The Minimum Length for payment point name is 4");
+                .MinimumLength(4).WithMessage("The Minimum Length for payment point name is 4")
+                .MustAsync(NameIsExist).WithMessage("Name was exists.");
 
             RuleFor(x => x.FirstName)
                 .NotEmpty().WithMessage("FirstName is required.")
@@ -50,16 +61,19 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
             RuleFor(x => x.DisplayName)
                 .NotEmpty().WithMessage("Display Name is required.")
                 .MaximumLength(25).WithMessage("Maximum length for displayName is 20 char.")
-                .MinimumLength(4).WithMessage("Minimum lenght is for displayName 4 char.");
+                .MinimumLength(4).WithMessage("Minimum lenght is for displayName 4 char.")
+                .MustAsync(DisplayNameIsExist).WithMessage("Display Name was exists.");
 
             RuleFor(x => x.Email)
                 .NotEmpty().WithMessage("Email is required.")
-                .Must(x => x.Contains("@rac.com")).WithMessage("The email must be similar to test@rac.com");
+                .Must(x => x.Contains("@rac.com")).WithMessage("The email must be similar to test@rac.com")
+                .MustAsync(EmailIsExist).WithMessage("Email was exists.");
 
             RuleFor(x => x.UserName)
                 .NotEmpty().WithMessage("UserName is required.")
                 .MaximumLength(50).WithMessage("Username must be 50 char or less.")
-                .MinimumLength(4).WithMessage("Minimum lenght is for username 4 char.");
+                .MinimumLength(4).WithMessage("Minimum lenght is for username 4 char.")
+                .MustAsync(UserNameIsExist).WithMessage("User Name was exists.");
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("Password is required")
@@ -67,10 +81,47 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
 
             RuleFor(x => x.NationalId)
                 .NotEmpty().WithMessage("National Id is required.")
-                .Length(11).WithMessage("National Id must be 11 char");
+                .Length(11).WithMessage("National Id must be 11 char")
+                .MustAsync(NationalIsExist).WithMessage("National Id was exists.");
 
             RuleFor(x => x.GovernorateId)
                 .NotEmpty().WithMessage("Gevernorate is required.");
+        }
+
+        private async Task<bool> NationalIsExist(string nationalId, CancellationToken token)
+        {
+            var users = await _userServiceIdentity.GetUsersAsync();
+            return users.Any(u => u.NationalId == nationalId) == false;
+        }
+
+        private async Task<bool> UserNameIsExist(string userName, CancellationToken token)
+        {
+            var users = await _userServiceIdentity.GetUsersAsync();
+            return users.Any(u => u.UserName == userName) == false;
+        }
+
+        private async Task<bool> EmailIsExist(string email, CancellationToken token)
+        {
+            var users = await _userServiceIdentity.GetUsersAsync();
+            return users.Any(u => u.Email == email) == false;
+        }
+
+        private async Task<bool> DisplayNameIsExist(string displayName, CancellationToken token)
+        {
+            var users = await _userServiceIdentity.GetUsersAsync();
+            return users.Any(u => u.DisplayName == displayName) == false;
+        }
+
+        private async Task<bool> NameIsExist(string name, CancellationToken token)
+        {
+            var points = await _paymentPointRepository.GetAllAsync();
+            return points.Any(u => u.ChashPointName == name) == false;
+        }
+
+        private async Task<bool> PhoneNumberIsExist(string number, CancellationToken token)
+        {
+            var points = await _paymentPointRepository.GetAllAsync();
+            return points.Any(u => u.PhoneNumber == number) == false;
         }
     }
 }

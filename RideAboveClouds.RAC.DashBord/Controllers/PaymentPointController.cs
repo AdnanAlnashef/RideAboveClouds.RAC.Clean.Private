@@ -152,5 +152,12 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var point = await _client.PaymentPointGETAsync(id);
             return View(point);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> ToggleActive(int id, bool isActive)
+        {
+            await _client.ChangePointIsActiveStatusAsync(id, isActive);
+            return RedirectToAction("Index");
+        }
     }
 }

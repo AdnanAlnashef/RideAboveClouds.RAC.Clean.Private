@@ -4,11 +4,13 @@ using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
 namespace RideAboveClouds.RAC.Persistence.Repositories
 {
-    public class ShopePackageRepository : GenericRepository<ShopePackagePlan>, IShopePackagePlanRepository
+    public class ShopePackageRepository : GenericRepository<ShopePackage>, IShopePackageRepository
     {
-        public ShopePackageRepository(RACDatabaseContext databaseContext) : base(databaseContext)
-        {
 
+        public ShopePackageRepository(RACDatabaseContext context) : base(context)
+        {
+            
         }
+
     }
 }

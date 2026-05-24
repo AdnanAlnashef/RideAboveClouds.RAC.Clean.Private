@@ -22,7 +22,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddShopePackagePlanAsync(CreateShopePackagePlanDto shopePackagePlan)
         {
-            var planValidator = new CreateShopePackagePlanDtoValidator();
+            var planValidator = new CreateShopePackagePlanDtoValidator(_shopePackagePlanRepository);
             var validationResult = await planValidator.ValidateAsync(shopePackagePlan);
 
             if (validationResult.Errors.Any())
@@ -79,7 +79,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (plan is null)
                 throw new NotFoundException("This plan does not found.", updateShopePackagePlan.Id);
 
-            var planValidator = new UpdateShopePackagePlanDtoValidator();
+            var planValidator = new UpdateShopePackagePlanDtoValidator(_shopePackagePlanRepository);
             var validationResult = await planValidator.ValidateAsync(updateShopePackagePlan);
 
             if (validationResult.Errors.Any())

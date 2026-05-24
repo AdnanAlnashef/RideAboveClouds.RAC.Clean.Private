@@ -2,6 +2,7 @@
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
@@ -18,20 +19,34 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IUserServiceIdentity _userServiceIdentity;
         private readonly IAuthServiceIdentity _authServiceIdentity;
         private readonly IUserRepository _userRepository;
+        private readonly IGovernorateRepository _governorateRepository;
 
         public PaymentPointService(IPaymentPointRepository paymentPointRepository, IMapper mapper, 
-            IUserServiceIdentity userServiceIdentity, IAuthServiceIdentity authServiceIdentity, IUserRepository userRepository)
+            IUserServiceIdentity userServiceIdentity, IAuthServiceIdentity authServiceIdentity, IUserRepository userRepository
+            , IGovernorateRepository governorateRepository)
         {
             _paymentPointRepository = paymentPointRepository;
             _mapper = mapper;
             _userServiceIdentity = userServiceIdentity;
             _authServiceIdentity = authServiceIdentity;
             _userRepository = userRepository;
+            _governorateRepository = governorateRepository;
+        }
+
+        public async Task ChangeIsActivePointAsync(int pointId, bool isActive)
+        {
+            var point = await _paymentPointRepository.GetPaymentPointWithDetailsByIdAsync(pointId);
+
+            if (point is null)
+                throw new NotFoundException("This payment point not found.", pointId);
+
+            point.IsActivePoint = isActive;
+            await _paymentPointRepository.UpdateAsync(point);
         }
 
         public async Task<int> CreatePaymentPointAsync(CreatePaymentPointDto paymentPoint)
         {
-            var pointValidator = new CreatePaymentPointValidator();
+            var pointValidator = new CreatePaymentPointValidator(_paymentPointRepository, _userServiceIdentity);
             var validationResult = await pointValidator.ValidateAsync(paymentPoint);
 
             if (validationResult.Errors.Any())
@@ -130,6 +145,7 @@ namespace RideAboveClouds.RAC.Application.Services
             pointDto.ExperianceYears = user.ExperianceYears;
             pointDto.Email = applicationUser.Email;
             pointDto.Password = applicationUser.Password;
+            pointDto.Governorate = _mapper.Map<GovernorateDto>(await _governorateRepository.GetByIdAsync(applicationUser.GovernorateId));
 
             return pointDto;
         }
@@ -141,10 +157,10 @@ namespace RideAboveClouds.RAC.Application.Services
             if (point is null)
                 throw new NotFoundException("This point not found.", paymentPoint.Id);
 
-            var pointValidator = new UpdatePaymentPointValidator();
+            var pointValidator = new UpdatePaymentPointValidator(_paymentPointRepository, _userServiceIdentity);
             var validationResult = await pointValidator.ValidateAsync(paymentPoint);
 
-            if (validationResult is null)
+            if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed.", validationResult);
 
             var user = await _userRepository.GetByIdAsync(point.UserId);

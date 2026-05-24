@@ -3,7 +3,13 @@
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
 }
-
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+        @Context.Session.GetString("ErrorMessage")
+    </div>
+    Context.Session.Remove("ErrorMessage");
+}
 <style>
     :root {
         --primary-bg: #0b0f19;
@@ -18,25 +24,26 @@
         --input-border: #263148;
     }
 
-    * { box-sizing: border-box; }
+    * {
+        box-sizing: border-box;
+    }
 
     .page {
         padding: 28px 20px;
         min-height: 100vh;
     }
 
-    /* ── Animated background glow ── */
-    .page::before {
-        content: "";
-        position: fixed;
-        top: -200px;
-        right: -200px;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(244,63,94,0.06) 0%, transparent 70%);
-        pointer-events: none;
-        z-index: 0;
-    }
+        .page::before {
+            content: "";
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244,63,94,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
     .form-container {
         max-width: 980px;
@@ -47,11 +54,17 @@
     }
 
     @@keyframes fadeIn {
-        from { opacity: 0; transform: translateY(24px); }
-        to   { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
-    /* ── Top Hero Bar ── */
     .form-hero {
         background: linear-gradient(135deg, #0f1929 0%, #111827 60%, #150d1a 100%);
         border: 1px solid var(--border-color);
@@ -65,13 +78,15 @@
         overflow: hidden;
     }
 
-    .form-hero::after {
-        content: "";
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 1px;
-        background: linear-gradient(to right, transparent, rgba(244,63,94,0.5), transparent);
-    }
+        .form-hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(244,63,94,0.5), transparent);
+        }
 
     .hero-icon-wrap {
         width: 56px;
@@ -115,14 +130,13 @@
         transition: 0.3s;
     }
 
-    .step-dot.active {
-        background: var(--accent-rose);
-        box-shadow: 0 0 8px rgba(244,63,94,0.6);
-        width: 24px;
-        border-radius: 4px;
-    }
+        .step-dot.active {
+            background: var(--accent-rose);
+            box-shadow: 0 0 8px rgba(244,63,94,0.6);
+            width: 24px;
+            border-radius: 4px;
+        }
 
-    /* ── Form Body ── */
     .form-body {
         background: var(--card-bg);
         border: 1px solid var(--border-color);
@@ -131,7 +145,6 @@
         padding: 35px;
     }
 
-    /* ── Validation ── */
     .validation-summary-errors {
         background: rgba(239,68,68,0.1);
         border: 1px solid rgba(239,68,68,0.35);
@@ -142,7 +155,6 @@
         font-size: 13px;
     }
 
-    /* ── Section Header ── */
     .section-block {
         margin-bottom: 28px;
     }
@@ -181,7 +193,6 @@
         background: linear-gradient(to right, rgba(244,63,94,0.3), transparent);
     }
 
-    /* ── Grid ── */
     .form-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -194,24 +205,28 @@
         gap: 18px;
     }
 
-    .col-span-2 { grid-column: span 2; }
-    .col-span-3 { grid-column: span 3; }
+    .col-span-2 {
+        grid-column: span 2;
+    }
 
-    /* ── Form Group ── */
+    .col-span-3 {
+        grid-column: span 3;
+    }
+
     .form-group {
         display: flex;
         flex-direction: column;
     }
 
-    .form-group label {
-        margin-bottom: 8px;
-        color: var(--text-light);
-        font-size: 12.5px;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-    }
+        .form-group label {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
 
     .lbl-icon {
         width: 20px;
@@ -226,7 +241,6 @@
         flex-shrink: 0;
     }
 
-    /* ── Inputs ── */
     .form-control {
         background: var(--input-bg);
         border: 1px solid var(--input-border);
@@ -239,21 +253,28 @@
         width: 100%;
     }
 
-    .form-control::placeholder { color: #3d5068; }
+        .form-control::placeholder {
+            color: #3d5068;
+        }
 
-    .form-control:hover {
-        border-color: #3d5475;
+        .form-control:hover {
+            border-color: #3d5475;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 0 4px rgba(244,63,94,0.14), 0 2px 8px rgba(0,0,0,0.3);
+            background: #0f1c30;
+        }
+
+    input[type="number"].form-control {
+        appearance: textfield;
     }
 
-    .form-control:focus {
-        border-color: var(--accent-rose);
-        box-shadow: 0 0 0 4px rgba(244,63,94,0.14), 0 2px 8px rgba(0,0,0,0.3);
-        background: #0f1c30;
-    }
-
-    input[type="number"].form-control { appearance: textfield; }
-    input[type="number"].form-control::-webkit-outer-spin-button,
-    input[type="number"].form-control::-webkit-inner-spin-button { -webkit-appearance: none; }
+        input[type="number"].form-control::-webkit-outer-spin-button,
+        input[type="number"].form-control::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
 
     .field-validation-error {
         color: #fca5a5;
@@ -263,16 +284,19 @@
         align-items: center;
         gap: 4px;
     }
-    .field-validation-error::before { content: "⚠"; font-size: 10px; }
 
-    /* ── Password Field ── */
+        .field-validation-error::before {
+            content: "⚠";
+            font-size: 10px;
+        }
+
     .password-wrapper {
         position: relative;
     }
 
-    .password-wrapper .form-control {
-        padding-right: 44px;
-    }
+        .password-wrapper .form-control {
+            padding-right: 44px;
+        }
 
     .password-toggle {
         position: absolute;
@@ -289,28 +313,31 @@
         line-height: 1;
     }
 
-    .password-toggle:hover { color: var(--accent-rose-light); }
+        .password-toggle:hover {
+            color: var(--accent-rose-light);
+        }
 
-    /* ── Custom Select ── */
     .select-wrapper {
         position: relative;
     }
 
-    .select-wrapper select.form-control {
-        appearance: none;
-        -webkit-appearance: none;
-        padding-right: 44px;
-        cursor: pointer;
-    }
+        .select-wrapper select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 44px;
+            cursor: pointer;
+        }
 
-    .select-wrapper select.form-control option {
-        background: #0f172a;
-        color: #f8fafc;
-    }
+            .select-wrapper select.form-control option {
+                background: #0f172a;
+                color: #f8fafc;
+            }
 
     .select-arrow {
         position: absolute;
-        right: 0; top: 0; bottom: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
         width: 42px;
         display: flex;
         align-items: center;
@@ -322,22 +349,313 @@
         transition: 0.3s;
     }
 
-    .select-arrow svg {
-        transition: transform 0.3s;
-        color: var(--accent-rose-light);
-    }
+        .select-arrow svg {
+            transition: transform 0.3s;
+            color: var(--accent-rose-light);
+        }
 
     .select-wrapper:focus-within .select-arrow {
         background: rgba(244,63,94,0.14);
         border-color: rgba(244,63,94,0.4);
     }
 
-    .select-wrapper:focus-within .select-arrow svg { transform: rotate(180deg); }
+        .select-wrapper:focus-within .select-arrow svg {
+            transform: rotate(180deg);
+        }
 
     .select-wrapper:focus-within select.form-control {
         border-color: var(--accent-rose);
         box-shadow: 0 0 0 4px rgba(244,63,94,0.14);
     }
+
+    /* ── MAP PICKER ── */
+    .map-picker-row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+    }
+
+    .map-coord-group {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+        .map-coord-group label {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+    .map-open-btn {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, rgba(244,63,94,0.18), rgba(251,113,133,0.08));
+        border: 1px solid rgba(244,63,94,0.4);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .map-open-btn:hover {
+            background: linear-gradient(135deg, rgba(244,63,94,0.32), rgba(251,113,133,0.16));
+            border-color: var(--accent-rose);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244,63,94,0.3);
+        }
+
+        .map-open-btn:active {
+            transform: scale(0.95);
+        }
+
+        .map-open-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.4s;
+        }
+
+        .map-open-btn:hover::before {
+            left: 100%;
+        }
+
+        .map-open-btn .map-btn-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0b1120;
+            border: 1px solid rgba(244,63,94,0.35);
+            color: var(--accent-rose-light);
+            font-size: 11px;
+            white-space: nowrap;
+            padding: 5px 10px;
+            border-radius: 7px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .map-open-btn:hover .map-btn-tooltip {
+            opacity: 1;
+        }
+
+    .coord-display {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 10px;
+        background: rgba(244,63,94,0.07);
+        border: 1px dashed rgba(244,63,94,0.25);
+        border-radius: 8px;
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--accent-rose-light);
+        min-height: 28px;
+        transition: all 0.3s;
+    }
+
+        .coord-display.has-value {
+            background: rgba(34,197,94,0.08);
+            border-color: rgba(34,197,94,0.3);
+            color: #4ade80;
+        }
+
+    /* ── MAP MODAL OVERLAY ── */
+    .map-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+        animation: overlayIn 0.2s ease;
+    }
+
+    @@keyframes overlayIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .map-modal-overlay.open {
+        display: flex;
+    }
+
+    .map-modal {
+        background: #0f1929;
+        border: 1px solid rgba(244,63,94,0.3);
+        border-radius: 20px;
+        overflow: hidden;
+        width: min(780px, 94vw);
+        box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 40px rgba(244,63,94,0.1);
+        animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    @@keyframes modalIn {
+        from {
+            opacity: 0;
+            transform: scale(0.88) translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .map-modal-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #111827, #0f1929);
+        border-bottom: 1px solid rgba(244,63,94,0.2);
+    }
+
+    .map-modal-header-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(244,63,94,0.15);
+        border: 1px solid rgba(244,63,94,0.3);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .map-modal-header h3 {
+        margin: 0;
+        color: var(--text-light);
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .map-modal-header p {
+        margin: 2px 0 0;
+        color: var(--text-muted);
+        font-size: 11.5px;
+    }
+
+    .map-modal-close {
+        margin-left: auto;
+        background: rgba(239,68,68,0.1);
+        border: 1px solid rgba(239,68,68,0.25);
+        color: #fca5a5;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: 0.2s;
+        flex-shrink: 0;
+    }
+
+        .map-modal-close:hover {
+            background: rgba(239,68,68,0.22);
+            border-color: rgba(239,68,68,0.5);
+            transform: scale(1.08);
+        }
+
+    .map-modal-info-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        background: rgba(244,63,94,0.05);
+        border-bottom: 1px solid rgba(244,63,94,0.12);
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+        .map-modal-info-bar strong {
+            color: var(--accent-rose-light);
+        }
+
+    #map-leaflet {
+        width: 100%;
+        height: 420px;
+    }
+
+    .map-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: #0b1120;
+        border-top: 1px solid rgba(244,63,94,0.15);
+    }
+
+    .map-coords-preview {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+    }
+
+        .map-coords-preview span {
+            color: var(--text-muted);
+        }
+
+        .map-coords-preview strong {
+            color: var(--accent-rose-light);
+        }
+
+    .map-confirm-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+        transition: 0.25s ease;
+    }
+
+        .map-confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244,63,94,0.4);
+        }
+
+        .map-confirm-btn:active {
+            transform: scale(0.97);
+        }
+
+        .map-confirm-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
 
     /* ── Photo Upload ── */
     .photo-upload-area {
@@ -362,22 +680,18 @@
         cursor: pointer;
     }
 
-    .photo-preview:hover {
-        border-color: var(--accent-rose);
-        background: rgba(244,63,94,0.06);
-    }
+        .photo-preview:hover {
+            border-color: var(--accent-rose);
+            background: rgba(244,63,94,0.06);
+        }
 
-    .photo-preview img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 12px;
-        display: none;
-    }
-
-    .photo-upload-info {
-        flex: 1;
-    }
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            display: none;
+        }
 
     .photo-upload-info p {
         margin: 0 0 6px;
@@ -407,50 +721,30 @@
         transition: 0.2s;
     }
 
-    .photo-upload-btn:hover {
-        background: rgba(244,63,94,0.18);
-        border-color: rgba(244,63,94,0.5);
-    }
+        .photo-upload-btn:hover {
+            background: rgba(244,63,94,0.18);
+            border-color: rgba(244,63,94,0.5);
+        }
 
-    #photoInput { display: none; }
-
-    /* ── Coordinates Row ── */
-    .coord-group {
-        display: flex;
-        gap: 10px;
-    }
-
-    .coord-group .form-control {
-        flex: 1;
-    }
-
-    .coord-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        background: rgba(244,63,94,0.08);
-        border: 1px solid rgba(244,63,94,0.2);
-        border-radius: 10px;
-        font-size: 16px;
-        flex-shrink: 0;
-        align-self: flex-end;
-        margin-bottom: 0;
+    #photoInput {
+        display: none;
     }
 
     /* ── Toggle ── */
-    .toggle-group { display: flex; flex-direction: column; }
-
-    .toggle-group label {
-        margin-bottom: 8px;
-        color: var(--text-light);
-        font-size: 12.5px;
-        font-weight: 500;
+    .toggle-group {
         display: flex;
-        align-items: center;
-        gap: 7px;
+        flex-direction: column;
     }
+
+        .toggle-group label {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
 
     .toggle-wrapper {
         display: flex;
@@ -465,11 +759,11 @@
         height: 46px;
     }
 
-    .toggle-wrapper:has(input:checked) {
-        border-color: var(--accent-rose);
-        box-shadow: 0 0 0 4px rgba(244,63,94,0.12);
-        background: #0f1c30;
-    }
+        .toggle-wrapper:has(input:checked) {
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 0 4px rgba(244,63,94,0.12);
+            background: #0f1c30;
+        }
 
     .switch {
         position: relative;
@@ -478,7 +772,11 @@
         flex-shrink: 0;
     }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
 
     .slider {
         position: absolute;
@@ -489,19 +787,27 @@
         transition: 0.3s;
     }
 
-    .slider::before {
-        content: "";
-        position: absolute;
-        width: 16px; height: 16px;
-        left: 3px; top: 3px;
-        background: #64748b;
-        border-radius: 50%;
-        transition: 0.3s;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            background: #64748b;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+    .switch input:checked + .slider {
+        background: var(--accent-rose);
     }
 
-    .switch input:checked + .slider { background: var(--accent-rose); }
-    .switch input:checked + .slider::before { background: white; transform: translateX(22px); }
+        .switch input:checked + .slider::before {
+            background: white;
+            transform: translateX(22px);
+        }
 
     .toggle-label {
         color: var(--text-muted);
@@ -522,13 +828,16 @@
         text-transform: uppercase;
     }
 
-    .toggle-wrapper:has(input:checked) .toggle-label { color: var(--accent-rose-light); font-weight: 500; }
+    .toggle-wrapper:has(input:checked) .toggle-label {
+        color: var(--accent-rose-light);
+        font-weight: 500;
+    }
+
     .toggle-wrapper:has(input:checked) .toggle-status {
         background: rgba(244,63,94,0.14);
         color: var(--accent-rose-light);
     }
 
-    /* ── Info Tip ── */
     .field-tip {
         margin-top: 5px;
         font-size: 11px;
@@ -593,8 +902,13 @@
     }
 
     @@keyframes pulse-glow {
-        0%, 100% { box-shadow: 0 0 0px rgba(244,63,94,0); }
-        50%       { box-shadow: 0 0 22px rgba(244,63,94,0.5); }
+        0%, 100% {
+            box-shadow: 0 0 0px rgba(244,63,94,0);
+        }
+
+        50% {
+            box-shadow: 0 0 22px rgba(244,63,94,0.5);
+        }
     }
 
     .btn-create:hover {
@@ -603,7 +917,9 @@
         animation: none;
     }
 
-    .btn-create:active { transform: scale(0.97); }
+    .btn-create:active {
+        transform: scale(0.97);
+    }
 
     .btn-cancel {
         background: #141e2e;
@@ -613,11 +929,25 @@
     }
 
     @@keyframes border-dance {
-        0%   { border-color: var(--input-border); }
-        25%  { border-color: rgba(244,63,94,0.4); }
-        50%  { border-color: rgba(251,113,133,0.4); }
-        75%  { border-color: rgba(244,63,94,0.4); }
-        100% { border-color: var(--input-border); }
+        0% {
+            border-color: var(--input-border);
+        }
+
+        25% {
+            border-color: rgba(244,63,94,0.4);
+        }
+
+        50% {
+            border-color: rgba(251,113,133,0.4);
+        }
+
+        75% {
+            border-color: rgba(244,63,94,0.4);
+        }
+
+        100% {
+            border-color: var(--input-border);
+        }
     }
 
     .btn-cancel:hover {
@@ -632,36 +962,111 @@
     .btn::before {
         content: "";
         position: absolute;
-        top: 0; left: -100%;
-        width: 100%; height: 100%;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
         background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
         transition: 0.5s;
     }
 
-    .btn:hover::before { left: 100%; }
+    .btn:hover::before {
+        left: 100%;
+    }
 
-    .btn:link, .btn:visited, .btn:hover, .btn:active { text-decoration: none; color: white; }
-    .btn-cancel, .btn-cancel:link, .btn-cancel:visited { color: var(--text-muted); }
-    .btn-cancel:hover, .btn-cancel:active { color: #fca5a5; }
+    .btn:link, .btn:visited, .btn:hover, .btn:active {
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-cancel, .btn-cancel:link, .btn-cancel:visited {
+        color: var(--text-muted);
+    }
+
+        .btn-cancel:hover, .btn-cancel:active {
+            color: #fca5a5;
+        }
 
     @@media (max-width: 900px) {
-        .form-grid   { grid-template-columns: repeat(2, 1fr); }
-        .form-grid-2 { grid-template-columns: 1fr; }
-        .col-span-2, .col-span-3 { grid-column: span 1; }
+        .form-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .col-span-2, .col-span-3 {
+            grid-column: span 1;
+        }
     }
 
     @@media (max-width: 600px) {
-        .form-grid { grid-template-columns: 1fr; }
-        .form-hero  { padding: 20px; }
-        .form-body  { padding: 20px; }
-        .hero-steps { display: none; }
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-hero {
+            padding: 20px;
+        }
+
+        .form-body {
+            padding: 20px;
+        }
+
+        .hero-steps {
+            display: none;
+        }
+
+        .map-modal {
+            width: 98vw;
+            border-radius: 14px;
+        }
+
+        #map-leaflet {
+            height: 300px;
+        }
     }
 </style>
+
+<!-- ══════════════════════════════════════════
+     MAP MODAL
+══════════════════════════════════════════ -->
+<div class="map-modal-overlay" id="mapOverlay">
+    <div class="map-modal">
+
+        <div class="map-modal-header">
+            <div class="map-modal-header-icon">🗺️</div>
+            <div>
+                <h3>اختر الموقع على الخريطة</h3>
+                <p>انقر على أي نقطة لتحديد إحداثيات نقطة الدفع</p>
+            </div>
+            <button class="map-modal-close" onclick="closeMapModal()" type="button">✕</button>
+        </div>
+
+        <div class="map-modal-info-bar">
+            <span>📌</span>
+            <span>انقر على الخريطة لتثبيت الموقع — يمكنك تحريك الدبوس بعد وضعه</span>
+        </div>
+
+        <div id="map-leaflet"></div>
+
+        <div class="map-modal-footer">
+            <div class="map-coords-preview">
+                <div><span>خط الطول: </span><strong id="previewLng">—</strong></div>
+                <div><span>خط العرض: </span><strong id="previewLat">—</strong></div>
+            </div>
+            <button class="map-confirm-btn" id="confirmMapBtn" onclick="confirmLocation()" type="button" disabled>
+                ✔ تأكيد الموقع
+            </button>
+        </div>
+
+    </div>
+</div>
 
 <div class="page">
     <div class="form-container">
 
-        <!-- ── Hero Header ── -->
         <div class="form-hero">
             <div class="hero-icon-wrap">💳</div>
             <div class="hero-text">
@@ -676,7 +1081,6 @@
             </div>
         </div>
 
-        <!-- ── Form Body ── -->
         <div class="form-body">
 
             <div asp-validation-summary="All" class="validation-summary-errors"></div>
@@ -693,78 +1097,37 @@
                         <span class="section-label-text">Personal Information</span>
                         <div class="section-label-line"></div>
                     </div>
-
                     <div class="form-grid">
-
-                        <!-- First Name -->
                         <div class="form-group">
-                            <label asp-for="FirstName">
-                                <span class="lbl-icon">Ⓕ</span> First Name
-                            </label>
-                            <input asp-for="FirstName"
-                                   class="form-control"
-                                   placeholder="e.g. Ahmed" />
+                            <label asp-for="FirstName"><span class="lbl-icon">Ⓕ</span> First Name</label>
+                            <input asp-for="FirstName" class="form-control" placeholder="e.g. Ahmed" />
                             <span asp-validation-for="FirstName" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Last Name -->
                         <div class="form-group">
-                            <label asp-for="LastName">
-                                <span class="lbl-icon">Ⓛ</span> Last Name
-                            </label>
-                            <input asp-for="LastName"
-                                   class="form-control"
-                                   placeholder="e.g. Hassan" />
+                            <label asp-for="LastName"><span class="lbl-icon">Ⓛ</span> Last Name</label>
+                            <input asp-for="LastName" class="form-control" placeholder="e.g. Hassan" />
                             <span asp-validation-for="LastName" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Display Name -->
                         <div class="form-group">
-                            <label asp-for="DisplayName">
-                                <span class="lbl-icon">🏷</span> Display Name
-                            </label>
-                            <input asp-for="DisplayName"
-                                   class="form-control"
-                                   placeholder="Shown publicly" />
+                            <label asp-for="DisplayName"><span class="lbl-icon">🏷</span> Display Name</label>
+                            <input asp-for="DisplayName" class="form-control" placeholder="Shown publicly" />
                             <span asp-validation-for="DisplayName" class="field-validation-error"></span>
                         </div>
-
-                        <!-- National ID -->
                         <div class="form-group">
-                            <label asp-for="NationalId">
-                                <span class="lbl-icon">🪪</span> National ID
-                            </label>
-                            <input asp-for="NationalId"
-                                   class="form-control"
-                                   placeholder="14-digit ID" />
+                            <label asp-for="NationalId"><span class="lbl-icon">🪪</span> National ID</label>
+                            <input asp-for="NationalId" class="form-control" placeholder="14-digit ID" />
                             <span asp-validation-for="NationalId" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Phone -->
                         <div class="form-group">
-                            <label asp-for="PhoneNumber">
-                                <span class="lbl-icon">📞</span> Phone Number
-                            </label>
-                            <input asp-for="PhoneNumber"
-                                   type="tel"
-                                   class="form-control"
-                                   placeholder="+20 1XX XXX XXXX" />
+                            <label asp-for="PhoneNumber"><span class="lbl-icon">📞</span> Phone Number</label>
+                            <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="+20 1XX XXX XXXX" />
                             <span asp-validation-for="PhoneNumber" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Experience Years -->
                         <div class="form-group">
-                            <label asp-for="ExperianceYears">
-                                <span class="lbl-icon">📆</span> Experience Years
-                            </label>
-                            <input asp-for="ExperianceYears"
-                                   type="number"
-                                   min="0"
-                                   class="form-control"
-                                   placeholder="0" />
+                            <label asp-for="ExperianceYears"><span class="lbl-icon">📆</span> Experience Years</label>
+                            <input asp-for="ExperianceYears" type="number" min="0" class="form-control" placeholder="0" />
                             <span asp-validation-for="ExperianceYears" class="field-validation-error"></span>
                         </div>
-
                     </div>
                 </div>
 
@@ -775,51 +1138,25 @@
                         <span class="section-label-text">Account Credentials</span>
                         <div class="section-label-line"></div>
                     </div>
-
                     <div class="form-grid">
-
-                        <!-- Email -->
                         <div class="form-group">
-                            <label asp-for="Email">
-                                <span class="lbl-icon">✉</span> Email Address
-                            </label>
-                            <input asp-for="Email"
-                                   type="email"
-                                   class="form-control"
-                                   placeholder="user@example.com" />
+                            <label asp-for="Email"><span class="lbl-icon">✉</span> Email Address</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="user@example.com" />
                             <span asp-validation-for="Email" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Username -->
                         <div class="form-group">
-                            <label asp-for="UserName">
-                                <span class="lbl-icon">@@</span> Username
-                            </label>
-                            <input asp-for="UserName"
-                                   class="form-control"
-                                   placeholder="unique_username" />
+                            <label asp-for="UserName"><span class="lbl-icon">@@</span> Username</label>
+                            <input asp-for="UserName" class="form-control" placeholder="unique_username" />
                             <span asp-validation-for="UserName" class="field-validation-error"></span>
                         </div>
-
-                        <!-- Password -->
                         <div class="form-group">
-                            <label asp-for="Password">
-                                <span class="lbl-icon">🔑</span> Password
-                            </label>
+                            <label asp-for="Password"><span class="lbl-icon">🔑</span> Password</label>
                             <div class="password-wrapper">
-                                <input asp-for="Password"
-                                       type="password"
-                                       id="passwordField"
-                                       class="form-control"
-                                       placeholder="Min. 8 characters" />
-                                <button type="button"
-                                        class="password-toggle"
-                                        onclick="togglePassword()"
-                                        id="eyeBtn">👁</button>
+                                <input asp-for="Password" type="password" id="passwordField" class="form-control" placeholder="Min. 8 characters" />
+                                <button type="button" class="password-toggle" onclick="togglePassword()" id="eyeBtn">👁</button>
                             </div>
                             <span asp-validation-for="Password" class="field-validation-error"></span>
                         </div>
-
                     </div>
                 </div>
 
@@ -830,88 +1167,90 @@
                         <span class="section-label-text">Point Details</span>
                         <div class="section-label-line"></div>
                     </div>
-
                     <div class="form-grid">
 
-                        <!-- Cash Point Name -->
                         <div class="form-group col-span-2">
-                            <label asp-for="ChashPointName">
-                                <span class="lbl-icon">🏷</span> Cash Point Name
-                            </label>
-                            <input asp-for="ChashPointName"
-                                   class="form-control"
-                                   placeholder="e.g. Cairo Central Hub" />
+                            <label asp-for="ChashPointName"><span class="lbl-icon">🏷</span> Cash Point Name</label>
+                            <input asp-for="ChashPointName" class="form-control" placeholder="e.g. Cairo Central Hub" />
                             <span asp-validation-for="ChashPointName" class="field-validation-error"></span>
                         </div>
 
-                        <!-- Governorate -->
                         <div class="form-group">
-                            <label asp-for="GovernorateId">
-                                <span class="lbl-icon">🗺</span> Governorate
-                            </label>
+                            <label asp-for="GovernorateId"><span class="lbl-icon">🗺</span> Governorate</label>
                             <div class="select-wrapper">
-                                <select asp-for="GovernorateId"
-                                        class="form-control">
-                                        @foreach(var gov in ViewBag.Governorates)
-                                            {
+                                <select asp-for="GovernorateId" class="form-control">
+                                    @foreach (var gov in ViewBag.Governorates)
+                                    {
                                         <option value="@gov.Id">@gov.Name</option>
-                                            }
-                                        </select>
+                                    }
+                                </select>
                                 <div class="select-arrow">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                                          stroke="currentColor" stroke-width="2.5"
                                          stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"/>
+                                        <polyline points="6 9 12 15 18 9" />
                                     </svg>
                                 </div>
                             </div>
                             <span asp-validation-for="GovernorateId" class="field-validation-error"></span>
                         </div>
 
-                        <!-- Address -->
                         <div class="form-group col-span-2">
-                            <label asp-for="Address">
-                                <span class="lbl-icon">📍</span> Address
-                            </label>
-                            <input asp-for="Address"
-                                   class="form-control"
-                                   placeholder="Full address..." />
+                            <label asp-for="Address"><span class="lbl-icon">📍</span> Address</label>
+                            <input asp-for="Address" class="form-control" placeholder="Full address..." />
                             <span asp-validation-for="Address" class="field-validation-error"></span>
                         </div>
 
-                        <!-- Longitude -->
-                        <div class="form-group">
-                            <label asp-for="Longitude">
-                                <span class="lbl-icon">↔</span> Longitude
-                            </label>
-                            <input asp-for="Longitude"
-                                   type="number"
-                                   step="any"
-                                   class="form-control"
-                                   placeholder="e.g. 31.2357" />
-                            <span asp-validation-for="Longitude" class="field-validation-error"></span>
-                            <span class="field-tip">⊕ GPS coordinate X-axis</span>
-                        </div>
-
-                        <!-- Latitude -->
-                        <div class="form-group">
-                            <label asp-for="Latitude">
-                                <span class="lbl-icon">↕</span> Latitude
-                            </label>
-                            <input asp-for="Latitude"
-                                   type="number"
-                                   step="any"
-                                   class="form-control"
-                                   placeholder="e.g. 30.0444" />
-                            <span asp-validation-for="Latitude" class="field-validation-error"></span>
-                            <span class="field-tip">⊕ GPS coordinate Y-axis</span>
-                        </div>
-
-                        <!-- Active Status -->
-                        <div class="toggle-group">
+                        <!-- ── Map Picker replaces Longitude + Latitude inputs ── -->
+                        <div class="form-group col-span-3">
                             <label>
-                                <span class="lbl-icon">⚡</span> Point Status
+                                <span class="lbl-icon">📌</span> Location Coordinates
                             </label>
+                            <div class="map-picker-row">
+
+                                <div class="map-coord-group">
+                                    <label asp-for="Longitude" style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Longitude</label>
+                                    <input asp-for="Longitude"
+                                           type="number"
+                                           step="any"
+                                           id="longitudeField"
+                                           class="form-control"
+                                           placeholder="e.g. 31.2357"
+                                           readonly />
+                                    <span asp-validation-for="Longitude" class="field-validation-error"></span>
+                                </div>
+
+                                <div class="map-coord-group">
+                                    <label asp-for="Latitude" style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Latitude</label>
+                                    <input asp-for="Latitude"
+                                           type="number"
+                                           step="any"
+                                           id="latitudeField"
+                                           class="form-control"
+                                           placeholder="e.g. 30.0444"
+                                           readonly />
+                                    <span asp-validation-for="Latitude" class="field-validation-error"></span>
+                                </div>
+
+                                <!-- Map Open Button -->
+                                <button type="button"
+                                        class="map-open-btn"
+                                        onclick="openMapModal()"
+                                        title="اختر من الخريطة">
+                                    🗺️
+                                    <span class="map-btn-tooltip">اختر من الخريطة</span>
+                                </button>
+
+                            </div>
+
+                            <!-- Live coordinates display -->
+                            <div class="coord-display" id="coordDisplay">
+                                📌 لم يتم تحديد موقع بعد — انقر على أيقونة الخريطة
+                            </div>
+                        </div>
+
+                        <div class="toggle-group">
+                            <label><span class="lbl-icon">⚡</span> Point Status</label>
                             <div class="toggle-wrapper">
                                 <label class="switch">
                                     <input asp-for="IsActivePoint" type="checkbox" id="statusCheckbox" />
@@ -932,57 +1271,27 @@
                         <span class="section-label-text">Financial Settings</span>
                         <div class="section-label-line"></div>
                     </div>
-
                     <div class="form-grid">
-
-                        <!-- Commission Rate -->
                         <div class="form-group">
-                            <label asp-for="CommissionRate">
-                                <span class="lbl-icon">%</span> Commission Rate
-                            </label>
-                            <input asp-for="CommissionRate"
-                                   type="number"
-                                   step="0.01"
-                                   min="0"
-                                   max="1"
-                                   class="form-control"
-                                   placeholder="e.g. 0.05 = 5%"
-                                   id="commissionInput"
-                                   oninput="updateCommissionPreview(this.value)" />
+                            <label asp-for="CommissionRate"><span class="lbl-icon">%</span> Commission Rate</label>
+                            <input asp-for="CommissionRate" type="number" step="0.01" min="0" max="1"
+                                   class="form-control" placeholder="e.g. 0.05 = 5%"
+                                   id="commissionInput" oninput="updateCommissionPreview(this.value)" />
                             <span asp-validation-for="CommissionRate" class="field-validation-error"></span>
                             <span class="field-tip" id="commissionPreview">⊕ Enter a value between 0 and 1</span>
                         </div>
-
-                        <!-- Wallet Balance -->
                         <div class="form-group">
-                            <label asp-for="WalletBalance">
-                                <span class="lbl-icon">💵</span> Wallet Balance
-                            </label>
-                            <input asp-for="WalletBalance"
-                                   type="number"
-                                   step="0.01"
-                                   min="0"
-                                   class="form-control"
-                                   placeholder="Default: 0.00" />
+                            <label asp-for="WalletBalance"><span class="lbl-icon">💵</span> Wallet Balance</label>
+                            <input asp-for="WalletBalance" type="number" step="0.01" min="0" class="form-control" placeholder="Default: 0.00" />
                             <span asp-validation-for="WalletBalance" class="field-validation-error"></span>
                             <span class="field-tip">⊕ Initial wallet amount (optional)</span>
                         </div>
-
-                        <!-- Total Commission Earned -->
                         <div class="form-group">
-                            <label asp-for="TotalCommissionEarned">
-                                <span class="lbl-icon">📈</span> Total Commission Earned
-                            </label>
-                            <input asp-for="TotalCommissionEarned"
-                                   type="number"
-                                   step="0.01"
-                                   min="0"
-                                   class="form-control"
-                                   placeholder="Default: 0.00" />
+                            <label asp-for="TotalCommissionEarned"><span class="lbl-icon">📈</span> Total Commission Earned</label>
+                            <input asp-for="TotalCommissionEarned" type="number" step="0.01" min="0" class="form-control" placeholder="Default: 0.00" />
                             <span asp-validation-for="TotalCommissionEarned" class="field-validation-error"></span>
                             <span class="field-tip">⊕ Usually starts at 0</span>
                         </div>
-
                     </div>
                 </div>
 
@@ -993,7 +1302,6 @@
                         <span class="section-label-text">Profile Photo</span>
                         <div class="section-label-line"></div>
                     </div>
-
                     <div class="photo-upload-area">
                         <div class="photo-preview" onclick="document.getElementById('photoInput').click()" id="photoPreviewBox">
                             <span id="photoEmoji">📷</span>
@@ -1002,17 +1310,11 @@
                         <div class="photo-upload-info">
                             <p>Upload Profile Photo</p>
                             <span>PNG, JPG or WEBP — max 2MB (optional)</span><br />
-                            <button type="button"
-                                    class="photo-upload-btn"
-                                    onclick="document.getElementById('photoInput').click()">
+                            <button type="button" class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">
                                 ⤴ Choose File
                             </button>
                         </div>
-                        <input asp-for="PhotoUrl"
-                               type="file"
-                               id="photoInput"
-                               accept="image/*"
-                               onchange="previewPhoto(this)" />
+                        <input asp-for="PhotoUrl" type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)" />
                     </div>
                 </div>
 
@@ -1021,16 +1323,8 @@
                     <div class="actions-left">
                         <span class="required-badge">★ Required fields</span>
                     </div>
-
-                    <a asp-controller="PaymentPoint"
-                       asp-action="Index"
-                       class="btn btn-cancel">
-                        ✕ Cancel
-                    </a>
-
-                    <button type="submit" class="btn btn-create">
-                        ✚ Create Payment Point
-                    </button>
+                    <a asp-controller="PaymentPoint" asp-action="Index" class="btn btn-cancel">✕ Cancel</a>
+                    <button type="submit" class="btn btn-create">✚ Create Payment Point</button>
                 </div>
 
             </form>
@@ -1046,7 +1340,7 @@
         function togglePassword() {
             const f = document.getElementById('passwordField');
             const b = document.getElementById('eyeBtn');
-            if (f.type === 'password') { f.type = 'text'; b.textContent = '🙈'; }
+            if (f.type === 'password') { f.type = 'text';     b.textContent = '🙈'; }
             else                       { f.type = 'password'; b.textContent = '👁'; }
         }
 
@@ -1064,11 +1358,11 @@
             const tip = document.getElementById('commissionPreview');
             const num = parseFloat(val);
             if (!isNaN(num) && num >= 0 && num <= 1) {
-                tip.textContent = '⊕ Equals ' + (num * 100).toFixed(1) + '% per transaction';
-                tip.style.color = '#22c55e';
+                tip.textContent   = '⊕ Equals ' + (num * 100).toFixed(1) + '% per transaction';
+                tip.style.color   = '#22c55e';
             } else {
-                tip.textContent = '⊕ Enter a value between 0 and 1';
-                tip.style.color = '#3d5475';
+                tip.textContent   = '⊕ Enter a value between 0 and 1';
+                tip.style.color   = '#3d5475';
             }
         }
 
@@ -1079,12 +1373,125 @@
                 reader.onload = function (e) {
                     const img   = document.getElementById('photoImg');
                     const emoji = document.getElementById('photoEmoji');
-                    img.src     = e.target.result;
-                    img.style.display  = 'block';
-                    emoji.style.display = 'none';
+                    img.src              = e.target.result;
+                    img.style.display    = 'block';
+                    emoji.style.display  = 'none';
                 };
                 reader.readAsDataURL(input.files[0]);
             }
         }
+
+        // ══════════════════════════════════════════
+        //  MAP PICKER — Leaflet.js
+        // ══════════════════════════════════════════
+        let leafletMap      = null;
+        let leafletMarker   = null;
+        let tempLat         = null;
+        let tempLng         = null;
+
+        function openMapModal() {
+            document.getElementById('mapOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            // init map only once
+            setTimeout(function () {
+                if (!leafletMap) {
+                    // Default center: Egypt
+                    const defaultLat = 26.8206;
+                    const defaultLng = 30.8025;
+
+                    leafletMap = L.map('map-leaflet').setView([defaultLat, defaultLng], 6);
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors',
+                        maxZoom: 19
+                    }).addTo(leafletMap);
+
+                    // Custom rose-colored icon
+                    const roseIcon = L.divIcon({
+                        className: '',
+                        html: '<div style="width:30px;height:30px;background:linear-gradient(135deg,#f43f5e,#fb7185);border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 15px rgba(244,63,94,0.5);"></div>',
+                        iconSize:   [30, 30],
+                        iconAnchor: [15, 30],
+                        popupAnchor:[0, -30]
+                    });
+
+                    // If fields already have values, place marker there
+                    const existingLng = parseFloat(document.getElementById('longitudeField').value);
+                    const existingLat = parseFloat(document.getElementById('latitudeField').value);
+
+                    if (!isNaN(existingLat) && !isNaN(existingLng)) {
+                        leafletMarker = L.marker([existingLat, existingLng], { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                        leafletMap.setView([existingLat, existingLng], 14);
+                        tempLat = existingLat;
+                        tempLng = existingLng;
+                        updatePreview(existingLat, existingLng);
+                        document.getElementById('confirmMapBtn').disabled = false;
+                        leafletMarker.on('dragend', onMarkerDrag);
+                    }
+
+                    // Click to place / move marker
+                    leafletMap.on('click', function (e) {
+                        tempLat = e.latlng.lat;
+                        tempLng = e.latlng.lng;
+
+                        if (leafletMarker) {
+                            leafletMarker.setLatLng(e.latlng);
+                        } else {
+                            leafletMarker = L.marker(e.latlng, { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                            leafletMarker.on('dragend', onMarkerDrag);
+                        }
+
+                        updatePreview(tempLat, tempLng);
+                        document.getElementById('confirmMapBtn').disabled = false;
+                    });
+
+                } else {
+                    // already inited — just invalidate size in case modal was hidden
+                    setTimeout(function () { leafletMap.invalidateSize(); }, 100);
+                }
+            }, 50);
+        }
+
+        function onMarkerDrag(e) {
+            const pos = e.target.getLatLng();
+            tempLat   = pos.lat;
+            tempLng   = pos.lng;
+            updatePreview(tempLat, tempLng);
+        }
+
+        function updatePreview(lat, lng) {
+            document.getElementById('previewLat').textContent = lat.toFixed(6);
+            document.getElementById('previewLng').textContent = lng.toFixed(6);
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function confirmLocation() {
+            if (tempLat === null || tempLng === null) return;
+
+            document.getElementById('latitudeField').value  = tempLat.toFixed(6);
+            document.getElementById('longitudeField').value = tempLng.toFixed(6);
+
+            // Update the live display strip
+            const display = document.getElementById('coordDisplay');
+            display.classList.add('has-value');
+            display.textContent = '✔ الموقع المحدد — خط العرض: ' + tempLat.toFixed(6) + '   خط الطول: ' + tempLng.toFixed(6);
+
+            closeMapModal();
+        }
+
+        // Close modal on overlay click (outside modal box)
+        document.getElementById('mapOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeMapModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMapModal();
+        });
     </script>
 }

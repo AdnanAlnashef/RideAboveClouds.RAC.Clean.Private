@@ -9,7 +9,7 @@ using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
 namespace RideAboveClouds.RAC.Persistence.Repositories
 {
-    public class GovernorateRepository : GenericRepository<Governorate>, IGovernorateRepositorry
+    public class GovernorateRepository : GenericRepository<Governorate>, IGovernorateRepository
     {
         public GovernorateRepository(RACDatabaseContext databaseContext) : base(databaseContext)
         {

@@ -51,8 +51,10 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var updateDto = new UpdateTrackDto
             {
                 Id = track.Id,
-                Longitude = track.Longitude,
-                Latitude = track.Latitude,
+                StartingAreaLongitude = track.StartingAreaLongitude,
+                StartingAreaLatitude = track.StartingAreaLatitude,
+                EndingAreaLatitude = track.EndingAreaLatitude,
+                EndingAreaLongitude = track.EndingAreaLongitude,
                 TotalDistance = track.TotalDistance,
                 ExpectedTime = track.ExpectedTime,
                 StartingPointId = track.StartingPointId,
@@ -67,6 +69,13 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             ViewBag.Areas = await _client.AreaAllAsync();
             await _client.TrackPUTAsync(track);
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ViewMap(int id)
+        {
+            var track = await _client.TrackGETAsync(id);
+            return View(track);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddRiderPackagePlanAsync(CreateRiderPackagePlanDto riderPackagePlan)
         {
-            var riderPackagePlanDtoValidator = new CreateRiderPackagePlanDtoValidator();
+            var riderPackagePlanDtoValidator = new CreateRiderPackagePlanDtoValidator(_riderPackagePlanRepository);
             var validationResult = await riderPackagePlanDtoValidator.ValidateAsync(riderPackagePlan);
 
             if (validationResult.Errors.Any())
@@ -89,7 +89,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (plan is null)
                 throw new NotFoundException("This plan not found.", updateRiderPackagePlan.Id);
 
-            var riderPackagePlanValidator = new UpdateRiderPackagePlanDtoValidator();
+            var riderPackagePlanValidator = new UpdateRiderPackagePlanDtoValidator(_riderPackagePlanRepository);
             var validationResult = await riderPackagePlanValidator.ValidateAsync(updateRiderPackagePlan);
 
             if (validationResult.Errors.Any())

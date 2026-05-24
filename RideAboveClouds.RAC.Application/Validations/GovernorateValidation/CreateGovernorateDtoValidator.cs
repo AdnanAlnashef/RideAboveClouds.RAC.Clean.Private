@@ -4,18 +4,30 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using FluentValidation;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Application.Validations.GovernorateValidation
 {
     public class CreateGovernorateDtoValidator : AbstractValidator<CreateGovernorateDto>
     {
-        public CreateGovernorateDtoValidator()
+        private readonly IGovernorateRepository _governorateRepository;
+
+        public CreateGovernorateDtoValidator(IGovernorateRepository governorateRepository)
         {
+            _governorateRepository = governorateRepository;
+
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("Name is required.")
                 .MaximumLength(20).WithMessage("Maximum length for Name is 20 char.")
-                .MinimumLength(4).WithMessage("Minimum lenght is for Name 4 char.");
+                .MinimumLength(4).WithMessage("Minimum lenght is for Name 4 char.")
+                .MustAsync(NameIsExist).WithMessage("Name was exists.");
+        }
+
+        private async Task<bool> NameIsExist(string name, CancellationToken token)
+        {
+            var govs = await _governorateRepository.GetAllAsync();
+            return govs.Any(g => g.Name == name) == false;
         }
     }
 }

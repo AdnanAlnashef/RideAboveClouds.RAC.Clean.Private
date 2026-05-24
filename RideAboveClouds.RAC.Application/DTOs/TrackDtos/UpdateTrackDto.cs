@@ -10,8 +10,10 @@ namespace RideAboveClouds.RAC.Application.DTOs.TrackDtos
     public class UpdateTrackDto
     {
         public int Id { get; set; }
-        public double Longitude { get; set; }
-        public double Latitude { get; set; }
+        public double StartingAreaLongitude { get; set; }
+        public double StartingAreaLatitude { get; set; }
+        public double EndingAreaLongitude { get; set; }
+        public double EndingAreaLatitude { get; set; }
         public double TotalDistance { get; set; }
         public double ExpectedTime { get; set; }
         public int StartingPointId { get; set; }

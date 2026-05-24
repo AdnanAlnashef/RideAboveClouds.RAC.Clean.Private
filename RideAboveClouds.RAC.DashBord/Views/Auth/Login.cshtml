@@ -2,6 +2,7 @@
 @{
     Layout = null;
 }
+
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -407,6 +408,22 @@
         </div>
 
         <div class="divider"></div>
+
+        @if (Context.Session.GetString("ErrorMessage") != null)
+        {
+            <div style="
+                                background:#7f1d1d;
+                                color:white;
+                                padding:14px;
+                                border-radius:10px;
+                                margin-bottom:15px;">
+
+                @Context.Session.GetString("ErrorMessage")
+
+            </div>
+
+            Context.Session.Remove("ErrorMessage");
+        }
 
         <!-- Form -->
         <form method="post" asp-controller="Auth" asp-action="Login">

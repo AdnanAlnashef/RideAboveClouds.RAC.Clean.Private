@@ -84,7 +84,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<string> CreateUserBySuperAdminAsync(CreateUserBySuperAdminRequest request)
         {
-            var createUserValidator = new BaseRegistrationRequestValidator();
+            var createUserValidator = new BaseRegistrationRequestValidator(_userServiceIdentity);
             var validatorResult = await createUserValidator.ValidateAsync(request);
 
             if (validatorResult.Errors.Any())
@@ -105,7 +105,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task UpdateUserAsync(UpdateUserDto user)
         {
-            var userValidator = new UpdateUserDtoValidator();
+            var userValidator = new UpdateUserDtoValidator(_userServiceIdentity);
             var validationResult = await userValidator.ValidateAsync(user);
 
             if (validationResult.Errors.Any())

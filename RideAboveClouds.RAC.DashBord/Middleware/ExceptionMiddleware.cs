@@ -96,9 +96,16 @@ namespace RideAboveClouds.RAC.DashBord.Middleware
                     break;
             }
 
-            httpContext.Response.StatusCode = (int)statusCode;
+            if (!httpContext.Response.HasStarted)
+            {
+                httpContext.Response.Clear();
 
-            await httpContext.Response.WriteAsJsonAsync(problem);
+                httpContext.Response.StatusCode = (int)statusCode;
+
+                httpContext.Response.ContentType = "application/json";
+
+                await httpContext.Response.WriteAsJsonAsync(problem);
+            }
         }
     }
 }

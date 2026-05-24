@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -28,11 +23,13 @@ namespace RideAboveClouds.RAC.Persistence
             services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
             services.AddScoped<ITripRepository, TripRepository>();
             services.AddScoped<ITrackRepository, TrackRepository>();
-            services.AddScoped<IShopePackagePlanRepository, ShopePackageRepository>();
-            services.AddScoped<IGovernorateRepositorry, GovernorateRepository>();
+            services.AddScoped<IShopePackagePlanRepository, ShopePackagePlanRepository>();
+            services.AddScoped<IGovernorateRepository, GovernorateRepository>();
             services.AddScoped<IAreaRepository, AreaRepository>();
             services.AddScoped<IRiderPackagePlanRepository, RiderPackagePlanRepository>();
             services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
+            services.AddScoped<IShopePackageRepository, ShopePackageRepository>();
+            services.AddScoped<IShopeRepository, ShopeRepository>();
 
             return services;
         }

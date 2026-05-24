@@ -5,7 +5,13 @@
     var initials = (Model.FirstName?.Length > 0 ? Model.FirstName[0].ToString() : "")
                  + (Model.LastName?.Length > 0 ? Model.LastName[0].ToString() : "");
 }
-
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+        @Context.Session.GetString("ErrorMessage")
+    </div>
+    Context.Session.Remove("ErrorMessage");
+}
 <style>
     :root {
         --primary-bg: #0b0f19;
@@ -245,6 +251,87 @@
             font-style: italic;
         }
 
+    /* ── Map Embed ── */
+    .map-embed-wrapper {
+        grid-column: span 3;
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .map-embed-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(244,63,94,0.06);
+        border-bottom: 1px solid rgba(244,63,94,0.15);
+    }
+
+    .map-embed-header-icon {
+        width: 28px;
+        height: 28px;
+        background: rgba(244,63,94,0.12);
+        border: 1px solid rgba(244,63,94,0.25);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .map-embed-header-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-rose-light);
+    }
+
+    .map-embed-coords {
+        margin-left: auto;
+        display: flex;
+        gap: 14px;
+    }
+
+        .map-embed-coords span {
+            font-size: 11px;
+            color: #4d6480;
+        }
+
+        .map-embed-coords strong {
+            color: var(--teal);
+        }
+
+    #detail-map {
+        width: 100%;
+        height: 300px;
+    }
+
+    .map-embed-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: rgba(0,0,0,0.2);
+        border-top: 1px solid var(--input-border);
+        font-size: 11px;
+        color: #4d6480;
+    }
+
+    .map-no-coords {
+        grid-column: span 3;
+        background: var(--input-bg);
+        border: 1px dashed var(--input-border);
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        color: #4d6480;
+        font-size: 13px;
+    }
+
     /* ── Finance Cards ── */
     .finance-row {
         display: grid;
@@ -393,12 +480,41 @@
         text-decoration: none;
     }
 
+    /* Leaflet customization for dark theme */
+    .leaflet-container {
+        background: #0b1120 !important;
+    }
+
+    .leaflet-tile-pane {
+        filter: brightness(0.85) saturate(0.9);
+    }
+
+    .leaflet-control-attribution {
+        background: rgba(11,17,32,0.85) !important;
+        color: #4d6480 !important;
+        font-size: 9px;
+    }
+
+        .leaflet-control-attribution a {
+            color: #4d6480 !important;
+        }
+
+    .leaflet-control-zoom a {
+        background: #111827 !important;
+        color: var(--accent-rose-light) !important;
+        border-color: var(--input-border) !important;
+    }
+
+        .leaflet-control-zoom a:hover {
+            background: rgba(244,63,94,0.15) !important;
+        }
+
     @@media (max-width: 680px) {
         .fields-grid.col-3 {
             grid-template-columns: 1fr 1fr;
         }
 
-        .field.span-3 {
+        .field.span-3, .map-embed-wrapper, .map-no-coords {
             grid-column: span 2;
         }
 
@@ -409,15 +525,18 @@
         .hero-badges {
             display: none;
         }
+
+        .map-embed-coords {
+            display: none;
+        }
     }
 
     @@media (max-width: 480px) {
-        .fields-grid.col-2,
-        .fields-grid.col-3 {
+        .fields-grid.col-2, .fields-grid.col-3 {
             grid-template-columns: 1fr;
         }
 
-        .field.span-2, .field.span-3 {
+        .field.span-2, .field.span-3, .map-embed-wrapper, .map-no-coords {
             grid-column: span 1;
         }
 
@@ -427,6 +546,10 @@
 
         .detail-hero {
             flex-wrap: wrap;
+        }
+
+        #detail-map {
+            height: 220px;
         }
     }
 </style>
@@ -543,18 +666,37 @@
                     <div class="section-line"></div>
                 </div>
                 <div class="fields-grid col-3">
+
                     <div class="field span-2">
                         <div class="field-label">Cash Point Name</div>
                         <div class="field-value">@Model.ChashPointName</div>
                     </div>
                     <div class="field">
-                        <div class="field-label">Governorate ID</div>
-                        <div class="field-value">@Model.GovernorateId</div>
+                        <div class="field-label">Governorate</div>
+                        <div class="field-value">@Model.Governorate.Name</div>
                     </div>
                     <div class="field span-3">
                         <div class="field-label">Address</div>
                         <div class="field-value" style="white-space:normal;">@Model.Address</div>
                     </div>
+
+                    <!-- ── الصورة ── -->
+                    <div class="field">
+                        <div class="field-label">Profile Photo</div>
+                        @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                        {
+                            <div style="margin-top:4px;">
+                                <img src="data:image/png;base64, @Model.PhotoUrl"
+                                     style="width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid var(--input-border);" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="field-value muted">No photo uploaded</div>
+                        }
+                    </div>
+
+                    <!-- ── الإحداثيات كأرقام صغيرة ── -->
                     <div class="field">
                         <div class="field-label">Longitude</div>
                         <div class="field-value teal">@Model.Longitude</div>
@@ -563,20 +705,36 @@
                         <div class="field-label">Latitude</div>
                         <div class="field-value teal">@Model.Latitude</div>
                     </div>
-                    <div class="field">
-                        <div class="field-label">Profile Photo</div>
-                        @if (!string.IsNullOrEmpty(Model.PhotoUrl))
-                        {
-                            <div class="field-value blue" style="white-space:normal; word-break:break-all; font-size:11px;">
-                                <img src="data:image/png;base64, @Model.PhotoUrl" />
-                        
+
+                    <!-- ── خريطة Leaflet المدمجة ── -->
+                    @if (Model.Latitude != 0 && Model.Longitude != 0)
+                    {
+                        <div class="map-embed-wrapper">
+
+                            <div class="map-embed-header">
+                                <div class="map-embed-header-icon">📍</div>
+                                <span class="map-embed-header-title">Point Location</span>
+                                <div class="map-embed-coords">
+                                    <span>Lng: <strong>@Model.Longitude</strong></span>
+                                    <span>Lat: <strong>@Model.Latitude</strong></span>
+                                </div>
                             </div>
-                        }
-                        else
-                        {
-                            <div class="field-value muted">No photo uploaded</div>
-                        }
-                    </div>
+
+                            <div id="detail-map"></div>
+
+                            <div class="map-embed-footer">
+                                📌 @Model.ChashPointName &nbsp;—&nbsp; @Model.Address
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="map-no-coords">
+                            🗺️ &nbsp; No location coordinates have been set for this payment point
+                        </div>
+                    }
+
                 </div>
             </div>
 
@@ -622,6 +780,7 @@
                         }
                         else
                         {
+
                             <span class="badge badge-red">● Inactive</span>
                         }
                     </div>
@@ -633,6 +792,7 @@
                         }
                         else
                         {
+
                             <span class="badge badge-red">● Inactive</span>
                         }
                     </div>
@@ -644,6 +804,7 @@
                         }
                         else
                         {
+
                             <span class="badge badge-green">✔ Clear</span>
                         }
                     </div>
@@ -654,12 +815,163 @@
 
         <!-- ── Footer ── -->
         <div class="detail-footer">
-            <a asp-controller="PaymentPoint"
-               asp-action="Index"
-               class="btn btn-back">
+            <a asp-controller="PaymentPoint" asp-action="Index" class="btn btn-back">
                 ← Back to List
             </a>
         </div>
 
     </div>
 </div>
+
+@section Scripts {
+
+    @using System.Globalization
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const mapEl = document.getElementById('detail-map');
+
+            // إذا لم يوجد عنصر الخريطة لا نكمل
+            if (!mapEl)
+                return;
+
+            // تحويل القيم بصيغة InvariantCulture لمنع مشكلة الفاصلة العشرية
+            const lat = parseFloat('@Model.Latitude.ToString(CultureInfo.InvariantCulture)');
+            const lng = parseFloat('@Model.Longitude.ToString(CultureInfo.InvariantCulture)');
+
+            // التحقق من صحة الإحداثيات
+            if (isNaN(lat) || isNaN(lng)) {
+
+                console.error("Invalid coordinates:", lat, lng);
+
+                mapEl.innerHTML = `
+                    <div style="
+                        width:100%;
+                        height:100%;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        color:#ef4444;
+                        background:#0f172a;
+                        font-size:14px;
+                        font-weight:600;
+                    ">
+                        Invalid coordinates
+                    </div>
+                `;
+
+                return;
+            }
+
+            // إنشاء الخريطة
+            const map = L.map('detail-map', {
+                zoomControl: true,
+                scrollWheelZoom: false,
+                dragging: true,
+                doubleClickZoom: true,
+                fadeAnimation: true,
+                markerZoomAnimation: true
+            });
+
+            // ضبط الموقع الابتدائي
+            map.setView([lat, lng], 15);
+
+            // طبقة الخريطة
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // أيقونة مخصصة
+            const roseIcon = L.divIcon({
+                className: '',
+                html: `
+                    <div style="
+                        width:34px;
+                        height:34px;
+                        background:linear-gradient(135deg,#f43f5e,#fb7185);
+                        border:3px solid white;
+                        border-radius:50% 50% 50% 0;
+                        transform:rotate(-45deg);
+                        box-shadow:0 6px 18px rgba(244,63,94,0.55);
+                    "></div>
+                `,
+                iconSize: [34, 34],
+                iconAnchor: [17, 34],
+                popupAnchor: [0, -36]
+            });
+
+            // إنشاء Marker
+            const marker = L.marker([lat, lng], {
+                icon: roseIcon
+            }).addTo(map);
+
+            // Popup احترافي
+            marker.bindPopup(`
+                <div style="
+                    background:#111827;
+                    color:#f8fafc;
+                    border-radius:12px;
+                    padding:10px 12px;
+                    min-width:200px;
+                    font-family:inherit;
+                ">
+
+                    <div style="
+                        font-size:14px;
+                        font-weight:700;
+                        color:#fb7185;
+                        margin-bottom:6px;
+                    ">
+                        📍 @Html.Raw(Model.ChashPointName?.Replace("'", "\\'"))
+                    </div>
+
+                    <div style="
+                        font-size:11px;
+                        color:#94a3b8;
+                        line-height:1.6;
+                        margin-bottom:8px;
+                    ">
+                        @Html.Raw(Model.Address?.Replace("'", "\\'"))
+                    </div>
+
+                    <div style="
+                        font-size:10px;
+                        color:#34d399;
+                    ">
+                        ${lat.toFixed(6)}, ${lng.toFixed(6)}
+                    </div>
+
+                </div>
+            `,
+            {
+                maxWidth: 260,
+                closeButton: true,
+                className: 'custom-popup'
+            });
+
+            // فتح popup
+            marker.openPopup();
+
+            // إغلاق popup بعد ثانيتين
+            setTimeout(() => {
+                marker.closePopup();
+            }, 2500);
+
+            // إصلاح مشكلة عدم ظهور الخريطة داخل container مخفي أو متحرك
+            setTimeout(() => {
+                map.invalidateSize();
+            }, 300);
+
+            // إصلاح إضافي عند تغيير حجم الصفحة
+            window.addEventListener('resize', function () {
+                map.invalidateSize();
+            });
+
+        });
+
+    </script>
+}
+}

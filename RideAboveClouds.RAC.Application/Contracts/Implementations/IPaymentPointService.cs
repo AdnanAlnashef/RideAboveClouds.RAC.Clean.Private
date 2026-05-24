@@ -11,5 +11,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<int> CreatePaymentPointAsync(CreatePaymentPointDto paymentPoint);
         Task UdpdatePaymentPointAsync(UpdatePaymentPointDto paymentPoint);
         Task DeletePaymentPointAsync(int pointId);
+        Task ChangeIsActivePointAsync(int pointId, bool isActive);
     }
 }

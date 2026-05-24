@@ -22,15 +22,18 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IPaymentPointRepository _paymentPointRepository;
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly IUserServiceIdentity _userServiceIdentity;
 
         public AuthService(IAuthServiceIdentity authServiceIdentity, ICompanyRepository companyRepository,
-            IPaymentPointRepository paymentPointRepository, IUserRepository userRepository, IMapper mapper)
+            IPaymentPointRepository paymentPointRepository, IUserRepository userRepository, IMapper mapper
+            , IUserServiceIdentity userServiceIdentity)
         {
             _authServiceIdentity = authServiceIdentity;
             _companyRepository = companyRepository;
             _paymentPointRepository = paymentPointRepository;
             _userRepository = userRepository;
             _mapper = mapper;
+            _userServiceIdentity = userServiceIdentity;
         }
 
         public async Task<AuthResponse> Login(AuthRequest authRequest)
@@ -42,7 +45,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<RegistrationResponse> Register(RegistrationRequset registrationRequset)
         {
-            var registerValidator = new BaseRegistrationRequestValidator();
+            var registerValidator = new BaseRegistrationRequestValidator(_userServiceIdentity);
             var validateResult = await registerValidator.ValidateAsync(registrationRequset);
 
             if (validateResult.Errors.Any())
@@ -63,8 +66,8 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<RegistrationResponse> Register(CompanyRegistrationRequest companyRegistrationRequest)
         {
-            var registerCompanyValidator1 = new CompanyRegistrationRequestValidator();
-            var registerCompanyValidator2 = new BaseRegistrationRequestValidator();
+            var registerCompanyValidator1 = new CompanyRegistrationRequestValidator(_companyRepository);
+            var registerCompanyValidator2 = new BaseRegistrationRequestValidator(_userServiceIdentity);
             var validateResult1 = await registerCompanyValidator1.ValidateAsync(companyRegistrationRequest);
             var validateResult2 = await registerCompanyValidator2.ValidateAsync(companyRegistrationRequest);
 
@@ -95,8 +98,8 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<RegistrationResponse> Register(PaymentPointRegistrationRequest paymentRegistrationRequest)
         {
-            var registerPaymentPointValidator1 = new PaymentPointRegistrationRequestValidator();
-            var registerPaymentPointValidator2 = new BaseRegistrationRequestValidator();
+            var registerPaymentPointValidator1 = new PaymentPointRegistrationRequestValidator(_paymentPointRepository);
+            var registerPaymentPointValidator2 = new BaseRegistrationRequestValidator(_userServiceIdentity);
             var validateResult1 = await registerPaymentPointValidator1.ValidateAsync(paymentRegistrationRequest);
             var validateResult2 = await registerPaymentPointValidator2.ValidateAsync(paymentRegistrationRequest);
 

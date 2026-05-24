@@ -3,7 +3,21 @@
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
 }
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="
+                            background:#7f1d1d;
+                            color:white;
+                            padding:14px;
+                            border-radius:10px;
+                            margin-bottom:15px;">
 
+        @Context.Session.GetString("ErrorMessage")
+
+    </div>
+
+    Context.Session.Remove("ErrorMessage");
+}
 <style>
     :root {
         --primary-bg: #0b0f19;
@@ -175,21 +189,6 @@
         </a>
 
     </div>
-    @if (Context.Session.GetString("ErrorMessage") != null)
-    {
-        <div style="
-            background:#7f1d1d;
-            color:white;
-            padding:14px;
-            border-radius:10px;
-            margin-bottom:15px;">
-
-            @Context.Session.GetString("ErrorMessage")
-
-        </div>
-
-        Context.Session.Remove("ErrorMessage");
-    }
 
     <!-- TABLE -->
     <div class="table-container">

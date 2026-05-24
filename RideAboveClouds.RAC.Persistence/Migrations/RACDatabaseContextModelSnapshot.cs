@@ -685,7 +685,7 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool>("IsActive")
+                    b.Property<bool>("IsActivePoint")
                         .HasColumnType("bit");
 
                     b.Property<double>("Latitude")
@@ -707,10 +707,15 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<double>("TotalCommissionEarned")
                         .HasColumnType("float");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.Property<double>("WalletBalance")
                         .HasColumnType("float");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("PaymentPoints");
                 });
@@ -1035,47 +1040,6 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.ToTable("Shopes");
                 });
 
-            modelBuilder.Entity("RideAboveClouds.RAC.Domain.ShopePachagePlan", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid>("ConfirmationCode")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CreatedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("DurationInDays")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("ModifiedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("ModifiedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<double>("Price")
-                        .HasColumnType("float");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ShopePachagePlans");
-                });
-
             modelBuilder.Entity("RideAboveClouds.RAC.Domain.ShopePackage", b =>
                 {
                     b.Property<int>("Id")
@@ -1120,6 +1084,47 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.ToTable("ShopePackages");
                 });
 
+            modelBuilder.Entity("RideAboveClouds.RAC.Domain.ShopePackagePlan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid>("ConfirmationCode")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DurationInDays")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ShopePachagePlans");
+                });
+
             modelBuilder.Entity("RideAboveClouds.RAC.Domain.SponsoringCompany", b =>
                 {
                     b.Property<int>("Id")
@@ -1158,6 +1163,10 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
 
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("OfficialNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TaxNumber")
                         .IsRequired()
@@ -1326,16 +1335,16 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<double>("EndingAreaLatitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("EndingAreaLongitude")
+                        .HasColumnType("float");
+
                     b.Property<int>("EndingPointId")
                         .HasColumnType("int");
 
                     b.Property<double>("ExpectedTime")
-                        .HasColumnType("float");
-
-                    b.Property<double>("Latitude")
-                        .HasColumnType("float");
-
-                    b.Property<double>("Longitude")
                         .HasColumnType("float");
 
                     b.Property<string>("ModifiedBy")
@@ -1343,6 +1352,12 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
 
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<double>("StartingAreaLatitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("StartingAreaLongitude")
+                        .HasColumnType("float");
 
                     b.Property<int>("StartingPointId")
                         .HasColumnType("int");
@@ -1595,6 +1610,17 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("RideAboveClouds.RAC.Domain.PaymentPoint", b =>
+                {
+                    b.HasOne("RideAboveClouds.RAC.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("RideAboveClouds.RAC.Domain.Penalty", b =>
                 {
                     b.HasOne("RideAboveClouds.RAC.Domain.User", "User")
@@ -1700,7 +1726,7 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RideAboveClouds.RAC.Domain.ShopePachagePlan", "ShopePachagePlan")
+                    b.HasOne("RideAboveClouds.RAC.Domain.ShopePackagePlan", "ShopePachagePlan")
                         .WithMany()
                         .HasForeignKey("ShopePachagePlanId")
                         .OnDelete(DeleteBehavior.Restrict)

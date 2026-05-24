@@ -1,13 +1,18 @@
 ﻿using System;
 using FluentValidation;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
 namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 {
     public class PaymentPointRegistrationRequestValidator : AbstractValidator<PaymentPointRegistrationRequest>
     {
-        public PaymentPointRegistrationRequestValidator()
+        private readonly IPaymentPointRepository _paymentPointRepository;
+
+        public PaymentPointRegistrationRequestValidator(IPaymentPointRepository paymentPointRepository)
         {
+            _paymentPointRepository = paymentPointRepository;
+
             RuleFor(x => x.Latitude)
                 .NotEmpty().WithMessage("Latitude is required.")
                 .InclusiveBetween(-90, 90)
@@ -21,7 +26,8 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MaximumLength(20)
-                .WithMessage("Phone number is too long.");
+                .WithMessage("Phone number is too long.")
+                .MustAsync(PhoneNumberIsExist).WithMessage("Phone number was exists.");
 
             RuleFor(x => x.CommissionRate)
                 .NotEmpty().WithMessage("Commission rate is required.")
@@ -32,6 +38,12 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
                 .NotEmpty().WithMessage("Address is required.")
                 .MaximumLength(250)
                 .WithMessage("Address is too long.");
+        }
+
+        private async Task<bool> PhoneNumberIsExist(string number, CancellationToken token)
+        {
+            var points = await _paymentPointRepository.GetAllAsync();
+            return points.Any(c => c.PhoneNumber == number) == false;
         }
     }
 }

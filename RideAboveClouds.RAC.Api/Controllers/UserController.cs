@@ -1,6 +1,8 @@
 ﻿using System.Text.Json.Serialization.Metadata;
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
 using Swashbuckle.AspNetCore.Annotations;
@@ -22,6 +24,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [CheckAccountStatus]
         [HttpGet]
+        [ProducesResponseType(typeof(List<UserDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<UserDto>>> GetAll()
         {
             var users = await _userService.GetUsersAsync();
@@ -29,6 +32,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<UserDto>> Get([FromRoute] int id)
         {
             var response = await _userService.GetUserByIdAsync(id);

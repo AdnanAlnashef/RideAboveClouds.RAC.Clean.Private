@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -57,6 +60,18 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
             await _paymentPointService.DeletePaymentPointAsync(id);
+            return NoContent();
+        }
+
+        [HttpPatch("{id}/change-isActive-status")]
+        [SwaggerOperation(OperationId = "ChangePointIsActiveStatus")]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> ChangeIsActivePoint([FromRoute] int id, [FromBody] bool isActive)
+        {
+            await _paymentPointService.ChangeIsActivePointAsync(id, isActive);
             return NoContent();
         }
     }

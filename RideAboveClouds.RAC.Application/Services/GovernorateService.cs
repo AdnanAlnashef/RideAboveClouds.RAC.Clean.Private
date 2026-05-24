@@ -11,10 +11,10 @@ namespace RideAboveClouds.RAC.Application.Services
 {
     public class GovernorateService : IGovernorateService
     {
-        private readonly IGovernorateRepositorry _governorateRepository;
+        private readonly IGovernorateRepository _governorateRepository;
         private readonly IMapper _mapper;
 
-        public GovernorateService(IGovernorateRepositorry governorateRepository, IMapper mapper)
+        public GovernorateService(IGovernorateRepository governorateRepository, IMapper mapper)
         {
             _governorateRepository = governorateRepository;
             _mapper = mapper;
@@ -22,7 +22,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddGovernorateAsync(CreateGovernorateDto governorate)
         {
-            var governorateValidator = new CreateGovernorateDtoValidator();
+            var governorateValidator = new CreateGovernorateDtoValidator(_governorateRepository);
             var validationResult = await governorateValidator.ValidateAsync(governorate);
 
             if (validationResult.Errors.Any())
@@ -72,7 +72,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (gov is null)
                 throw new NotFoundException("This governorate not found.", governorate.Id);
 
-            var governorateValidator = new UpdateGovernorateDtoValidator();
+            var governorateValidator = new UpdateGovernorateDtoValidator(_governorateRepository);
 
             var validationResult = await governorateValidator.ValidateAsync(governorate);
 

@@ -14,13 +14,15 @@ namespace RideAboveClouds.RAC.Identity.Services
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IHttpContextAccessor _contextAccessor;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IPasswordHasher<ApplicationUser> _passwordHasher;
 
         public UserService(UserManager<ApplicationUser> userManager, IHttpContextAccessor contextAccessor,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager, IPasswordHasher<ApplicationUser> passwordHasher)
         {
             _userManager = userManager;
             _contextAccessor = contextAccessor;
             _roleManager = roleManager;
+            _passwordHasher = passwordHasher;
         }
 
         public string UserId { get => _contextAccessor.HttpContext?.User?.FindFirstValue("uid"); }
@@ -99,6 +101,7 @@ namespace RideAboveClouds.RAC.Identity.Services
         public async Task UpdateUserAsync(UpdateUserDto userDto, string userId)
         {
             var user = await _userManager.FindByIdAsync(userId);
+
             user.PhoneNumber = userDto.PhoneNumber;
             user.UserName = userDto.UserName;
             user.Email = userDto.Email;
@@ -108,6 +111,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             user.NationalId = userDto.NationalId;
             user.GovernorateId = userDto.GovernorateId;
             user.PhotoUrl = userDto.PhotoUrl;
+            user.PasswordHash = _passwordHasher.HashPassword(user, userDto.Password);
 
             await _userManager.UpdateAsync(user);
         }

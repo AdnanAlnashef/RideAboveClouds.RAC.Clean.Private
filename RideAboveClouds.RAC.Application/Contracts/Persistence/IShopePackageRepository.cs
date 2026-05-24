@@ -7,7 +7,7 @@ using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
-    public interface IGovernorateRepositorry : IGenericRepository<Governorate>
+    public interface IShopePackageRepository : IGenericRepository<ShopePackage>
     {
     }
 }
