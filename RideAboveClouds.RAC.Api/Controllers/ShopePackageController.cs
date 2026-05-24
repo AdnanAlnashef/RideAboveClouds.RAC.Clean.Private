@@ -1,0 +1,42 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
+
+namespace RideAboveClouds.RAC.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ShopePackageController : ControllerBase
+    {
+        private readonly IShopePackageService _shopePackageService;
+
+        public ShopePackageController(IShopePackageService shopePackageService)
+        {
+            _shopePackageService = shopePackageService;
+        }
+
+        [HttpGet]
+        [ProducesResponseType(typeof(List<ShopePackageDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<ShopePackageDto>>> GetAll()
+        {
+            return Ok(await _shopePackageService.GetAllShopePackagesAsync());
+        }
+
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(ShopePackageDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ShopePackageDto>> Get([FromRoute] int id)
+        {
+            return Ok(await _shopePackageService.GetShopePackageByIdAsync(id));
+        }
+
+        [HttpPost]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Post([FromBody] CreateShopePackageDto plan)
+        {
+            int id = await _shopePackageService.AddShopePackageAsync(plan);
+            return CreatedAtAction(nameof(Get), new { id }, plan);
+        }
+    }
+}

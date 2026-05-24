@@ -25,7 +25,7 @@ namespace RideAboveClouds.RAC.Application.Validations.AreaValidation
         private async Task<bool> NameIsExist(AreaDto dto, string name, CancellationToken token)
         {
             var areas = await _areaRepository.GetAllAsync();
-            return areas.Any(a => a.Name == name && a.Id != dto.Id) == false;
+            return areas.Any(a => a.Name.ToLower() == name.ToLower() && a.Id != dto.Id) == false;
         }
     }
 }

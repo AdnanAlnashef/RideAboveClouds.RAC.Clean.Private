@@ -97,25 +97,25 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
         private async Task<bool> UserNameIsExist(string userName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.UserName == userName) == false;
+            return users.Any(u => u.UserName.ToLower() == userName.ToLower()) == false;
         }
 
         private async Task<bool> EmailIsExist(string email, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.Email == email) == false;
+            return users.Any(u => u.Email.ToLower() == email.ToLower()) == false;
         }
 
         private async Task<bool> DisplayNameIsExist(string displayName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.DisplayName == displayName) == false;
+            return users.Any(u => u.DisplayName.ToLower() == displayName.ToLower()) == false;
         }
 
         private async Task<bool> NameIsExist(string name, CancellationToken token)
         {
             var points = await _paymentPointRepository.GetAllAsync();
-            return points.Any(u => u.ChashPointName == name) == false;
+            return points.Any(u => u.ChashPointName.ToLower() == name.ToLower()) == false;
         }
 
         private async Task<bool> PhoneNumberIsExist(string number, CancellationToken token)

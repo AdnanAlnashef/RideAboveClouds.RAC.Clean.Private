@@ -1,0 +1,561 @@
+﻿
+<style>
+    @@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    #sc-root {
+        width: 100%;
+        min-height: 520px;
+        background: #080c14;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Arial Black', Arial, sans-serif;
+        padding: 40px 20px 36px;
+    }
+
+    #sc-bg-svg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .sc-ground-glow {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 180px;
+        background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(220,20,60,0.18) 0%, transparent 80%);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .sc-glow-light {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        transition: background 0.1s;
+    }
+
+    .sc-badge {
+        position: relative;
+        z-index: 10;
+        border: 1.5px solid #ff1a42;
+        border-radius: 20px;
+        padding: 3px 16px;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #ff6080;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .sc-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff1a42;
+        animation: badgePulse 1.6s infinite;
+    }
+    @@keyframes badgePulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: .4;
+            transform: scale(0.7);
+        }
+    }
+
+    .sc-title {
+        position: relative;
+        z-index: 10;
+        font-size: clamp(22px, 4vw, 44px);
+        font-weight: 900;
+        letter-spacing: 3px;
+        color: #fff;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        line-height: 1.1;
+    }
+
+        .sc-title .red {
+            color: #ff1a42;
+            animation: titleGlow 2.5s infinite alternate;
+        }
+    @@keyframes titleGlow {
+        from {
+            text-shadow: 0 0 12px rgba(255,30,60,0.4);
+        }
+
+        to {
+            text-shadow: 0 0 36px rgba(255,30,60,1), 0 0 70px rgba(255,30,60,0.4);
+        }
+    }
+
+    .sc-sub {
+        position: relative;
+        z-index: 10;
+        font-size: 10px;
+        letter-spacing: 5px;
+        color: #8a9ab5;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+    }
+
+    /* FLOATING STORE ICONS BACKGROUND */
+    .float-icon {
+        position: absolute;
+        color: rgba(255,26,66,0.12);
+        font-size: 32px;
+        pointer-events: none;
+        z-index: 2;
+        animation: floatUp linear infinite;
+    }
+    @@keyframes floatUp {
+        0% {
+            transform: translateY(0px) rotate(0deg);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        90% {
+            opacity: 0.6;
+        }
+
+        100% {
+            transform: translateY(-80px) rotate(12deg);
+            opacity: 0;
+        }
+    }
+
+    /* BUTTONS */
+    .sc-buttons {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .sc-btn {
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        outline: none;
+        text-decoration: none;
+        display: block;
+    }
+
+    .sc-btn-inner {
+        position: relative;
+        width: 100%;
+        padding: 15px 28px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: transform 0.18s cubic-bezier(.22,1,.36,1), box-shadow 0.18s;
+        overflow: hidden;
+    }
+
+    /* PRIMARY */
+    .sc-btn-primary .sc-btn-inner {
+        background: linear-gradient(135deg, #ff1a42 0%, #cc0030 100%);
+        border: 1px solid rgba(255,80,100,0.5);
+        box-shadow: 0 0 18px rgba(255,26,66,0.35), 0 4px 24px rgba(255,26,66,0.2);
+    }
+
+    .sc-btn-primary:hover .sc-btn-inner {
+        transform: translateY(-3px) scale(1.025);
+        box-shadow: 0 0 38px rgba(255,26,66,0.75), 0 8px 32px rgba(255,26,66,0.4);
+    }
+
+    .sc-btn-primary:active .sc-btn-inner {
+        transform: translateY(0) scale(0.98);
+    }
+
+    /* SECONDARY */
+    .sc-btn-secondary .sc-btn-inner {
+        background: rgba(255,26,66,0.07);
+        border: 1px solid rgba(255,26,66,0.38);
+        box-shadow: 0 0 12px rgba(255,26,66,0.1);
+    }
+
+    .sc-btn-secondary:hover .sc-btn-inner {
+        background: rgba(255,26,66,0.15);
+        border-color: rgba(255,26,66,0.75);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 0 28px rgba(255,26,66,0.45), 0 6px 20px rgba(255,26,66,0.2);
+    }
+
+    .sc-btn-secondary:active .sc-btn-inner {
+        transform: translateY(0) scale(0.98);
+    }
+
+    /* GHOST */
+    .sc-btn-ghost .sc-btn-inner {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sc-btn-ghost:hover .sc-btn-inner {
+        background: rgba(255,255,255,0.07);
+        border-color: rgba(255,255,255,0.28);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+    }
+
+    .sc-btn-ghost:active .sc-btn-inner {
+        transform: translateY(0) scale(0.98);
+    }
+
+    .sc-btn-icon {
+        font-size: 22px;
+        width: 26px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .sc-btn-primary .sc-btn-icon {
+        color: rgba(255,255,255,0.95);
+    }
+
+    .sc-btn-secondary .sc-btn-icon {
+        color: #ff4060;
+    }
+
+    .sc-btn-ghost .sc-btn-icon {
+        color: #8a9ab5;
+    }
+
+    .sc-btn-text {
+        flex: 1;
+        text-align: left;
+    }
+
+    .sc-btn-label {
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        line-height: 1.1;
+    }
+
+    .sc-btn-primary .sc-btn-label {
+        color: #fff;
+    }
+
+    .sc-btn-secondary .sc-btn-label {
+        color: #ff6080;
+    }
+
+    .sc-btn-ghost .sc-btn-label {
+        color: #c0c8d8;
+    }
+
+    .sc-btn-desc {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+        font-weight: 400;
+        font-family: Arial, sans-serif;
+        text-transform: uppercase;
+    }
+
+    .sc-btn-primary .sc-btn-desc {
+        color: rgba(255,255,255,0.65);
+    }
+
+    .sc-btn-secondary .sc-btn-desc {
+        color: rgba(255,80,100,0.6);
+    }
+
+    .sc-btn-ghost .sc-btn-desc {
+        color: #556070;
+    }
+
+    .sc-btn-arrow {
+        font-size: 16px;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .sc-btn-primary .sc-btn-arrow {
+        color: rgba(255,255,255,0.8);
+    }
+
+    .sc-btn-secondary .sc-btn-arrow {
+        color: #ff4060;
+    }
+
+    .sc-btn-ghost .sc-btn-arrow {
+        color: #8a9ab5;
+    }
+
+    .sc-btn:hover .sc-btn-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* shimmer on primary */
+    .sc-btn-inner::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 80px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+        transform: skewX(-20deg);
+        transition: none;
+        pointer-events: none;
+    }
+
+    .sc-btn-primary:hover .sc-btn-inner::after {
+        left: 140%;
+        transition: left 0.5s ease;
+    }
+
+    /* DIVIDER */
+    .sc-divider {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 340px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 4px 0;
+    }
+
+    .sc-divider-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(255,255,255,0.07);
+    }
+
+    .sc-divider-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255,26,66,0.4);
+    }
+
+    /* STATS */
+    .sc-stats {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 28px;
+        gap: 0;
+    }
+
+    .sc-stat {
+        text-align: center;
+        padding: 0 24px;
+    }
+
+        .sc-stat:not(:last-child) {
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+
+    .sc-stat-num {
+        font-size: 22px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: 1px;
+        line-height: 1.1;
+    }
+
+    .sc-stat-lbl {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #8a9ab5;
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    .sc-stat-bar {
+        width: 24px;
+        height: 2px;
+        background: #ff1a42;
+        margin: 5px auto 0;
+        border-radius: 2px;
+    }
+
+    /* floor lines */
+    .sc-floor {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 80px;
+        z-index: 1;
+        pointer-events: none;
+    }
+</style>
+
+<div id="sc-root">
+
+    <svg id="sc-bg-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="scgrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                <path d="M50 0 L0 0 0 50" stroke="#182030" stroke-width="0.6" fill="none" />
+            </pattern>
+            <radialGradient id="scFade" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#182030" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#080c14" stop-opacity="0" />
+            </radialGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#scgrid)" opacity="0.5" />
+        <rect width="100%" height="100%" fill="url(#scFade)" opacity="0.4" />
+    </svg>
+
+    <!-- Floating background icons -->
+    <i class="fa-solid fa-store float-icon" style="left:6%;bottom:15%;font-size:28px;animation-duration:7s;animation-delay:0s;"></i>
+    <i class="fa-solid fa-bag-shopping float-icon" style="left:14%;bottom:10%;font-size:20px;animation-duration:9s;animation-delay:1.2s;"></i>
+    <i class="fa-solid fa-tag float-icon" style="left:22%;bottom:20%;font-size:16px;animation-duration:8s;animation-delay:0.4s;"></i>
+    <i class="fa-solid fa-store float-icon" style="right:5%;bottom:12%;font-size:32px;animation-duration:11s;animation-delay:2s;"></i>
+    <i class="fa-solid fa-credit-card float-icon" style="right:18%;bottom:18%;font-size:18px;animation-duration:8.5s;animation-delay:0.8s;"></i>
+    <i class="fa-solid fa-receipt float-icon" style="right:28%;bottom:8%;font-size:14px;animation-duration:10s;animation-delay:3s;"></i>
+    <i class="fa-solid fa-box float-icon" style="left:38%;bottom:5%;font-size:16px;animation-duration:9s;animation-delay:1.5s;"></i>
+    <i class="fa-solid fa-star float-icon" style="left:50%;bottom:22%;font-size:12px;animation-duration:7.5s;animation-delay:2.4s;color:rgba(255,26,66,0.08);"></i>
+    <i class="fa-solid fa-shop float-icon" style="left:75%;bottom:28%;font-size:24px;animation-duration:12s;animation-delay:4s;"></i>
+    <i class="fa-solid fa-cart-shopping float-icon" style="left:88%;bottom:14%;font-size:20px;animation-duration:8s;animation-delay:0.6s;"></i>
+    <i class="fa-solid fa-percent float-icon" style="left:4%;bottom:42%;font-size:14px;animation-duration:10s;animation-delay:1.8s;opacity:0.7;"></i>
+    <i class="fa-solid fa-crown float-icon" style="right:8%;bottom:40%;font-size:18px;animation-duration:9.5s;animation-delay:3.5s;"></i>
+
+    <div class="sc-ground-glow"></div>
+    <div class="sc-glow-light" id="sc-glow"></div>
+
+    <!-- floor lines -->
+    <div class="sc-floor">
+        <svg width="100%" height="80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="flrg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#cc1030" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#cc1030" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <line x1="50%" y1="0" x2="0%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="17%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="34%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="50%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="66%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="83%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="100%" y2="80" stroke="url(#flrg)" stroke-width="0.7" opacity="0.5" />
+        </svg>
+    </div>
+
+    <div class="sc-badge">
+        <span class="sc-badge-dot"></span>
+        INDEX CONTROLLER
+    </div>
+
+    <h1 class="sc-title">STORE <span class="red">MANAGER</span></h1>
+    <p class="sc-sub">POWERED CONTROL PANEL</p>
+
+    <div class="sc-buttons">
+
+        <button class="sc-btn sc-btn-primary">
+            <div class="sc-btn-inner">
+                <span class="sc-btn-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                <span class="sc-btn-text">
+                    <span class="sc-btn-label">New Shop</span>
+                    <span class="sc-btn-desc">Create &amp; launch a new store</span>
+                </span>
+                <span class="sc-btn-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+        </button>
+
+        <div class="sc-divider">
+            <div class="sc-divider-line"></div>
+            <div class="sc-divider-dot"></div>
+            <div class="sc-divider-line"></div>
+        </div>
+
+        <button class="sc-btn sc-btn-secondary">
+            <div class="sc-btn-inner">
+                <span class="sc-btn-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+                <span class="sc-btn-text">
+                    <span class="sc-btn-label">Subscribe Plan</span>
+                    <span class="sc-btn-desc">Upgrade your subscription</span>
+                </span>
+                <span class="sc-btn-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+        </button>
+
+        <button class="sc-btn sc-btn-ghost">
+            <div class="sc-btn-inner">
+                <span class="sc-btn-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                <span class="sc-btn-text">
+                    <span class="sc-btn-label">My Subscription</span>
+                    <span class="sc-btn-desc">Manage your active plan</span>
+                </span>
+                <span class="sc-btn-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+        </button>
+
+    </div>
+
+    <div class="sc-stats">
+        <div class="sc-stat">
+            <div class="sc-stat-num">12K+</div>
+            <div class="sc-stat-lbl">Stores</div>
+            <div class="sc-stat-bar"></div>
+        </div>
+        <div class="sc-stat">
+            <div class="sc-stat-num">340</div>
+            <div class="sc-stat-lbl">Plans</div>
+            <div class="sc-stat-bar"></div>
+        </div>
+        <div class="sc-stat">
+            <div class="sc-stat-num">99%</div>
+            <div class="sc-stat-lbl">Uptime</div>
+            <div class="sc-stat-bar"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const root = document.getElementById('sc-root');
+    const glow = document.getElementById('sc-glow');
+    root.addEventListener('mousemove', e => {
+      const r = root.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      glow.style.background = `radial-gradient(circle 280px at ${x}px ${y}px, rgba(255,30,60,0.11), transparent 70%)`;
+    });
+    root.addEventListener('mouseleave', () => {
+      glow.style.background = '';
+    });
+</script>

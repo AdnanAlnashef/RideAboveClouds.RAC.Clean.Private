@@ -36,7 +36,7 @@ namespace RideAboveClouds.RAC.Application.Validations.RiderPackagePlanValidation
         private async Task<bool> NameIsExist(string name, CancellationToken token)
         {
             var plans = await _RiderPackagePlanRepository.GetAllAsync();
-            return plans.Any(p => p.Name == name) == false;
+            return plans.Any(p => p.Name.ToLower() == name.ToLower()) == false;
         }
     }
 }

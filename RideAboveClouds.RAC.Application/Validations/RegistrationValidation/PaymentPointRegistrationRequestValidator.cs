@@ -43,7 +43,7 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
         private async Task<bool> PhoneNumberIsExist(string number, CancellationToken token)
         {
             var points = await _paymentPointRepository.GetAllAsync();
-            return points.Any(c => c.PhoneNumber == number) == false;
+            return points.Any(c => c.PhoneNumber.ToLower() == number.ToLower()) == false;
         }
     }
 }

@@ -54,13 +54,13 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
         private async Task<bool> EmailIsExist(string email, CancellationToken token)
         {
             var companies = await _companyRepository.GetAllAsync();
-            return companies.Any(c => c.EmailOfficial == email) == false;
+            return companies.Any(c => c.EmailOfficial.ToLower() == email.ToLower()) == false;
         }
 
         private async Task<bool> NameIsExist(string name, CancellationToken token)
         {
             var companies = await _companyRepository.GetAllAsync();
-            return companies.Any(c => c.CompanyName == name) == false;
+            return companies.Any(c => c.CompanyName.ToLower() == name.ToLower()) == false;
         }
     }
 }

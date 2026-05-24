@@ -33,7 +33,7 @@ namespace RideAboveClouds.RAC.Application.Validations.ShopePackagePlanValidation
         private async Task<bool> NameIsExist(UpdateShopePackagePlanDto dto, string name, CancellationToken token)
         {
             var plans = await _ShopePackagePlanRepository.GetAllAsync();
-            return plans.Any(p => p.Name == name && p.Id != dto.Id) == false;
+            return plans.Any(p => p.Name.ToLower() == name.ToLower() && p.Id != dto.Id) == false;
         }
     }
 }

@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
-using RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
-using RideAboveClouds.RAC.Identity.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers

@@ -9,6 +9,8 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
         public ShopeProfile()
         {
             CreateMap<Shope, ShopeDto>().ReverseMap();
+            CreateMap<Shope, CreateShopeDto>().ReverseMap();
+            CreateMap<Shope, UpdateShopeDto>().ReverseMap();
         }
     }
 }

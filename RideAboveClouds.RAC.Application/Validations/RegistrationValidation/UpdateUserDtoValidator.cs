@@ -66,19 +66,19 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
         private async Task<bool> UserNameIsExist(UpdateUserDto dto, string userName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.UserName == userName && u.Id != dto.Id) == false;
+            return users.Any(u => u.UserName.ToLower() == userName.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> EmailIsExist(UpdateUserDto dto, string email, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.Email == email && u.Id != dto.Id) == false;
+            return users.Any(u => u.Email.ToLower() == email.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> DisplayNameIsExist(UpdateUserDto dto, string displayName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.DisplayName == displayName && u.Id != dto.Id) == false;
+            return users.Any(u => u.DisplayName.ToLower() == displayName.ToLower() && u.Id != dto.Id) == false;
         }
     }
 }

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FluentValidation;
+﻿using FluentValidation;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
@@ -66,19 +61,19 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
         private async Task<bool> UserNameIsExist(string userName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.UserName == userName) == false;
+            return users.Any(u => u.UserName.ToLower() == userName.ToLower()) == false;
         }
 
         private async Task<bool> EmailIsExist(string email, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.Email == email) == false;
+            return users.Any(u => u.Email.ToLower() == email.ToLower()) == false;
         }
 
         private async Task<bool> DisplayNameIsExist(string displayName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.DisplayName == displayName) == false;
+            return users.Any(u => u.DisplayName.ToLower() == displayName.ToLower()) == false;
         }
     }
 }

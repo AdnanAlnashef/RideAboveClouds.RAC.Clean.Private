@@ -27,7 +27,7 @@ namespace RideAboveClouds.RAC.Application.Validations.GovernorateValidation
         private async Task<bool> NameIsExist(string name, CancellationToken token)
         {
             var govs = await _governorateRepository.GetAllAsync();
-            return govs.Any(g => g.Name == name) == false;
+            return govs.Any(g => g.Name.ToLower() == name.ToLower()) == false;
         }
     }
 }

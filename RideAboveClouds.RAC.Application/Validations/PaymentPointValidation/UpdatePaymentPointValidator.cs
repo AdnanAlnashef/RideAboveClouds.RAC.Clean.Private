@@ -101,25 +101,25 @@ namespace RideAboveClouds.RAC.Application.Validations.PaymentPointValidation
         private async Task<bool> UserNameIsExist(UpdatePaymentPointDto dto, string userName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.UserName == userName && u.Id != dto.Id) == false;
+            return users.Any(u => u.UserName.ToLower() == userName.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> EmailIsExist(UpdatePaymentPointDto dto, string email, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.Email == email && u.Id != dto.Id) == false;
+            return users.Any(u => u.Email.ToLower() == email.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> DisplayNameIsExist(UpdatePaymentPointDto dto, string displayName, CancellationToken token)
         {
             var users = await _userServiceIdentity.GetUsersAsync();
-            return users.Any(u => u.DisplayName == displayName && u.Id != dto.Id) == false;
+            return users.Any(u => u.DisplayName.ToLower() == displayName.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> NameIsExist(UpdatePaymentPointDto dto, string name, CancellationToken token)
         {
             var points = await _paymentPointRepository.GetAllAsync();
-            return points.Any(u => u.ChashPointName == name && u.Id != dto.Id) == false;
+            return points.Any(u => u.ChashPointName.ToLower() == name.ToLower() && u.Id != dto.Id) == false;
         }
 
         private async Task<bool> PhoneNumberIsExist(UpdatePaymentPointDto dto, string number, CancellationToken token)
