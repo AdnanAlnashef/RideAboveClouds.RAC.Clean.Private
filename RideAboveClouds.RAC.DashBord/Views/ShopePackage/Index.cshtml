@@ -1,0 +1,1155 @@
+﻿@model IEnumerable<RideAboveClouds.RAC.DashBord.Services.Base.ShopePackagePlanDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var plans = Model?.ToList() ?? new List<RideAboveClouds.RAC.DashBord.Services.Base.ShopePackagePlanDto>();
+    var shopeId = ViewBag.ShopeId;
+}
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    #pp-root {
+        width: 100%;
+        min-height: 100vh;
+        background: #070b12;
+        position: relative;
+        overflow-x: hidden;
+        font-family: 'Arial Black', Arial, sans-serif;
+        padding: 56px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #pp-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image: linear-gradient(rgba(255,26,66,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,26,66,0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+
+    #pp-bg-radial {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,26,66,0.10) 0%, transparent 65%);
+    }
+
+    .pp-header {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        margin-bottom: 56px;
+    }
+
+    .pp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1.5px solid rgba(255,26,66,0.45);
+        border-radius: 20px;
+        padding: 4px 18px;
+        font-size: 9px;
+        letter-spacing: 3.5px;
+        color: #ff6080;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .pp-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff1a42;
+        animation: ppPulse 1.7s infinite;
+    }
+
+    @@keyframes ppPulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: .35;
+            transform: scale(.65);
+        }
+    }
+
+    .pp-title {
+        font-size: clamp(26px, 5vw, 52px);
+        font-weight: 900;
+        letter-spacing: 3px;
+        color: #fff;
+        text-transform: uppercase;
+        line-height: 1.05;
+        margin-bottom: 6px;
+    }
+
+        .pp-title .accent {
+            color: #ff1a42;
+        }
+
+    .pp-subtitle {
+        font-size: 10px;
+        letter-spacing: 5px;
+        color: #556070;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+    }
+
+    .pp-scan {
+        width: min(340px, 90%);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,26,66,0.55), transparent);
+        margin: 18px auto 0;
+    }
+
+    .pp-grid {
+        position: relative;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        width: 100%;
+        max-width: 1060px;
+    }
+
+    .pp-card {
+        position: relative;
+        background: rgba(10,15,26,0.92);
+        border: 1px solid rgba(255,26,66,0.20);
+        border-radius: 16px;
+        padding: 28px 26px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color .22s, box-shadow .22s, transform .22s;
+    }
+
+        .pp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,26,66,.5), transparent);
+            opacity: 0;
+            transition: opacity .22s;
+        }
+
+        .pp-card:hover {
+            border-color: rgba(255,26,66,0.55);
+            box-shadow: 0 0 40px rgba(255,26,66,0.14), 0 12px 40px rgba(0,0,0,0.55);
+            transform: translateY(-4px);
+        }
+
+            .pp-card:hover::before {
+                opacity: 1;
+            }
+
+        .pp-card.inactive {
+            border-color: rgba(255,255,255,0.07);
+            opacity: .55;
+            cursor: default;
+        }
+
+            .pp-card.inactive::before {
+                display: none;
+            }
+
+            .pp-card.inactive:hover {
+                border-color: rgba(255,255,255,0.12);
+                box-shadow: none;
+                transform: none;
+            }
+
+    .pp-active-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(26,200,100,0.12);
+        border: 1px solid rgba(26,200,100,0.35);
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: #40e880;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .pp-active-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #40e880;
+        animation: ppPulse 1.7s infinite;
+    }
+
+    .pp-inactive-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+    }
+
+    .pp-card-index {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: rgba(255,26,66,0.4);
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        margin-bottom: 10px;
+    }
+
+    .pp-plan-name {
+        font-size: clamp(20px, 3vw, 28px);
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+        line-height: 1.1;
+        margin-bottom: 14px;
+        padding-right: 70px;
+    }
+
+    .pp-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-bottom: 20px;
+    }
+
+    .pp-currency {
+        font-size: 14px;
+        font-weight: 900;
+        color: #ff4060;
+        letter-spacing: 1px;
+        align-self: flex-start;
+        margin-top: 6px;
+    }
+
+    .pp-price {
+        font-size: clamp(36px, 6vw, 48px);
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -1px;
+        line-height: 1;
+    }
+
+    .pp-price-period {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        margin-left: 2px;
+        align-self: flex-end;
+        margin-bottom: 4px;
+    }
+
+    .pp-sep {
+        height: 1px;
+        background: rgba(255,255,255,0.07);
+        margin-bottom: 18px;
+    }
+
+    .pp-quick-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255,26,66,0.08);
+        border: 1px solid rgba(255,26,66,0.22);
+        border-radius: 8px;
+        padding: 6px 12px;
+        margin-bottom: 18px;
+    }
+
+    .pp-quick-stat-val {
+        font-size: 14px;
+        font-weight: 900;
+        color: #ff6080;
+        letter-spacing: 1px;
+    }
+
+    .pp-quick-stat-lbl {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        color: rgba(255,80,100,0.55);
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+    }
+
+    .pp-details-btn {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: none;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #8a9ab5;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        font-family: 'Arial Black', Arial, sans-serif;
+        cursor: pointer;
+        transition: background .18s, border-color .18s, color .18s;
+        width: 100%;
+    }
+
+        .pp-details-btn:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.22);
+            color: #c0c8d8;
+        }
+
+        .pp-details-btn svg {
+            transition: transform .22s;
+        }
+
+        .pp-details-btn.open svg {
+            transform: rotate(180deg);
+        }
+
+    .pp-details-panel {
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height .38s cubic-bezier(.22,1,.36,1), opacity .28s;
+        opacity: 0;
+    }
+
+        .pp-details-panel.open {
+            max-height: 240px;
+            opacity: 1;
+        }
+
+    .pp-details-inner {
+        padding-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .pp-detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .pp-detail-key {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+    }
+
+    .pp-detail-val {
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #c0c8d8;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        text-align: right;
+        word-break: break-all;
+        max-width: 180px;
+    }
+
+        .pp-detail-val.guid {
+            font-size: 9px;
+            color: #556070;
+            letter-spacing: .8px;
+        }
+
+    .pp-empty {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+    .pp-empty-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(255,26,66,0.08);
+        border: 1.5px solid rgba(255,26,66,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+    .pp-empty-title {
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .pp-empty-text {
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: #445060;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+    }
+
+    .pp-count-strip {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 32px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+    }
+
+    .pp-count-num {
+        font-size: 12px;
+        font-weight: 900;
+        color: #ff4060;
+        font-family: 'Arial Black', Arial, sans-serif;
+    }
+
+    .pp-count-strip-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(255,255,255,0.06);
+        max-width: 120px;
+    }
+
+    .pp-card-glow-corner {
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,26,66,0.10) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .pp-subscribe-hint {
+        margin-top: 14px;
+        padding: 10px 14px;
+        background: rgba(255,26,66,0.06);
+        border: 1px solid rgba(255,26,66,0.18);
+        border-radius: 8px;
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: rgba(255,96,128,0.6);
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    /* ── CONFIRM OVERLAY ── */
+    .pp-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(4,6,12,0.88);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+    }
+
+        .pp-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+    .pp-modal {
+        background: #0c1220;
+        border: 1px solid rgba(255,26,66,0.35);
+        border-radius: 20px;
+        padding: 36px 32px 28px;
+        max-width: 420px;
+        width: 100%;
+        position: relative;
+        transform: scale(.92) translateY(16px);
+        transition: transform .28s cubic-bezier(.22,1,.36,1);
+    }
+
+    .pp-overlay.visible .pp-modal {
+        transform: scale(1) translateY(0);
+    }
+
+    .pp-modal-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(255,26,66,0.10);
+        border: 1.5px solid rgba(255,26,66,0.30);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+    .pp-modal-title {
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .pp-modal-sub {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: #556070;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .pp-modal-plan-name {
+        font-size: 22px;
+        font-weight: 900;
+        color: #ff4060;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 4px;
+    }
+
+    .pp-modal-plan-price {
+        font-size: 13px;
+        color: #445060;
+        letter-spacing: 2px;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .pp-modal-divider {
+        height: 1px;
+        background: rgba(255,255,255,0.07);
+        margin-bottom: 24px;
+    }
+
+    .pp-modal-msg {
+        font-size: 11px;
+        color: #445060;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-bottom: 24px;
+        line-height: 1.7;
+    }
+
+    .pp-modal-btns {
+        display: flex;
+        gap: 12px;
+    }
+
+    .pp-btn-cancel {
+        flex: 1;
+        background: none;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 10px;
+        padding: 12px;
+        color: #556070;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        font-family: 'Arial Black', Arial, sans-serif;
+        cursor: pointer;
+        transition: background .18s, border-color .18s, color .18s;
+    }
+
+        .pp-btn-cancel:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.22);
+            color: #8a9ab5;
+        }
+
+    .pp-btn-confirm {
+        flex: 1;
+        background: rgba(255,26,66,0.12);
+        border: 1px solid rgba(255,26,66,0.45);
+        border-radius: 10px;
+        padding: 12px;
+        color: #ff6080;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        font-family: 'Arial Black', Arial, sans-serif;
+        cursor: pointer;
+        transition: background .18s, border-color .18s, color .18s;
+    }
+
+        .pp-btn-confirm:hover {
+            background: rgba(255,26,66,0.22);
+            border-color: rgba(255,26,66,0.70);
+            color: #ff8090;
+        }
+
+        .pp-btn-confirm:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+    /* ── SUCCESS OVERLAY ── */
+    .pp-success-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(4,6,12,0.92);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+    }
+
+        .pp-success-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+    .pp-success-modal {
+        background: #0c1220;
+        border: 1px solid rgba(26,200,100,0.30);
+        border-radius: 20px;
+        padding: 40px 32px 32px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        transform: scale(.92);
+        transition: transform .28s cubic-bezier(.22,1,.36,1);
+    }
+
+    .pp-success-overlay.visible .pp-success-modal {
+        transform: scale(1);
+    }
+
+    .pp-success-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: rgba(26,200,100,0.10);
+        border: 1.5px solid rgba(26,200,100,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+
+    .pp-success-ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(26,200,100,0.15);
+        animation: ppPulse 2s infinite;
+    }
+
+    .pp-success-title {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .pp-success-msg {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        margin-bottom: 6px;
+    }
+
+    .pp-success-plan {
+        font-size: 18px;
+        font-weight: 900;
+        color: #40e880;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+    }
+
+    .pp-success-bar {
+        height: 3px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 4px;
+        margin-bottom: 12px;
+        overflow: hidden;
+    }
+
+    .pp-success-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #1ac864, #40e880);
+        border-radius: 4px;
+        transition: width 2.8s linear;
+    }
+
+    .pp-success-redirect {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #334050;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ── ERROR OVERLAY (الجديد بالكامل لتغطية الإكسبشن) ── */
+    .pp-error-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(4,6,12,0.92);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+    }
+
+        .pp-error-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+    .pp-error-modal {
+        background: #0c1220;
+        border: 1px solid #ff1a42;
+        border-radius: 20px;
+        padding: 40px 32px 32px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        transform: scale(.92);
+        transition: transform .28s cubic-bezier(.22,1,.36,1);
+    }
+
+    .pp-error-overlay.visible .pp-error-modal {
+        transform: scale(1);
+    }
+
+    .pp-error-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: rgba(255,26,66,0.10);
+        border: 1.5px solid rgba(255,26,66,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+
+    .pp-error-ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255,26,66,0.15);
+        animation: ppPulse 2s infinite;
+    }
+
+    .pp-error-title {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .pp-error-msg {
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: #8a9ab5;
+        font-family: Arial, sans-serif;
+        margin-bottom: 24px;
+        line-height: 1.5;
+    }
+</style>
+
+<div id="pp-root">
+    <div id="pp-bg"></div>
+    <div id="pp-bg-radial"></div>
+
+    <div class="pp-header">
+        <div class="pp-badge">
+            <span class="pp-badge-dot"></span>
+            SUBSCRIPTION PLANS
+        </div>
+        <h1 class="pp-title">CHOOSE YOUR <span class="accent">PLAN</span></h1>
+        <p class="pp-subtitle">Select the package that fits your store</p>
+        <div class="pp-scan"></div>
+    </div>
+
+    @if (!plans.Any())
+    {
+        <div class="pp-empty">
+            <div class="pp-empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,26,66,0.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 19h20M2 19l3-9 5 5 2-6 2 6 5-5 3 9" />
+                </svg>
+            </div>
+            <div class="pp-empty-title">No Plans Available</div>
+            <div class="pp-empty-text">There are currently no subscription packages to display.</div>
+        </div>
+    }
+    else
+    {
+        <div class="pp-count-strip">
+            <span><span class="pp-count-num">@plans.Count</span> PACKAGES AVAILABLE</span>
+            <div class="pp-count-strip-line"></div>
+            <span><span class="pp-count-num">@plans.Count(p => p.IsActive)</span> ACTIVE</span>
+        </div>
+
+        <div class="pp-grid">
+            @for (int i = 0; i < plans.Count; i++)
+            {
+                var plan = plans[i];
+                var formattedPrice = plan.Price.ToString("0.##");
+                var guidStr = plan.ConfirmationCode.ToString();
+                var cardClass = plan.IsActive ? "pp-card" : "pp-card inactive";
+
+                <div class="@cardClass"
+                     id="card-@plan.Id"
+                     @if (plan.IsActive)
+                     {
+                                 <text>
+                                 onclick="openConfirm(@plan.Id, '@plan.Name.Replace("'", "\\'")', '@formattedPrice', @plan.DurationInDays)"
+                                 </text>
+                             }
+                        >
+                            <div class="pp-card-glow-corner"></div>
+
+                            @if (plan.IsActive)
+                            {
+                                    <div class="pp-active-badge">
+                                        <span class="pp-active-dot"></span>
+                                        ACTIVE
+                                    </div>
+                            }
+                            else
+                            {
+                                    <div class="pp-inactive-badge">INACTIVE</div>
+                            }
+
+                            <div class="pp-card-index">PLAN · #@(i + 1)</div>
+                            <div class="pp-plan-name">@plan.Name</div>
+
+                            <div class="pp-price-row">
+                                <span class="pp-currency">$</span>
+                                <span class="pp-price">@formattedPrice</span>
+                                <span class="pp-price-period">/ plan</span>
+                            </div>
+
+                            <div class="pp-quick-stat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,80,100,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                <span class="pp-quick-stat-val">@plan.DurationInDays</span>
+                                <span class="pp-quick-stat-lbl">DAYS DURATION</span>
+                            </div>
+
+                            <div class="pp-sep"></div>
+
+                            <button class="pp-details-btn"
+                                    id="btn-@plan.Id"
+                                    onclick="event.stopPropagation(); toggleDetails(@plan.Id)"
+                                    aria-expanded="false"
+                                    aria-controls="panel-@plan.Id">
+                                <span>View Details</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+
+                            <div class="pp-details-panel" id="panel-@plan.Id" role="region">
+                                <div class="pp-details-inner">
+                                    <div class="pp-detail-row">
+                                        <span class="pp-detail-key">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
+                                                <circle cx="12" cy="12" r="2" />
+                                            </svg>
+                                            Plan ID
+                                        </span>
+                                        <span class="pp-detail-val">#@plan.Id</span>
+                                    </div>
+
+                                    <div class="pp-detail-row">
+                                        <span class="pp-detail-key">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <circle cx="12" cy="12" r="10" />
+                                                <polyline points="12 6 12 12 16 14" />
+                                            </svg>
+                                            Duration
+                                        </span>
+                                        <span class="pp-detail-val">@plan.DurationInDays DAYS</span>
+                                    </div>
+
+                                    <div class="pp-detail-row">
+                                        <span class="pp-detail-key">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <line x1="19" y1="5" x2="5" y2="19" />
+                                                <circle cx="6.5" cy="6.5" r="2.5" />
+                                                <circle cx="17.5" cy="17.5" r="2.5" />
+                                            </svg>
+                                            Price
+                                        </span>
+                                        <span class="pp-detail-val">$@formattedPrice USD</span>
+                                    </div>
+
+                                    <div class="pp-detail-row">
+                                        <span class="pp-detail-key">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" />
+                                                <path d="M7 11V7a5 5 0 0110 0v4" />
+                                            </svg>
+                                            Conf. Code
+                                        </span>
+                                        <span class="pp-detail-val guid" title="@guidStr">@guidStr.Substring(0, 8)…</span>
+                                    </div>
+
+                                    <div class="pp-detail-row">
+                                        <span class="pp-detail-key">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                                <polyline points="22 4 12 14.01 9 11.01" />
+                                            </svg>
+                                            Status
+                                        </span>
+                                        @if (plan.IsActive)
+                                        {
+                                                <span class="pp-detail-val" style="color:#40e880">ACTIVE</span>
+                                        }
+                                        else
+                                        {
+                                                <span class="pp-detail-val" style="color:#445060">INACTIVE</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if (plan.IsActive)
+                            {
+                                    <div class="pp-subscribe-hint">Click card to subscribe</div>
+                            }
+                        </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="pp-overlay" id="confirmOverlay">
+    <div class="pp-modal">
+        <div class="pp-modal-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,26,66,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+        </div>
+        <div class="pp-modal-title">Confirm Subscription</div>
+        <div class="pp-modal-sub">You are about to subscribe to</div>
+        <div class="pp-modal-plan-name" id="confirmPlanName">—</div>
+        <div class="pp-modal-plan-price" id="confirmPlanPrice">—</div>
+        <div class="pp-modal-divider"></div>
+        <p class="pp-modal-msg">
+            Are you sure you want to subscribe to this package?<br>This action will initiate your subscription immediately.
+        </p>
+        <div class="pp-modal-btns">
+            <button class="pp-btn-cancel" onclick="closeConfirm()">Cancel</button>
+            <button class="pp-btn-confirm" id="confirmBtn" onclick="doSubscribe()">Yes, Subscribe</button>
+        </div>
+    </div>
+</div>
+
+<div class="pp-success-overlay" id="successOverlay">
+    <div class="pp-success-modal">
+        <div class="pp-success-icon">
+            <div class="pp-success-ring"></div>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(64,232,128,0.85)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+            </svg>
+        </div>
+        <div class="pp-success-title">Subscribed!</div>
+        <div class="pp-success-msg">Successfully subscribed to</div>
+        <div class="pp-success-plan" id="successPlanName">—</div>
+        <div class="pp-success-bar">
+            <div class="pp-success-bar-fill" id="successBarFill"></div>
+        </div>
+        <div class="pp-success-redirect">Redirecting to your store...</div>
+    </div>
+</div>
+
+<div class="pp-error-overlay" id="errorOverlay">
+    <div class="pp-error-modal">
+        <div class="pp-error-icon">
+            <div class="pp-error-ring"></div>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff1a42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </div>
+        <div class="pp-error-title">حدث خطأ ما!</div>
+        <div class="pp-error-msg" id="errorModalMsg">تعذر إكمال عملية الاشتراك حالياً، جاري إعادتك للمتجر...</div>
+        <div class="pp-success-bar" style="background: rgba(255,26,66,0.1)">
+            <div class="pp-success-bar-fill" id="errorBarFill" style="background: linear-gradient(90deg, #ff1a42, #ff6080);"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var SHOPE_ID = @shopeId;
+    var pendingPlanId = null;
+    var pendingPlanName = null;
+
+    function openConfirm(planId, planName, price, days) {
+        pendingPlanId = planId;
+        pendingPlanName = planName;
+        document.getElementById('confirmPlanName').textContent = planName;
+        document.getElementById('confirmPlanPrice').textContent = '$' + price + '  ·  ' + days + ' DAYS';
+        document.getElementById('confirmOverlay').classList.add('visible');
+    }
+
+    function closeConfirm() {
+        document.getElementById('confirmOverlay').classList.remove('visible');
+        var btn = document.getElementById('confirmBtn');
+        btn.disabled = false;
+        btn.textContent = 'Yes, Subscribe';
+        pendingPlanId = null;
+        pendingPlanName = null;
+    }
+
+    function doSubscribe() {
+        if (!pendingPlanId) return;
+        var btn = document.getElementById('confirmBtn');
+        btn.disabled = true;
+        btn.textContent = 'Processing...';
+
+        var planName = pendingPlanName;
+        var url = '@Url.Action("CreateShopePackage", "ShopePackage")?ShopeId=' + SHOPE_ID + '&ShopePachagePlanId=' + pendingPlanId;
+
+        fetch(url, { method: 'GET' })
+            .then(function (response) {
+                if (response.ok) {
+                    closeConfirm();
+                    showSuccess(planName);
+                } else {
+                    closeConfirm();
+                    showError();
+                }
+            })
+            .catch(function () {
+                closeConfirm();
+                showError();
+            });
+    }
+
+    function showSuccess(planName) {
+        document.getElementById('successPlanName').textContent = planName;
+        document.getElementById('successOverlay').classList.add('visible');
+        setTimeout(function () {
+            document.getElementById('successBarFill').style.width = '100%';
+        }, 100);
+        setTimeout(function () {
+            window.location.href = '@Url.Action("Index", "Shope")';
+        }, 3000);
+    }
+
+    function showError() {
+        document.getElementById('errorOverlay').classList.add('visible');
+        setTimeout(function () {
+            document.getElementById('errorBarFill').style.width = '100%';
+        }, 100);
+        setTimeout(function () {
+            window.location.href = '@Url.Action("Index", "Shope")';
+        }, 3000);
+    }
+
+    function toggleDetails(id) {
+        var btn = document.getElementById('btn-' + id);
+        var panel = document.getElementById('panel-' + id);
+        var isOpen = panel.classList.contains('open');
+        if (isOpen) {
+            panel.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        } else {
+            panel.classList.add('open');
+            btn.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    document.getElementById('confirmOverlay').addEventListener('click', function (e) {
+        if (e.target === this) closeConfirm();
+    });
+
+    document.querySelectorAll('.pp-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+    });
+</script>
+}

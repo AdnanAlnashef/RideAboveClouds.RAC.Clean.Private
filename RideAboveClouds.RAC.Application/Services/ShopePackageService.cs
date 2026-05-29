@@ -12,14 +12,16 @@ namespace RideAboveClouds.RAC.Application.Services
     {
         private readonly IShopePackageRepository _shopePackageRepository;
         private readonly IShopeRepository _shopeRepository;
+        private readonly IShopePackagePlanRepository _shopePackagePlanRepository;
         private readonly IMapper _mapper;
 
         public ShopePackageService(IShopePackageRepository shopePackageRepository, IShopeRepository shopeRepository,
-            IMapper mapper)
+            IMapper mapper, IShopePackagePlanRepository shopePackagePlanRepository)
         {
             _mapper = mapper;
             _shopePackageRepository = shopePackageRepository;
             _shopeRepository = shopeRepository;
+            _shopePackagePlanRepository = shopePackagePlanRepository;
         }
 
         public async Task<int> AddShopePackageAsync(CreateShopePackageDto shopePackageDto)
@@ -30,7 +32,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed.", validationResult);
 
-            var plan = await _shopePackageRepository.GetByIdAsync(shopePackageDto.ShopePachagePlanId);
+            var plan = await _shopePackagePlanRepository.GetByIdAsync(shopePackageDto.ShopePachagePlanId);
 
             if (plan is null)
                 throw new NotFoundException("This plan not found.", shopePackageDto.ShopePachagePlanId);

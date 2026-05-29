@@ -150,7 +150,10 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                     PhoneNumber = shopeVM.PhoneNumber,
                     Email = shopeVM.Email,
                     LinksSocialMedia = shopeVM.LinksSocialMedia,
-                    AreaId = shopeVM.AreaId
+                    AreaId = shopeVM.AreaId,
+                    Code = shopeVM.Code,
+                    LogoUrl = shopeVM.LogoUrl,
+                    ShopePhoto = shopeVM.ShopePhoto
                 };
 
                 if (shopeVM.LogoFile is not null)
@@ -199,7 +202,18 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 }
 
                 var shope = shopes.FirstOrDefault(s => s.Code == code);
-                return View(shope);
+                var packages = await _client.ShopePackageAllAsync();
+                bool xst2 = packages.Any(p => p.ShopeId == shope.Id);
+
+                if (xst2 == false)
+                {
+                    HttpContext.Session.SetString("Error", "This Shope has no packages.");
+                    return RedirectToAction("Index");
+                }
+
+                var package = packages.FirstOrDefault(p => p.ShopeId == shope.Id);
+
+                return View(package);
             }
             catch (Exception ex)
             {

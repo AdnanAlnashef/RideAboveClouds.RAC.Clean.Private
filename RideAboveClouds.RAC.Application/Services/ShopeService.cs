@@ -91,7 +91,7 @@ namespace RideAboveClouds.RAC.Application.Services
                 shopeDto.ShopePhoto = shope.ShopePhoto;
 
             if (shopeDto.LogoUrl is null)
-                shopeDto.LogoUrl = shope.ShopePhoto;
+                shopeDto.LogoUrl = shope.LogoUrl;
 
             _mapper.Map(shopeDto, shope);
 
