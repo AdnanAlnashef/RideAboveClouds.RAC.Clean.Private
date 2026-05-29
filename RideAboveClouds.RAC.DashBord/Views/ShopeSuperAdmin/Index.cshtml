@@ -1,0 +1,785 @@
+﻿@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.ShopeDto>
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+    :root {
+        --primary-bg: #080c14;
+        --card-bg: #0e1420;
+        --card-bg-2: #111827;
+        --accent-rose: #f43f5e;
+        --accent-rose-light: #fb7185;
+        --border-color: #1a2235;
+        --text-light: #f1f5f9;
+        --text-muted: #64748b;
+        --text-soft: #94a3b8;
+        --danger: #ef4444;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--primary-bg);
+    }
+
+    .page {
+        padding: 28px 24px;
+        min-height: 100vh;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 28px;
+    }
+
+    .header-left h2 {
+        font-family: 'Syne', sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text-light);
+        letter-spacing: -0.5px;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .header-left p {
+        color: var(--text-muted);
+        font-size: 13.5px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        color: white;
+        padding: 11px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 18px rgba(244, 63, 94, 0.3);
+        white-space: nowrap;
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(244, 63, 94, 0.45);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-add span.plus {
+            font-size: 18px;
+            line-height: 1;
+            font-weight: 300;
+        }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        background: var(--card-bg);
+        padding: 20px 22px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        transition: 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .stat-card:nth-child(1) {
+            --accent: #f43f5e;
+        }
+
+        .stat-card:nth-child(2) {
+            --accent: #3b82f6;
+        }
+
+        .stat-card:nth-child(3) {
+            --accent: #10b981;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            border-color: rgba(255,255,255,0.06);
+        }
+
+    .stat-icon {
+        font-size: 22px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .stat-value {
+        font-family: 'Syne', sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--text-light);
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 12.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-wrapper {
+        background: var(--card-bg);
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .table-header-bar {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .table-header-bar span {
+            color: var(--text-soft);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-rose);
+        box-shadow: 0 0 8px var(--accent-rose);
+        animation: pulse-dot 2s infinite;
+    }
+
+    @@keyframes pulse-dot {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.4;
+        }
+    }
+
+    .table-scroll {
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: calc(100vh - 360px);
+        padding-bottom: 40px;
+    }
+
+        .table-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    colgroup col:nth-child(1) {
+        width: 200px;
+    }
+
+    colgroup col:nth-child(2) {
+        width: 120px;
+    }
+
+    colgroup col:nth-child(3) {
+        width: 160px;
+    }
+
+    colgroup col:nth-child(4) {
+        width: 120px;
+    }
+
+    colgroup col:nth-child(5) {
+        width: 140px;
+    }
+
+    colgroup col:nth-child(6) {
+        width: 56px;
+    }
+
+    colgroup col:nth-child(7) {
+        width: 56px;
+    }
+
+    th {
+        padding: 13px 12px;
+        text-align: left;
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    td {
+        padding: 12px 12px;
+        color: var(--text-soft);
+        font-size: 13px;
+        border-bottom: 1px solid rgba(26,34,53,0.7);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+        td.coord {
+            font-family: 'Courier New', monospace;
+            font-size: 11.5px;
+            color: #7dd3fc;
+            letter-spacing: -0.3px;
+        }
+
+    tr:hover td {
+        background: rgba(255,255,255,0.02);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+        padding-bottom: 24px;
+    }
+
+    .shop-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .shop-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #1a2235;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+        .shop-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .shop-logo span {
+            font-size: 15px;
+        }
+
+    .name-text {
+        font-family: 'Syne', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-light);
+    }
+
+    .area-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(59,130,246,0.1);
+        border: 1px solid rgba(59,130,246,0.2);
+        color: #93c5fd;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .icon-btn {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+        background: transparent;
+    }
+
+    .view-btn {
+        color: #60a5fa;
+        background: rgba(96,165,250,0.08);
+        border: 1px solid rgba(96,165,250,0.2);
+    }
+
+        .view-btn:hover {
+            background: rgba(96,165,250,0.18);
+            transform: scale(1.1);
+            box-shadow: 0 0 12px rgba(96,165,250,0.3);
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+    .delete-btn {
+        color: var(--danger);
+        background: rgba(239,68,68,0.08);
+        border: 1px solid rgba(239,68,68,0.2);
+    }
+
+        .delete-btn:hover {
+            background: rgba(239,68,68,0.18);
+            transform: scale(1.1);
+            box-shadow: 0 0 12px rgba(239,68,68,0.25);
+        }
+
+    td.actions-cell {
+        overflow: visible;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .modal-box {
+        background: var(--card-bg-2);
+        border: 1px solid var(--border-color);
+        padding: 32px;
+        border-radius: 18px;
+        width: 380px;
+        text-align: center;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        animation: modal-in 0.2s ease;
+    }
+
+    @@keyframes modal-in {
+        from {
+            transform: scale(0.95) translateY(10px);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-icon {
+        font-size: 40px;
+        margin-bottom: 14px;
+    }
+
+    .modal-title {
+        color: var(--text-light);
+        font-family: 'Syne', sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .modal-text {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 24px;
+        line-height: 1.6;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .modal-btn {
+        flex: 1;
+        padding: 11px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        font-family: 'DM Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+    .modal-confirm {
+        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        color: white;
+        box-shadow: 0 4px 16px rgba(244,63,94,0.3);
+    }
+
+        .modal-confirm:hover {
+            box-shadow: 0 6px 24px rgba(244,63,94,0.5);
+            transform: translateY(-1px);
+        }
+
+    .modal-cancel {
+        background: var(--border-color);
+        color: var(--text-soft);
+        border: 1px solid rgba(255,255,255,0.06);
+    }
+
+        .modal-cancel:hover {
+            background: #1f2a3a;
+        }
+
+    /* DETAIL MODAL */
+    .detail-modal-box {
+        background: var(--card-bg-2);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        width: 460px;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        animation: modal-in 0.2s ease;
+        overflow: hidden;
+    }
+
+    .detail-header {
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .detail-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: #1a2235;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+        .detail-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 11px;
+        }
+
+    .detail-name {
+        font-family: 'Syne', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-light);
+        margin-bottom: 3px;
+    }
+
+    .detail-area-text {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .detail-body {
+        padding: 20px 24px;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .detail-field {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+
+        .detail-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+    .detail-field-label {
+        color: var(--text-muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 4px;
+    }
+
+    .detail-field-value {
+        color: var(--text-soft);
+        font-size: 13px;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+        .detail-field-value a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+            .detail-field-value a:hover {
+                text-decoration: underline;
+            }
+
+    .detail-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .close-btn {
+        background: var(--border-color);
+        color: var(--text-soft);
+        border: none;
+        padding: 9px 22px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'DM Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .close-btn:hover {
+            background: #1f2a3a;
+        }
+
+    @@media (max-width: 900px) {
+        .stats {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="header-left">
+            <h2>Shops Management</h2>
+            <p>Manage and monitor all registered shops</p>
+        </div>
+        <a class="btn-add"
+           asp-controller="ShopeSuperAdmin"
+           asp-action="CreateShope">
+            <span class="plus">+</span> Add Shope
+        </a>
+    </div>
+
+    @if (Context.Session.GetString("ErrorMessage") != null)
+    {
+        <div class="alert-error">
+            ⚠ @Context.Session.GetString("ErrorMessage")
+        </div>
+        Context.Session.Remove("ErrorMessage");
+    }
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-icon">🏪</span>
+            <div class="stat-value">@Model.Count()</div>
+            <div class="stat-label">Total Shops</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">📍</span>
+            <div class="stat-value">@Model.Select(s => s.AreaId).Distinct().Count()</div>
+            <div class="stat-label">Areas Covered</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <div class="stat-value">@Model.Count()</div>
+            <div class="stat-label">Active Shops</div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+
+        <div class="table-header-bar">
+            <div class="dot"></div>
+            <span>@Model.Count() shops loaded</span>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Shop Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Area</th>
+                        <th>View</th>
+                        <th>Del</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var shop in Model)
+                    {
+                        <tr>
+                            <!-- NAME + LOGO -->
+                            <td>
+                                <div class="shop-name-cell">
+                                    <div class="shop-logo">
+                                        @if (!string.IsNullOrEmpty(shop.LogoUrl))
+                                        {
+                                            <img src="data:image/png;base64, @shop.LogoUrl" alt="@shop.Name" />
+                                        }
+                                        else
+                                        {
+                                            <span>🏪</span>
+                                        }
+                                    </div>
+                                    <span class="name-text" title="@shop.Name">@shop.Name</span>
+                                </div>
+                            </td>
+
+                            <td style="font-size:12.5px;color:var(--text-light)">@shop.PhoneNumber</td>
+                            <td style="font-size:12px;color:#7dd3fc" title="@shop.Email">@shop.Email</td>
+                            <td class="coord" title="@shop.Latitude.ToString("F6"), @shop.Longitude.ToString("F6")">
+                                @shop.Latitude.ToString("F4"), @shop.Longitude.ToString("F4")
+                            </td>
+                            <td><span class="area-badge">📍 @shop.Area?.Name</span></td>
+
+                            <!-- VIEW DETAILS -->
+                            <td class="actions-cell">
+                                <a asp-controller="ShopeSuperAdmin"
+                                   asp-action="ShowDetails"
+                                   asp-route-id="@shop.Id"
+                                   class="icon-btn view-btn"
+                                   title="View Details">
+                                    👁
+                                </a>
+                            </td>
+
+                            <!-- DELETE -->
+                            <td class="actions-cell">
+                                <a asp-controller="ShopeSuperAdmin"
+                                   asp-action="DeleteShope"
+                                   asp-route-id="@shop.Id"
+                                   class="icon-btn delete-btn"
+                                   title="Delete Shop"
+                                   onclick="event.preventDefault(); openModal(this.href, '@shop.Name');">
+                                    🗑
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-icon">🗑️</div>
+        <div class="modal-title">Delete Shop</div>
+        <div class="modal-text" id="modalMessage">
+            This action will permanently delete the selected shop.
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let targetUrl = "";
+
+    function openModal(url, name) {
+        targetUrl = url;
+        document.getElementById("modalMessage").innerText =
+            `This action will permanently delete "${name}". This cannot be undone.`;
+        document.getElementById("confirmModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("confirmModal").style.display = "none";
+        targetUrl = "";
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", function () {
+        if (targetUrl) window.location.href = targetUrl;
+    });
+
+    document.getElementById("confirmModal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+    });
+</script>

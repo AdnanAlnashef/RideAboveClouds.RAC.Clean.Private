@@ -1,0 +1,974 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.ShopeDto
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    bool hasLogo = !string.IsNullOrEmpty(Model.LogoUrl);
+    bool hasPhoto = !string.IsNullOrEmpty(Model.ShopePhoto);
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    /* ── ROOT ──────────────────────────────── */
+    #sd-root {
+        width: 100%;
+        min-height: 100vh;
+        background: #080c14;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Arial Black', Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px 80px;
+    }
+
+    #sd-bg-svg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .sd-ground-glow {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 240px;
+        background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0,180,255,0.14) 0%, transparent 80%);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .sd-glow-light {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        transition: background 0.1s;
+    }
+
+    .sd-floor {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 80px;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* ── FLOATING ICONS ────────────────────── */
+    .fi {
+        position: absolute;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0;
+        animation: floatUp linear infinite;
+    }
+
+    @@keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0
+        }
+
+        10% {
+            opacity: .8
+        }
+
+        85% {
+            opacity: .5
+        }
+
+        100% {
+            transform: translateY(-90px) rotate(15deg);
+            opacity: 0
+        }
+    }
+
+    /* ── BADGE ─────────────────────────────── */
+    .sd-badge {
+        position: relative;
+        z-index: 10;
+        border: 1.5px solid #00b4ff;
+        border-radius: 20px;
+        padding: 3px 16px;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #60d4ff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .sd-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00b4ff;
+        animation: bp 1.6s infinite;
+    }
+
+    @@keyframes bp {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1)
+        }
+
+        50% {
+            opacity: .4;
+            transform: scale(.7)
+        }
+    }
+
+    /* ── TITLE ─────────────────────────────── */
+    .sd-title {
+        position: relative;
+        z-index: 10;
+        font-size: clamp(20px, 3.5vw, 40px);
+        font-weight: 900;
+        letter-spacing: 3px;
+        color: #fff;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        line-height: 1.1;
+    }
+
+        .sd-title .cyan {
+            color: #00b4ff;
+            animation: tg 2.5s infinite alternate
+        }
+
+    @@keyframes tg {
+        from {
+            text-shadow: 0 0 12px rgba(0,180,255,.4)
+        }
+
+        to {
+            text-shadow: 0 0 36px rgba(0,180,255,1), 0 0 70px rgba(0,180,255,.4)
+        }
+    }
+
+    .sd-sub {
+        position: relative;
+        z-index: 10;
+        font-size: 10px;
+        letter-spacing: 5px;
+        color: #8a9ab5;
+        text-transform: uppercase;
+        margin-bottom: 36px;
+    }
+
+    /* ── HERO BANNER ───────────────────────── */
+    .sd-hero {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 720px;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 28px;
+        border: 1px solid rgba(0,180,255,0.18);
+        box-shadow: 0 0 60px rgba(0,180,255,0.1), 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .sd-hero-img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .sd-hero-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #0d1a2e 0%, #060c18 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #2a3a50;
+    }
+
+        .sd-hero-placeholder svg {
+            opacity: .4
+        }
+
+        .sd-hero-placeholder span {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: .4;
+        }
+
+    .sd-hero-gradient {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(transparent, rgba(8,12,20,0.95));
+        pointer-events: none;
+    }
+
+    /* ── LOGO CHIP ─────────────────────────── */
+    .sd-logo-chip {
+        position: absolute;
+        bottom: 18px;
+        left: 24px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .sd-logo-ring {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 2.5px solid rgba(0,180,255,0.6);
+        background: rgba(8,12,20,0.9);
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0,180,255,0.3);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .sd-logo-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .sd-logo-ring-placeholder {
+        color: #2a3a50;
+    }
+
+    .sd-store-name-chip {
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #fff;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+        text-transform: uppercase;
+    }
+
+    .sd-area-chip {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #60d4ff;
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    /* ── CARD ──────────────────────────────── */
+    .sd-card {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 720px;
+        background: rgba(12,18,30,0.92);
+        border: 1px solid rgba(0,180,255,0.16);
+        border-radius: 14px;
+        padding: 36px 40px;
+        backdrop-filter: blur(8px);
+    }
+
+    /* ── SECTION LABEL ─────────────────────── */
+    .sd-section-label {
+        font-size: 9px;
+        letter-spacing: 4px;
+        color: #00b4ff;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(0,180,255,0.12);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .sd-section-label svg {
+            flex-shrink: 0
+        }
+
+    /* ── INFO GRID ─────────────────────────── */
+    .sd-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .sd-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .sd-info-item.full {
+            grid-column: 1 / -1
+        }
+
+    .sd-info-key {
+        font-size: 8.5px;
+        letter-spacing: 2.5px;
+        color: #445060;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .sd-info-val {
+        font-size: 13px;
+        color: #c8d4e8;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 7px;
+        padding: 10px 14px;
+        word-break: break-all;
+        line-height: 1.5;
+    }
+
+        .sd-info-val.highlight {
+            color: #60d4ff;
+            border-color: rgba(0,180,255,0.18);
+            background: rgba(0,180,255,0.04);
+        }
+
+        .sd-info-val.mono {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #60d4ff;
+        }
+
+        .sd-info-val a {
+            color: #60d4ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+        }
+
+            .sd-info-val a:hover {
+                color: #00d4ff
+            }
+
+        .sd-info-val.empty {
+            color: #2a3a50;
+            font-style: italic;
+            font-size: 12px;
+        }
+
+    /* ── COORDINATES ───────────────────────── */
+    .sd-coord-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .sd-coord-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0,180,255,0.05);
+        border: 1px solid rgba(0,180,255,0.15);
+        border-radius: 7px;
+        padding: 10px 14px;
+    }
+
+    .sd-coord-axis {
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: #00b4ff;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        flex-shrink: 0;
+    }
+
+    .sd-coord-val {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 13px;
+        color: #c8d4e8;
+    }
+
+    /* ── MAP PREVIEW ───────────────────────── */
+    .sd-map-wrap {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(0,180,255,0.18);
+        box-shadow: 0 0 30px rgba(0,180,255,0.08);
+        margin-top: 14px;
+    }
+
+    #sd-leaflet-map {
+        height: 260px
+    }
+
+    /* ── DIVIDER ───────────────────────────── */
+    .sd-divider {
+        height: 1px;
+        background: rgba(255,255,255,0.05);
+        margin: 8px 0 24px;
+    }
+
+    /* ── ACTIONS ───────────────────────────── */
+    .sd-actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 8px;
+    }
+
+    .sd-btn {
+        flex: 1;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        outline: none;
+        text-decoration: none;
+        display: block;
+    }
+
+    .sd-btn-inner {
+        position: relative;
+        width: 100%;
+        padding: 15px 24px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s;
+        overflow: hidden;
+    }
+
+    .sd-btn-edit .sd-btn-inner {
+        background: linear-gradient(135deg, #0090cc 0%, #006699 100%);
+        border: 1px solid rgba(0,180,255,0.5);
+        box-shadow: 0 0 18px rgba(0,180,255,0.3), 0 4px 24px rgba(0,180,255,0.15);
+    }
+
+    .sd-btn-edit:hover .sd-btn-inner {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 0 38px rgba(0,180,255,0.65), 0 8px 32px rgba(0,180,255,0.3);
+    }
+
+    .sd-btn-edit:active .sd-btn-inner {
+        transform: scale(.98)
+    }
+
+    .sd-btn-back .sd-btn-inner {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sd-btn-back:hover .sd-btn-inner {
+        background: rgba(255,255,255,0.07);
+        border-color: rgba(255,255,255,0.28);
+        transform: translateY(-3px) scale(1.02);
+    }
+
+    .sd-btn-back:active .sd-btn-inner {
+        transform: scale(.98)
+    }
+
+    .sd-btn-inner::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 80px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+        transform: skewX(-20deg);
+        pointer-events: none;
+    }
+
+    .sd-btn-edit:hover .sd-btn-inner::after {
+        left: 140%;
+        transition: left .5s ease;
+    }
+
+    .sd-btn-label {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+    }
+
+    .sd-btn-edit .sd-btn-label {
+        color: #fff
+    }
+
+    .sd-btn-back .sd-btn-label {
+        color: #8a9ab5
+    }
+
+    /* ── COPY CHIP ─────────────────────────── */
+    .sd-copy-btn {
+        background: rgba(0,180,255,0.1);
+        border: 1px solid rgba(0,180,255,0.25);
+        border-radius: 5px;
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all .2s;
+        color: #60d4ff;
+        vertical-align: middle;
+        margin-left: 6px;
+    }
+
+        .sd-copy-btn:hover {
+            background: rgba(0,180,255,0.25);
+            box-shadow: 0 0 10px rgba(0,180,255,0.3);
+        }
+
+    .sd-code-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0;
+    }
+
+    @@media (max-width: 560px) {
+        .sd-info-grid {
+            grid-template-columns: 1fr
+        }
+
+        .sd-coord-row {
+            grid-template-columns: 1fr
+        }
+
+        .sd-card {
+            padding: 24px 18px
+        }
+
+        .sd-actions {
+            flex-direction: column
+        }
+
+        .sd-hero-img {
+            height: 200px
+        }
+
+        .sd-logo-ring {
+            width: 50px;
+            height: 50px
+        }
+
+        .sd-store-name-chip {
+            font-size: 14px
+        }
+    }
+</style>
+
+<div id="sd-root">
+
+    <!-- BG GRID -->
+    <svg id="sd-bg-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="sdgrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                <path d="M50 0 L0 0 0 50" stroke="#0d1a2e" stroke-width="0.6" fill="none" />
+            </pattern>
+            <radialGradient id="sdFade" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#0a1a2e" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#080c14" stop-opacity="0" />
+            </radialGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#sdgrid)" opacity="0.5" />
+        <rect width="100%" height="100%" fill="url(#sdFade)" opacity="0.4" />
+    </svg>
+
+    <!-- FLOATING ICONS -->
+    <svg class="fi" style="left:4%;bottom:10%;width:26px;height:26px;animation-duration:7s;animation-delay:0s"
+         viewBox="0 0 24 24" fill="none" stroke="rgba(0,180,255,0.28)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l1-5h16l1 5" />
+        <rect x="2" y="9" width="20" height="12" rx="1" />
+        <path d="M9 21V12h6v9" />
+    </svg>
+    <svg class="fi" style="right:5%;bottom:15%;width:22px;height:22px;animation-duration:9s;animation-delay:1.5s"
+         viewBox="0 0 24 24" fill="none" stroke="rgba(0,180,255,0.22)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
+    </svg>
+    <svg class="fi" style="left:88%;bottom:30%;width:18px;height:18px;animation-duration:11s;animation-delay:3s"
+         viewBox="0 0 24 24" fill="none" stroke="rgba(0,180,255,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+        <circle cx="12" cy="10" r="3" />
+    </svg>
+    <svg class="fi" style="left:7%;bottom:55%;width:16px;height:16px;animation-duration:8s;animation-delay:2s"
+         viewBox="0 0 24 24" fill="none" stroke="rgba(0,180,255,0.18)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0110 0v4" />
+    </svg>
+    <svg class="fi" style="right:3%;bottom:50%;width:20px;height:20px;animation-duration:10s;animation-delay:0.5s"
+         viewBox="0 0 24 24" fill="none" stroke="rgba(0,180,255,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+    </svg>
+
+    <div class="sd-ground-glow"></div>
+    <div class="sd-glow-light" id="sd-glow"></div>
+
+    <div class="sd-floor">
+        <svg width="100%" height="80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="sdflr" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0090cc" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#0090cc" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <line x1="50%" y1="0" x2="0%" y2="80" stroke="url(#sdflr)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="25%" y2="80" stroke="url(#sdflr)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="50%" y2="80" stroke="url(#sdflr)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="75%" y2="80" stroke="url(#sdflr)" stroke-width="0.7" opacity="0.5" />
+            <line x1="50%" y1="0" x2="100%" y2="80" stroke="url(#sdflr)" stroke-width="0.7" opacity="0.5" />
+        </svg>
+    </div>
+
+    <!-- BADGE + TITLE -->
+    <div class="sd-badge">
+        <span class="sd-badge-dot"></span>
+        STORE PROFILE
+    </div>
+
+    <h1 class="sd-title">
+        SHOP <span class="cyan">DETAILS</span>
+    </h1>
+
+    <p class="sd-sub">READ-ONLY STORE OVERVIEW</p>
+
+    <!-- HERO BANNER -->
+    <div class="sd-hero">
+        @if (hasPhoto)
+        {
+            <img class="sd-hero-img"
+                 src="data:image/*;base64,@Model.ShopePhoto"
+                 alt="Shop photo" />
+        }
+        else
+        {
+            <div class="sd-hero-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span>No shop photo uploaded</span>
+            </div>
+        }
+
+        <div class="sd-hero-gradient"></div>
+
+        <div class="sd-logo-chip">
+            <div class="sd-logo-ring">
+                @if (hasLogo)
+                {
+                    <img src="data:image/*;base64,@Model.LogoUrl" alt="Store logo" />
+                }
+                else
+                {
+                    <svg class="sd-logo-ring-placeholder" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l1-5h16l1 5" />
+                        <rect x="2" y="9" width="20" height="12" rx="1" />
+                        <path d="M9 21V12h6v9" />
+                    </svg>
+                }
+            </div>
+            <div>
+                <div class="sd-store-name-chip">@Model.Name</div>
+                <div class="sd-area-chip">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-1px;margin-right:3px">
+                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    @(Model.Area?.Name ?? "—")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="sd-card">
+
+        <!-- SECTION: IDENTITY -->
+        <div class="sd-section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            IDENTITY
+        </div>
+
+        <div class="sd-info-grid" style="margin-bottom:24px">
+
+            <div class="sd-info-item">
+                <span class="sd-info-key">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Store ID
+                </span>
+                <div class="sd-info-val highlight">#@Model.Id</div>
+            </div>
+
+            <div class="sd-info-item">
+                <span class="sd-info-key">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0110 0v4" />
+                    </svg>
+                    Unique Code
+                </span>
+                <div class="sd-info-val" style="padding-right:8px">
+                    <div class="sd-code-wrap">
+                        <span class="mono" style="font-family:'Courier New',monospace;font-size:11px;color:#60d4ff;letter-spacing:1px;flex:1">@Model.Code</span>
+                        <button type="button" class="sd-copy-btn" onclick="copyText('@Model.Code')" title="Copy code">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sd-divider"></div>
+
+        <!-- SECTION: CONTACT -->
+        <div class="sd-section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            CONTACT
+        </div>
+
+        <div class="sd-info-grid" style="margin-bottom:24px">
+
+            <div class="sd-info-item">
+                <span class="sd-info-key">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                    </svg>
+                    Phone Number
+                </span>
+                <div class="sd-info-val">
+                    <a href="tel:@Model.PhoneNumber">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                        </svg>
+                        @Model.PhoneNumber
+                    </a>
+                </div>
+            </div>
+
+            <div class="sd-info-item">
+                <span class="sd-info-key">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    Email Address
+                </span>
+                <div class="sd-info-val">
+                    <a href="mailto:@Model.Email">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        @Model.Email
+                    </a>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.LinksSocialMedia))
+            {
+                <div class="sd-info-item full">
+                    <span class="sd-info-key">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                        </svg>
+                        Social Media
+                    </span>
+                    <div class="sd-info-val">
+                        <a href="@Model.LinksSocialMedia" target="_blank" rel="noopener">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            @Model.LinksSocialMedia
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="sd-info-item full">
+                    <span class="sd-info-key">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                        </svg>
+                        Social Media
+                    </span>
+                    <div class="sd-info-val empty">No social media link provided</div>
+                </div>
+            }
+
+        </div>
+
+        <div class="sd-divider"></div>
+
+        <!-- SECTION: LOCATION -->
+        <div class="sd-section-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+            </svg>
+            LOCATION
+        </div>
+
+        <div style="margin-bottom:16px">
+            <div class="sd-info-item" style="margin-bottom:12px">
+                <span class="sd-info-key">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Area
+                </span>
+                <div class="sd-info-val highlight">@(Model.Area?.Name ?? "—")</div>
+            </div>
+
+            <div class="sd-coord-row">
+                <div class="sd-coord-pill">
+                    <span class="sd-coord-axis">LAT</span>
+                    <span class="sd-coord-val">@Model.Latitude.ToString("F6")</span>
+                </div>
+                <div class="sd-coord-pill">
+                    <span class="sd-coord-axis">LNG</span>
+                    <span class="sd-coord-val">@Model.Longitude.ToString("F6")</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sd-map-wrap">
+            <div id="sd-leaflet-map"></div>
+        </div>
+
+        <div class="sd-divider" style="margin-top:24px"></div>
+
+        <!-- ACTIONS -->
+        <div class="sd-actions">
+
+            <a href="/Shope" class="sd-btn sd-btn-back">
+                <div class="sd-btn-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    <span class="sd-btn-label">Back</span>
+                </div>
+            </a>
+
+            <a href="/Shope/UpdateShope/@Model.Id" class="sd-btn sd-btn-edit">
+                <div class="sd-btn-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    <span class="sd-btn-label">Edit Shop</span>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Glow
+    const root = document.getElementById('sd-root');
+    const glow = document.getElementById('sd-glow');
+    root.addEventListener('mousemove', e => {
+        const r = root.getBoundingClientRect();
+        glow.style.background =
+            `radial-gradient(circle 320px at ${e.clientX - r.left}px ${e.clientY - r.top}px,rgba(0,180,255,0.08),transparent 70%)`;
+    });
+    root.addEventListener('mouseleave', () => { glow.style.background = '' });
+
+    // Copy
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            const btns = document.querySelectorAll('.sd-copy-btn');
+            btns.forEach(b => {
+                b.style.background = 'rgba(0,180,255,0.35)';
+                b.style.boxShadow  = '0 0 12px rgba(0,180,255,0.5)';
+                setTimeout(() => { b.style.background = ''; b.style.boxShadow = '' }, 1200);
+            });
+        });
+    }
+
+    // Map
+    window.addEventListener('load', () => {
+        const lat = @Model.Latitude;
+        const lng = @Model.Longitude;
+
+        const map = L.map('sd-leaflet-map', {
+            zoomControl: true,
+            scrollWheelZoom: false
+        }).setView([lat, lng], 14);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap',
+            maxZoom: 19
+        }).addTo(map);
+
+        const icon = L.divIcon({
+            className: '',
+            html: `<div style="
+                width:20px;height:20px;
+                background:#00b4ff;
+                border:2px solid #fff;
+                border-radius:50%;
+                box-shadow:0 0 14px rgba(0,180,255,0.9)">
+            </div>`,
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+        });
+
+        L.marker([lat, lng], { icon }).addTo(map)
+            .bindPopup(`<b>@Html.Raw(Model.Name)</b><br>@(Model.Area?.Name ?? "")`);
+    });
+
+</script>

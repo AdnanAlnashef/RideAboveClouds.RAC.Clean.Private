@@ -10,13 +10,14 @@ namespace RideAboveClouds.RAC.DashBord.Filters
     {
         public Task OnExceptionAsync(ExceptionContext context)
         {
-            // إذا لم يكن ApiException تجاهله
             if (context.Exception is not ApiException apiEx)
+                return Task.CompletedTask;
+
+            if (apiEx.StatusCode == 200)
                 return Task.CompletedTask;
 
             ApiProblemDetails problem;
 
-            // محاولة قراءة Response القادم من الـ API
             if (!string.IsNullOrWhiteSpace(apiEx.Response))
             {
                 try
@@ -47,7 +48,6 @@ namespace RideAboveClouds.RAC.DashBord.Filters
                 };
             }
 
-            // تخزين رسالة الخطأ داخل TempData
             context.HttpContext.Session.SetString(
                 "ErrorMessage",
                 problem.Detail ??
@@ -55,11 +55,9 @@ namespace RideAboveClouds.RAC.DashBord.Filters
                 "API Error"
             );
 
-            // اسم الكنترولر الحالي
             var controllerName =
                 context.RouteData.Values["controller"]?.ToString();
 
-            // إعادة التوجيه لنفس الكنترولر
             context.Result = new RedirectToActionResult(
                 "Index",
                 controllerName,

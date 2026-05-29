@@ -32,11 +32,12 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(400)]
+        [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Post([FromBody] CreateShopeDto shope)
+        public async Task<ActionResult<Guid>> Post([FromBody] CreateShopeDto shope)
         {
-            int id = await _shopeService.AddShopeAsync(shope);
-            return CreatedAtAction(nameof(Get), new { id }, shope);
+            var code = await _shopeService.AddShopeAsync(shope);
+            return Ok(code);
         }
 
         [HttpPut]
@@ -58,6 +59,13 @@ namespace RideAboveClouds.RAC.Api.Controllers
         {
             await _shopeService.DeleteShopeAsync(id);
             return NoContent();
+        }
+
+        [HttpGet("IsExists/{code}")]
+        [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
+        public async Task<ActionResult<bool>> ShopeIsExists([FromRoute] Guid code)
+        {
+            return Ok(await _shopeService.ShopeIsExistsAsync(code));
         }
     }
 }

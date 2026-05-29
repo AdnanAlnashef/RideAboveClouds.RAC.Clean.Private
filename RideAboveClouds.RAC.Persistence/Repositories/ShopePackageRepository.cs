@@ -1,4 +1,5 @@
-﻿using RideAboveClouds.RAC.Application.Contracts.Persistence;
+﻿using Microsoft.EntityFrameworkCore;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
 using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
@@ -12,5 +13,24 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             
         }
 
+        public async Task<List<ShopePackage>> GetAllShopePackagesWithDetailsAsync()
+        {
+            var plans = await _context.ShopePackages
+                .Include(sp => sp.Shope)
+                .Include(sp => sp.ShopePachagePlan)
+                .ToListAsync();
+
+            return plans;
+        }
+
+        public async Task<ShopePackage> GetShopePackageWithDetailsByIdAsync(int id)
+        {
+            var plan = await _context.ShopePackages
+                .Include(sp => sp.Shope)
+                .Include(sp => sp.ShopePachagePlan)
+                .FirstOrDefaultAsync(sp => sp.Id == id);
+
+            return plan;
+        }
     }
 }

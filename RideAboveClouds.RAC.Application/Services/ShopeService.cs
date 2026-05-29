@@ -19,7 +19,7 @@ namespace RideAboveClouds.RAC.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<int> AddShopeAsync(CreateShopeDto shopeDto)
+        public async Task<Guid> AddShopeAsync(CreateShopeDto shopeDto)
         {
             var shopeValidator = new CreateShopeDtoValidator(_shopeRepository);
             var validationResult = await shopeValidator.ValidateAsync(shopeDto);
@@ -29,9 +29,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
             var shopeDomain = _mapper.Map<Shope>(shopeDto);
 
+            shopeDomain.Code = Guid.NewGuid();
+
             int id = await _shopeRepository.CreateAsync(shopeDomain);
 
-            return id;
+            return shopeDomain.Code;
         }
 
         public async Task DeleteShopeAsync(int shopeId)
@@ -46,7 +48,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<List<ShopeDto>> GetAllShopesAsync()
         {
-            var shopes = await _shopeRepository.GetAllAsync();
+            var shopes = await _shopeRepository.GetAllShopesWithDetailsAsync();
 
             var shopesDto = _mapper.Map<List<ShopeDto>>(shopes);
 
@@ -55,7 +57,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<ShopeDto> GetShopeByIdAsync(int shopeId)
         {
-            var shope = await _shopeRepository.GetByIdAsync(shopeId);
+            var shope = await _shopeRepository.GetShopeWithDetailsByIdAsync(shopeId);
 
             if (shope is null)
                 throw new NotFoundException("This shope not found.", shopeId);
@@ -63,6 +65,13 @@ namespace RideAboveClouds.RAC.Application.Services
             var shopeDto = _mapper.Map<ShopeDto>(shope);
 
             return shopeDto;
+        }
+
+        public async Task<bool> ShopeIsExistsAsync(Guid code)
+        {
+            var shopes = await _shopeRepository.GetAllAsync();
+
+            return shopes.Any(s => s.Code == code);
         }
 
         public async Task UpdateShopeAsync(UpdateShopeDto shopeDto)
@@ -77,6 +86,12 @@ namespace RideAboveClouds.RAC.Application.Services
 
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed.", validationResult);
+
+            if (shopeDto.ShopePhoto is null)
+                shopeDto.ShopePhoto = shope.ShopePhoto;
+
+            if (shopeDto.LogoUrl is null)
+                shopeDto.LogoUrl = shope.ShopePhoto;
 
             _mapper.Map(shopeDto, shope);
 

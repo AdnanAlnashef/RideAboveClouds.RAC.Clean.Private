@@ -1,0 +1,873 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.ShopeDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    ViewData["Title"] = "Shop Details";
+
+    bool hasLogo = !string.IsNullOrEmpty(Model.LogoUrl);
+    bool hasPhoto = !string.IsNullOrEmpty(Model.ShopePhoto);
+}
+
+<style>
+    /* ── PAGE HEADER ───────────────────────── */
+    .ph {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .ph-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .ph-crumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--text3);
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: .8px;
+    }
+
+        .ph-crumb a {
+            color: var(--text3);
+            text-decoration: none;
+            transition: color .15s;
+        }
+
+            .ph-crumb a:hover {
+                color: var(--text2);
+            }
+
+    .ph-crumb-sep {
+        opacity: .4;
+    }
+
+    .ph-crumb-current {
+        color: var(--text2);
+    }
+
+    .ph-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: .5px;
+    }
+
+    .ph-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(6,182,212,.1);
+        border: 1px solid rgba(6,182,212,.2);
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: var(--cyan);
+        text-transform: uppercase;
+        font-family: var(--mono);
+    }
+
+    .ph-badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--cyan);
+        animation: dot-pulse 1.6s infinite;
+    }
+    @@keyframes dot-pulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: .4;
+            transform: scale(.7);
+        }
+    }
+
+    /* ── ACTIONS ───────────────────────────── */
+    .ph-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
+        background: transparent;
+        border: 1px solid var(--border3);
+        border-radius: 7px;
+        color: var(--text2);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .5px;
+        text-decoration: none;
+        font-family: var(--font);
+        cursor: pointer;
+        transition: all .18s;
+    }
+
+        .btn-ghost:hover {
+            background: var(--surface3);
+            color: var(--text);
+            border-color: var(--border3);
+        }
+
+        .btn-ghost svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 18px;
+        background: var(--accent);
+        border: 1px solid var(--accent-dim);
+        border-radius: 7px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        text-decoration: none;
+        font-family: var(--font);
+        cursor: pointer;
+        transition: all .18s;
+        box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            box-shadow: 0 6px 20px rgba(244,63,94,.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    /* ── GRID LAYOUT ───────────────────────── */
+    .sd-grid {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        grid-template-rows: auto 1fr;
+        gap: 18px;
+        align-items: start;
+    }
+    @@media (max-width: 1100px) {
+        .sd-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-col-right {
+            order: -1;
+        }
+    }
+
+    /* ── CARD BASE ─────────────────────────── */
+    .sd-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .sd-card-body {
+        padding: 22px 24px;
+    }
+
+    .sd-card + .sd-card { /* spacing handled by gap */
+    }
+
+    /* ── HERO STRIP ────────────────────────── */
+    .sd-hero {
+        position: relative;
+        height: 200px;
+        background: var(--surface2);
+        overflow: hidden;
+    }
+
+        .sd-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .sd-hero-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--text3);
+    }
+
+        .sd-hero-placeholder svg {
+            opacity: .3;
+            width: 40px;
+            height: 40px;
+        }
+
+        .sd-hero-placeholder span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: .4;
+            font-family: var(--mono);
+        }
+
+    .sd-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8,12,21,.85) 0%, transparent 55%);
+        pointer-events: none;
+    }
+
+    .sd-hero-meta {
+        position: absolute;
+        bottom: 16px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .sd-logo-ring {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid rgba(6,182,212,.5);
+        background: var(--surface);
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .sd-logo-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sd-logo-ring svg {
+            opacity: .3;
+        }
+
+    .sd-hero-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+        text-shadow: 0 1px 8px rgba(0,0,0,.6);
+    }
+
+    .sd-hero-area {
+        font-size: 9px;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-top: 2px;
+        font-family: var(--mono);
+    }
+
+    /* ── SECTION LABEL ─────────────────────── */
+    .sd-sec {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 8.5px;
+        letter-spacing: 2px;
+        color: var(--text3);
+        text-transform: uppercase;
+        font-family: var(--mono);
+        font-weight: 700;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+    }
+
+        .sd-sec svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    /* ── INFO ROWS ─────────────────────────── */
+    .sd-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .sd-field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .sd-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+        .sd-field.full {
+            grid-column: 1 / -1;
+        }
+
+    .sd-field-key {
+        font-size: 8.5px;
+        letter-spacing: 1.8px;
+        color: var(--text3);
+        text-transform: uppercase;
+        font-family: var(--mono);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+        .sd-field-key svg {
+            width: 10px;
+            height: 10px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .sd-field-val {
+        font-size: 12.5px;
+        color: var(--text2);
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 9px 12px;
+        line-height: 1.4;
+        font-family: var(--font);
+        transition: border-color .15s;
+    }
+
+        .sd-field-val.accent {
+            color: var(--cyan);
+            border-color: rgba(6,182,212,.18);
+            background: rgba(6,182,212,.05);
+        }
+
+        .sd-field-val.mono {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--cyan);
+            letter-spacing: .8px;
+        }
+
+        .sd-field-val.empty {
+            color: var(--text3);
+            font-style: italic;
+            font-size: 11.5px;
+        }
+
+        .sd-field-val a {
+            color: var(--cyan);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .15s;
+        }
+
+            .sd-field-val a:hover {
+                color: #22d3ee;
+            }
+
+            .sd-field-val a svg {
+                width: 11px;
+                height: 11px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+    /* ── CODE WITH COPY ────────────────────── */
+    .sd-code-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .sd-code-row span {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    .sd-copy {
+        flex-shrink: 0;
+        background: rgba(6,182,212,.1);
+        border: 1px solid rgba(6,182,212,.22);
+        border-radius: 5px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--cyan);
+        transition: all .18s;
+    }
+
+        .sd-copy:hover {
+            background: rgba(6,182,212,.25);
+        }
+
+        .sd-copy svg {
+            width: 11px;
+            height: 11px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    /* ── STAT CHIPS (right column) ─────────── */
+    .sd-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .sd-stat {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .sd-stat-label {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        color: var(--text3);
+        text-transform: uppercase;
+        font-family: var(--mono);
+    }
+
+    .sd-stat-val {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+        .sd-stat-val.cyan {
+            color: var(--cyan);
+        }
+
+        .sd-stat-val.green {
+            color: var(--green);
+        }
+
+        .sd-stat-val.amber {
+            color: var(--amber);
+        }
+
+    /* ── COORDINATES ───────────────────────── */
+    .sd-coord-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .sd-coord-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(6,182,212,.05);
+        border: 1px solid rgba(6,182,212,.14);
+        border-radius: 6px;
+        padding: 9px 12px;
+    }
+
+    .sd-coord-axis {
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: var(--cyan);
+        text-transform: uppercase;
+        font-family: var(--mono);
+        flex-shrink: 0;
+    }
+
+    .sd-coord-val {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text2);
+    }
+
+    /* ── MAP ───────────────────────────────── */
+    #sd-map {
+        height: 220px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    /* Override Leaflet popup to match theme */
+    .leaflet-popup-content-wrapper {
+        background: var(--surface2) !important;
+        color: var(--text) !important;
+        border: 1px solid var(--border2) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 20px rgba(0,0,0,.5) !important;
+        font-family: var(--font) !important;
+        font-size: 12px !important;
+    }
+
+    .leaflet-popup-tip {
+        background: var(--surface2) !important;
+    }
+
+    .leaflet-popup-close-button {
+        color: var(--text3) !important;
+    }
+
+    @@media (max-width: 700px) {
+        .sd-field-row {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-stats {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .sd-coord-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="ph">
+    <div class="ph-left">
+        <div>
+            <div class="ph-crumb">
+                <a href="/Shope">Shops</a>
+                <span class="ph-crumb-sep">/</span>
+                <span class="ph-crumb-current">@Model.Name</span>
+            </div>
+            <div class="ph-title">@Model.Name</div>
+        </div>
+        <div class="ph-badge">
+            <span class="ph-badge-dot"></span>
+            Store Profile
+        </div>
+    </div>
+    <div class="ph-actions">
+        <a asp-controller="ShopeSuperAdmin" asp-action="Index" class="btn-ghost">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+            Back
+        </a>
+    </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="sd-grid">
+
+    <!-- ── LEFT COLUMN ── -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+
+        <!-- Hero / Identity Card -->
+        <div class="sd-card">
+            <div class="sd-hero">
+                @if (hasPhoto)
+                {
+                    <img src="data:image/*;base64,@Model.ShopePhoto" alt="Shop photo" />
+                }
+                else
+                {
+                    <div class="sd-hero-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <span>No photo uploaded</span>
+                    </div>
+                }
+                <div class="sd-hero-overlay"></div>
+                <div class="sd-hero-meta">
+                    <div class="sd-logo-ring">
+                        @if (hasLogo)
+                        {
+                            <img src="data:image/*;base64,@Model.LogoUrl" alt="Logo" />
+                        }
+                        else
+                        {
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l1-5h16l1 5" />
+                                <rect x="2" y="9" width="20" height="12" rx="1" />
+                                <path d="M9 21V12h6v9" />
+                            </svg>
+                        }
+                    </div>
+                    <div>
+                        <div class="sd-hero-name">@Model.Name</div>
+                        <div class="sd-hero-area">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-1px;margin-right:3px">
+                                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            @(Model.Area?.Name ?? "—")
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sd-card-body">
+                <!-- IDENTITY -->
+                <div class="sd-sec">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
+                    Identity
+                </div>
+                <div class="sd-fields">
+                    <div class="sd-field-row">
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+                                Store ID
+                            </span>
+                            <div class="sd-field-val accent">#@Model.Id</div>
+                        </div>
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
+                                Unique Code
+                            </span>
+                            <div class="sd-field-val mono">
+                                <div class="sd-code-row">
+                                    <span>@Model.Code</span>
+                                    <button type="button" class="sd-copy" onclick="sdCopy('@Model.Code')" title="Copy">
+                                        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="sd-card">
+            <div class="sd-card-body">
+                <div class="sd-sec">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg>
+                    Contact
+                </div>
+                <div class="sd-fields">
+                    <div class="sd-field-row">
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg>
+                                Phone
+                            </span>
+                            <div class="sd-field-val">
+                                <a href="tel:@Model.PhoneNumber">
+                                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .89h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg>
+                                    @Model.PhoneNumber
+                                </a>
+                            </div>
+                        </div>
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                                Email
+                            </span>
+                            <div class="sd-field-val">
+                                <a href="mailto:@Model.Email">
+                                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                                    @Model.Email
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.LinksSocialMedia))
+                    {
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
+                                Social Media
+                            </span>
+                            <div class="sd-field-val">
+                                <a href="@Model.LinksSocialMedia" target="_blank" rel="noopener">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
+                                    @Model.LinksSocialMedia
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="sd-field">
+                            <span class="sd-field-key">
+                                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
+                                Social Media
+                            </span>
+                            <div class="sd-field-val empty">No social media link provided</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── RIGHT COLUMN ── -->
+    <div class="sd-col-right" style="display:flex;flex-direction:column;gap:18px">
+
+        <!-- Quick Stats -->
+        <div class="sd-card">
+            <div class="sd-card-body">
+                <div class="sd-sec">
+                    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+                    Overview
+                </div>
+                <div class="sd-stats">
+                    <div class="sd-stat">
+                        <span class="sd-stat-label">Store ID</span>
+                        <span class="sd-stat-val cyan">#@Model.Id</span>
+                    </div>
+                    <div class="sd-stat">
+                        <span class="sd-stat-label">Area</span>
+                        <span class="sd-stat-val" style="font-size:13px">@(Model.Area?.Name ?? "—")</span>
+                    </div>
+                    <div class="sd-stat">
+                        <span class="sd-stat-label">Status</span>
+                        <span class="sd-stat-val green" style="font-size:13px">Active</span>
+                    </div>
+                    <div class="sd-stat">
+                        <span class="sd-stat-label">Code</span>
+                        <span class="sd-stat-val amber" style="font-size:12px;font-family:var(--mono)">@Model.Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Card -->
+        <div class="sd-card">
+            <div class="sd-card-body">
+                <div class="sd-sec">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                    Location
+                </div>
+
+                <div class="sd-field" style="margin-bottom:12px">
+                    <span class="sd-field-key">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                        Area
+                    </span>
+                    <div class="sd-field-val accent">@(Model.Area?.Name ?? "—")</div>
+                </div>
+
+                <div class="sd-coord-row">
+                    <div class="sd-coord-pill">
+                        <span class="sd-coord-axis">LAT</span>
+                        <span class="sd-coord-val">@Model.Latitude.ToString("F6")</span>
+                    </div>
+                    <div class="sd-coord-pill">
+                        <span class="sd-coord-axis">LNG</span>
+                        <span class="sd-coord-val">@Model.Longitude.ToString("F6")</span>
+                    </div>
+                </div>
+
+                <div id="sd-map"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        /* Copy */
+        function sdCopy(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                document.querySelectorAll('.sd-copy').forEach(b => {
+                    b.style.background = 'rgba(6,182,212,.35)';
+                    setTimeout(() => b.style.background = '', 1200);
+                });
+            });
+        }
+
+        /* Map init */
+        window.addEventListener('load', function () {
+            var lat = @Model.Latitude;
+            var lng = @Model.Longitude;
+
+            var map = L.map('sd-map', {
+                zoomControl: true,
+                scrollWheelZoom: false,
+                attributionControl: false
+            }).setView([lat, lng], 14);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            var icon = L.divIcon({
+                className: '',
+                html: '<div style="width:16px;height:16px;background:var(--accent);border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px rgba(244,63,94,.7)"></div>',
+                iconSize:   [16, 16],
+                iconAnchor: [8, 8]
+            });
+
+            L.marker([lat, lng], { icon: icon }).addTo(map)
+             .bindPopup('<b>@Html.Raw(Model.Name)</b><br>@(Model.Area?.Name ?? "")');
+        });
+    </script>
+}

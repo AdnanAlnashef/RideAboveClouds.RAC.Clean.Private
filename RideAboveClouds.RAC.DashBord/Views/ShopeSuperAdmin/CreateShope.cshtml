@@ -1,0 +1,1263 @@
+﻿@model RideAboveClouds.RAC.DashBord.ViewModels.CreateShopeVM
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    ViewData["Title"] = "Shop Details";
+}
+
+@* Leaflet CSS *@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+    :root {
+        --bg: #04060c;
+        --surface: #0c1220;
+        --surface2: #111827;
+        --border: rgba(255,255,255,.07);
+        --border2: rgba(255,255,255,.1);
+        --border3: rgba(255,255,255,.2);
+        --text: #f0f4ff;
+        --text2: #b8c8e0;
+        --text3: #5a7090;
+        --accent: #f43f5e;
+        --green: #10b981;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .widget-root {
+        background: var(--bg);
+        font-family: 'Space Grotesk', Arial, sans-serif;
+        color: var(--text);
+        padding: 16px;
+    }
+
+    /* ── PAGE HEADER ── */
+    .cs-page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .cs-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .cs-breadcrumb a {
+            color: var(--text3);
+            text-decoration: none;
+        }
+
+            .cs-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .cs-breadcrumb .sep {
+            color: var(--border3);
+        }
+
+        .cs-breadcrumb .current {
+            color: var(--text2);
+        }
+
+    .cs-title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .cs-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(244,63,94,.35);
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        color: #ff6080;
+        text-transform: uppercase;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cs-badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ff1a42;
+        animation: bp 1.6s infinite;
+    }
+
+    @@keyframes bp {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: .4;
+            transform: scale(.7);
+        }
+    }
+
+    .cs-h1 {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        line-height: 1;
+        margin-top: 6px;
+    }
+
+        .cs-h1 .red {
+            color: var(--accent);
+        }
+
+    /* ── CARD ── */
+    .cs-card {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .cs-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, transparent 100%);
+            opacity: .5;
+        }
+
+    /* ── LAYOUT ── */
+    .cs-layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+    }
+
+    /* ── STEPS SIDEBAR ── */
+    .cs-steps-col {
+        background: var(--bg);
+        border-right: 1px solid var(--border);
+        padding: 28px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        position: sticky;
+        top: 0;
+        align-self: start;
+    }
+
+    .cs-step-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: .2s;
+        border-left: 2px solid transparent;
+    }
+
+        .cs-step-item.active {
+            background: linear-gradient(90deg, rgba(244,63,94,.12), transparent);
+            border-left-color: var(--accent);
+        }
+
+        .cs-step-item:hover:not(.active) {
+            background: rgba(255,255,255,.025);
+            border-left-color: var(--border3);
+        }
+
+    .cs-step-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        flex-shrink: 0;
+        transition: .2s;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cs-step-item.active .cs-step-num {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(244,63,94,.4);
+    }
+
+    .cs-step-item.done .cs-step-num {
+        background: rgba(16,185,129,.15);
+        border-color: rgba(16,185,129,.5);
+        color: var(--green);
+    }
+
+    .cs-step-meta {
+        line-height: 1.25;
+    }
+
+    .cs-step-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--text2);
+        letter-spacing: .3px;
+    }
+
+    .cs-step-item.active .cs-step-label {
+        color: var(--text);
+    }
+
+    .cs-step-hint {
+        font-size: 8.5px;
+        color: var(--text3);
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: .3px;
+    }
+
+    .cs-steps-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 10px 16px;
+    }
+
+    /* ── FORM COLUMN ── */
+    .cs-form-col {
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    /* ── SECTION HEAD ── */
+    .cs-sec-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 14px;
+    }
+
+    .cs-sec-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background: rgba(244,63,94,.12);
+        border: 1px solid rgba(244,63,94,.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .cs-sec-icon svg {
+            width: 12px;
+            height: 12px;
+            stroke: #ff4060;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .cs-sec-title {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #ff6080;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── GRID ── */
+    .cs-grid {
+        display: grid;
+        gap: 14px;
+    }
+
+    .cs-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cs-grid-full {
+        grid-column: 1 / -1;
+    }
+
+    /* ── FIELD ── */
+    .cs-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .cs-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: var(--text3);
+        text-transform: uppercase;
+        font-family: 'JetBrains Mono', monospace;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .cs-label .req {
+            color: var(--accent);
+            font-size: 11px;
+            line-height: 1;
+        }
+
+        .cs-label .opt {
+            font-size: 8px;
+            color: var(--border3);
+            letter-spacing: 1px;
+        }
+
+    .cs-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .cs-input {
+        width: 100%;
+        background: var(--surface2);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        padding: 9px 12px;
+        color: var(--text);
+        font-size: 12.5px;
+        font-family: 'Space Grotesk', sans-serif;
+        outline: none;
+        transition: border-color .2s, background .2s, box-shadow .2s;
+        height: 38px;
+    }
+
+        .cs-input::placeholder {
+            color: var(--text3);
+        }
+
+        .cs-input:focus {
+            border-color: rgba(244,63,94,.55);
+            background: rgba(244,63,94,.04);
+            box-shadow: 0 0 0 3px rgba(244,63,94,.08);
+        }
+
+        .cs-input:hover:not(:focus) {
+            border-color: var(--border3);
+        }
+
+        .cs-input.input-validation-error {
+            border-color: rgba(244,63,94,.7) !important;
+        }
+
+    /* ── SELECT ── */
+    .cs-select-wrap {
+        position: relative;
+    }
+
+        .cs-select-wrap::after {
+            content: '';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-right: 1.5px solid var(--accent);
+            border-bottom: 1.5px solid var(--accent);
+            transform: translateY(-65%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        .cs-select-wrap .cs-input {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 32px;
+        }
+
+            .cs-select-wrap .cs-input option {
+                background: var(--surface2);
+                color: var(--text);
+            }
+
+    /* ── FILE UPLOAD — pure CSS, no JS ── */
+    .cs-file-upload {
+        position: relative;
+    }
+
+        /*  Hide the default browser input but keep it fully accessible & clickable  */
+        .cs-file-upload input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+            /* We do NOT use display:none so the label still receives native focus/click */
+        }
+
+    .cs-file-visual {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        background: var(--surface2);
+        border: 1px dashed rgba(255,255,255,.2);
+        border-radius: 8px;
+        transition: .25s;
+        min-height: 64px;
+        pointer-events: none; /* clicks pass through to the <input> above */
+        position: relative;
+        z-index: 1;
+    }
+
+    /* When the real input is hovered/focused the visual changes via the sibling ~ trick is not
+           possible here, so we use :focus-within on the wrapper instead */
+    .cs-file-upload:focus-within .cs-file-visual,
+    .cs-file-upload:hover .cs-file-visual {
+        border-color: rgba(244,63,94,.55);
+        background: rgba(244,63,94,.04);
+        box-shadow: 0 0 0 3px rgba(244,63,94,.06);
+    }
+
+    .cs-file-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: rgba(244,63,94,.1);
+        border: 1px solid rgba(244,63,94,.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: .25s;
+    }
+
+    .cs-file-upload:focus-within .cs-file-icon,
+    .cs-file-upload:hover .cs-file-icon {
+        background: rgba(244,63,94,.2);
+        border-color: rgba(244,63,94,.5);
+    }
+
+    .cs-file-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: #ff4060;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .cs-file-text {
+        line-height: 1.35;
+    }
+
+        .cs-file-text strong {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            display: block;
+        }
+
+        .cs-file-text span {
+            font-size: 9px;
+            color: var(--text3);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: .4px;
+        }
+
+    /* Validation messages */
+    .field-validation-error,
+    .text-danger {
+        font-size: 10px;
+        color: #ff6080;
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: .5px;
+    }
+
+    /* ── MAP BTN ── */
+    .cs-map-btn {
+        position: absolute;
+        right: 6px;
+        background: rgba(244,63,94,.12);
+        border: 1px solid rgba(244,63,94,.35);
+        border-radius: 5px;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: .2s;
+        flex-shrink: 0;
+    }
+
+        .cs-map-btn:hover {
+            background: rgba(244,63,94,.28);
+            border-color: rgba(244,63,94,.7);
+        }
+
+        .cs-map-btn svg {
+            width: 13px;
+            height: 13px;
+            stroke: #ff6080;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .cs-input.has-btn {
+        padding-right: 40px;
+    }
+
+    .cs-coord-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .cs-coord-hint {
+        font-size: 8.5px;
+        letter-spacing: 1px;
+        color: var(--text3);
+        font-family: 'JetBrains Mono', monospace;
+        padding-top: 3px;
+    }
+
+    /* ── FOOTER ── */
+    .cs-actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 30px;
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+    }
+
+    .cs-progress {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cs-progress-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.2);
+        transition: .3s;
+    }
+
+        .cs-progress-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .cs-progress-dot.done {
+            background: var(--green);
+        }
+
+    .cs-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .cs-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 20px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all .18s;
+        font-family: 'Space Grotesk', sans-serif;
+        border: none;
+        text-decoration: none;
+    }
+
+        .cs-btn svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
+    .cs-btn-cancel {
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.1) !important;
+        color: var(--text3);
+    }
+
+        .cs-btn-cancel:hover {
+            background: rgba(255,255,255,.08);
+            border-color: var(--border3) !important;
+            color: var(--text2);
+        }
+
+    .cs-btn-submit {
+        background: linear-gradient(135deg,#ff1a42,#cc0030);
+        border: 1px solid rgba(255,80,100,.4) !important;
+        color: #fff;
+        box-shadow: 0 0 14px rgba(255,26,66,.28), 0 3px 14px rgba(255,26,66,.18);
+    }
+
+        .cs-btn-submit:hover {
+            box-shadow: 0 0 28px rgba(255,26,66,.55), 0 6px 20px rgba(255,26,66,.3);
+            transform: translateY(-2px);
+        }
+
+    /* ── MAP MODAL ── */
+    .cs-map-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(4,6,12,.88);
+        align-items: center;
+        justify-content: center;
+    }
+
+        .cs-map-modal-backdrop.active {
+            display: flex;
+        }
+
+    .cs-map-box {
+        background: var(--surface);
+        border: 1px solid rgba(244,63,94,.3);
+        border-radius: 10px;
+        width: min(620px, 96vw);
+        box-shadow: 0 0 40px rgba(244,63,94,.15);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cs-map-header {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+
+    .cs-map-htitle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        color: #ff6080;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+        .cs-map-htitle svg {
+            width: 13px;
+            height: 13px;
+            stroke: #ff6080;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .cs-map-close {
+        background: none;
+        border: 1px solid var(--border2);
+        border-radius: 5px;
+        width: 26px;
+        height: 26px;
+        color: var(--text3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .cs-map-close:hover {
+            border-color: rgba(244,63,94,.4);
+            color: #ff6080;
+        }
+
+        .cs-map-close svg {
+            width: 12px;
+            height: 12px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+        }
+
+    #leaflet-map {
+        height: 360px;
+        width: 100%;
+    }
+
+    .cs-map-footer {
+        padding: 10px 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .cs-map-coords {
+        font-size: 9.5px;
+        letter-spacing: 1.2px;
+        color: var(--text3);
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+        .cs-map-coords span {
+            color: #ff8080;
+        }
+
+    .cs-map-confirm {
+        background: linear-gradient(135deg,#ff1a42,#cc0030);
+        border: none;
+        border-radius: 5px;
+        padding: 7px 18px;
+        color: #fff;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+        .cs-map-confirm:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+    /* ── RESPONSIVE ── */
+    @@media (max-width: 700px) {
+        .cs-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cs-steps-col {
+            display: none;
+        }
+
+        .cs-form-col {
+            padding: 20px 16px;
+        }
+
+        .cs-grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .cs-actions-row {
+            flex-wrap: wrap;
+            padding: 14px 16px;
+        }
+
+        .cs-coord-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="widget-root">
+
+    <!-- PAGE HEADER -->
+    <div class="cs-page-header">
+        <div>
+            <div class="cs-breadcrumb">
+                <a href="@Url.Action("Index", "ShopeSuperAdmin")">Dashboard</a>
+                <span class="sep">›</span>
+                <a href="@Url.Action("Index", "ShopeSuperAdmin")">Shops</a>
+                <span class="sep">›</span>
+                <span class="current">New Store</span>
+            </div>
+            <div class="cs-title-row">
+                <div class="cs-badge">
+                    <span class="cs-badge-dot"></span>
+                    Store Controller
+                </div>
+            </div>
+            <div class="cs-h1">Create <span class="red">Shop</span></div>
+        </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="cs-card">
+
+        <form asp-controller="ShopeSuperAdmin"
+              asp-action="CreateShope"
+              method="post"
+              enctype="multipart/form-data"
+              id="main-form"
+              novalidate>
+
+            @Html.AntiForgeryToken()
+
+            <!-- Validation Summary -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div style="margin:16px 30px 0;padding:12px 16px;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.3);border-radius:8px;">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                </div>
+            }
+
+            <div class="cs-layout">
+
+                <!-- STEPS SIDEBAR -->
+                <div class="cs-steps-col">
+                    <div class="cs-step-item active" id="step-tab-1">
+                        <div class="cs-step-num">01</div>
+                        <div class="cs-step-meta">
+                            <div class="cs-step-label">Basic Info</div>
+                            <div class="cs-step-hint">Name · Phone · Email</div>
+                        </div>
+                    </div>
+                    <div class="cs-step-item" id="step-tab-2">
+                        <div class="cs-step-num">02</div>
+                        <div class="cs-step-meta">
+                            <div class="cs-step-label">Location</div>
+                            <div class="cs-step-hint">Area · GPS coords</div>
+                        </div>
+                    </div>
+                    <div class="cs-steps-divider"></div>
+                    <div class="cs-step-item" id="step-tab-3">
+                        <div class="cs-step-num">03</div>
+                        <div class="cs-step-meta">
+                            <div class="cs-step-label">Media</div>
+                            <div class="cs-step-hint">Logo · Photo · Links</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORM COLUMN -->
+                <div class="cs-form-col" id="form-col">
+
+                    <!-- ══ SECTION 1 — BASIC INFO ══ -->
+                    <div id="sec-1">
+                        <div class="cs-sec-head">
+                            <div class="cs-sec-icon">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5" /><rect x="2" y="9" width="20" height="12" rx="1" /><path d="M9 21V12h6v9" /></svg>
+                            </div>
+                            <span class="cs-sec-title">Basic Information</span>
+                        </div>
+
+                        <div class="cs-grid cs-grid-2">
+
+                            <!-- Store Name -->
+                            <div class="cs-field cs-grid-full">
+                                <label asp-for="Name" class="cs-label">
+                                    Store Name <span class="req">*</span>
+                                </label>
+                                <div class="cs-input-wrap">
+                                    <input asp-for="Name" class="cs-input" placeholder="Enter your store name…" />
+                                </div>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="cs-field">
+                                <label asp-for="PhoneNumber" class="cs-label">
+                                    Phone Number <span class="req">*</span>
+                                </label>
+                                <div class="cs-input-wrap">
+                                    <input asp-for="PhoneNumber" class="cs-input" placeholder="+1 (000) 000-0000" />
+                                </div>
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="cs-field">
+                                <label asp-for="Email" class="cs-label">
+                                    Email Address <span class="req">*</span>
+                                </label>
+                                <div class="cs-input-wrap">
+                                    <input asp-for="Email" class="cs-input" placeholder="store@example.com" />
+                                </div>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div><!-- /sec-1 -->
+                    <!-- ══ SECTION 2 — LOCATION ══ -->
+                    <div id="sec-2">
+                        <div class="cs-sec-head">
+                            <div class="cs-sec-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                            </div>
+                            <span class="cs-sec-title">Location</span>
+                        </div>
+
+                        <div class="cs-grid cs-grid-2">
+
+                            <!-- Area -->
+                            <div class="cs-field">
+                                <label asp-for="AreaId" class="cs-label">
+                                    Area <span class="req">*</span>
+                                </label>
+                                <div class="cs-select-wrap">
+                                    <select asp-for="AreaId" class="cs-input">
+                                        <option value="">Select Area</option>
+                                        @if (ViewBag.Areas != null)
+                                        {
+                                            @foreach (var area in ViewBag.Areas)
+                                            {
+                                                <option value="@area.Id">@area.Name</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <span asp-validation-for="AreaId" class="text-danger"></span>
+                            </div>
+
+                            <!-- GPS Coordinates -->
+                            <div class="cs-field" style="grid-column:1/-1">
+                                <label class="cs-label">
+                                    GPS Coordinates <span class="req">*</span>
+                                    <span class="opt">— click the pin icon</span>
+                                </label>
+                                <div class="cs-coord-row">
+                                    <div class="cs-input-wrap">
+                                        <input asp-for="Latitude"
+                                               class="cs-input has-btn"
+                                               id="f-lat"
+                                               placeholder="Latitude"
+                                               readonly />
+                                        <button type="button"
+                                                class="cs-map-btn"
+                                                onclick="openMap()"
+                                                title="Pick on map">
+                                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                        </button>
+                                    </div>
+                                    <div class="cs-input-wrap">
+                                        <input asp-for="Longitude"
+                                               class="cs-input"
+                                               id="f-lng"
+                                               placeholder="Longitude"
+                                               readonly />
+                                    </div>
+                                </div>
+                                <div class="cs-coord-hint">Click the pin → select point on map → confirm location</div>
+                                <span asp-validation-for="Latitude" class="text-danger"></span>
+                                <span asp-validation-for="Longitude" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div><!-- /sec-2 -->
+                    <!-- ══ SECTION 3 — MEDIA & OPTIONAL ══ -->
+                    <div id="sec-3">
+                        <div class="cs-sec-head">
+                            <div class="cs-sec-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+                            </div>
+                            <span class="cs-sec-title">Media &amp; Optional</span>
+                        </div>
+
+                        <div class="cs-grid cs-grid-2">
+
+                            <!-- Social Media Link -->
+                            <div class="cs-field cs-grid-full">
+                                <label asp-for="LinksSocialMedia" class="cs-label">
+                                    Social Media Link <span class="opt">optional</span>
+                                </label>
+                                <div class="cs-input-wrap">
+                                    <input asp-for="LinksSocialMedia"
+                                           class="cs-input"
+                                           placeholder="https://instagram.com/yourstore" />
+                                </div>
+                                <span asp-validation-for="LinksSocialMedia" class="text-danger"></span>
+                            </div>
+
+                            <!-- Logo Image — pure asp-for, no JS -->
+                            <div class="cs-field">
+                                <label asp-for="LogoFile" class="cs-label">
+                                    Logo Image <span class="opt">optional</span>
+                                </label>
+                                <div class="cs-file-upload">
+                                    <input asp-for="LogoFile"
+                                           type="file"
+                                           accept="image/*" />
+
+                                    <div class="cs-file-visual">
+                                        <div class="cs-file-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                                <polyline points="17 8 12 3 7 8" />
+                                                <line x1="12" y1="3" x2="12" y2="15" />
+                                            </svg>
+                                        </div>
+                                        <div class="cs-file-text">
+                                            <strong>Choose Logo</strong>
+                                            <span>PNG · JPG · SVG — up to 5 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span asp-validation-for="LogoFile" class="text-danger"></span>
+                            </div>
+
+                            <!-- Shop Photo — pure asp-for, no JS -->
+                            <div class="cs-field">
+                                <label asp-for="ShopePhotoFile" class="cs-label">
+                                    Shop Photo <span class="opt">optional</span>
+                                </label>
+                                <div class="cs-file-upload">
+                                    <input asp-for="ShopePhotoFile"
+                                           type="file"
+                                           accept="image/*" />
+
+                                    <div class="cs-file-visual">
+                                        <div class="cs-file-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                                <polyline points="17 8 12 3 7 8" />
+                                                <line x1="12" y1="3" x2="12" y2="15" />
+                                            </svg>
+                                        </div>
+                                        <div class="cs-file-text">
+                                            <strong>Choose Photo</strong>
+                                            <span>PNG · JPG — up to 10 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span asp-validation-for="ShopePhotoFile" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div><!-- /sec-3 -->
+
+                </div><!-- /cs-form-col -->
+            </div><!-- /cs-layout -->
+            <!-- FOOTER -->
+            <div class="cs-actions-row">
+                <div class="cs-progress">
+                    <div class="cs-progress-dot active" id="pd1"></div>
+                    <div class="cs-progress-dot" id="pd2"></div>
+                    <div class="cs-progress-dot" id="pd3"></div>
+                </div>
+                <div class="cs-actions">
+                    <a href="@Url.Action("Index", "ShopeSuperAdmin")" class="cs-btn cs-btn-cancel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                        Cancel
+                    </a>
+                    <button type="submit" class="cs-btn cs-btn-submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5" stroke-linecap: round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Create Shop
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div><!-- /cs-card -->
+    <!-- ══ MAP MODAL ══ -->
+    <div class="cs-map-modal-backdrop" id="cs-map-modal">
+        <div class="cs-map-box">
+            <div class="cs-map-header">
+                <div class="cs-map-htitle">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                    SELECT LOCATION ON MAP
+                </div>
+                <button type="button" class="cs-map-close" onclick="closeMap()">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                </button>
+            </div>
+
+            <div id="leaflet-map"></div>
+
+            <div class="cs-map-footer">
+                <div class="cs-map-coords">
+                    LAT: <span id="m-lat">—</span> &nbsp;|&nbsp; LNG: <span id="m-lng">—</span>
+                </div>
+                <button type="button"
+                        class="cs-map-confirm"
+                        id="map-confirm-btn"
+                        onclick="confirmLocation()"
+                        disabled>
+                    CONFIRM LOCATION
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /widget-root -->
+@* Leaflet JS *@
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        /* ══ Intersection Observer → step / dot highlight ══ */
+        var sections = [
+            document.getElementById('sec-1'),
+            document.getElementById('sec-2'),
+            document.getElementById('sec-3')
+        ];
+        var stepTabs = [
+            document.getElementById('step-tab-1'),
+            document.getElementById('step-tab-2'),
+            document.getElementById('step-tab-3')
+        ];
+        var dots = [
+            document.getElementById('pd1'),
+            document.getElementById('pd2'),
+            document.getElementById('pd3')
+        ];
+
+        function setActive(idx) {
+            stepTabs.forEach(function (t, i) {
+                if (!t) return;
+                t.classList.toggle('active', i === idx);
+                t.classList.toggle('done',   i < idx);
+            });
+            dots.forEach(function (d, i) {
+                if (!d) return;
+                d.classList.toggle('active', i === idx);
+                d.classList.toggle('done',   i < idx);
+            });
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var idx = sections.indexOf(entry.target);
+                    if (idx !== -1) setActive(idx);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        sections.forEach(function (s) { if (s) observer.observe(s); });
+
+        /* ══ Leaflet Map ══ */
+        var map     = null;
+        var marker  = null;
+        var tempLat = null;
+        var tempLng = null;
+
+        function initMap() {
+            if (map) return;
+
+            map = L.map('leaflet-map').setView([24.7136, 46.6753], 6);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                maxZoom: 19
+            }).addTo(map);
+
+            var redIcon = L.icon({
+                iconUrl:     'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                shadowUrl:   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+                iconSize:    [25, 41],
+                iconAnchor:  [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize:  [41, 41]
+            });
+
+            map.on('click', function (e) {
+                tempLat = e.latlng.lat.toFixed(6);
+                tempLng = e.latlng.lng.toFixed(6);
+
+                if (marker) {
+                    marker.setLatLng(e.latlng);
+                } else {
+                    marker = L.marker(e.latlng, { icon: redIcon, draggable: true }).addTo(map);
+                    marker.on('dragend', function (ev) {
+                        var pos = ev.target.getLatLng();
+                        tempLat = pos.lat.toFixed(6);
+                        tempLng = pos.lng.toFixed(6);
+                        document.getElementById('m-lat').textContent = tempLat;
+                        document.getElementById('m-lng').textContent = tempLng;
+                    });
+                }
+
+                document.getElementById('m-lat').textContent = tempLat;
+                document.getElementById('m-lng').textContent = tempLng;
+                document.getElementById('map-confirm-btn').disabled = false;
+            });
+
+            var existingLat = document.getElementById('f-lat').value;
+            var existingLng = document.getElementById('f-lng').value;
+            if (existingLat && existingLng) {
+                var ll = [parseFloat(existingLat), parseFloat(existingLng)];
+                map.setView(ll, 14);
+                marker  = L.marker(ll, { icon: redIcon, draggable: true }).addTo(map);
+                tempLat = existingLat;
+                tempLng = existingLng;
+                document.getElementById('m-lat').textContent = tempLat;
+                document.getElementById('m-lng').textContent = tempLng;
+                document.getElementById('map-confirm-btn').disabled = false;
+            }
+        }
+
+        function openMap() {
+            document.getElementById('cs-map-modal').classList.add('active');
+            setTimeout(function () {
+                initMap();
+                if (map) map.invalidateSize();
+            }, 120);
+        }
+
+        function closeMap() {
+            document.getElementById('cs-map-modal').classList.remove('active');
+        }
+
+        function confirmLocation() {
+            if (!tempLat || !tempLng) return;
+            document.getElementById('f-lat').value = tempLat;
+            document.getElementById('f-lng').value = tempLng;
+            closeMap();
+        }
+
+        document.getElementById('cs-map-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeMap();
+        });
+    </script>
+}

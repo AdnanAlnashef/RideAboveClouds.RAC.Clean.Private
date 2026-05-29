@@ -5,5 +5,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
     public interface IShopeRepository : IGenericRepository<Shope>
     {
+        Task<List<Shope>> GetAllShopesWithDetailsAsync();
+        Task<Shope> GetShopeWithDetailsByIdAsync(int shopeId);
     }
 }

@@ -48,7 +48,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<List<ShopePackageDto>> GetAllShopePackagesAsync()
         {
-            var packages = await _shopePackageRepository.GetAllAsync();
+            var packages = await _shopePackageRepository.GetAllShopePackagesWithDetailsAsync();
 
             var packagesDto = _mapper.Map<List<ShopePackageDto>>(packages);
 
@@ -57,7 +57,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<ShopePackageDto> GetShopePackageByIdAsync(int shopePackageId)
         {
-            var package = await _shopePackageRepository.GetByIdAsync(shopePackageId);
+            var package = await _shopePackageRepository.GetShopePackageWithDetailsByIdAsync(shopePackageId);
 
             if (package is null)
                 throw new NotFoundException("This shope package not found.", shopePackageId);
