@@ -7,5 +7,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<int> AddShopePackageAsync(CreateShopePackageDto shopePackageDto);
         Task<List<ShopePackageDto>> GetAllShopePackagesAsync();
         Task<ShopePackageDto> GetShopePackageByIdAsync(int shopePackageId);
+        Task DeleteShopePackageAsync(int shopePackageId);
     }
 }

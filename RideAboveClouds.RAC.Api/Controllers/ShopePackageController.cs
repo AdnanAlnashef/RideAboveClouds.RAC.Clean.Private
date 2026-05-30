@@ -38,5 +38,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
             int id = await _shopePackageService.AddShopePackageAsync(plan);
             return CreatedAtAction(nameof(Get), new { id }, plan);
         }
+
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> Delete([FromRoute] int id)
+        {
+            await _shopePackageService.DeleteShopePackageAsync(id);
+            return NoContent();
+        }
     }
 }

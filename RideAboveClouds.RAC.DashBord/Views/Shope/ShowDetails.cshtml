@@ -3,9 +3,7 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 
-    // جلب كائن المتجر من الموديل الجديد
     var shope = Model?.Shope ?? new RideAboveClouds.RAC.DashBord.Services.Base.ShopeDto();
-    // جلب كائن خطة الباقة من الموديل الجديد
     var plan = Model?.ShopePachagePlan;
 
     bool hasLogo = !string.IsNullOrEmpty(shope.LogoUrl);
@@ -377,7 +375,6 @@
         border-radius: 16px;
     }
 
-    /* MAP INVERSION FOR CYBERPUNK DARK LOOK */
     .leaflet-layer,
     .leaflet-control-zoom-in,
     .leaflet-control-zoom-out {
@@ -433,7 +430,6 @@
             font-weight: 900;
         }
 
-    /* ── GLOWING TRACKER DOT ANIMATION ─────────────────────────────────────── */
     @@keyframes mouseGlowAnim {
         0%, 100% {
             opacity: 0.2;
@@ -444,9 +440,7 @@
         }
     }
 
-    /* ──────────────────────────────────────────────────────────────────────── */
-    /* ── NEW COMPONENT: PREMIUM PACKAGE & SUBSCRIPTION HUB ─────────────────── */
-    /* ──────────────────────────────────────────────────────────────────────── */
+    /* ── PACKAGE BOX ─────────────────────────────────────────────────────── */
     .sd-package-box {
         border: 1px solid rgba(0, 180, 255, 0.25);
         background: linear-gradient(150deg, rgba(12,22,40,0.85) 0%, rgba(6,12,24,0.9) 100%);
@@ -608,10 +602,401 @@
         border-radius: 16px;
         border: 1px solid rgba(255,255,255,0.02);
     }
+
+    /* ══════════════════════════════════════════════════════════════════
+           ── DELETE ZONE (DANGER SECTOR) ─────────────────────────────────
+           ══════════════════════════════════════════════════════════════════ */
+    .sd-danger-zone {
+        background: linear-gradient(150deg, rgba(20,6,6,0.9) 0%, rgba(12,4,8,0.95) 100%);
+        border: 1px solid rgba(255, 38, 76, 0.22);
+        border-radius: 24px;
+        padding: 36px 42px;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 60px rgba(255,38,76,0.03), inset 0 1px 0 rgba(255,255,255,0.02);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 28px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color .4s, box-shadow .4s;
+    }
+
+        .sd-danger-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,38,76,0.25), transparent);
+        }
+
+        .sd-danger-zone:hover {
+            border-color: rgba(255, 38, 76, 0.38);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 80px rgba(255,38,76,0.06);
+        }
+
+    .sd-danger-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sd-danger-icon-wrap {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: rgba(255, 38, 76, 0.1);
+        border: 1px solid rgba(255, 38, 76, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        animation: dangerBreath 2.4s ease-in-out infinite;
+    }
+
+    @@keyframes dangerBreath {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(255,38,76,0);
+        }
+
+        50% {
+            box-shadow: 0 0 22px 4px rgba(255,38,76,0.15);
+        }
+    }
+
+    .sd-danger-text h3 {
+        font-size: 13px;
+        font-weight: 900;
+        color: #ff335c;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .sd-danger-text p {
+        font-size: 11px;
+        color: #5a3a42;
+        letter-spacing: 1.2px;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    /* The actual delete button */
+    .sd-delete-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 32px;
+        background: rgba(255, 38, 76, 0.08);
+        border: 1.5px solid rgba(255, 38, 76, 0.45);
+        border-radius: 14px;
+        color: #ff335c;
+        font-family: 'Arial Black', Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        transition: background .3s, border-color .3s, color .3s, box-shadow .3s, transform .15s;
+        flex-shrink: 0;
+    }
+
+        .sd-delete-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,38,76,0.18) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .sd-delete-btn:hover {
+            background: rgba(255, 38, 76, 0.18);
+            border-color: rgba(255, 38, 76, 0.8);
+            color: #ff6680;
+            box-shadow: 0 0 32px rgba(255, 38, 76, 0.25), inset 0 0 20px rgba(255,38,76,0.06);
+            transform: translateY(-2px);
+        }
+
+            .sd-delete-btn:hover::before {
+                opacity: 1;
+            }
+
+        .sd-delete-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .sd-delete-btn svg {
+            transition: transform .3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sd-delete-btn:hover svg {
+            transform: rotate(-10deg) scale(1.15);
+        }
+
+        .sd-delete-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+    /* ══════════════════════════════════════════════════════════════════
+           ── RESULT NOTIFICATION WIDGET ───────────────────────────────────
+           ══════════════════════════════════════════════════════════════════ */
+    .sd-notify-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity .4s;
+    }
+
+        .sd-notify-overlay.visible {
+            pointer-events: all;
+            opacity: 1;
+        }
+
+    .sd-notify-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(4, 7, 15, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .sd-notify-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 480px;
+        margin: 24px;
+        border-radius: 28px;
+        padding: 48px 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+        transform: scale(0.88) translateY(18px);
+        transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .45s;
+        opacity: 0;
+    }
+
+    .sd-notify-overlay.visible .sd-notify-card {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+
+    /* SUCCESS variant */
+    .sd-notify-card.success {
+        background: linear-gradient(150deg, rgba(8,22,14,0.96) 0%, rgba(4,14,10,0.98) 100%);
+        border: 1px solid rgba(38, 203, 114, 0.35);
+        box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(38,203,114,0.08);
+    }
+
+    /* ERROR variant */
+    .sd-notify-card.error {
+        background: linear-gradient(150deg, rgba(22,6,8,0.96) 0%, rgba(14,4,6,0.98) 100%);
+        border: 1px solid rgba(255, 38, 76, 0.35);
+        box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(255,38,76,0.08);
+    }
+
+    /* Icon ring */
+    .sd-notify-icon-ring {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin-bottom: 8px;
+    }
+
+    .success .sd-notify-icon-ring {
+        background: rgba(38, 203, 114, 0.1);
+        border: 1.5px solid rgba(38, 203, 114, 0.35);
+        box-shadow: 0 0 30px rgba(38,203,114,0.15);
+    }
+
+    .error .sd-notify-icon-ring {
+        background: rgba(255, 38, 76, 0.1);
+        border: 1.5px solid rgba(255, 38, 76, 0.35);
+        box-shadow: 0 0 30px rgba(255,38,76,0.15);
+    }
+
+    .sd-notify-icon-ring::after {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 1px solid;
+        animation: notifyRing 2s infinite;
+        opacity: 0;
+    }
+
+    .success .sd-notify-icon-ring::after {
+        border-color: rgba(38,203,114,0.4);
+    }
+
+    .error .sd-notify-icon-ring::after {
+        border-color: rgba(255,38,76,0.4);
+    }
+
+    @@keyframes notifyRing {
+        0% {
+            transform: scale(0.85);
+            opacity: 0.6;
+        }
+
+        100% {
+            transform: scale(1.3);
+            opacity: 0;
+        }
+    }
+
+    .sd-notify-status-tag {
+        font-size: 9px;
+        letter-spacing: 3.5px;
+        text-transform: uppercase;
+        font-weight: 900;
+        padding: 4px 16px;
+        border-radius: 20px;
+    }
+
+    .success .sd-notify-status-tag {
+        color: #4df08d;
+        background: rgba(38,203,114,0.1);
+        border: 1px solid rgba(38,203,114,0.3);
+    }
+
+    .error .sd-notify-status-tag {
+        color: #ff6680;
+        background: rgba(255,38,76,0.1);
+        border: 1px solid rgba(255,38,76,0.3);
+    }
+
+    .sd-notify-title {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        line-height: 1.2;
+    }
+
+    .success .sd-notify-title {
+        color: #fff;
+    }
+
+    .error .sd-notify-title {
+        color: #fff;
+    }
+
+    .sd-notify-msg {
+        font-size: 12.5px;
+        letter-spacing: 1px;
+        font-family: Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .success .sd-notify-msg {
+        color: #4a7a60;
+    }
+
+    .error .sd-notify-msg {
+        color: #7a3a44;
+    }
+
+    /* Progress bar that counts down before redirect */
+    .sd-notify-progress-wrap {
+        width: 100%;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(255,255,255,0.04);
+        overflow: hidden;
+        margin-top: 8px;
+    }
+
+    .sd-notify-progress-bar {
+        height: 100%;
+        width: 100%;
+        border-radius: 2px;
+        transform-origin: left;
+        transform: scaleX(1);
+        transition: transform 2.8s linear;
+    }
+
+    .success .sd-notify-progress-bar {
+        background: linear-gradient(90deg, #26cb72, #4df08d);
+    }
+
+    .error .sd-notify-progress-bar {
+        background: linear-gradient(90deg, #ff264c, #ff6680);
+    }
+
+    .sd-notify-progress-bar.shrink {
+        transform: scaleX(0);
+    }
+
+    .sd-notify-footer-lbl {
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 4px;
+    }
+
+    .success .sd-notify-footer-lbl {
+        color: #2d5c40;
+    }
+
+    .error .sd-notify-footer-lbl {
+        color: #5c2d35;
+    }
+
+    /* Loading spinner inside button */
+    .sd-spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,38,76,0.2);
+        border-top-color: #ff335c;
+        border-radius: 50%;
+        animation: spin .7s linear infinite;
+        display: none;
+    }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
 </style>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     NOTIFICATION WIDGET (hidden by default)
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="sd-notify-overlay" id="sdNotifyOverlay">
+    <div class="sd-notify-backdrop" id="sdNotifyBackdrop"></div>
+    <div class="sd-notify-card" id="sdNotifyCard">
+        <!-- icon, tags, title, msg injected by JS -->
+    </div>
+</div>
 
 <div id="sd-root">
     <svg id="sd-bg-svg" xmlns="http://www.w3.org/2000/svg">
@@ -628,6 +1013,7 @@
 
     <div class="sd-container">
 
+        <!-- ── PROFILE HEADER ──────────────────────────────────────────────── -->
         <div class="sd-profile-card">
             <div class="sd-logo-wrapper">
                 <div class="sd-logo-glow"></div>
@@ -670,6 +1056,7 @@
             </div>
         </div>
 
+        <!-- ── ROW 1 ───────────────────────────────────────────────────────── -->
         <div class="sd-grid-2">
 
             <div class="sd-box">
@@ -720,6 +1107,7 @@
 
         </div>
 
+        <!-- ── ROW 2 ───────────────────────────────────────────────────────── -->
         <div class="sd-grid-2">
 
             <div class="sd-box">
@@ -786,6 +1174,7 @@
 
         </div>
 
+        <!-- ── PACKAGE METRICS ────────────────────────────────────────────── -->
         <div class="sd-box sd-package-box">
             <div class="sd-package-header">
                 <div class="sd-package-title-group">
@@ -853,33 +1242,65 @@
             }
         </div>
 
-    </div>
-</div>
+        <!-- ══════════════════════════════════════════════════════════════════
+             ── DANGER ZONE / DELETE SECTOR ────────────────────────────────
+             ══════════════════════════════════════════════════════════════════ -->
+        <div class="sd-danger-zone">
+            <div class="sd-danger-info">
+                <div class="sd-danger-icon-wrap">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff335c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                        <path d="M10 11v6M14 11v6" />
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                </div>
+                <div class="sd-danger-text">
+                    <h3>Danger Zone — Destructive Operation</h3>
+                    <p>Permanently terminates this subscription package record.<br />This action cannot be reversed once committed to the system.</p>
+                </div>
+            </div>
+
+            <button class="sd-delete-btn" id="sdDeleteBtn" onclick="executeDeletePackage(@Model.Id)">
+                <div class="sd-spinner" id="sdDeleteSpinner"></div>
+                <svg id="sdDeleteIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6M14 11v6" />
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+                <span id="sdDeleteLabel">TERMINATE PACKAGE</span>
+            </button>
+        </div>
+        <!-- ══ end danger zone ═══════════════════════════════════════════════ -->
+
+    </div><!-- /sd-container -->
+</div><!-- /sd-root -->
 
 <script>
-    // COPY TELEMETRY TO CLIPBOARD
+    /* ── COPY TELEMETRY ──────────────────────────────────────────────── */
     function copyText(text) {
         navigator.clipboard.writeText(text).then(() => {
             const btn = document.querySelector('.sd-copy-btn');
-            if(btn) {
-                btn.style.background = 'rgba(0,180,255,0.35)';
-                btn.style.boxShadow  = '0 0 16px rgba(0,180,255,0.6)';
-                btn.style.color = '#fff';
+            if (btn) {
+                btn.style.background   = 'rgba(0,180,255,0.35)';
+                btn.style.boxShadow    = '0 0 16px rgba(0,180,255,0.6)';
+                btn.style.color        = '#fff';
                 setTimeout(() => {
                     btn.style.background = '';
-                    btn.style.boxShadow = '';
-                    btn.style.color = '';
+                    btn.style.boxShadow  = '';
+                    btn.style.color      = '';
                 }, 1200);
             }
         });
     }
 
-    // LEAFLET RADAR INITIALIZATION
+    /* ── LEAFLET RADAR ───────────────────────────────────────────────── */
     window.addEventListener('load', () => {
         const lat = @shope.Latitude;
         const lng = @shope.Longitude;
 
-        if(!isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0) {
+        if (!isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0) {
             const map = L.map('sd-leaflet-map', {
                 zoomControl: true,
                 scrollWheelZoom: false
@@ -909,7 +1330,7 @@
                 </div>
                 <style>
                     @@keyframes mapRadarPulse {
-                        0% { transform: scale(0.5); opacity: 1; }
+                        0%   { transform: scale(0.5); opacity: 1; }
                         100% { transform: scale(1.8); opacity: 0; }
                     }
                 </style>`
@@ -919,14 +1340,121 @@
         }
     });
 
-    // MOUSE DYNAMIC GRADIENT FOLLOW EFFECT FOR INTERNAL CARDS
+    /* ── MOUSE GLOW FOLLOW ───────────────────────────────────────────── */
     document.querySelectorAll('.sd-box, .sd-profile-card').forEach(function (card) {
         card.addEventListener('mousemove', function (e) {
             var r = card.getBoundingClientRect();
-            var x = e.clientX - r.left;
-            var y = e.clientY - r.top;
-            card.style.setProperty('--mx', x + 'px');
-            card.style.setProperty('--my', y + 'px');
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top)  + 'px');
         });
     });
+
+    /* ══════════════════════════════════════════════════════════════════
+       ── DELETE PACKAGE ACTION ────────────────────────────────────────
+       ══════════════════════════════════════════════════════════════════ */
+    async function executeDeletePackage(packageId) {
+        const btn     = document.getElementById('sdDeleteBtn');
+        const spinner = document.getElementById('sdDeleteSpinner');
+        const icon    = document.getElementById('sdDeleteIcon');
+        const label   = document.getElementById('sdDeleteLabel');
+
+        // ── loading state ────────────────────────────────────────────
+        btn.disabled            = true;
+        btn.style.pointerEvents = 'none';
+        spinner.style.display   = 'block';
+        icon.style.display      = 'none';
+        label.textContent       = 'PROCESSING...';
+
+        try {
+            const response = await fetch(`/ShopePackage/DeleteShopePackage?id=${packageId}`, {
+                method: 'GET',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+
+            // ── الكونترولر يُرجع 200 عند النجاح و 500 عند الفشل ───────
+            if (response.ok) {
+                showNotify('success');
+            } else {
+                throw new Error('operation_failed');
+            }
+
+        } catch (err) {
+            // restore button
+            btn.disabled            = false;
+            btn.style.pointerEvents = '';
+            spinner.style.display   = 'none';
+            icon.style.display      = '';
+            label.textContent       = 'TERMINATE PACKAGE';
+
+            showNotify('error');
+        }
+    }
+
+    /* ── NOTIFICATION WIDGET ─────────────────────────────────────────── */
+    function showNotify(type) {
+        const overlay = document.getElementById('sdNotifyOverlay');
+        const card    = document.getElementById('sdNotifyCard');
+
+        const isSuccess = type === 'success';
+
+        card.className = 'sd-notify-card ' + (isSuccess ? 'success' : 'error');
+
+        card.innerHTML = `
+            <div class="sd-notify-icon-ring">
+                ${isSuccess
+                    ? `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4df08d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                           <polyline points="22 4 12 14.01 9 11.01"/>
+                       </svg>`
+                    : `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff335c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                           <circle cx="12" cy="12" r="10"/>
+                           <line x1="15" y1="9" x2="9" y2="15"/>
+                           <line x1="9" y1="9" x2="15" y2="15"/>
+                       </svg>`
+                }
+            </div>
+
+            <span class="sd-notify-status-tag">
+                ${isSuccess ? 'OPERATION COMPLETE' : 'OPERATION FAILED'}
+            </span>
+
+            <h2 class="sd-notify-title">
+                ${isSuccess ? 'Package Deleted Successfully' : 'Unable to Delete Package'}
+            </h2>
+
+            <p class="sd-notify-msg">
+                ${isSuccess
+                    ? 'The subscription package has been permanently removed from the system.<br/>Redirecting to store index…'
+                    : 'The package could not be deleted. An error was encountered during the operation.<br/>Please try again or contact system support.'
+                }
+            </p>
+
+            <div class="sd-notify-progress-wrap">
+                <div class="sd-notify-progress-bar" id="sdProgressBar"></div>
+            </div>
+
+            <span class="sd-notify-footer-lbl">
+                ${isSuccess ? 'AUTO-REDIRECT IN 3 SECONDS' : 'CLOSING IN 3 SECONDS'}
+            </span>
+        `;
+
+        overlay.classList.add('visible');
+
+        // kick off the progress bar shrink
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                const bar = document.getElementById('sdProgressBar');
+                if (bar) bar.classList.add('shrink');
+            });
+        });
+
+        // auto-close / redirect after 3 s
+        setTimeout(() => {
+            if (isSuccess) {
+                window.location.href = '@Url.Action("Index", "Shope")';
+            } else {
+                overlay.classList.remove('visible');
+            }
+        }, 3000);
+    }
 </script>

@@ -42,5 +42,26 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 return BadRequest(new { success = false, message = ex.Message });
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteShopePackage(int id)
+        {
+            try
+            {
+                await _client.ShopePackageDELETEAsync(id);
+
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    return Ok();
+
+                return RedirectToAction("Index", "Shope");
+            }
+            catch (Exception)
+            {
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    return StatusCode(500);
+
+                return RedirectToAction("Index", "Shope");
+            }
+        }
     }
 }

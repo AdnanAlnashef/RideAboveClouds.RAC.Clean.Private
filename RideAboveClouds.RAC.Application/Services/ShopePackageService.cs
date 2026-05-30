@@ -26,7 +26,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<int> AddShopePackageAsync(CreateShopePackageDto shopePackageDto)
         {
-            var shopePackageValidator = new CreateShopePackageDtoValidator();
+            var shopePackageValidator = new CreateShopePackageDtoValidator(_shopePackageRepository);
             var validationResult = await shopePackageValidator.ValidateAsync(shopePackageDto);
 
             if (validationResult.Errors.Any())
@@ -37,6 +37,10 @@ namespace RideAboveClouds.RAC.Application.Services
             if (plan is null)
                 throw new NotFoundException("This plan not found.", shopePackageDto.ShopePachagePlanId);
 
+            var currentPackage = await _shopePackageRepository.GetShopePackageWithDetailsByIdAsync(shopePackageDto.ShopeId);
+            if (currentPackage is not null)
+                await _shopePackageRepository.DeleteAsync(currentPackage);
+
             var shopePackageDomain = _mapper.Map<ShopePackage>(shopePackageDto);
 
             shopePackageDomain.Status = false;
@@ -46,6 +50,19 @@ namespace RideAboveClouds.RAC.Application.Services
             int id = await _shopePackageRepository.CreateAsync(shopePackageDomain);
 
             return id;
+        }
+
+        public async Task DeleteShopePackageAsync(int shopePackageId)
+        {
+            var shopePackage = await _shopePackageRepository.GetByIdAsync(shopePackageId);
+
+            if (shopePackage is null)
+                throw new NotFoundException("This shope package not found.", shopePackageId);
+
+            if (shopePackage.Status == true)
+                throw new BadRequestException("This shope package is active. You can't delete it.");
+
+            await _shopePackageRepository.DeleteAsync(shopePackage);
         }
 
         public async Task<List<ShopePackageDto>> GetAllShopePackagesAsync()
