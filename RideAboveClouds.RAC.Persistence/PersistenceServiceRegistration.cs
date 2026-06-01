@@ -30,6 +30,7 @@ namespace RideAboveClouds.RAC.Persistence
             services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
             services.AddScoped<IShopePackageRepository, ShopePackageRepository>();
             services.AddScoped<IShopeRepository, ShopeRepository>();
+            services.AddScoped<ISubscriptionTripRepository, SubscriptionTripRepository>();
 
             return services;
         }

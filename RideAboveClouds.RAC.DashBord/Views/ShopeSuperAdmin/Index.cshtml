@@ -154,6 +154,195 @@
         letter-spacing: 0.5px;
     }
 
+    /* ── SEARCH BAR ── */
+    .search-wrapper {
+        margin-bottom: 18px;
+        position: relative;
+    }
+
+    .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+        .search-bar:focus-within {
+            border-color: rgba(244, 63, 94, 0.5);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.08), 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+    .search-icon-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px 0 18px;
+        color: var(--text-muted);
+        font-size: 16px;
+        flex-shrink: 0;
+        pointer-events: none;
+        transition: color 0.2s;
+    }
+
+    .search-bar:focus-within .search-icon-wrap {
+        color: var(--accent-rose-light);
+    }
+
+    .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-light);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        padding: 13px 0;
+        caret-color: var(--accent-rose);
+    }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+    .search-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        flex-shrink: 0;
+    }
+
+    .search-count-badge {
+        background: rgba(244, 63, 94, 0.12);
+        border: 1px solid rgba(244, 63, 94, 0.2);
+        color: var(--accent-rose-light);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-family: 'DM Sans', sans-serif;
+        white-space: nowrap;
+        transition: all 0.2s;
+        min-width: 60px;
+        text-align: center;
+    }
+
+        .search-count-badge.zero {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+    .search-clear-btn {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border-color);
+        color: var(--text-muted);
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 13px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        flex-shrink: 0;
+        line-height: 1;
+    }
+
+        .search-clear-btn:hover {
+            background: rgba(239,68,68,0.12);
+            border-color: rgba(239,68,68,0.25);
+            color: #fca5a5;
+        }
+
+        .search-clear-btn.visible {
+            display: inline-flex;
+        }
+
+    .search-filter-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+        min-height: 24px;
+    }
+
+    .filter-tag-label {
+        color: var(--text-muted);
+        font-size: 11.5px;
+        letter-spacing: 0.3px;
+    }
+
+    .filter-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(59,130,246,0.08);
+        border: 1px solid rgba(59,130,246,0.18);
+        color: #93c5fd;
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+        .filter-tag:hover {
+            background: rgba(59,130,246,0.16);
+            border-color: rgba(59,130,246,0.35);
+        }
+
+        .filter-tag.active {
+            background: rgba(244,63,94,0.14);
+            border-color: rgba(244,63,94,0.3);
+            color: var(--accent-rose-light);
+        }
+
+    /* no-results row */
+    .no-results-row td {
+        text-align: center;
+        padding: 48px 20px !important;
+        color: var(--text-muted);
+    }
+
+    .no-results-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .no-results-icon {
+        font-size: 36px;
+        opacity: 0.4;
+    }
+
+    .no-results-text {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .no-results-hint {
+        font-size: 12px;
+        color: var(--border-color);
+        color: #2d3f5a;
+    }
+
+    /* row highlight on search match */
+    tr.search-highlight td {
+        background: rgba(244,63,94,0.025) !important;
+    }
+
+    /* ── TABLE ── */
     .table-wrapper {
         background: var(--card-bg);
         border-radius: 16px;
@@ -174,6 +363,10 @@
             font-size: 13px;
             font-weight: 500;
         }
+
+    #tableStatusText {
+        transition: color 0.2s;
+    }
 
     .dot {
         width: 7px;
@@ -197,7 +390,7 @@
     .table-scroll {
         overflow-y: auto;
         overflow-x: hidden;
-        max-height: calc(100vh - 360px);
+        max-height: calc(100vh - 420px);
         padding-bottom: 40px;
     }
 
@@ -327,6 +520,15 @@
         font-size: 13.5px;
         font-weight: 700;
         color: var(--text-light);
+    }
+
+    /* highlight matched text */
+    mark.search-hl {
+        background: rgba(244,63,94,0.22);
+        color: var(--accent-rose-light);
+        border-radius: 3px;
+        padding: 0 1px;
+        font-weight: 700;
     }
 
     .area-badge {
@@ -657,16 +859,42 @@
         </div>
     </div>
 
+    <!-- SEARCH BAR -->
+    <div class="search-wrapper">
+        <div class="search-bar">
+            <div class="search-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+            </div>
+            <input id="shopSearchInput"
+                   class="search-input"
+                   type="text"
+                   placeholder="Search by name, phone, email or area…"
+                   autocomplete="off"
+                   spellcheck="false" />
+            <div class="search-meta">
+                <span class="search-count-badge" id="searchCountBadge">@Model.Count() shops</span>
+                <button class="search-clear-btn" id="searchClearBtn" title="Clear search">✕</button>
+            </div>
+        </div>
+        <div class="search-filter-tags" id="searchFilterTags">
+            <span class="filter-tag-label">Quick filters:</span>
+            <!-- Area tags injected by JS -->
+        </div>
+    </div>
+
     <!-- TABLE -->
     <div class="table-wrapper">
 
         <div class="table-header-bar">
             <div class="dot"></div>
-            <span>@Model.Count() shops loaded</span>
+            <span id="tableStatusText">@Model.Count() shops loaded</span>
         </div>
 
         <div class="table-scroll">
-            <table>
+            <table id="shopsTable">
                 <colgroup>
                     <col />
                     <col />
@@ -687,10 +915,14 @@
                         <th>Del</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="shopsTableBody">
                     @foreach (var shop in Model)
                     {
-                        <tr>
+                        <tr data-name="@shop.Name.ToLower()"
+                            data-phone="@shop.PhoneNumber?.ToLower()"
+                            data-email="@shop.Email?.ToLower()"
+                            data-area="@shop.Area?.Name?.ToLower()">
+
                             <!-- NAME + LOGO -->
                             <td>
                                 <div class="shop-name-cell">
@@ -761,6 +993,191 @@
 </div>
 
 <script>
+    /* ═══════════════════════════════════════════════════
+       SEARCH ENGINE — live filter on every keystroke
+    ═══════════════════════════════════════════════════ */
+    (function () {
+        const input        = document.getElementById('shopSearchInput');
+        const clearBtn     = document.getElementById('searchClearBtn');
+        const countBadge   = document.getElementById('searchCountBadge');
+        const statusText   = document.getElementById('tableStatusText');
+        const tbody        = document.getElementById('shopsTableBody');
+        const filterTagsEl = document.getElementById('searchFilterTags');
+
+        const allRows = Array.from(tbody.querySelectorAll('tr[data-name]'));
+        const totalCount = allRows.length;
+
+        /* ── Build area quick-filter tags ── */
+        const areas = [...new Set(allRows.map(r => r.dataset.area).filter(Boolean))];
+        let activeAreaFilter = null;
+
+        areas.slice(0, 8).forEach(area => {
+            const tag = document.createElement('span');
+            tag.className = 'filter-tag';
+            tag.textContent = '📍 ' + (area.charAt(0).toUpperCase() + area.slice(1));
+            tag.dataset.area = area;
+            tag.addEventListener('click', () => {
+                if (activeAreaFilter === area) {
+                    activeAreaFilter = null;
+                    tag.classList.remove('active');
+                } else {
+                    document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                    activeAreaFilter = area;
+                    tag.classList.add('active');
+                }
+                applySearch();
+            });
+            filterTagsEl.appendChild(tag);
+        });
+
+        /* ── Escape regex special chars ── */
+        function escapeRegex(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        /* ── Highlight matched text inside a plain-text cell ── */
+        function highlightText(text, term) {
+            if (!term) return document.createTextNode(text);
+            const re = new RegExp('(' + escapeRegex(term) + ')', 'gi');
+            const parts = text.split(re);
+            const frag = document.createDocumentFragment();
+            parts.forEach((part, i) => {
+                if (i % 2 === 1) {
+                    const mark = document.createElement('mark');
+                    mark.className = 'search-hl';
+                    mark.textContent = part;
+                    frag.appendChild(mark);
+                } else {
+                    frag.appendChild(document.createTextNode(part));
+                }
+            });
+            return frag;
+        }
+
+        /* ── Columns to search & highlight (td indices 0-based) ── */
+        // 0 = name (.name-text span), 1 = phone, 2 = email, 4 = area (.area-badge)
+        const SEARCHABLE_COLS = [
+            { index: 1, selector: null },   // phone — direct text
+            { index: 2, selector: null },   // email
+        ];
+
+        /* ── Core filter ── */
+        function applySearch() {
+            const raw  = input.value.trim();
+            const term = raw.toLowerCase();
+
+            let visible = 0;
+
+            allRows.forEach(row => {
+                const name  = row.dataset.name  || '';
+                const phone = row.dataset.phone || '';
+                const email = row.dataset.email || '';
+                const area  = row.dataset.area  || '';
+
+                const matchesText = !term ||
+                    name.includes(term) ||
+                    phone.includes(term) ||
+                    email.includes(term) ||
+                    area.includes(term);
+
+                const matchesArea = !activeAreaFilter || area === activeAreaFilter;
+
+                const show = matchesText && matchesArea;
+                row.style.display = show ? '' : 'none';
+
+                if (show) {
+                    visible++;
+
+                    /* re-render name cell with highlight */
+                    const nameSpan = row.querySelector('.name-text');
+                    if (nameSpan) {
+                        nameSpan.textContent = nameSpan.title || nameSpan.textContent;
+                        if (term) {
+                            nameSpan.innerHTML = '';
+                            nameSpan.appendChild(highlightText(nameSpan.textContent, raw));
+                        }
+                    }
+
+                    /* highlight phone */
+                    const phoneTd = row.cells[1];
+                    if (phoneTd) {
+                        const orig = phoneTd.dataset.orig || phoneTd.textContent;
+                        phoneTd.dataset.orig = orig;
+                        phoneTd.innerHTML = '';
+                        phoneTd.appendChild(term ? highlightText(orig, raw) : document.createTextNode(orig));
+                    }
+
+                    /* highlight email */
+                    const emailTd = row.cells[2];
+                    if (emailTd) {
+                        const orig = emailTd.dataset.orig || emailTd.textContent;
+                        emailTd.dataset.orig = orig;
+                        emailTd.innerHTML = '';
+                        emailTd.appendChild(term ? highlightText(orig, raw) : document.createTextNode(orig));
+                    }
+
+                    /* slight row highlight when searching */
+                    row.classList.toggle('search-highlight', !!term);
+                }
+            });
+
+            /* Remove stale no-results row */
+            const existingNR = tbody.querySelector('.no-results-row');
+            if (existingNR) existingNR.remove();
+
+            /* Inject no-results row if needed */
+            if (visible === 0) {
+                const nr = document.createElement('tr');
+                nr.className = 'no-results-row';
+                nr.innerHTML = `
+                    <td colspan="7">
+                        <div class="no-results-inner">
+                            <div class="no-results-icon">🔍</div>
+                            <div class="no-results-text">No shops match "<strong>${raw}</strong>"</div>
+                            <div class="no-results-hint">Try a different name, phone, email or area</div>
+                        </div>
+                    </td>`;
+                tbody.appendChild(nr);
+            }
+
+            /* Update badges */
+            countBadge.textContent  = visible + ' shop' + (visible !== 1 ? 's' : '');
+            countBadge.classList.toggle('zero', visible === 0);
+
+            const filterLabel = activeAreaFilter
+                ? ` · area: ${activeAreaFilter}`
+                : '';
+            statusText.textContent = term || activeAreaFilter
+                ? `${visible} of ${totalCount} shops shown${filterLabel}`
+                : `${totalCount} shops loaded`;
+
+            /* Show/hide clear button */
+            clearBtn.classList.toggle('visible', raw.length > 0);
+        }
+
+        /* ── Events ── */
+        input.addEventListener('input', applySearch);
+
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                input.value = '';
+                applySearch();
+                input.blur();
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            input.value = '';
+            activeAreaFilter = null;
+            document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+            applySearch();
+            input.focus();
+        });
+    })();
+
+    /* ═══════════════════════════════════════════════════
+       DELETE MODAL
+    ═══════════════════════════════════════════════════ */
     let targetUrl = "";
 
     function openModal(url, name) {

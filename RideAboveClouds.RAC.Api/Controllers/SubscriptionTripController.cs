@@ -1,0 +1,52 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
+
+namespace RideAboveClouds.RAC.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class SubscriptionTripController : ControllerBase
+    {
+        private readonly ISubscriptionTripService _subscriptionTripService;
+
+        public SubscriptionTripController(ISubscriptionTripService subscriptionTripService)
+        {
+            _subscriptionTripService = subscriptionTripService;
+        }
+
+        [HttpGet]
+        [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<SubscriptionTripDto>>> GetAll()
+        {
+            return Ok(await _subscriptionTripService.GetAllSubscriptionTripsAsync());
+        }
+
+        [HttpGet("{id}")]
+        [ProducesResponseType(typeof(SubscriptionTripDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<SubscriptionTripDto>> Get([FromRoute] int id)
+        {
+            return Ok(await _subscriptionTripService.GetSubscriptionTripByIdAsync(id));
+        }
+
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> Delete([FromRoute] int id)
+        {
+            await _subscriptionTripService.DeleteSubscriptionTripAsync(id);
+            return NoContent();
+        }
+
+        [HttpPost]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Post([FromBody] CreateSubscriptionTripDto subscriptionTripDto)
+        {
+            int id = await _subscriptionTripService.AddSubscriptionTripAsync(subscriptionTripDto);
+            return CreatedAtAction(nameof(Get), new { id }, subscriptionTripDto);
+        }
+    }
+}

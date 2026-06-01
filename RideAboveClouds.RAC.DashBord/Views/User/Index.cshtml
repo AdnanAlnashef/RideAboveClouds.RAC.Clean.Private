@@ -6,11 +6,11 @@
 @if (Context.Session.GetString("ErrorMessage") != null)
 {
     <div style="
-                        background:#7f1d1d;
-                        color:white;
-                        padding:14px;
-                        border-radius:10px;
-                        margin-bottom:15px;">
+                            background:#7f1d1d;
+                            color:white;
+                            padding:14px;
+                            border-radius:10px;
+                            margin-bottom:15px;">
 
         @Context.Session.GetString("ErrorMessage")
 
@@ -65,31 +65,144 @@
         border: 1px solid var(--border-color);
     }
 
+    /* ===== SEARCH BAR ===== */
+    .search-filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+    }
+
+        .search-wrapper .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+    .search-input {
+        width: 100%;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        padding: 9px 12px 9px 38px;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.15);
+        }
+
+    .role-select-wrapper {
+        position: relative;
+        min-width: 170px;
+    }
+
+        .role-select-wrapper .select-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+    .role-select {
+        width: 100%;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        padding: 9px 36px 9px 34px;
+        font-size: 13px;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+
+        .role-select:focus {
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.15);
+        }
+
+        .role-select option {
+            background: #1f2937;
+            color: var(--text-light);
+        }
+
+    .select-chevron {
+        position: absolute;
+        right: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 13px;
+        pointer-events: none;
+    }
+
+    .search-results-badge {
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        padding: 5px 10px;
+        background: rgba(255,255,255,0.04);
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        min-width: 80px;
+        text-align: center;
+    }
+
+        .search-results-badge span {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+    /* ===== END SEARCH BAR ===== */
+
     .table-container {
         background: var(--card-bg);
         border-radius: 12px;
         border: 1px solid var(--border-color);
         overflow-x: hidden;
         overflow-y: auto;
-        max-height: calc(100vh - 260px);
+        max-height: calc(100vh - 300px);
     }
 
     table {
         width: 100%;
         border-collapse: collapse;
-        /* تقليل الحجم الكلي للجدول ليتلاءم مع العرض المتاح */
         font-size: 11px;
     }
 
     th, td {
-        /* تقليل الـ padding لتوفير مساحة أفقية */
         padding: 6px 6px;
         text-align: left;
-        /* منع كسر الكلمات الطويلة */
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        /* تحديد حد أقصى لعرض الخلية */
         max-width: 100px;
     }
 
@@ -110,6 +223,13 @@
         tr:hover {
             background: rgba(255,255,255,0.03);
         }
+
+    .no-results-row td {
+        text-align: center;
+        padding: 30px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
 
     .btn {
         display: inline-block;
@@ -154,7 +274,6 @@
 
     .icon-btn {
         text-decoration: none;
-        /* تصغير حجم الأيقونات */
         font-size: 13px;
         display: inline-flex;
         align-items: center;
@@ -193,6 +312,15 @@
     @@media (max-width: 900px) {
         .stats {
             grid-template-columns: 1fr;
+        }
+
+        .search-filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .role-select-wrapper {
+            min-width: unset;
         }
     }
 
@@ -287,8 +415,37 @@
         </div>
     </div>
 
+    <!-- ===== SEARCH & FILTER BAR ===== -->
+    <div class="search-filter-bar">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text"
+                   id="searchInput"
+                   class="search-input"
+                   placeholder="Search by name, email, username, national ID…"
+                   autocomplete="off" />
+        </div>
+
+        <div class="role-select-wrapper">
+            <span class="select-icon">👤</span>
+            <select id="roleFilter" class="role-select">
+                <option value="">All Roles</option>
+                <option value="Rider">🏍 Rider</option>
+                <option value="Supervisor">🧑‍💼 Supervisor</option>
+                <option value="Admin">🛡 Admin</option>
+                <option value="Company">🏢 Company</option>
+            </select>
+            <span class="select-chevron">▾</span>
+        </div>
+
+        <div class="search-results-badge" id="resultsBadge">
+            <span id="visibleCount">@Model.Count()</span> results
+        </div>
+    </div>
+    <!-- ===== END SEARCH & FILTER BAR ===== -->
+
     <div class="table-container">
-        <table>
+        <table id="usersTable">
             <thead>
                 <tr>
                     <th style="width:36px;">Photo</th>
@@ -305,10 +462,17 @@
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody id="usersTableBody">
                 @foreach (var user in Model)
                 {
-                    <tr>
+                    <tr class="user-row"
+                        data-firstname="@user.FirstName?.ToLower()"
+                        data-lastname="@user.LastName?.ToLower()"
+                        data-email="@user.Email?.ToLower()"
+                        data-username="@user.UserName?.ToLower()"
+                        data-displayname="@user.DisplayName?.ToLower()"
+                        data-nationalid="@user.NationalId?.ToLower()"
+                        data-role="">
 
                         <td style="width:36px; padding: 4px 6px;">
                             @if (!string.IsNullOrEmpty(user.PhotoUrl))
@@ -316,27 +480,27 @@
                                 <img src="data:image/png;base64,@user.PhotoUrl"
                                      alt="Profile Photo"
                                      style="
-                                                 width:28px;
-                                                 height:28px;
-                                                 border-radius:50%;
-                                                 object-fit:cover;
-                                                 border:2px solid #ccc;
-                                                 display:block;
-                                             " />
+                                                         width:28px;
+                                                         height:28px;
+                                                         border-radius:50%;
+                                                         object-fit:cover;
+                                                         border:2px solid #ccc;
+                                                         display:block;
+                                                     " />
                             }
                             else
                             {
                                 <div style="
-                                            width:28px;
-                                            height:28px;
-                                            border-radius:50%;
-                                            background:#ddd;
-                                            display:flex;
-                                            align-items:center;
-                                            justify-content:center;
-                                            font-size:7px;
-                                            color:#555;
-                                        ">
+                                                    width:28px;
+                                                    height:28px;
+                                                    border-radius:50%;
+                                                    background:#ddd;
+                                                    display:flex;
+                                                    align-items:center;
+                                                    justify-content:center;
+                                                    font-size:7px;
+                                                    color:#555;
+                                                ">
                                     N/A
                                 </div>
                             }
@@ -404,6 +568,7 @@
 </div>
 
 <script>
+    /* ===== MODAL ===== */
     let targetUrl = "";
 
     function openModal(url, message) {
@@ -422,4 +587,62 @@
             window.location.href = targetUrl;
         }
     });
+
+    /* ===== SEARCH & FILTER ===== */
+    const searchInput   = document.getElementById("searchInput");
+    const roleFilter    = document.getElementById("roleFilter");
+    const visibleCount  = document.getElementById("visibleCount");
+    const tbody         = document.getElementById("usersTableBody");
+
+    let noResultsRow = null;
+
+    function filterTable() {
+        const query = searchInput.value.trim().toLowerCase();
+        const role  = roleFilter.value.toLowerCase();
+
+        const rows  = tbody.querySelectorAll("tr.user-row");
+        let count   = 0;
+
+        rows.forEach(function (row) {
+            const fields = [
+                row.dataset.firstname  || "",
+                row.dataset.lastname   || "",
+                row.dataset.email      || "",
+                row.dataset.username   || "",
+                row.dataset.displayname|| "",
+                row.dataset.nationalid || ""
+            ];
+
+            const matchesSearch = query === "" || fields.some(function (f) {
+                return f.includes(query);
+            });
+
+            const rowRole       = (row.dataset.role || "").toLowerCase();
+            const matchesRole   = role === "" || rowRole === role;
+
+            if (matchesSearch && matchesRole) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        visibleCount.textContent = count;
+
+        if (noResultsRow) {
+            noResultsRow.remove();
+            noResultsRow = null;
+        }
+
+        if (count === 0) {
+            noResultsRow = document.createElement("tr");
+            noResultsRow.classList.add("no-results-row");
+            noResultsRow.innerHTML = '<td colspan="11">No users found matching your criteria.</td>';
+            tbody.appendChild(noResultsRow);
+        }
+    }
+
+    searchInput.addEventListener("input",  filterTable);
+    roleFilter.addEventListener("change",  filterTable);
 </script>

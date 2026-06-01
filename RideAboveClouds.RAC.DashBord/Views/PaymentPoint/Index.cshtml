@@ -7,11 +7,11 @@
 @if (Context.Session.GetString("ErrorMessage") != null)
 {
     <div style="
-                    background:#7f1d1d;
-                    color:white;
-                    padding:14px;
-                    border-radius:10px;
-                    margin-bottom:15px;">
+                        background:#7f1d1d;
+                        color:white;
+                        padding:14px;
+                        border-radius:10px;
+                        margin-bottom:15px;">
 
         @Context.Session.GetString("ErrorMessage")
 
@@ -97,7 +97,7 @@
         border: 1px solid var(--border-color);
         overflow-x: hidden;
         overflow-y: auto;
-        max-height: calc(100vh - 280px);
+        max-height: calc(100vh - 340px);
     }
 
     table {
@@ -304,6 +304,99 @@
             border-color: rgba(245, 158, 11, 0.25) !important;
         }
 
+    /* ===== SEARCH BAR ===== */
+    .search-wrapper {
+        position: relative;
+        margin-bottom: 14px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 15px;
+        color: var(--text-muted);
+        pointer-events: none;
+        transition: color 0.2s;
+    }
+
+    .search-input {
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        font-size: 13px;
+        padding: 10px 110px 10px 38px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: rgba(244, 63, 94, 0.5);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.08);
+        }
+
+            .search-input:focus + .search-icon-left {
+                color: #f43f5e;
+            }
+
+            .search-input:focus ~ .search-icon {
+                color: #f43f5e;
+            }
+
+    .search-clear {
+        position: absolute;
+        right: 70px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.07);
+        border: none;
+        color: var(--text-muted);
+        font-size: 13px;
+        cursor: pointer;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        line-height: 1;
+    }
+
+        .search-clear:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+    .search-count {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        color: var(--text-muted);
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 2px 8px;
+        white-space: nowrap;
+    }
+
+    .no-results-row td {
+        text-align: center;
+        padding: 40px 10px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
     /* ===== MODAL ===== */
     .modal-overlay {
         position: fixed;
@@ -442,6 +535,19 @@
         </div>
     </div>
 
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text"
+               id="searchInput"
+               class="search-input"
+               placeholder="Search by name, email, governorate…"
+               autocomplete="off"
+               oninput="handleSearch(this.value)" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">✕</button>
+        <span class="search-count" id="searchCount">@Model.Count() results</span>
+    </div>
+
     <!-- Table -->
     <div class="table-container">
         <table>
@@ -458,14 +564,18 @@
                     <th style="width:100px; text-align:center;">Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="tableBody">
                 @{
                     int rowIndex = 1;
                 }
                 @foreach (var point in Model)
                 {
-                    <tr>
-                        <td style="color: var(--text-muted); font-size: 10px;">@rowIndex</td>
+                    <tr class="data-row"
+                        data-name="@point.ChashPointName.ToLower()"
+                        data-email="@point.Email.ToLower()"
+                        data-gov="@point.GovernorateId.ToString().ToLower()">
+
+                        <td style="color: var(--text-muted); font-size: 10px;" class="row-index">@rowIndex</td>
 
                         <td style="font-weight: 600; color: #f8fafc; max-width: 130px;">
                             @point.ChashPointName
@@ -578,6 +688,61 @@
 </div>
 
 <script>
+    // ===== SEARCH =====
+    const totalCount = document.querySelectorAll(".data-row").length;
+
+    function handleSearch(value) {
+        const query = value.trim().toLowerCase();
+        const rows = document.querySelectorAll(".data-row");
+        const clearBtn = document.getElementById("searchClear");
+        const countEl = document.getElementById("searchCount");
+
+        clearBtn.style.display = query.length > 0 ? "inline-flex" : "none";
+
+        let visibleCount = 0;
+        let visibleIndex = 1;
+
+        rows.forEach(function (row) {
+            const name = row.getAttribute("data-name") || "";
+            const email = row.getAttribute("data-email") || "";
+            const gov = row.getAttribute("data-gov") || "";
+
+            const matches = !query || name.includes(query) || email.includes(query) || gov.includes(query);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                const indexCell = row.querySelector(".row-index");
+                if (indexCell) indexCell.textContent = visibleIndex;
+                visibleIndex++;
+                visibleCount++;
+            }
+        });
+
+        // Remove old no-results row if exists
+        const existing = document.getElementById("noResultsRow");
+        if (existing) existing.remove();
+
+        if (visibleCount === 0) {
+            const tbody = document.getElementById("tableBody");
+            const noRow = document.createElement("tr");
+            noRow.id = "noResultsRow";
+            noRow.className = "no-results-row";
+            noRow.innerHTML = '<td colspan="9">🔍 No results found for "<strong>' + value + '</strong>"</td>';
+            tbody.appendChild(noRow);
+        }
+
+        countEl.textContent = visibleCount + " / " + totalCount + " results";
+    }
+
+    function clearSearch() {
+        const input = document.getElementById("searchInput");
+        input.value = "";
+        handleSearch("");
+        input.focus();
+    }
+
+    // ===== MODAL =====
     let targetUrl = "";
 
     function openModal(url, message, icon) {
