@@ -1,0 +1,11 @@
+﻿using RideAboveClouds.RAC.Domain;
+
+namespace RideAboveClouds.RAC.Application.Contracts.Persistence
+{
+    public interface IRiderPackageRepository : IGenericRepository<RiderPackage>
+    {
+        Task<List<RiderPackage>> GetAllRiderPackagesWithDetailsAsync();
+        Task<RiderPackage> GetRiderPackageWithDetailsByIdAsync(int id);
+        Task<RiderPackage> GetRiderPackageByConfirmationCodeAsync(Guid codeConfirmation);
+    }
+}

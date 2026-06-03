@@ -19,6 +19,16 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return subs;
         }
 
+        public async Task<SubscriptionTrip> GetSubscriptionTripByConfirmationCodeAsync(Guid codeConfirmation)
+        {
+            var sub = await _context.SubscriptionTrips
+                .Include(x => x.Subscriber)
+                .Include(x => x.Trip)
+                .FirstOrDefaultAsync(x => x.Trip.ConfirmationCode == codeConfirmation);
+
+            return sub;
+        }
+
         public async Task<SubscriptionTrip> GetSubscriptionTripByIdAsync(int id)
         {
             var sub = await _context.SubscriptionTrips.Include(x => x.Subscriber).Include(x => x.Trip)

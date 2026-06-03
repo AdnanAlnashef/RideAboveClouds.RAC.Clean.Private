@@ -23,6 +23,16 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return plans;
         }
 
+        public async Task<ShopePackage> GetShopePackageByConfirmationCodeAsync(Guid codeConfirmation)
+        {
+            var plan = await _context.ShopePackages
+                .Include(sp => sp.Shope)
+                .Include(sp => sp.ShopePachagePlan)
+                .FirstOrDefaultAsync(p => p.ShopePachagePlan.ConfirmationCode == codeConfirmation);
+
+            return plan;
+        }
+
         public async Task<ShopePackage> GetShopePackageWithDetailsByIdAsync(int id)
         {
             var plan = await _context.ShopePackages

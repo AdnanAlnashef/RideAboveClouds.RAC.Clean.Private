@@ -1,5 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
@@ -59,6 +58,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 paymentPointDto.PhotoUrl = Convert.ToBase64String(imageBytes);
             }
             await _client.PaymentPointPOSTAsync(paymentPointDto);
+
             return RedirectToAction("Index");
         }
 

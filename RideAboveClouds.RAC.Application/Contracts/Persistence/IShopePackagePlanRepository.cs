@@ -4,5 +4,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
     public interface IShopePackagePlanRepository : IGenericRepository<ShopePackagePlan>
     {
+        Task<ShopePackagePlan> GetShopPackagePlanByConfirmationCodeAsync(Guid codeConfirmation);
     }
 }

@@ -52,8 +52,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [HttpPatch("{id}/change-user-active-status")]
         [SwaggerOperation(OperationId = "ChangeUserActiveStatus")]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> ChangeUserActiveStatus([FromRoute] int id, [FromQuery] bool isActive)
@@ -64,8 +64,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [HttpPatch("{userId}/change-user-banned-status")]
         [SwaggerOperation(OperationId = "ChangeUserBannedStatus")]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> ChangeUserBannedStatus([FromRoute] int userId, [FromQuery] bool isBanned)
@@ -75,8 +75,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
     [HttpPut]
-        [ProducesResponseType(400)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> Put([FromBody] UpdateUserDto userDto)
@@ -86,7 +86,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpDelete("{userId}")]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> RemoveUser([FromRoute] int userId)

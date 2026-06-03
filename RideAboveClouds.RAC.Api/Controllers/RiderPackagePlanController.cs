@@ -33,8 +33,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [HttpPost]
         [ProducesResponseType(201)]
-        [ProducesResponseType(400)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Post([FromBody] CreateRiderPackagePlanDto plan)
         {
             var id = await _riderPackagePlanService.AddRiderPackagePlanAsync(plan);
@@ -43,8 +43,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [HttpPatch("{id}/change-Rider-package-plan-status")]
         [SwaggerOperation(OperationId = "ChangeRiderPackagePlanStatus")]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> ChangeRiderPackagePlanStatus([FromRoute] int id, [FromBody] bool isActive)
@@ -55,7 +55,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
         [HttpPut]
         [ProducesResponseType(400)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> Put([FromBody] UpdateRiderPackagePlanDto updateRiderPackagePlanDto)
@@ -65,7 +65,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpDelete("{id}")]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> Delete([FromRoute] int id)

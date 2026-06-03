@@ -1,7 +1,6 @@
-﻿using System.Net;
-using Microsoft.EntityFrameworkCore;
-using RideAboveClouds.RAC.Application.Exceptions;
-using RideAboveClouds.RAC.DashBord.Middleware.Models;
+﻿using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Middleware
 {
@@ -14,97 +13,58 @@ namespace RideAboveClouds.RAC.DashBord.Middleware
             _next = next;
         }
 
-        public async Task InvokeAsync(HttpContext httpContext)
+        public async Task InvokeAsync(HttpContext context)
         {
             try
             {
-                await _next(httpContext);
+                await _next(context);
             }
-            catch (Exception ex)
+            catch (ApiException<CustomValidationProblemDetails> ex)
             {
-                await HandleExceptionAsync(httpContext, ex);
+                var message = ex.Result?.Title ?? ex.Message;
+
+                if (ex.Result?.Errors?.Any() == true)
+                {
+                    message = string.Join("<br>",
+                        ex.Result.Errors.SelectMany(x => x.Value));
+                }
+
+                context.Session.SetString("ErrorMessage", message);
+
+                context.Response.Redirect(
+                    context.Request.Headers["Referer"].ToString());
+
+                return;
             }
-        }
-
-        private async Task HandleExceptionAsync(HttpContext httpContext, Exception ex)
-        {
-            HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
-
-            CustomValidationProblemDetails problem = new();
-
-            switch (ex)
+            catch (ApiException ex)
             {
-                case BadRequestException badRequestException:
+                string message = ex.Message;
 
-                    statusCode = HttpStatusCode.BadRequest;
+                try
+                {
+                    var problem = JsonSerializer.Deserialize<ValidationProblemDetails>(
+                        ex.Response);
 
-                    problem = new CustomValidationProblemDetails
+                    if (problem?.Errors?.Any() == true)
                     {
-                        Title = badRequestException.Message,
-                        Status = (int)statusCode,
-                        Type = nameof(BadRequestException),
-                        Detail = badRequestException.InnerException?.Message,
-                        Errors = badRequestException.ValidationErrors
-                    };
-
-                    break;
-
-                case NotFoundException notFoundException:
-
-                    statusCode = HttpStatusCode.NotFound;
-
-                    problem = new CustomValidationProblemDetails
+                        message = string.Join("<br>",
+                            problem.Errors.SelectMany(x => x.Value));
+                    }
+                    else
                     {
-                        Title = notFoundException.Message,
-                        Status = (int)statusCode,
-                        Type = nameof(NotFoundException),
-                        Detail = notFoundException.InnerException?.Message
-                    };
+                        message = problem?.Title ?? ex.Message;
+                    }
+                }
+                catch
+                {
+                }
 
-                    break;
+                context.Session.SetString("ErrorMessage", message);
 
-                // FOREIGN KEY DELETE EXCEPTION
-                case DbUpdateException dbUpdateException
-                    when dbUpdateException.InnerException != null &&
-                    (
-                        dbUpdateException.InnerException.Message.Contains("FOREIGN KEY") ||
-                        dbUpdateException.InnerException.Message.Contains("REFERENCE")
-                    ):
+                context.Response.Redirect(
+                    context.Request.Headers["Referer"].ToString());
 
-                    statusCode = HttpStatusCode.BadRequest;
-
-                    problem = new CustomValidationProblemDetails
-                    {
-                        Title = "Cannot delete this record",
-                        Status = (int)statusCode,
-                        Type = nameof(DbUpdateException),
-                        Detail = "This record is linked to other records and Cascade Delete is not enabled."
-                    };
-
-                    break;
-
-                default:
-
-                    problem = new CustomValidationProblemDetails
-                    {
-                        Title = ex.Message,
-                        Status = (int)statusCode,
-                        Type = nameof(HttpStatusCode.InternalServerError),
-                        Detail = ex.InnerException?.Message ?? ex.Message
-                    };
-
-                    break;
-            }
-
-            if (!httpContext.Response.HasStarted)
-            {
-                httpContext.Response.Clear();
-
-                httpContext.Response.StatusCode = (int)statusCode;
-
-                httpContext.Response.ContentType = "application/json";
-
-                await httpContext.Response.WriteAsJsonAsync(problem);
+                return;
             }
         }
     }

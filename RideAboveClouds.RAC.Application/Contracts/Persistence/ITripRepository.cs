@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Domain;
+﻿using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Persistence
 {
@@ -11,5 +6,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
     {
         Task<List<Trip>> GetAllTripsWithDetailsAsync();
         Task<Trip> GetTripWithDetailsByIdAsync(int tripeId);
+        Task<Trip> GetTripByConfrimationCodeAsync(Guid codeConfirmation);
     }
 }
