@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
+﻿using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Application.DTOs.UserDtos
 {

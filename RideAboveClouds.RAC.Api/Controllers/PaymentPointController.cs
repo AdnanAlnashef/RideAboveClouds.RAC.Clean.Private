@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
@@ -26,10 +25,19 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [SwaggerOperation(OperationId = "GetPaymentPointById")]
         [ProducesResponseType(typeof(PaymentPointDto), StatusCodes.Status200OK)]
         public async Task<ActionResult> Get([FromRoute] int id)
         {
             return Ok(await _paymentPointService.GetPaymentPointByIdAsync(id));
+        }
+
+        [HttpGet("{userId}/by-user-id")]
+        [SwaggerOperation(OperationId = "GetPaymentPointByUserId")]
+        [ProducesResponseType(typeof(PaymentPointDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult> GetByUserId([FromRoute] int userId)
+        {
+            return Ok(await _paymentPointService.GetPaymentPointByUserIdAsync(userId));
         }
 
         [HttpPost]

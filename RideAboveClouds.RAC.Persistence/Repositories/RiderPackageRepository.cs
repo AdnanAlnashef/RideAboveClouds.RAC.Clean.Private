@@ -22,12 +22,12 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return packages;
         }
 
-        public async Task<RiderPackage> GetRiderPackageByConfirmationCodeAsync(Guid codeConfirmation)
+        public async Task<RiderPackage> GetRiderPackageByConfirmationCodeAsync(int riderId, Guid codeConfirmation)
         {
             var package = await _context.RiderPackages
                 .Include(rp => rp.Rider)
                 .Include(rp => rp.RiderPackagePlan)
-                .FirstOrDefaultAsync(p => p.RiderPackagePlan.ConfirmationCode == codeConfirmation);
+                .FirstOrDefaultAsync(p => p.RiderPackagePlan.ConfirmationCode == codeConfirmation && p.RiderId == riderId);
 
             return package;
         }

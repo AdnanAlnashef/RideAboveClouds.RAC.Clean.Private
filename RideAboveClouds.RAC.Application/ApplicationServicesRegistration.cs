@@ -1,7 +1,6 @@
 ﻿using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
-using RideAboveClouds.RAC.Application.MappingProfiles;
 using RideAboveClouds.RAC.Application.Services;
 using RideAboveClouds.RAC.Identity.Services;
 using Unchase.Swashbuckle.AspNetCore.Extensions.Extensions;
@@ -28,6 +27,8 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<IShopePackageService, ShopePackageService>();
             services.AddScoped<ISubscriptionTripService, SubscriptionTripService>();
             services.AddScoped<IRiderPackageService, RiderPackageService>();
+            services.AddScoped<IProccesPaymentService, ProccesPaymentService>();
+            services.AddScoped<IPaymentsInPaymentPointService, PaymentsInPaymentPointService>();
 
             //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
 

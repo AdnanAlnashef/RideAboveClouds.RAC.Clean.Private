@@ -1,4 +1,6 @@
-﻿namespace RideAboveClouds.RAC.DashBord.Helpers
+﻿using System.IdentityModel.Tokens.Jwt;
+
+namespace RideAboveClouds.RAC.DashBord.Helpers
 {
     public class TokenHelper
     {
@@ -12,6 +14,19 @@
         public string GetToken()
         {
             return _httpContextAccessor.HttpContext?.Request.Cookies["AccessToken"];
+        }
+
+        public string GetUserId()
+        {
+            var token = GetToken();
+
+            if (string.IsNullOrEmpty(token))
+                return string.Empty;
+
+            var handler = new JwtSecurityTokenHandler();
+            var jwt = handler.ReadJwtToken(token);
+
+            return jwt.Claims.FirstOrDefault(c => c.Type == "uid")?.Value ?? string.Empty;
         }
     }
 }

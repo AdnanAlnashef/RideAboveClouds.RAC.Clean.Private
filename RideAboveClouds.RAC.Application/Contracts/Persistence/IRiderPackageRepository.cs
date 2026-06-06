@@ -6,6 +6,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
     {
         Task<List<RiderPackage>> GetAllRiderPackagesWithDetailsAsync();
         Task<RiderPackage> GetRiderPackageWithDetailsByIdAsync(int id);
-        Task<RiderPackage> GetRiderPackageByConfirmationCodeAsync(Guid codeConfirmation);
+        Task<RiderPackage> GetRiderPackageByConfirmationCodeAsync(int riderId, Guid codeConfirmation);
     }
 }

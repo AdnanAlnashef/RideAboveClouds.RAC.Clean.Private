@@ -150,6 +150,16 @@ namespace RideAboveClouds.RAC.Application.Services
             return pointDto;
         }
 
+        public async Task<PaymentPointDto> GetPaymentPointByUserIdAsync(int userId)
+        {
+            var point = await _paymentPointRepository.GetPaymentPointWithDetailsByUserIdAsync(userId);
+
+            if (point is null)
+                throw new NotFoundException("Payment point was not found.", userId);
+
+            return _mapper.Map<PaymentPointDto>(point);
+        }
+
         public async Task UdpdatePaymentPointAsync(UpdatePaymentPointDto paymentPoint)
         {
             var point = await _paymentPointRepository.GetByIdAsync(paymentPoint.Id);

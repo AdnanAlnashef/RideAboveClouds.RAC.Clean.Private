@@ -24,5 +24,12 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
 
             return point;
         }
+
+        public async Task<PaymentPoint> GetPaymentPointWithDetailsByUserIdAsync(int userId)
+        {
+            var point = await _context.PaymentPoints.Include(x => x.User).FirstOrDefaultAsync(x => x.UserId == userId);
+
+            return point;
+        }
     }
 }

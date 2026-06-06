@@ -1,6 +1,4 @@
-﻿
-using AutoMapper.Configuration.Conventions;
-using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
+﻿using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
@@ -12,5 +10,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task UdpdatePaymentPointAsync(UpdatePaymentPointDto paymentPoint);
         Task DeletePaymentPointAsync(int pointId);
         Task ChangeIsActivePointAsync(int pointId, bool isActive);
+        Task<PaymentPointDto> GetPaymentPointByUserIdAsync(int userId);
     }
 }

@@ -11,5 +11,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
     {
         Task<List<PaymentPoint>> GetAllPaymentPointsWithDetailsAsync();
         Task<PaymentPoint> GetPaymentPointWithDetailsByIdAsync(int id);
+        Task<PaymentPoint> GetPaymentPointWithDetailsByUserIdAsync(int userId);
     }
 }

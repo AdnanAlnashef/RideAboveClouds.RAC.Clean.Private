@@ -132,5 +132,14 @@ namespace RideAboveClouds.RAC.Application.Services
             await _userServiceIdentity.DeleteUserAsync(user.ApplicationUserId);
             await _userRepository.DeleteAsync(user);
         }
+
+        public async Task<UserDto> GetUserByApplicationUserAsync(string applicationUserId)
+        {
+            var userDomain = await _userRepository.GetUserByApplicationUserIdAsync(applicationUserId);
+
+            var userDto = _mapper.Map<UserDto>(userDomain);
+
+            return userDto;
+        }
     }
 }

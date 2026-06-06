@@ -1,8 +1,6 @@
-﻿using System.Text.Json.Serialization.Metadata;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
-using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
 using Swashbuckle.AspNetCore.Annotations;
@@ -31,12 +29,20 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(users);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<UserDto>> Get([FromRoute] int id)
         {
             var response = await _userService.GetUserByIdAsync(id);
             return Ok(response);
+        }
+
+        [HttpGet("application-user/{applicationUserId}")]
+        [SwaggerOperation(OperationId = "GetByApplicationUserId")]
+        [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<UserDto>> GetByApplicationUserId([FromRoute] string applicationUserId)
+        {
+            return Ok(await _userService.GetUserByApplicationUserAsync(applicationUserId));
         }
 
         [HttpPost]
@@ -74,7 +80,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
-    [HttpPut]
+        [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

@@ -797,15 +797,20 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<int>("RefrencesId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ShopeId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PaymentPointId");
+
+                    b.HasIndex("ShopeId");
 
                     b.HasIndex("UserId");
 
@@ -1643,13 +1648,19 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                         .HasForeignKey("PaymentPointId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("RideAboveClouds.RAC.Domain.Shope", "Shope")
+                        .WithMany()
+                        .HasForeignKey("ShopeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("RideAboveClouds.RAC.Domain.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("PaymentPoint");
+
+                    b.Navigation("Shope");
 
                     b.Navigation("User");
                 });

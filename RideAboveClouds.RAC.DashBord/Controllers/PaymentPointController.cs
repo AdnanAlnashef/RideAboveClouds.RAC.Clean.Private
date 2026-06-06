@@ -67,7 +67,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         {
             ViewBag.Governorates = await _client.GovernorateAllAsync();
 
-            var paymentPoint = await _client.PaymentPointGETAsync(id);
+            var paymentPoint = await _client.GetPaymentPointByIdAsync(id);
             var paymentPointDto = new UpdatePaymentPointVM
             {
                 Id = paymentPoint.Id,
@@ -149,7 +149,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> ShowDetails(int id)
         {
-            var point = await _client.PaymentPointGETAsync(id);
+            var point = await _client.GetPaymentPointByIdAsync(id);
             return View(point);
         }
 

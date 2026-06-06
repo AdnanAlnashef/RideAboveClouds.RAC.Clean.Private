@@ -7,6 +7,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
     {
         Task<List<UserDto>> GetUsersAsync();
         Task<UserDto> GetUserByIdAsync(int userId);
+        Task<UserDto> GetUserByApplicationUserAsync(string applicationUserId);
         public string UserId { get; }
         Task ChangeBannedForUserAsync(int userId, bool isBanned);
         Task ChangeIsActiveForUserAsync(int userId, bool isActive);
