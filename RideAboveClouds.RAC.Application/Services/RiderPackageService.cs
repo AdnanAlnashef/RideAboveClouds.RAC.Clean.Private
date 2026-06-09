@@ -70,7 +70,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<RiderPackageDto> GetRiderPackageByIdAsync(int riderPackageId)
         {
-            var package = await _riderPackageRepository.GetByIdAsync(riderPackageId);
+            var package = await _riderPackageRepository.GetRiderPackageWithDetailsByIdAsync(riderPackageId);
 
             if (package is null)
                 throw new NotFoundException("This Package not found.", riderPackageId);

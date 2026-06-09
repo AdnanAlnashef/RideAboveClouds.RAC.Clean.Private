@@ -14,8 +14,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
 
         public async Task<IActionResult> Index(Guid code)
         {
-            var shops = await _client.ShopeAllAsync();
-            var shope = shops.FirstOrDefault(s => s.Code == code);
+            var shope = await _client.GetShopeByCodeAsync(code);
 
             if (shope == null)
             {

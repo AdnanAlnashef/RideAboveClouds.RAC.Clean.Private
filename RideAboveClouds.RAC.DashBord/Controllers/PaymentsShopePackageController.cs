@@ -36,9 +36,11 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ShowDetails()
+        public async Task<IActionResult> ShowDetails(int id)
         {
-            return View();
+            var package = await _client.ShopePackageGETAsync(id);
+
+            return View(package);
         }
     }
 }

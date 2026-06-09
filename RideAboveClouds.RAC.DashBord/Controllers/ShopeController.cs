@@ -97,16 +97,13 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         {
             try
             {
-                var shopes = await _client.ShopeAllAsync();
-                bool xst = shopes.Any(s => s.Code == code);
+                var shope = await _client.GetShopeByCodeAsync(code);
 
-                if (xst == false)
+                if (shope is null)
                 {
                     HttpContext.Session.SetString("Error", "This Code is failed.");
                     return RedirectToAction("Index");
                 }
-
-                var shope = shopes.FirstOrDefault(s => s.Code == code);
 
                 var shopeVM = new UpdateShopeVM
                 {
@@ -192,16 +189,14 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         {
             try
             {
-                var shopes = await _client.ShopeAllAsync();
-                bool xst = shopes.Any(s => s.Code == code);
+                var shope = await _client.GetShopeByCodeAsync(code);
 
-                if (xst == false)
+                if (shope is null)
                 {
                     HttpContext.Session.SetString("Error", "This Code is failed.");
                     return RedirectToAction("Index");
                 }
 
-                var shope = shopes.FirstOrDefault(s => s.Code == code);
                 var packages = await _client.ShopePackageAllAsync();
                 bool xst2 = packages.Any(p => p.ShopeId == shope.Id);
 

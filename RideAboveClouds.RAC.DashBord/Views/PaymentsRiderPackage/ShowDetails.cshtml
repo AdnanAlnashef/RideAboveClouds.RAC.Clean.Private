@@ -1,0 +1,863 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.RiderPackageDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var isActive = Model.Status;
+    var isPlanActive = Model.RiderPackagePlan?.IsActive ?? false;
+    var createdFormatted = Model.CreatedDate?.ToString("dd MMM yyyy, hh:mm tt") ?? "—";
+}
+
+<style>
+    :root {
+        --card-bg: #111827;
+        --card-inner: #0f172a;
+        --accent-rose: #f43f5e;
+        --accent-amber: #f59e0b;
+        --accent-blue: #3b82f6;
+        --accent-green: #22c55e;
+        --border-color: #1f2937;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --text-dim: #64748b;
+        --success: #22c55e;
+        --danger: #ef4444;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* ═══ PAGE WRAPPER ═══ */
+    .dp {
+        padding: 18px 20px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 100%;
+    }
+
+    /* ── Breadcrumb ── */
+    .dp-bread {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+
+        .dp-bread a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+            .dp-bread a:hover {
+                color: var(--accent-rose);
+            }
+
+        .dp-bread .cur {
+            color: var(--text-light);
+        }
+
+    .id-chip {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--text-dim);
+        background: rgba(255,255,255,.04);
+        border: 1px solid var(--border-color);
+        padding: 2px 9px;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+    }
+
+    /* ═══ HERO ROW ═══ */
+    .hero-row {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        min-height: 110px;
+        position: relative;
+    }
+
+        /* left accent stripe */
+        .hero-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-rose), var(--accent-amber));
+            border-radius: 16px 0 0 16px;
+        }
+
+        /* background glow */
+        .hero-row::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 40% 100% at 0% 50%, rgba(244,63,94,.06) 0%, transparent 60%), radial-gradient(ellipse 30% 100% at 100% 50%, rgba(59,130,246,.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+    .hero-logo-col {
+        padding: 18px 20px 18px 24px;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 2px solid var(--border-color);
+        box-shadow: 0 4px 18px rgba(0,0,0,.4);
+        display: block;
+        background: #1f2937;
+    }
+
+    .hero-logo-placeholder {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        background: #1f2937;
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: var(--text-dim);
+        box-shadow: 0 4px 18px rgba(0,0,0,.4);
+    }
+
+    .hero-main-col {
+        flex: 1;
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+        border-left: 1px solid var(--border-color);
+    }
+
+    .hero-shop-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-light);
+        letter-spacing: -.3px;
+        line-height: 1.2;
+    }
+
+    .hero-shop-email {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .hero-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    /* stat cols */
+    .hero-stat-col {
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-left: 1px solid var(--border-color);
+        flex-shrink: 0;
+        min-width: 110px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hsc-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        color: var(--text-dim);
+        margin-bottom: 5px;
+    }
+
+    .hsc-value {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .hsc-sub {
+        font-size: 10px;
+        color: var(--text-dim);
+        margin-top: 3px;
+    }
+
+    .hsc-amber {
+        color: var(--accent-amber);
+    }
+
+    .hsc-blue {
+        color: var(--accent-blue);
+    }
+
+    /* ═══ BADGES ═══ */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+    }
+
+    .badge-active {
+        background: rgba(34,197,94,.12);
+        color: var(--success);
+        border: 1px solid rgba(34,197,94,.25);
+    }
+
+    .badge-inactive {
+        background: rgba(239,68,68,.12);
+        color: var(--danger);
+        border: 1px solid rgba(239,68,68,.25);
+    }
+
+    .badge-amber {
+        background: rgba(245,158,11,.12);
+        color: var(--accent-amber);
+        border: 1px solid rgba(245,158,11,.25);
+    }
+
+    .badge-blue {
+        background: rgba(59,130,246,.12);
+        color: var(--accent-blue);
+        border: 1px solid rgba(59,130,246,.25);
+    }
+
+    .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* ═══ MAIN CONTENT ROW ═══ */
+    .main-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr 0.85fr;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+    }
+
+    /* ── Section cards ── */
+    .sc {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sc-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-color);
+        background: rgba(255,255,255,.02);
+        flex-shrink: 0;
+    }
+
+    .sc-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .si-blue {
+        background: rgba(59,130,246,.12);
+        border: 1px solid rgba(59,130,246,.2);
+    }
+
+    .si-amber {
+        background: rgba(245,158,11,.12);
+        border: 1px solid rgba(245,158,11,.2);
+    }
+
+    .si-rose {
+        background: rgba(244,63,94,.12);
+        border: 1px solid rgba(244,63,94,.2);
+    }
+
+    .si-green {
+        background: rgba(34,197,94,.12);
+        border: 1px solid rgba(34,197,94,.2);
+    }
+
+    .sc-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-light);
+    }
+
+    .sc-subtitle {
+        font-size: 10px;
+        color: var(--text-dim);
+    }
+
+    .sc-body {
+        padding: 12px 16px;
+        flex: 1;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) transparent;
+    }
+
+        .sc-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sc-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sc-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+    /* ── Field rows ── */
+    .fr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(31,41,55,.6);
+        gap: 10px;
+    }
+
+        .fr:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .fr:first-child {
+            padding-top: 0;
+        }
+
+    .fl {
+        font-size: 10px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: .45px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-top: 1px;
+    }
+
+    .fv {
+        font-size: 12px;
+        color: var(--text-light);
+        font-weight: 500;
+        text-align: right;
+        word-break: break-all;
+    }
+
+        .fv.mono {
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,.04);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .fv.amber {
+            color: var(--accent-amber);
+        }
+
+        .fv.muted {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+    /* ── GUID block (full width) ── */
+    .guid-block {
+        margin-top: 10px;
+        background: rgba(255,255,255,.03);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+
+    .guid-block-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+    }
+
+    .guid-block-val {
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: var(--accent-amber);
+        word-break: break-all;
+        line-height: 1.5;
+    }
+
+    /* ── Shop photo ── */
+    .shop-photo-wrap {
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        height: 110px;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        flex-shrink: 0;
+    }
+
+        .shop-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .photo-ph {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        color: var(--text-dim);
+    }
+
+        .photo-ph span:first-child {
+            font-size: 22px;
+        }
+
+    /* ── Coord pills ── */
+    .coords-row {
+        display: flex;
+        gap: 8px;
+    }
+
+    .coord-pill {
+        flex: 1;
+        background: var(--card-inner);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 8px 10px;
+        text-align: center;
+    }
+
+    .cp-label {
+        font-size: 9px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 3px;
+    }
+
+    .cp-val {
+        font-size: 11px;
+        color: var(--accent-blue);
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+    }
+
+    .social-link {
+        color: var(--accent-blue);
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+        .social-link:hover {
+            text-decoration: underline;
+        }
+
+    .plan-top-bar {
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-amber), #fb923c);
+    }
+
+    /* ── Back btn ── */
+    .back-row {
+        display: flex;
+        align-items: center;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-light);
+        padding: 9px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all .2s;
+    }
+
+        .back-btn:hover {
+            background: #1f2937;
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+            transform: translateX(-3px);
+        }
+
+        .back-btn svg {
+            transition: transform .2s;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-3px);
+        }
+</style>
+
+<div class="dp">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="dp-bread">
+        <a asp-controller="PaymentsRiderPackage" asp-action="Index">
+            Rider Packages
+        </a>
+        <span>›</span>
+        <span class="cur">Package Details</span>
+        <span class="id-chip">#@Model.Id</span>
+    </div>
+
+    <!-- ══ HERO ROW ══ -->
+    <div class="hero-row">
+
+        <!-- Logo -->
+        <div class="hero-logo-col">
+            @if (!string.IsNullOrEmpty(Model.Rider?.PhotoUrl))
+            {
+                <img src="data:image/png;base64,@Model.Rider.PhotoUrl" />
+            }
+            else
+            {
+                <div class="hero-logo-placeholder">N/A</div>
+            }
+        </div>
+
+        <!-- Main info -->
+        <div class="hero-main-col">
+            <div class="hero-shop-name">
+                @(Model.Rider != null
+                                ? $"{Model.Rider.FirstName} {Model.Rider.LastName}"
+                                : "Unknown Rider")
+            </div>
+            <div class="hero-shop-email">
+                📧 @(Model.Rider?.Email ?? "—")
+            </div>
+            <div class="hero-tags">
+                @if (isActive)
+                {
+                    <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                }
+                <span class="badge badge-blue">⏱ @Model.DurationInDays days</span>
+                <span class="badge badge-amber">📦 @(Model.RiderPackagePlan?.Name ?? "Plan #" + Model.RiderPackagePlanId)</span>
+                <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">Created: @createdFormatted</span>
+            </div>
+        </div>
+
+        <!-- Stat: Price -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Package Price</div>
+            <div class="hsc-value hsc-amber">$@Model.Price.ToString("N2")</div>
+            <div class="hsc-sub">Total amount</div>
+        </div>
+
+        <!-- Stat: Duration -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Duration</div>
+            <div class="hsc-value hsc-blue">@Model.DurationInDays</div>
+            <div class="hsc-sub">days</div>
+        </div>
+
+        <!-- Stat: Plan Price -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Plan Price</div>
+            <div class="hsc-value hsc-amber">
+                @(Model.RiderPackagePlan != null ? "$" + Model.RiderPackagePlan.Price.ToString("N2") : "—")
+            </div>
+            <div class="hsc-sub">base plan</div>
+        </div>
+
+        <!-- Stat: Plan Status -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Plan Status</div>
+            <div style="margin-top:4px;">
+                @if (isPlanActive)
+                {
+                    <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                }
+            </div>
+            <div class="hsc-sub">package plan</div>
+        </div>
+
+    </div>
+
+    <!-- ══ MAIN 4-COLUMN ROW ══ -->
+    <div class="main-row">
+
+        <!-- 1. Shop Information -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-blue">🏪</div>
+                <div>
+                    <div class="sc-title">
+                        Rider Information
+                    </div>
+                    <div class="sc-subtitle">Basic rider details</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">Rider ID</span>
+                    <span class="fv mono">@Model.RiderId</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Full Name</span>
+                    <span class="fv">
+                        @(Model.Rider != null
+                                                ? $"{Model.Rider.FirstName} {Model.Rider.LastName}"
+                                                : "—")
+                    </span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Display Name</span>
+                    <span class="fv">@(Model.Rider?.DisplayName ?? "—")</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Email</span>
+                    <span class="fv muted">@(Model.Rider?.Email ?? "—")</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Username</span>
+                    <span class="fv">@(Model.Rider?.UserName ?? "—")</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">National ID</span>
+                    <span class="fv">@(Model.Rider?.NationalId ?? "—")</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Experience</span>
+                    <span class="fv">@Model.Rider?.ExperianceYears years</span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Application User</span>
+                    <span class="fv mono">
+                        @(Model.Rider?.ApplicationUserId ?? "—")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Package Details -->
+        <div class="sc">
+            <div class="plan-top-bar"></div>
+            <div class="sc-head">
+                <div class="sc-icon si-amber">📦</div>
+                <div>
+                    <div class="sc-title">Package Details</div>
+                    <div class="sc-subtitle">Subscription info</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">Package ID</span>
+                    <span class="fv mono">@Model.Id</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Price</span>
+                    <span class="fv amber">$@Model.Price.ToString("N2")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Duration</span>
+                    <span class="fv">@Model.DurationInDays days</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Status</span>
+                    <span class="fv">
+                        @if (isActive)
+                        {
+                            <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                        }
+                    </span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Created</span>
+                    <span class="fv muted" style="font-size:11px;">@createdFormatted</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Plan ID</span>
+                    <span class="fv mono">@Model.RiderPackagePlanId</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Package Plan -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-rose">🗂</div>
+                <div>
+                    <div class="sc-title">Package Plan</div>
+                    <div class="sc-subtitle">Associated plan</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">Plan ID</span>
+                    <span class="fv mono">@(Model.RiderPackagePlan?.Id.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Name</span>
+                    <span class="fv">@(Model.RiderPackagePlan?.Name ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Price</span>
+                    <span class="fv amber">@(Model.RiderPackagePlan != null ? "$" + Model.RiderPackagePlan.Price.ToString("N2") : "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Duration</span>
+                    <span class="fv">@(Model.RiderPackagePlan != null ? Model.RiderPackagePlan.DurationInDays + " days" : "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Active</span>
+                    <span class="fv">
+                        @if (isPlanActive)
+                        {
+                            <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                        }
+                    </span>
+                </div>
+                <div class="guid-block">
+                    <div class="guid-block-label">Confirmation Code</div>
+                    <div class="guid-block-val">@(Model.RiderPackagePlan?.ConfirmationCode.ToString() ?? "—")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Location & Photo -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-green">👤</div>
+                <div>
+                    <div class="sc-title">Rider Profile</div>
+                    <div class="sc-subtitle">User information</div>
+                </div>
+            </div>
+
+            <div class="sc-body">
+
+                <div class="shop-photo-wrap">
+                    @if (!string.IsNullOrEmpty(Model.Rider?.PhotoUrl))
+                    {
+                        <img src="data:image/png;base64,@Model.Rider.PhotoUrl" />
+                    }
+                    else
+                    {
+                        <div class="photo-ph">
+                            <span>👤</span>
+                            <span>No photo available</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Active</span>
+                    <span class="fv">
+                        @(Model.Rider?.IsActive == true ? "Yes" : "No")
+                    </span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Banned</span>
+                    <span class="fv">
+                        @(Model.Rider?.Banned == true ? "Yes" : "No")
+                    </span>
+                </div>
+
+                <div class="fr">
+                    <span class="fl">Governorate ID</span>
+                    <span class="fv">
+                        @(Model.Rider?.GovernorateId.ToString() ?? "—")
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Back Button ── -->
+    <div class="back-row">
+        <a asp-controller="PaymentsRiderPackage" asp-action="Index" class="back-btn">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Back to Rider Packages
+        </a>
+    </div>
+
+</div>

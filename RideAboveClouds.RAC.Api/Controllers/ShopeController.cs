@@ -2,6 +2,7 @@
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopeDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -67,6 +68,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<ActionResult<bool>> ShopeIsExists([FromRoute] Guid code)
         {
             return Ok(await _shopeService.ShopeIsExistsAsync(code));
+        }
+
+        [HttpGet("{code}/by-code")]
+        [SwaggerOperation(OperationId = "GetShopeByCodeAsync")]
+        [ProducesResponseType(typeof(ShopeDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ShopeDto>> GetShopeByCode([FromRoute] Guid code)
+        {
+            return Ok(await _shopeService.GetShopeByCodeAsync(code));
         }
     }
 }

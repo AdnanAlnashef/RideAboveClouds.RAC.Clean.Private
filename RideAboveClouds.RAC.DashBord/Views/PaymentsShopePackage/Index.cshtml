@@ -739,10 +739,11 @@
 
                         <!-- Actions -->
                         <td style="text-align:center;">
-                            <a asp-controller="PaymentsShopePackage" asp-action="ShowDetails"
+                            <a asp-controller="PaymentsShopePackage" 
+                                asp-action="ShowDetails"
+                                asp-route-id="@pkg.Id"
                                 class="icon-btn view-btn"
-                                    title="View Details"
-                                    onclick="openDetail(this.closest('tr'))">
+                                    title="View Details">
                                 👁
                             </a>
                             <a class="icon-btn pay-btn"

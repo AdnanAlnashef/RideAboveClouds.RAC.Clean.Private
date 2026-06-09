@@ -7,5 +7,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
     {
         Task<List<Shope>> GetAllShopesWithDetailsAsync();
         Task<Shope> GetShopeWithDetailsByIdAsync(int shopeId);
+        Task<Shope> GetShopeWithDetailsByCodeAsync(Guid code);
     }
 }

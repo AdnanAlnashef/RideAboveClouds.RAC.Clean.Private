@@ -55,6 +55,18 @@ namespace RideAboveClouds.RAC.Application.Services
             return shopesDto;
         }
 
+        public async Task<ShopeDto> GetShopeByCodeAsync(Guid code)
+        {
+            var shope = await _shopeRepository.GetShopeWithDetailsByCodeAsync(code);
+
+            if (shope is null)
+                throw new NotFoundException("This shope not found.", code);
+
+            var shopeDto = _mapper.Map<ShopeDto>(shope);
+
+            return shopeDto;
+        }
+
         public async Task<ShopeDto> GetShopeByIdAsync(int shopeId)
         {
             var shope = await _shopeRepository.GetShopeWithDetailsByIdAsync(shopeId);

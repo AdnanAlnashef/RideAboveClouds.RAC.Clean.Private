@@ -19,6 +19,14 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return shopes;
         }
 
+        public async Task<Shope> GetShopeWithDetailsByCodeAsync(Guid code)
+        {
+            var shope = await _context.Shopes.Include(s => s.Area)
+                .FirstOrDefaultAsync(s => s.Code == code);
+
+            return shope;
+        }
+
         public async Task<Shope> GetShopeWithDetailsByIdAsync(int shopeId)
         {
             var shope = await _context.Shopes.Include(s => s.Area)

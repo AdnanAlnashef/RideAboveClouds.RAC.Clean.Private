@@ -113,6 +113,7 @@ namespace RideAboveClouds.RAC.Application.Services
             await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
 
             riderPakcage.Status = true;
+            riderPakcage.CreatedDate = DateTime.Now;
             paymentPoint.WalletBalance += riderPakcage.RiderPackagePlan.Price;
             paymentPoint.TotalCommissionEarned += riderPakcage.RiderPackagePlan.Price * paymentPoint.CommissionRate;
 
@@ -158,6 +159,7 @@ namespace RideAboveClouds.RAC.Application.Services
             await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
 
             shopePackage.Status = true;
+            shopePackage.CreatedDate = DateTime.Now;
             paymentPoint.WalletBalance += shopePackage.ShopePachagePlan.Price;
             paymentPoint.TotalCommissionEarned += shopePackage.ShopePachagePlan.Price * paymentPoint.CommissionRate;
 
