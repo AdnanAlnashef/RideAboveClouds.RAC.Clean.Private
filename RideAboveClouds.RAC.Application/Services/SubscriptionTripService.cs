@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
@@ -13,13 +14,15 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly ISubscriptionTripRepository _subscriptionTripRepository;
         private readonly ITripRepository _tripRepository;
         private readonly IMapper _mapper;
+        private readonly IUserServiceIdentity _userServiceIdentity;
 
         public SubscriptionTripService(ISubscriptionTripRepository subscriptionTripRepository,
-            ITripRepository tripRepository, IMapper mapper)
+            ITripRepository tripRepository, IMapper mapper, IUserServiceIdentity userServiceIdentity)
         {
             _subscriptionTripRepository = subscriptionTripRepository;
             _tripRepository = tripRepository;
             _mapper = mapper;
+            _userServiceIdentity = userServiceIdentity;
         }
 
         public async Task<int> AddSubscriptionTripAsync(CreateSubscriptionTripDto subscriptionTripDto)
@@ -58,17 +61,24 @@ namespace RideAboveClouds.RAC.Application.Services
 
             var subsDto = _mapper.Map<List<SubscriptionTripDto>>(subs);
 
+            foreach (var sub in subsDto)
+            {
+                sub.Subscriber = await _userServiceIdentity.GetUserByIdAsync(sub.Subscriber.ApplicationUserId);
+            }
+
             return subsDto;
         }
 
         public async Task<SubscriptionTripDto> GetSubscriptionTripByIdAsync(int subscriptionId)
         {
-            var sub = await _subscriptionTripRepository.GetByIdAsync(subscriptionId);
+            var sub = await _subscriptionTripRepository.GetSubscriptionTripByIdAsync(subscriptionId);
 
             if (sub is null)
                 throw new NotFoundException("This Subscription Not found.", subscriptionId);
 
             var subDto = _mapper.Map<SubscriptionTripDto>(sub);
+
+            subDto.Subscriber = await _userServiceIdentity.GetUserByIdAsync(subDto.Subscriber.ApplicationUserId);
 
             return subDto;
         }

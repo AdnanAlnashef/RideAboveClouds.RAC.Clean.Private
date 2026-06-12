@@ -10,6 +10,7 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
         {
             CreateMap<User, UserDto>().ReverseMap();
             CreateMap<User, UpdateUserDto>().ReverseMap();
+            CreateMap<UserDto, UpdateUserDto>().ReverseMap();
         }
     }
 }

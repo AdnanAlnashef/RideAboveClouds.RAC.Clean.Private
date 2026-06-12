@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.AreaDtos;
-using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class AreaController : ControllerBase
@@ -17,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _areaService = areaService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<AreaDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<AreaDto>>> GetAll()
@@ -26,6 +28,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(areas);
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(AreaDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<AreaDto>> Get([FromRoute] int id)
@@ -35,6 +38,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(area);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(400)]
@@ -45,6 +49,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, area);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -56,6 +61,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

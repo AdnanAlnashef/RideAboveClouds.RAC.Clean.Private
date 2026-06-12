@@ -1,8 +1,5 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
-using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Models.Identity;
 
@@ -28,7 +25,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _authService.Login(request));
         }
 
-        [CheckAccountStatus]
         [HttpPost("register/company")]
         [ProducesResponseType(201)]
         [ProducesResponseType(200)]
@@ -40,7 +36,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(response);
         }
 
-        [CheckAccountStatus]
         [HttpPost("register/paymentpoint")]
         [ProducesResponseType(201)]
         [ProducesResponseType(200)]
@@ -51,7 +46,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _authService.Register(request));
         }
 
-        [CheckAccountStatus]
         [HttpPost("register")]
         [ProducesResponseType(201)]
         [ProducesResponseType(200)]

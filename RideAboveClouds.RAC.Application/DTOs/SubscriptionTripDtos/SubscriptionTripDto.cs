@@ -5,6 +5,7 @@ namespace RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos
 {
     public class SubscriptionTripDto
     {
+        public int Id { get; set; }
         public bool Status { get; set; }
         public int SubscriberId { get; set; }
         public int TripId { get; set; }

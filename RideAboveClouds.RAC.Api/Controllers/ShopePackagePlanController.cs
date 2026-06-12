@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackagePlanDtos;
@@ -32,6 +33,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _shopePackagePlanService.GetShopePackgePlanByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -42,6 +44,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, shopePackagePlanDto);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}/change-shope-package-plan-status")]
         [SwaggerOperation(OperationId = "ChangeShopePackagePlanStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -56,6 +59,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -67,6 +71,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

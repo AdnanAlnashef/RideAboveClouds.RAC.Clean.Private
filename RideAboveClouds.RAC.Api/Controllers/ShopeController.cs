@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopeDtos;
@@ -17,6 +18,8 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _shopeService = shopeService;
         }
 
+        [Authorize]
+        [CheckAccountStatus]
         [HttpGet]
         [ProducesResponseType(typeof(List<ShopeDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<ShopeDto>>> GetAll()
@@ -24,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _shopeService.GetAllShopesAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ShopeDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ShopeDto>> Get([FromRoute] int id)

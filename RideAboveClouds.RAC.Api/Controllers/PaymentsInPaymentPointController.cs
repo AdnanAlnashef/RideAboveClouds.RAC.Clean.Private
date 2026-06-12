@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.PaymentsInPaymentPointDtos;
@@ -9,6 +10,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class PaymentsInPaymentPointController : ControllerBase
@@ -20,6 +22,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _paymentsInPaymentPointService = paymentsInPaymentPointService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint,Supervisor")]
         [HttpGet("subscriptions-trip")]
         [SwaggerOperation(OperationId = "GetAllSubscriptionsTrip")]
         [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
@@ -29,6 +32,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(subscriptionsTrip);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
         [HttpGet("rider-package")]
         [SwaggerOperation(OperationId = "GetAllRiderPackage")]
         [ProducesResponseType(typeof(List<RiderPackageDto>), StatusCodes.Status200OK)]
@@ -38,6 +42,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(subscriptionsTrip);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
         [HttpGet("shop-package")]
         [SwaggerOperation(OperationId = "GetAllShopePackage")]
         [ProducesResponseType(typeof(List<ShopePackageDto>), StatusCodes.Status200OK)]
@@ -47,6 +52,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(subscriptionsTrip);
         }
 
+        [Authorize(Roles = "PaymentPoint")]
         [HttpPost("trip")]
         [SwaggerOperation(OperationId = "PaymentForTrip")]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -58,6 +64,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "PaymentPoint")]
         [HttpPost("shop-package")]
         [SwaggerOperation(OperationId = "PaymentForShopePackage")]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -69,6 +76,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "PaymentPoint")]
         [HttpPost("rider-package")]
         [SwaggerOperation(OperationId = "PaymentForRiderPackage")]
         [ProducesResponseType(StatusCodes.Status200OK)]

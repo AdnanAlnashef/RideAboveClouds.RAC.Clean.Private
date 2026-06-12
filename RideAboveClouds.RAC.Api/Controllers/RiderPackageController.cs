@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class RiderPackageController : ControllerBase
@@ -16,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _riderPackageService = riderPackageService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet]
         [ProducesResponseType(typeof(List<RiderPackageDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<RiderPackageDto>>> GetAll()
@@ -23,6 +26,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _riderPackageService.GetAllRiderPackagesAsync());
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Rider")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(RiderPackageDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<RiderPackageDto>> Get([FromRoute] int id)
@@ -30,6 +34,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _riderPackageService.GetRiderPackageByIdAsync(id));
         }
 
+        [Authorize(Roles = "Rider")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -40,6 +45,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, riderPackageDto);
         }
 
+        [Authorize(Roles = "Rider")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

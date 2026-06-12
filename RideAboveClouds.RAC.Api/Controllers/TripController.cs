@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
@@ -18,6 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _tripService = tripService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<TripDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<TripDto>>> GetAll()
@@ -25,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _tripService.GetAllTripsAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(TripDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<TripDto>> Get([FromRoute] int id)
@@ -32,6 +35,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _tripService.GetTripByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -42,6 +46,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, trip);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(400)]
@@ -54,6 +59,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -65,6 +71,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}/change-trip-status")]
         [SwaggerOperation(OperationId = "ChangeTripStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]

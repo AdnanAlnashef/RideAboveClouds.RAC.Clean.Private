@@ -18,13 +18,13 @@ namespace RideAboveClouds.RAC.Application.Services
     public class AuthService : IAuthService
     {
         private readonly IAuthServiceIdentity _authServiceIdentity;
-        private readonly ICompanyRepository _companyRepository;
+        private readonly ISponsoringCompanyRepository _companyRepository;
         private readonly IPaymentPointRepository _paymentPointRepository;
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
         private readonly IUserServiceIdentity _userServiceIdentity;
 
-        public AuthService(IAuthServiceIdentity authServiceIdentity, ICompanyRepository companyRepository,
+        public AuthService(IAuthServiceIdentity authServiceIdentity, ISponsoringCompanyRepository companyRepository,
             IPaymentPointRepository paymentPointRepository, IUserRepository userRepository, IMapper mapper
             , IUserServiceIdentity userServiceIdentity)
         {

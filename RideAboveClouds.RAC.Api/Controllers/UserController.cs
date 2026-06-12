@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
@@ -20,7 +21,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
            _userService = userService;
         }
 
-        [CheckAccountStatus]
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet]
         [ProducesResponseType(typeof(List<UserDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<UserDto>>> GetAll()
@@ -29,6 +30,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(users);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<UserDto>> Get([FromRoute] int id)
@@ -37,6 +39,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(response);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet("application-user/{applicationUserId}")]
         [SwaggerOperation(OperationId = "GetByApplicationUserId")]
         [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
@@ -45,6 +48,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _userService.GetUserByApplicationUserAsync(applicationUserId));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(typeof(RegistrationResponse), 201)]
         public async Task<ActionResult<RegistrationResponse>> CreateUserBySuperAdmin([FromBody] CreateUserBySuperAdminRequest request)
@@ -56,6 +60,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id = userId }, response);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}/change-user-active-status")]
         [SwaggerOperation(OperationId = "ChangeUserActiveStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -68,6 +73,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{userId}/change-user-banned-status")]
         [SwaggerOperation(OperationId = "ChangeUserBannedStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -80,6 +86,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -91,6 +98,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{userId}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

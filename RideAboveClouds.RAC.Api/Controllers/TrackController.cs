@@ -1,9 +1,7 @@
-﻿using System.Runtime.InteropServices;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
-using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
@@ -20,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _trackService = trackService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<TrackDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<TrackDto>>> GetAll()
@@ -28,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(tracks);
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(TrackDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<TrackDto>> Get([FromRoute] int id)
@@ -35,6 +35,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _trackService.GetTrackByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -45,6 +46,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, track);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -56,6 +58,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

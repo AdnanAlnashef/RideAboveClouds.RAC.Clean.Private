@@ -48,9 +48,14 @@ namespace RideAboveClouds.RAC.Application.Services
 
             riderPackages = riderPackages.Where(x => x.Status == false).ToList();
 
-            var reiderPackagesDto = _mapper.Map<List<RiderPackageDto>>(riderPackages);
+            var riderPackagesDto = _mapper.Map<List<RiderPackageDto>>(riderPackages);
 
-            return reiderPackagesDto;
+            foreach (var pkg in riderPackagesDto)
+            {
+                pkg.Rider = await _userServiceIdentity.GetUserByIdAsync(pkg.Rider.ApplicationUserId);
+            }
+
+            return riderPackagesDto;
         }
 
         public async Task<List<ShopePackageDto>> GetAllSubscribersWithShopePackagePlanAsync()
@@ -71,6 +76,11 @@ namespace RideAboveClouds.RAC.Application.Services
             subscriptionTrips = subscriptionTrips.Where(x => x.Status == false).ToList();
 
             var subscriptionTripsDto = _mapper.Map<List<SubscriptionTripDto>>(subscriptionTrips);
+
+            foreach (var sub in subscriptionTripsDto)
+            {
+                sub.Subscriber = await _userServiceIdentity.GetUserByIdAsync(sub.Subscriber.ApplicationUserId);
+            }
 
             return subscriptionTripsDto;
         }

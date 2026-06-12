@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
+using RideAboveClouds.RAC.Application.DTOs.SponsoringCompanyDtos;
 using RideAboveClouds.RAC.Application.Models.Identity;
 using RideAboveClouds.RAC.Domain;
 
@@ -13,6 +9,8 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
     {
         public AuthProfile()
         {
+            CreateMap<CompanyRegistrationRequest, SponsoringCompany>().ReverseMap();
+            CreateMap<CompanyRegistrationRequest, SponsoringCompanyDto>().ReverseMap();
         }
     }
 }

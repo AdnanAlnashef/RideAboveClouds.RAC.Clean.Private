@@ -1,20 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FluentValidation;
+﻿using FluentValidation;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.Models.Identity;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 {
     public class CompanyRegistrationRequestValidator : AbstractValidator<CompanyRegistrationRequest>
     {
-        private readonly ICompanyRepository _companyRepository;
+        private readonly ISponsoringCompanyRepository _companyRepository;
 
-        public CompanyRegistrationRequestValidator(ICompanyRepository companyRepository)
+        public CompanyRegistrationRequestValidator(ISponsoringCompanyRepository companyRepository)
         {
             _companyRepository = companyRepository;
 
@@ -24,7 +18,7 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
                 .MinimumLength(4).WithMessage("Minimum lenght is for Company Name 4 char.")
                 .MustAsync(NameIsExist).WithMessage("Company Name was Exists.");
 
-            RuleFor(c => c.OfficialEmail)
+            RuleFor(c => c.EmailOfficial)
                 .NotEmpty().WithMessage("Official Email is required.")
                 .Must(x => x.Contains("@"))
                 .MustAsync(EmailIsExist).WithMessage("Official Email was exists.");

@@ -1,0 +1,902 @@
+﻿@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.SponsoringCompanyDto>
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+        @Html.Raw(Context.Session.GetString("ErrorMessage"))
+    </div>
+    Context.Session.Remove("ErrorMessage");
+}
+
+<style>
+    :root {
+        --primary-bg: #0b0f19;
+        --card-bg: #111827;
+        --accent-rose: #f43f5e;
+        --accent-blue: #1e3a8a;
+        --border-color: #1f2937;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --info: #3b82f6;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .page-title h2 {
+        margin: 0 0 4px 0;
+        font-size: 22px;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .page-title h2 svg {
+            flex-shrink: 0;
+        }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 18px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        transition: border-color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+        .card:hover {
+            border-color: #2d3f55;
+        }
+
+    .card-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .card-icon-wrap.blue {
+            background: rgba(59,130,246,0.12);
+        }
+
+        .card-icon-wrap.green {
+            background: rgba(34,197,94,0.12);
+        }
+
+        .card-icon-wrap.purple {
+            background: rgba(167,139,250,0.12);
+        }
+
+    .card-body h3 {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0 0 3px 0;
+        color: var(--text-light);
+        line-height: 1;
+    }
+
+    .card-body span {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .table-container {
+        background: var(--card-bg);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: calc(100vh - 320px);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.5px;
+    }
+
+    th, td {
+        padding: 9px 12px;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    th {
+        color: var(--text-muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--card-bg);
+        box-shadow: 0 1px 0 var(--border-color);
+    }
+
+    tr {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.025);
+        }
+
+    /* Actor avatar */
+    .actor-cell {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .actor-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+        .actor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .actor-name {
+        font-weight: 600;
+        color: var(--text-light);
+        font-size: 11.5px;
+    }
+
+    .actor-email {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 1px;
+    }
+
+    /* Badges / pills */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 20px;
+        letter-spacing: 0.04em;
+    }
+
+    .badge-active {
+        background: rgba(34,197,94,0.12);
+        color: #22c55e;
+        border: 1px solid rgba(34,197,94,0.25);
+    }
+
+    .badge-inactive {
+        background: rgba(239,68,68,0.12);
+        color: #ef4444;
+        border: 1px solid rgba(239,68,68,0.25);
+    }
+
+    .pill-reg {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 500;
+        color: #a78bfa;
+        background: rgba(167,139,250,0.08);
+        border: 1px solid rgba(167,139,250,0.2);
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+        letter-spacing: 0.03em;
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Icon action buttons */
+    .icon-btn {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        cursor: pointer;
+        background: none;
+        padding: 0;
+    }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--border-color);
+            transform: scale(1.08);
+        }
+
+    .btn-details svg {
+        color: var(--info);
+    }
+
+    .btn-details:hover {
+        background: rgba(59,130,246,0.1) !important;
+        border-color: rgba(59,130,246,0.25) !important;
+    }
+
+    .btn-edit svg {
+        color: var(--warning);
+    }
+
+    .btn-edit:hover {
+        background: rgba(245,158,11,0.1) !important;
+        border-color: rgba(245,158,11,0.25) !important;
+    }
+
+    .btn-toggle-on svg {
+        color: var(--success);
+    }
+
+    .btn-toggle-on:hover {
+        background: rgba(34,197,94,0.1) !important;
+        border-color: rgba(34,197,94,0.25) !important;
+    }
+
+    .btn-toggle-off svg {
+        color: var(--danger);
+    }
+
+    .btn-toggle-off:hover {
+        background: rgba(239,68,68,0.1) !important;
+        border-color: rgba(239,68,68,0.25) !important;
+    }
+
+    .btn-delete svg {
+        color: var(--danger);
+    }
+
+    .btn-delete:hover {
+        background: rgba(239,68,68,0.1) !important;
+        border-color: rgba(239,68,68,0.25) !important;
+    }
+
+    .actions-cell {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        justify-content: center;
+    }
+
+    /* Search */
+    .search-wrapper {
+        position: relative;
+        margin-bottom: 14px;
+    }
+
+    .search-icon-left {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: var(--text-muted);
+        display: flex;
+    }
+
+    .search-input {
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        font-size: 13px;
+        padding: 10px 100px 10px 38px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: rgba(244,63,94,0.5);
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.08);
+        }
+
+    .search-clear {
+        position: absolute;
+        right: 72px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.07);
+        border: none;
+        color: var(--text-muted);
+        font-size: 12px;
+        cursor: pointer;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+        .search-clear:hover {
+            background: rgba(239,68,68,0.15);
+            color: #ef4444;
+        }
+
+    .search-count {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        color: var(--text-muted);
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 2px 8px;
+        white-space: nowrap;
+    }
+
+    .no-results-row td {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.65);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .modal-box {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 28px 30px;
+        border-radius: 16px;
+        width: 380px;
+        text-align: center;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+        animation: popIn 0.2s ease;
+    }
+
+    @@keyframes popIn {
+        from {
+            transform: scale(0.9);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .modal-icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+    }
+
+        .modal-icon-wrap.danger {
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.25);
+        }
+
+        .modal-icon-wrap.warning {
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.25);
+        }
+
+    .modal-title {
+        color: var(--text-light);
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .modal-text {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 24px;
+        line-height: 1.6;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .modal-btn {
+        flex: 1;
+        padding: 11px;
+        border-radius: 9px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+    .modal-confirm-danger {
+        background: linear-gradient(135deg,#ef4444,#f87171);
+        color: white;
+    }
+
+        .modal-confirm-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+        }
+
+    .modal-confirm-warning {
+        background: linear-gradient(135deg,#f59e0b,#fbbf24);
+        color: white;
+    }
+
+        .modal-confirm-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245,158,11,0.4);
+        }
+
+    .modal-cancel {
+        background: #1f2937;
+        color: #94a3b8;
+        border: 1px solid var(--border-color);
+    }
+
+        .modal-cancel:hover {
+            background: #263446;
+            color: var(--text-light);
+        }
+
+    @@media (max-width: 900px) {
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 500px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- ───── SVG ICON SPRITES ───── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- building / company -->
+    <symbol id="ico-companies" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" />
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+        <line x1="12" y1="12" x2="12" y2="12.01" />
+    </symbol>
+    <!-- check-circle / active -->
+    <symbol id="ico-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 12l2 2 4-4" />
+    </symbol>
+    <!-- users -->
+    <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
+    <!-- search -->
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </symbol>
+    <!-- eye / details -->
+    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <!-- edit / pencil -->
+    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </symbol>
+    <!-- toggle-on (shield check) -->
+    <symbol id="ico-toggle-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <polyline points="9 12 11 14 15 10" />
+    </symbol>
+    <!-- toggle-off (shield x) -->
+    <symbol id="ico-toggle-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <line x1="9" y1="9" x2="15" y2="15" />
+        <line x1="15" y1="9" x2="9" y2="15" />
+    </symbol>
+    <!-- trash / delete -->
+    <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    </symbol>
+    <!-- warning triangle -->
+    <symbol id="ico-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+    </symbol>
+</svg>
+
+<div class="page">
+
+    <div class="page-header">
+        <div class="page-title">
+            <h2>
+                <svg width="22" height="22" style="color:#f43f5e;"><use href="#ico-companies" /></svg>
+                Sponsoring Companies
+            </h2>
+            <span style="color:var(--text-muted);font-size:13px;">View and manage company sponsors</span>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="card">
+            <div class="card-icon-wrap blue">
+                <svg width="22" height="22" style="color:#3b82f6;"><use href="#ico-companies" /></svg>
+            </div>
+            <div class="card-body">
+                <h3>@Model.Count()</h3>
+                <span>Total Companies</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon-wrap green">
+                <svg width="22" height="22" style="color:#22c55e;"><use href="#ico-active" /></svg>
+            </div>
+            <div class="card-body">
+                <h3>@Model.Count(c => c.CompanyActor != null && c.CompanyActor.IsActive)</h3>
+                <span>Active Actors</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon-wrap purple">
+                <svg width="22" height="22" style="color:#a78bfa;"><use href="#ico-users" /></svg>
+            </div>
+            <div class="card-body">
+                <h3>@Model.Count(c => c.CompanyActor != null && c.CompanyActor.Banned)</h3>
+                <span>Banned Actors</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+        <span class="search-icon-left">
+            <svg width="15" height="15" style="color:var(--text-muted);"><use href="#ico-search" /></svg>
+        </span>
+        <input type="text"
+               id="searchInput"
+               class="search-input"
+               placeholder="Search by company name, email, registration…"
+               autocomplete="off"
+               oninput="handleSearch(this.value)" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">✕</button>
+        <span class="search-count" id="searchCount">@Model.Count() results</span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:32px;">#</th>
+                    <th>Company Name</th>
+                    <th>Official Email</th>
+                    <th>Phone</th>
+                    <th>Reg. Number</th>
+                    <th>Company Actor</th>
+                    <th style="width:80px; text-align:center;">Actor Status</th>
+                    <th style="width:110px; text-align:center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                @{
+                    int rowIndex = 1;
+                }
+                @foreach (var company in Model)
+                {
+                    var actorName = company.CompanyActor != null
+                    ? (company.CompanyActor.DisplayName ?? $"{company.CompanyActor.FirstName} {company.CompanyActor.LastName}").Trim()
+                    : "—";
+                    var actorEmail = company.CompanyActor?.Email ?? "";
+                    var initials = actorName.Length > 0
+                    ? string.Concat(actorName.Split(' ', System.StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => w[0].ToString().ToUpper()))
+                    : "?";
+                    var isActive = company.CompanyActor?.IsActive ?? false;
+
+                    <tr class="data-row"
+                        data-name="@company.CompanyName.ToLower()"
+                        data-email="@company.EmailOfficial.ToLower()"
+                        data-reg="@(company.CommercialRegistrationNumber?.ToLower() ?? "")">
+
+                        <td style="color:var(--text-muted);font-size:10px;" class="row-index">@rowIndex</td>
+
+                        <td style="font-weight:600;color:#f8fafc;max-width:160px;">
+                            @company.CompanyName
+                        </td>
+
+                        <td style="color:var(--text-muted);max-width:160px;">
+                            @company.EmailOfficial
+                        </td>
+
+                        <td style="color:#cbd5e1;">
+                            @(string.IsNullOrWhiteSpace(company.OfficialNumber) ? "—" : company.OfficialNumber)
+                        </td>
+
+                        <td>
+                            <span class="pill-reg" title="@company.CommercialRegistrationNumber">
+                                @(string.IsNullOrWhiteSpace(company.CommercialRegistrationNumber) ? "—" : company.CommercialRegistrationNumber)
+                            </span>
+                        </td>
+
+                        <td style="max-width:180px;">
+                            <div class="actor-cell">
+                                <div class="actor-avatar">
+                                    @if (!string.IsNullOrWhiteSpace(company.CompanyActor?.PhotoUrl))
+                                    {
+                                        <img src="@company.CompanyActor.PhotoUrl" alt="@actorName" />
+                                    }
+                                    else
+                                    {
+                                        @initials
+                                    }
+                                </div>
+                                <div>
+                                    <div class="actor-name">@actorName</div>
+                                    <div class="actor-email">@actorEmail</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td style="text-align:center;">
+                            @if (isActive)
+                            {
+                                <span class="badge badge-active">
+                                    <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-inactive">
+                                    <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
+                                    Inactive
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="actions-cell">
+
+                                <!-- Details -->
+                                <a asp-controller="SponsoringCompany"
+                                   asp-action="ShowDetails"
+                                   asp-route-id="@company.Id"
+                                   class="icon-btn btn-details"
+                                   title="View Details">
+                                    <svg width="15" height="15"><use href="#ico-eye" /></svg>
+                                </a>
+
+                                <!-- Edit -->
+                                <a asp-controller="SponsoringCompany"
+                                   asp-action="UpdateCompany"
+                                   asp-route-companyId="@company.Id"
+                                   class="icon-btn btn-edit"
+                                   title="Edit Company">
+                                    <svg width="15" height="15"><use href="#ico-edit" /></svg>
+                                </a>
+
+                                <!-- Toggle Active -->
+                                @{
+                                    var toggleLabel = isActive ? "Deactivate actor" : "Activate actor";
+                                    var toggleClass = isActive ? "btn-toggle-on" : "btn-toggle-off";
+                                    var toggleIcon = isActive ? "ico-toggle-on" : "ico-toggle-off";
+                                    var toggleActive = !isActive;
+                                }
+                                <a asp-controller="SponsoringCompany"
+                                   asp-action="ChangeIsActive"
+                                   asp-route-companyId="@company.Id"
+                                   asp-route-isActive="@toggleActive"
+                                   class="icon-btn @toggleClass"
+                                   title="@toggleLabel"
+                                   onclick="event.preventDefault(); openModal(this.href, '@toggleLabel for @Html.Raw(company.CompanyName.Replace("'","\\'")??"")&#63;', 'warning');">
+                                    <svg width="15" height="15"><use href="#@toggleIcon" /></svg>
+                                </a>
+
+                                <!-- Delete -->
+                                <a asp-controller="SponsoringCompany"
+                                   asp-action="Delete"
+                                   asp-route-id="@company.Id"
+                                   class="icon-btn btn-delete"
+                                   title="Delete Company"
+                                   onclick="event.preventDefault(); openModal(this.href, 'Delete &quot;@Html.Raw(company.CompanyName.Replace("'", "\\'") ?? "")&quot;? This action cannot be undone.', 'danger');">
+                                    <svg width="15" height="15"><use href="#ico-trash" /></svg>
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    rowIndex++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-icon-wrap danger" id="modalIconWrap">
+            <svg width="26" height="26" id="modalIcon" style="color:#ef4444;"><use href="#ico-warn" /></svg>
+        </div>
+        <div class="modal-title">Confirm Action</div>
+        <div class="modal-text" id="modalMessage">Are you sure?</div>
+        <div class="modal-actions">
+            <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-btn modal-confirm-danger" id="modalConfirmBtn">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const totalCount = document.querySelectorAll(".data-row").length;
+
+    function handleSearch(value) {
+        const query = value.trim().toLowerCase();
+        const rows = document.querySelectorAll(".data-row");
+        const clearBtn = document.getElementById("searchClear");
+        const countEl = document.getElementById("searchCount");
+
+        clearBtn.style.display = query.length > 0 ? "inline-flex" : "none";
+
+        let visible = 0, idx = 1;
+
+        rows.forEach(function (row) {
+            const name  = row.getAttribute("data-name")  || "";
+            const email = row.getAttribute("data-email") || "";
+            const reg   = row.getAttribute("data-reg")   || "";
+
+            const matches = !query || name.includes(query) || email.includes(query) || reg.includes(query);
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                const cell = row.querySelector(".row-index");
+                if (cell) cell.textContent = idx;
+                idx++; visible++;
+            }
+        });
+
+        const existing = document.getElementById("noResultsRow");
+        if (existing) existing.remove();
+
+        if (visible === 0) {
+            const tbody = document.getElementById("tableBody");
+            const noRow = document.createElement("tr");
+            noRow.id = "noResultsRow";
+            noRow.className = "no-results-row";
+            noRow.innerHTML = '<td colspan="8">No results found for "<strong>' + value + '</strong>"</td>';
+            tbody.appendChild(noRow);
+        }
+
+        countEl.textContent = visible + " / " + totalCount + " results";
+    }
+
+    function clearSearch() {
+        const input = document.getElementById("searchInput");
+        input.value = "";
+        handleSearch("");
+        input.focus();
+    }
+
+    // Modal
+    let targetUrl = "";
+
+    function openModal(url, message, type) {
+        targetUrl = url;
+        document.getElementById("modalMessage").innerText = message;
+
+        const wrap = document.getElementById("modalIconWrap");
+        const icon = document.getElementById("modalIcon");
+        const btn  = document.getElementById("modalConfirmBtn");
+
+        if (type === "danger") {
+            wrap.className = "modal-icon-wrap danger";
+            icon.style.color = "#ef4444";
+            btn.className = "modal-btn modal-confirm-danger";
+        } else {
+            wrap.className = "modal-icon-wrap warning";
+            icon.style.color = "#f59e0b";
+            btn.className = "modal-btn modal-confirm-warning";
+        }
+
+        document.getElementById("confirmModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("confirmModal").style.display = "none";
+        targetUrl = "";
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", function () {
+        if (targetUrl) window.location.href = targetUrl;
+    });
+
+    document.getElementById("confirmModal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+

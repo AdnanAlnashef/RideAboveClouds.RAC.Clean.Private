@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackagePlanDtos;
@@ -6,6 +7,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class RiderPackagePlanController : ControllerBase
@@ -17,6 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _riderPackagePlanService = riderPackagePlanService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<RiderPackagePlanDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<RiderPackagePlanDto>>> GetAll()
@@ -24,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _riderPackagePlanService.GetAllRiderPackagePlansAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(RiderPackagePlanDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<RiderPackagePlanDto>> Get(int id)
@@ -31,6 +35,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _riderPackagePlanService.GetRiderPackgePlanByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -41,6 +46,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, plan);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}/change-Rider-package-plan-status")]
         [SwaggerOperation(OperationId = "ChangeRiderPackagePlanStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -53,6 +59,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -64,6 +71,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

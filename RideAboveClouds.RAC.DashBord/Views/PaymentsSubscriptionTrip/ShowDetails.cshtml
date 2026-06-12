@@ -1,0 +1,918 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.SubscriptionTripDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var subActive = Model.Status;
+    var tripActive = Model.Trip?.Status ?? false;
+    var createdFormatted = Model.CreatedDate?.ToString("dd MMM yyyy, hh:mm tt") ?? "—";
+
+    var subscriberName = Model.Subscriber?.DisplayName
+        ?? ((Model.Subscriber?.FirstName ?? "") + " " + (Model.Subscriber?.LastName ?? "")).Trim();
+    if (string.IsNullOrWhiteSpace(subscriberName)) subscriberName = "Unknown Rider";
+
+    var originatorName = Model.Trip?.User?.DisplayName
+        ?? ((Model.Trip?.User?.FirstName ?? "") + " " + (Model.Trip?.User?.LastName ?? "")).Trim();
+    if (string.IsNullOrWhiteSpace(originatorName)) originatorName = "—";
+
+    var initials = "";
+    if (Model.Subscriber != null)
+    {
+        var fn = Model.Subscriber.FirstName ?? "";
+        var ln = Model.Subscriber.LastName ?? "";
+        initials = ((fn.Length > 0 ? fn[0].ToString() : "") + (ln.Length > 0 ? ln[0].ToString() : "")).ToUpper();
+    }
+}
+
+<style>
+    :root {
+        --card-bg: #111827;
+        --card-inner: #0f172a;
+        --accent-indigo: #6366f1;
+        --accent-violet: #818cf8;
+        --accent-amber: #f59e0b;
+        --accent-sky: #38bdf8;
+        --accent-green: #22c55e;
+        --accent-rose: #f43f5e;
+        --border-color: #1f2937;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --text-dim: #64748b;
+        --success: #22c55e;
+        --danger: #ef4444;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    /* ═══ PAGE WRAPPER ═══ */
+    .dp {
+        padding: 18px 20px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 100%;
+    }
+
+    /* ── Breadcrumb ── */
+    .dp-bread {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+
+        .dp-bread a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+            .dp-bread a:hover {
+                color: var(--accent-indigo);
+            }
+
+        .dp-bread .cur {
+            color: var(--text-light);
+        }
+
+    .id-chip {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--text-dim);
+        background: rgba(255,255,255,.04);
+        border: 1px solid var(--border-color);
+        padding: 2px 9px;
+        border-radius: 6px;
+        font-family: 'Courier New', monospace;
+    }
+
+    /* ═══ HERO ROW ═══ */
+    .hero-row {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        min-height: 110px;
+        position: relative;
+    }
+
+        .hero-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-indigo), var(--accent-sky));
+            border-radius: 16px 0 0 16px;
+        }
+
+        .hero-row::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 40% 100% at 0% 50%, rgba(99,102,241,.07) 0%, transparent 60%), radial-gradient(ellipse 30% 100% at 100% 50%, rgba(56,189,248,.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+    /* Avatar in hero */
+    .hero-logo-col {
+        padding: 18px 20px 18px 24px;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--border-color);
+        box-shadow: 0 4px 18px rgba(0,0,0,.4);
+        display: block;
+        background: #1f2937;
+    }
+
+    .hero-avatar-ph {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1e1b4b, #1f2937);
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent-violet);
+        box-shadow: 0 4px 18px rgba(0,0,0,.4);
+        letter-spacing: -.5px;
+    }
+
+    .hero-main-col {
+        flex: 1;
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+        border-left: 1px solid var(--border-color);
+    }
+
+    .hero-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-light);
+        letter-spacing: -.3px;
+        line-height: 1.2;
+    }
+
+    .hero-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .hero-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    /* stat cols */
+    .hero-stat-col {
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-left: 1px solid var(--border-color);
+        flex-shrink: 0;
+        min-width: 110px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hsc-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        color: var(--text-dim);
+        margin-bottom: 5px;
+    }
+
+    .hsc-value {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .hsc-sub {
+        font-size: 10px;
+        color: var(--text-dim);
+        margin-top: 3px;
+    }
+
+    .hsc-amber {
+        color: var(--accent-amber);
+    }
+
+    .hsc-indigo {
+        color: var(--accent-violet);
+    }
+
+    .hsc-sky {
+        color: var(--accent-sky);
+    }
+
+    /* ═══ BADGES ═══ */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+    }
+
+    .badge-active {
+        background: rgba(34,197,94,.12);
+        color: var(--success);
+        border: 1px solid rgba(34,197,94,.25);
+    }
+
+    .badge-inactive {
+        background: rgba(239,68,68,.12);
+        color: var(--danger);
+        border: 1px solid rgba(239,68,68,.25);
+    }
+
+    .badge-amber {
+        background: rgba(245,158,11,.12);
+        color: var(--accent-amber);
+        border: 1px solid rgba(245,158,11,.25);
+    }
+
+    .badge-indigo {
+        background: rgba(99,102,241,.12);
+        color: var(--accent-violet);
+        border: 1px solid rgba(99,102,241,.25);
+    }
+
+    .badge-sky {
+        background: rgba(56,189,248,.12);
+        color: var(--accent-sky);
+        border: 1px solid rgba(56,189,248,.25);
+    }
+
+    .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* ═══ MAIN 4-COLUMN ROW ═══ */
+    .main-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr 0.85fr;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+    }
+
+    /* ── Section cards ── */
+    .sc {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sc-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-color);
+        background: rgba(255,255,255,.02);
+        flex-shrink: 0;
+    }
+
+    .sc-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .si-indigo {
+        background: rgba(99,102,241,.12);
+        border: 1px solid rgba(99,102,241,.2);
+    }
+
+    .si-amber {
+        background: rgba(245,158,11,.12);
+        border: 1px solid rgba(245,158,11,.2);
+    }
+
+    .si-sky {
+        background: rgba(56,189,248,.12);
+        border: 1px solid rgba(56,189,248,.2);
+    }
+
+    .si-green {
+        background: rgba(34,197,94,.12);
+        border: 1px solid rgba(34,197,94,.2);
+    }
+
+    .sc-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-light);
+    }
+
+    .sc-subtitle {
+        font-size: 10px;
+        color: var(--text-dim);
+    }
+
+    .sc-body {
+        padding: 12px 16px;
+        flex: 1;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) transparent;
+    }
+
+        .sc-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sc-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sc-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+    /* ── Field rows ── */
+    .fr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(31,41,55,.6);
+        gap: 10px;
+    }
+
+        .fr:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .fr:first-child {
+            padding-top: 0;
+        }
+
+    .fl {
+        font-size: 10px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: .45px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-top: 1px;
+    }
+
+    .fv {
+        font-size: 12px;
+        color: var(--text-light);
+        font-weight: 500;
+        text-align: right;
+        word-break: break-all;
+    }
+
+        .fv.mono {
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,.04);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .fv.amber {
+            color: var(--accent-amber);
+        }
+
+        .fv.sky {
+            color: var(--accent-sky);
+        }
+
+        .fv.muted {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+    /* ── GUID block ── */
+    .guid-block {
+        margin-top: 10px;
+        background: rgba(255,255,255,.03);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+
+    .guid-block-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+    }
+
+    .guid-block-val {
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: var(--accent-amber);
+        word-break: break-all;
+        line-height: 1.5;
+    }
+
+    /* ── Top accent bar ── */
+    .plan-top-bar {
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-indigo), var(--accent-sky));
+    }
+
+    /* ── Route visual card ── */
+    .route-visual {
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        height: 110px;
+        background: linear-gradient(135deg, #0f172a, #1e1b4b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .route-icon-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        color: var(--text-dim);
+    }
+
+        .route-icon-wrap span:first-child {
+            font-size: 28px;
+        }
+
+    .stat-pill-row {
+        display: flex;
+        gap: 8px;
+    }
+
+    .stat-pill {
+        flex: 1;
+        background: var(--card-inner);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 8px 10px;
+        text-align: center;
+    }
+
+    .sp-label {
+        font-size: 9px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 3px;
+    }
+
+    .sp-val {
+        font-size: 13px;
+        color: var(--accent-sky);
+        font-weight: 700;
+    }
+
+    /* ── Back btn ── */
+    .back-row {
+        display: flex;
+        align-items: center;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-light);
+        padding: 9px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all .2s;
+    }
+
+        .back-btn:hover {
+            background: #1f2937;
+            border-color: var(--accent-indigo);
+            color: var(--accent-violet);
+            transform: translateX(-3px);
+        }
+
+        .back-btn svg {
+            transition: transform .2s;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-3px);
+        }
+
+    @@media (max-width: 1100px) {
+        .main-row {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @@media (max-width: 700px) {
+        .main-row {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-stat-col {
+            display: none;
+        }
+    }
+</style>
+
+<div class="dp">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="dp-bread">
+        <a asp-controller="PaymentsSubscriptionTrip" asp-action="Index">Trip Subscriptions</a>
+        <span>›</span>
+        <span class="cur">Subscription Details</span>
+        <span class="id-chip">Sub #@Model.SubscriberId / Trip #@Model.TripId</span>
+    </div>
+
+    <!-- ══ HERO ROW ══ -->
+    <div class="hero-row">
+
+        <!-- Avatar -->
+        <div class="hero-logo-col">
+            @if (!string.IsNullOrEmpty(Model.Subscriber?.PhotoUrl))
+            {
+                <img src="data:image/png;base64,@Model.Subscriber.PhotoUrl"
+                     alt="Photo" class="hero-avatar" />
+            }
+            else
+            {
+                <div class="hero-avatar-ph">@initials</div>
+            }
+        </div>
+
+        <!-- Main info -->
+        <div class="hero-main-col">
+            <div class="hero-name">@subscriberName</div>
+            <div class="hero-sub">📧 @(Model.Subscriber?.Email ?? "—")</div>
+            <div class="hero-tags">
+                @if (subActive)
+                {
+                    <span class="badge badge-active"><span class="badge-dot"></span>Active Subscription</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive Subscription</span>
+                }
+                @if (!string.IsNullOrEmpty(Model.Trip?.TripType))
+                {
+                    <span class="badge badge-indigo">🗺️ @Model.Trip.TripType</span>
+                }
+                @if (tripActive)
+                {
+                    <span class="badge badge-sky"><span class="badge-dot"></span>Trip Open</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive"><span class="badge-dot"></span>Trip Closed</span>
+                }
+                <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">Subscribed: @createdFormatted</span>
+            </div>
+        </div>
+
+        <!-- Stat: Trip Cost -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Trip Cost</div>
+            <div class="hsc-value hsc-amber">$@((Model.Trip?.Cost ?? 0).ToString("N2"))</div>
+            <div class="hsc-sub">per rider</div>
+        </div>
+
+        <!-- Stat: Max Riders -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Max Riders</div>
+            <div class="hsc-value hsc-sky">@(Model.Trip?.RangeRiders.ToString() ?? "—")</div>
+            <div class="hsc-sub">capacity</div>
+        </div>
+
+        <!-- Stat: Track -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Track ID</div>
+            <div class="hsc-value hsc-indigo">@(Model.Trip?.TrackId.ToString() ?? "—")</div>
+            <div class="hsc-sub">route</div>
+        </div>
+
+        <!-- Stat: Trip Date -->
+        <div class="hero-stat-col">
+            <div class="hsc-label">Trip Date</div>
+            <div style="font-size:13px; font-weight:700; color:var(--text-light); line-height:1.3; margin-top:2px; text-align:center;">
+                @(Model.Trip?.DateTime.ToString("MMM dd") ?? "—")<br />
+                <span style="font-size:10px; color:var(--text-dim); font-weight:400;">@(Model.Trip?.DateTime.ToString("yyyy") ?? "")</span>
+            </div>
+            <div class="hsc-sub">@(Model.Trip?.DateTime.ToString("HH:mm") ?? "")</div>
+        </div>
+
+    </div>
+
+    <!-- ══ MAIN 4-COLUMN ROW ══ -->
+    <div class="main-row">
+
+        <!-- 1. Subscriber Information -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-indigo">👤</div>
+                <div>
+                    <div class="sc-title">Subscriber</div>
+                    <div class="sc-subtitle">Rider details</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">User ID</span>
+                    <span class="fv mono">@Model.SubscriberId</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Display Name</span>
+                    <span class="fv">@(Model.Subscriber?.DisplayName ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">First Name</span>
+                    <span class="fv">@(Model.Subscriber?.FirstName ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Last Name</span>
+                    <span class="fv">@(Model.Subscriber?.LastName ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Username</span>
+                    <span class="fv muted">@(Model.Subscriber?.UserName ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Email</span>
+                    <span class="fv muted">@(Model.Subscriber?.Email ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">National ID</span>
+                    <span class="fv mono">@(Model.Subscriber?.NationalId ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Experience</span>
+                    <span class="fv">@(Model.Subscriber != null ? Model.Subscriber.ExperianceYears + " yrs" : "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Account</span>
+                    <span class="fv">
+                        @if (Model.Subscriber?.IsActive == true)
+                        {
+                            <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                        }
+                    </span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Banned</span>
+                    <span class="fv">
+                        @if (Model.Subscriber?.Banned == true)
+                        {
+                            <span class="badge badge-inactive">⛔ Yes</span>
+                        }
+                        else
+                        {
+                            <span style="color:var(--success); font-size:12px; font-weight:600;">✓ No</span>
+                        }
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Subscription Details -->
+        <div class="sc">
+            <div class="plan-top-bar"></div>
+            <div class="sc-head">
+                <div class="sc-icon si-amber">🎫</div>
+                <div>
+                    <div class="sc-title">Subscription</div>
+                    <div class="sc-subtitle">Enrollment info</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">Subscriber ID</span>
+                    <span class="fv mono">@Model.SubscriberId</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Trip ID</span>
+                    <span class="fv mono">@Model.TripId</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Status</span>
+                    <span class="fv">
+                        @if (subActive)
+                        {
+                            <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive"><span class="badge-dot"></span>Inactive</span>
+                        }
+                    </span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Subscribed On</span>
+                    <span class="fv muted" style="font-size:11px;">@createdFormatted</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Governorate ID</span>
+                    <span class="fv muted">@(Model.Subscriber?.GovernorateId.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Governorate</span>
+                    <span class="fv">@(Model.Subscriber?.Governorate?.Name ?? "—")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Trip Details -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-sky">🏍️</div>
+                <div>
+                    <div class="sc-title">Trip Details</div>
+                    <div class="sc-subtitle">Route & schedule</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl">Trip ID</span>
+                    <span class="fv mono">@(Model.Trip?.Id.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Type</span>
+                    <span class="fv">@(Model.Trip?.TripType ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Date &amp; Time</span>
+                    <span class="fv muted" style="font-size:11px;">@(Model.Trip?.DateTime.ToString("dd MMM yyyy, HH:mm") ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Cost</span>
+                    <span class="fv amber">@(Model.Trip != null ? "$" + Model.Trip.Cost.ToString("N2") : "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Max Riders</span>
+                    <span class="fv sky">@(Model.Trip?.RangeRiders.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Track ID</span>
+                    <span class="fv mono">@(Model.Trip?.TrackId.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Originator ID</span>
+                    <span class="fv mono">@(Model.Trip?.OrginatorId.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Originator</span>
+                    <span class="fv">@originatorName</span>
+                </div>
+                <div class="fr">
+                    <span class="fl">Trip Status</span>
+                    <span class="fv">
+                        @if (tripActive)
+                        {
+                            <span class="badge badge-sky"><span class="badge-dot"></span>Open</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive"><span class="badge-dot"></span>Closed</span>
+                        }
+                    </span>
+                </div>
+                <div class="guid-block">
+                    <div class="guid-block-label">Confirmation Code</div>
+                    <div class="guid-block-val">@(Model.Trip?.ConfirmationCode.ToString() ?? "—")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Trip Stats & Track -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-green">📍</div>
+                <div>
+                    <div class="sc-title">Track &amp; Stats</div>
+                    <div class="sc-subtitle">Route summary</div>
+                </div>
+            </div>
+            <div class="sc-body" style="display:flex; flex-direction:column;">
+
+                <!-- Route visual placeholder -->
+                <div class="route-visual">
+                    <div class="route-icon-wrap">
+                        <span>🗺️</span>
+                        <span>Track #@(Model.Trip?.TrackId.ToString() ?? "—")</span>
+                    </div>
+                </div>
+
+                <!-- Quick stat pills -->
+                <div class="stat-pill-row" style="margin-bottom:10px;">
+                    <div class="stat-pill">
+                        <div class="sp-label">Riders</div>
+                        <div class="sp-val">@(Model.Trip?.RangeRiders.ToString() ?? "—")</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="sp-label">Cost</div>
+                        <div class="sp-val">$@((Model.Trip?.Cost ?? 0).ToString("N0"))</div>
+                    </div>
+                </div>
+
+                @if (Model.Trip?.Track != null)
+                {
+                    <div class="fr">
+                        <span class="fl">Track ID</span>
+                        <span class="fv">@(Model.Trip.Track.Id)</span>
+                    </div>
+                    <div class="fr">
+                        <span class="fl">Track ID</span>
+                        <span class="fv mono">@Model.Trip.Track.Id</span>
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align:center; padding:10px 0; color:var(--text-dim); font-size:11px;">
+                        Track details not available
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Back Button ── -->
+    <div class="back-row">
+        <a asp-controller="PaymentsSubscriptionTrip" asp-action="Index" class="back-btn">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Back to Trip Subscriptions
+        </a>
+    </div>
+
+</div>

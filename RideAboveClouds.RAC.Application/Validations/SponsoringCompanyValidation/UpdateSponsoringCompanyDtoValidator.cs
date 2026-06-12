@@ -1,0 +1,64 @@
+﻿using FluentValidation;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.SponsoringCompanyDtos;
+
+namespace RideAboveClouds.RAC.Application.Validations.SponsoringCompanyValidation
+{
+    public class UpdateSponsoringCompanyDtoValidator : AbstractValidator<UpdateSponsoringCompanyDto>
+    {
+        private readonly ISponsoringCompanyRepository _companyRepository;
+
+        public UpdateSponsoringCompanyDtoValidator(ISponsoringCompanyRepository companyRepository)
+        {
+            _companyRepository = companyRepository;
+
+            RuleFor(c => c.CompanyName)
+                .NotEmpty().WithMessage("Company Name is required.")
+                .MaximumLength(50).WithMessage("Company Name must be 50 char or less.")
+                .MinimumLength(4).WithMessage("Minimum lenght is for Company Name 4 char.")
+                .MustAsync(NameIsExist).WithMessage("Company Name was Exists.");
+
+            RuleFor(x => x.Id)
+                .NotEmpty().WithMessage("Id is required.")
+                .GreaterThan(0).WithMessage("Id must be greater than 0");
+
+            RuleFor(c => c.EmailOfficial)
+                .NotEmpty().WithMessage("Official Email is required.")
+                .Must(x => x.Contains("@"))
+                .MustAsync(EmailIsExist).WithMessage("Official Email was exists.");
+
+            RuleFor(c => c.OfficialNumber)
+                .NotEmpty().WithMessage("Official number is required.")
+                .MustAsync(OfficialNumberIsExist).WithMessage("Official number was exists.");
+
+            RuleFor(c => c.Address)
+                .NotEmpty().WithMessage("Address is required.")
+                .MaximumLength(250).WithMessage("Address is too long.")
+                .MinimumLength(15).WithMessage("Minimum length is for address 15 char.");
+
+            RuleFor(c => c.TaxNumber)
+                .NotEmpty().WithMessage("Tax Number is required.");
+
+            RuleFor(c => c.CommercialRegistrationNumber)
+                .NotEmpty().WithMessage("Commercial registration number is required.");
+        }
+
+        private async Task<bool> OfficialNumberIsExist(string number, CancellationToken token)
+        {
+            var companies = await _companyRepository.GetAllAsync();
+            return companies.Any(c => c.OfficialNumber == number) == false;
+        }
+
+        private async Task<bool> EmailIsExist(string email, CancellationToken token)
+        {
+            var companies = await _companyRepository.GetAllAsync();
+            return companies.Any(c => c.EmailOfficial.ToLower() == email.ToLower()) == false;
+        }
+
+        private async Task<bool> NameIsExist(string name, CancellationToken token)
+        {
+            var companies = await _companyRepository.GetAllAsync();
+            return companies.Any(c => c.CompanyName.ToLower() == name.ToLower()) == false;
+        }
+    }
+}

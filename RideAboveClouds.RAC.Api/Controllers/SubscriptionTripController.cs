@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class SubscriptionTripController : ControllerBase
@@ -16,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _subscriptionTripService = subscriptionTripService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,PaymentPoint")]
         [HttpGet]
         [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<SubscriptionTripDto>>> GetAll()
@@ -23,6 +26,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _subscriptionTripService.GetAllSubscriptionTripsAsync());
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,PaymentPoint,Rider")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(SubscriptionTripDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<SubscriptionTripDto>> Get([FromRoute] int id)
@@ -30,6 +34,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _subscriptionTripService.GetSubscriptionTripByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Rider")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -40,6 +45,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Rider")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]

@@ -28,12 +28,6 @@ namespace RideAboveClouds.RAC.Identity.Services
 
         public async Task<int> AddTripAsync(CreateTripDto dto)
         {
-            //var user = await _userRepository.GetByIdAsync(dto.OrginatorId);
-            //var applicationUser = await _userService.GetUserByIdAsync(user.ApplicationUserId);
-
-            //if (await _userService.GetIsActiveStatus(applicationUser.ApplicationUserId) == false || await _userService.GetBannedStatus(applicationUser.ApplicationUserId) == true)
-            //    throw new BadRequestException("You can't create trip because your account is not active or you are banned.");
-
             var user = await _userRepository.GetByIdAsync(dto.OrginatorId);
 
             if (user is null)

@@ -9,7 +9,7 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
     public class CompanyRegistrationRequest : BaseRegistrationRequest
     {
         public string CompanyName { get; set; }
-        public string OfficialEmail { get; set; }
+        public string EmailOfficial { get; set; }
         public string OfficialNumber { get; set; }
         public string Address { get; set; }
         public string TaxNumber { get; set; }

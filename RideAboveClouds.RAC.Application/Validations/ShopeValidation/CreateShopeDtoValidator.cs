@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.ShopeDtos;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RideAboveClouds.RAC.Application.Validations.ShopeValidation
 {

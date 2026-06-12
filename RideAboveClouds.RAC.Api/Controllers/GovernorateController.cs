@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -6,6 +6,7 @@ using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class GovernorateController : ControllerBase
@@ -17,7 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _governorateService = overnorateService;
         }
 
-        //api/Governorate/
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<GovernorateDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<GovernorateDto>>> GetAll()
@@ -27,7 +28,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(governorates);
         }
         
-        //api/Governorate/id
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(GovernorateDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<GovernorateDto>> Get([FromRoute] int id)
@@ -37,6 +38,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(governorate);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -47,6 +49,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, governorate);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -58,6 +61,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

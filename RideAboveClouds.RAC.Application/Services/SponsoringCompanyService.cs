@@ -1,0 +1,100 @@
+﻿using AutoMapper;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.SponsoringCompanyDtos;
+using RideAboveClouds.RAC.Application.DTOs.UserDtos;
+using RideAboveClouds.RAC.Application.Exceptions;
+using RideAboveClouds.RAC.Application.Validations.SponsoringCompanyValidation;
+using RideAboveClouds.RAC.Domain;
+
+namespace RideAboveClouds.RAC.Application.Services
+{
+    public class SponsoringCompanyService : ISponsoringCompanyService
+    {
+        private readonly ISponsoringCompanyRepository _sponsoringCompanyRepository;
+        private readonly IMapper _mapper;
+        private readonly IUserRepository _userRepository;
+        private readonly IUserServiceIdentity _userServiceIdentity;
+        private readonly IIdentityServiceIdentity _identityServiceIdentity;
+
+        public SponsoringCompanyService(ISponsoringCompanyRepository sponsoringCompanyRepository, IMapper mapper
+            , IUserRepository userRepository, IUserServiceIdentity userServiceIdentity
+            , IIdentityServiceIdentity identityServiceIdentity)
+        {
+            _sponsoringCompanyRepository = sponsoringCompanyRepository;
+            _mapper = mapper;
+            _userRepository = userRepository;
+            _userServiceIdentity = userServiceIdentity;
+            _identityServiceIdentity = identityServiceIdentity;
+        }
+
+        public async Task AcceptAccountAsync(int companyId, bool isActive)
+        {
+            var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyId);
+
+            if (company is null)
+                throw new NotFoundException("This Company was not found.", companyId);
+
+            await _identityServiceIdentity.ChangeIsActiveForUser(company.CompanyActor.ApplicationUserId, isActive);
+        }
+
+        public async Task DeleteCompanyAsync(int companyId)
+        {
+            var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyId);
+
+            if (company is null)
+                throw new NotFoundException("This Company was not found.", companyId);
+
+            await _sponsoringCompanyRepository.DeleteAsync(company);
+            await _userServiceIdentity.DeleteUserAsync(company.CompanyActor.ApplicationUserId);
+            await _userRepository.DeleteAsync(company.CompanyActor);
+        }
+
+        public async Task<List<SponsoringCompanyDto>> GetAllCompaniesAsync()
+        {
+            var companies = await _sponsoringCompanyRepository.GetAllCompaniesWithDetailsAsync();
+
+            var companiesDto = _mapper.Map<List<SponsoringCompanyDto>>(companies);
+
+            foreach (var com in companiesDto)
+            {
+                com.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(com.CompanyActor.ApplicationUserId);
+            }
+
+            return companiesDto;
+        }
+
+        public async Task<SponsoringCompanyDto> GetCompanyByIdAsync(int companyId)
+        {
+            var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyId);
+
+            var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
+
+            companyDto.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(companyDto.CompanyActor.ApplicationUserId);
+
+            return companyDto;
+        }
+
+        public async Task UpdateCompanyAsync(UpdateSponsoringCompanyDto companyDto)
+        {
+            var companyValidator = new UpdateSponsoringCompanyDtoValidator(_sponsoringCompanyRepository);
+            var validationResult = await companyValidator.ValidateAsync(companyDto);
+
+            if (validationResult.Errors.Any())
+                throw new BadRequestException("Validation failed.", validationResult);
+
+            var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyDto.Id);
+            var user = await _userServiceIdentity.GetUserByIdAsync(company.CompanyActor.ApplicationUserId);
+
+            var companyDomain = _mapper.Map<SponsoringCompany>(companyDto);
+
+            if (companyDto.CompanyActor.PhotoUrl is null)
+                companyDto.CompanyActor.PhotoUrl = user.PhotoUrl;
+
+            await _sponsoringCompanyRepository.UpdateAsync(companyDomain);
+            await _userServiceIdentity.UpdateUserAsync(companyDto.CompanyActor, companyDomain.CompanyActor.ApplicationUserId);
+            await _userRepository.UpdateAsync(companyDomain.CompanyActor);
+        }
+    }
+}

@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ProccesPaymentDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class ProccesPaymentController : ControllerBase
@@ -16,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _proccesPaymentService = proccesPaymentService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet]
         [ProducesResponseType(typeof(List<ProccesPaymentDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<ProccesPaymentDto>>> GetAll()
@@ -23,6 +26,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _proccesPaymentService.GetAllProccessPaymentsAsync());
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ProccesPaymentDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ProccesPaymentDto>> Get([FromRoute] int id)
@@ -30,6 +34,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _proccesPaymentService.GetProccesPaymentByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]

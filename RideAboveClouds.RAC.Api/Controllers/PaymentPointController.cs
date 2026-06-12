@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.PaymentPointDtos;
@@ -6,6 +7,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class PaymentPointController : ControllerBase
@@ -17,6 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _paymentPointService = paymentPointService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<PaymentPointDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<PaymentPointDto>> GetAll()
@@ -24,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetAllPaymentPointsAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [SwaggerOperation(OperationId = "GetPaymentPointById")]
         [ProducesResponseType(typeof(PaymentPointDto), StatusCodes.Status200OK)]
@@ -32,6 +36,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetPaymentPointByIdAsync(id));
         }
 
+        [Authorize]
         [HttpGet("{userId}/by-user-id")]
         [SwaggerOperation(OperationId = "GetPaymentPointByUserId")]
         [ProducesResponseType(typeof(PaymentPointDto), StatusCodes.Status200OK)]
@@ -40,6 +45,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetPaymentPointByUserIdAsync(userId));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -50,6 +56,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, paymnetPoint);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -61,6 +68,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -71,6 +79,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}/change-isActive-status")]
         [SwaggerOperation(OperationId = "ChangePointIsActiveStatus")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]

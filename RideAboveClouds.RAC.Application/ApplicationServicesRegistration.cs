@@ -29,6 +29,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<IRiderPackageService, RiderPackageService>();
             services.AddScoped<IProccesPaymentService, ProccesPaymentService>();
             services.AddScoped<IPaymentsInPaymentPointService, PaymentsInPaymentPointService>();
+            services.AddScoped<ISponsoringCompanyService, SponsoringCompanyService>();
 
             //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
 
