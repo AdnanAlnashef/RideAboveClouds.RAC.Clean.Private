@@ -14,5 +14,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<string> CreateUserBySuperAdminAsync(CreateUserBySuperAdminRequest request);
         Task UpdateUserAsync(UpdateUserDto user);
         Task DeleteUserAsync(int userId);
+        Task<List<UserForMobileApplicationDto>> GetFirst100UsersSortDescAsync();
     }
 }

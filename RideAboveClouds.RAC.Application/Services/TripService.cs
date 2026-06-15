@@ -54,10 +54,11 @@ namespace RideAboveClouds.RAC.Identity.Services
             else if (roles.Contains("Company"))
             {
                 trip.TripType = TripType.Free;
+                trip.Cost = 0;
             }
             else throw new BadRequestException("Create Trip failed.");
 
-                trip.Status = false;
+            trip.Status = false;
 
             int id = await _tripRepository.CreateAsync(trip);
 

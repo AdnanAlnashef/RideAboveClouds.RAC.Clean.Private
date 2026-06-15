@@ -19,7 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _subscriptionTripService = subscriptionTripService;
         }
 
-        [Authorize]
+        //[Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<SubscriptionTripDto>>> GetAll()
@@ -27,7 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _subscriptionTripService.GetAllSubscriptionTripsAsync());
         }
 
-        [Authorize]
+        //[Authorize]
         [HttpGet("all-for-subscriber/{userId}")]
         [SwaggerOperation(OperationId = "GetAllSubscriptionTripsByUserId")]
         [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
@@ -55,7 +55,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
-        [Authorize(Roles = "Rider")]
+        //[Authorize(Roles = "Rider")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -63,6 +63,17 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<IActionResult> Post([FromBody] CreateSubscriptionTripDto subscriptionTripDto)
         {
             int id = await _subscriptionTripService.AddSubscriptionTripAsync(subscriptionTripDto);
+            return CreatedAtAction(nameof(Get), new { id }, subscriptionTripDto);
+        }
+
+        [HttpPost("subscription-by-plan")]
+        [SwaggerOperation(OperationId = "AddSubscriptionByRiderPackagePlan")]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> PostByRiderPackagePlan([FromBody] CreateSubscriptionTripDto subscriptionTripDto)
+        {
+            int id = await _subscriptionTripService.AddSubscriptionTripByPackagePlanAsync(subscriptionTripDto);
             return CreatedAtAction(nameof(Get), new { id }, subscriptionTripDto);
         }
     }

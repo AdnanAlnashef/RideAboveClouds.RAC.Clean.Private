@@ -16,14 +16,16 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IIdentityServiceIdentity _identityServiceIdentity;
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly ISubscriptionTripRepository _subscriptionTripRepository;
 
         public UserService(IUserServiceIdentity userServiceIdentity, IIdentityServiceIdentity identityServiceIdentity, 
-            IUserRepository userRepository, IMapper mapper)
+            IUserRepository userRepository, IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository)
         {
             _userServiceIdentity = userServiceIdentity;
             _identityServiceIdentity = identityServiceIdentity;
             _userRepository = userRepository;
             _mapper = mapper;
+            _subscriptionTripRepository = subscriptionTripRepository;
         }
 
         public string UserId { get; }
@@ -140,6 +142,62 @@ namespace RideAboveClouds.RAC.Application.Services
             var userDto = _mapper.Map<UserDto>(userDomain);
 
             return userDto;
+        }
+
+        public async Task<List<UserForMobileApplicationDto>> GetFirst100UsersSortDescAsync()
+        {
+            var users = await _userRepository.GetAllAsync();
+
+            var applicationUsers = await _userServiceIdentity.GetUsersAsync();
+
+            var subscriptionTrips =
+                await _subscriptionTripRepository.GetAllSubscriptionTripsWithDetailesAsync();
+
+            var identityDictionary = applicationUsers.ToDictionary(x => x.ApplicationUserId);
+
+            var statistics = subscriptionTrips
+                .Where(x => x.Status)
+                .GroupBy(x => x.SubscriberId)
+                .ToDictionary(
+                    g => g.Key,
+                    g => new
+                    {
+                        TripNumber = g.Count(),
+                        TotalKM = g.Sum(x => x.Trip?.Track?.TotalDistance ?? 0)
+                    });
+
+            var result = users
+                .Where(u => identityDictionary.ContainsKey(u.ApplicationUserId))
+                .Select(u =>
+                {
+                    var identityUser = identityDictionary[u.ApplicationUserId];
+
+                    statistics.TryGetValue(u.Id, out var stat);
+
+                    return new UserForMobileApplicationDto
+                    {
+                        Id = u.Id,
+                        ApplicationUserId = u.ApplicationUserId,
+                        FirstName = identityUser.FirstName,
+                        LastName = identityUser.LastName,
+                        DisplayName = identityUser.DisplayName,
+                        GovernorateId = identityUser.GovernorateId,
+                        Governorate = identityUser.Governorate,
+                        PhotoUrl = identityUser.PhotoUrl,
+                        IsActive = identityUser.IsActive,
+                        ExperianceYears = u.ExperianceYears,
+                        PhoneNumber = identityUser.PhoneNumber,
+
+                        TripNumber = stat?.TripNumber ?? 0,
+                        TotalKM = stat?.TotalKM ?? 0
+                    };
+                })
+                .OrderByDescending(x => x.TripNumber)
+                .ThenByDescending(x => x.TotalKM)
+                .Take(100)
+                .ToList();
+
+            return result;
         }
     }
 }

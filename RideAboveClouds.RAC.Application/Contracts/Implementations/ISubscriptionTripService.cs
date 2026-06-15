@@ -9,5 +9,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<List<SubscriptionTripDto>> GetAllSubscriptionTripsAsync();
         Task<SubscriptionTripDto> GetSubscriptionTripByIdAsync(int subscriptionId);
         Task<List<SubscriptionTripDto>> GetAllSubscriptionTripsByUserIdAsync(int userId);
+        Task<int> AddSubscriptionTripByPackagePlanAsync(CreateSubscriptionTripDto subscriptionTripDto);
     }
 }

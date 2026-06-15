@@ -108,5 +108,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
             await _userService.DeleteUserAsync(userId);
             return NoContent();
         }
+
+        [HttpGet("first-100")]
+        [SwaggerOperation(OperationId = "GetFirst100Users")]
+        [ProducesResponseType(typeof(List<UserForMobileApplicationDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<UserForMobileApplicationDto>>> GetFirst100()
+        {
+            var users = await _userService.GetFirst100UsersSortDescAsync();
+            return Ok(users);
+        }
     }
 }

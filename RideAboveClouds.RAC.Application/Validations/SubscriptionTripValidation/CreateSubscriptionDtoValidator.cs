@@ -51,7 +51,6 @@ namespace RideAboveClouds.RAC.Application.Validations.SubscriptionTripValidation
 
             var hasActiveSubscription = subscriptions.Any(s =>
                 s.SubscriberId == subscriberId &&
-                s.Status &&
                 s.Trip != null &&
                 s.Trip.DateTime > DateTime.Now);
 

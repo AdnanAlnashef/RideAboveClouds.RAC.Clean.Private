@@ -32,6 +32,16 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return package;
         }
 
+        public async Task<RiderPackage> GetRiderPackageByRiderIdAsync(int riderId)
+        {
+            var package = await _context.RiderPackages
+                .Include(rp => rp.Rider)
+                .Include(rp => rp.RiderPackagePlan)
+                .FirstOrDefaultAsync(rp => rp.RiderId == riderId);
+
+            return package;
+        }
+
         public async Task<RiderPackage> GetRiderPackageWithDetailsByIdAsync(int id)
         {
             var package = await _context.RiderPackages
