@@ -1,0 +1,32 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Persistence.DatabaseContext;
+
+namespace RideAboveClouds.RAC.Persistence.Repositories
+{
+    public class TripRequestRepository : GenericRepository<TripRequest>, ITripRequestRepository
+    {
+        public TripRequestRepository(RACDatabaseContext dbContext) : base(dbContext)
+        {
+        }
+
+        public async Task<List<TripRequest>> GetAllTripRequestsWithDetailsAsync()
+        {
+            return await _context.TripRequests
+                .Include(x => x.Admin)
+                .Include(x => x.Trip)
+                .ToListAsync();
+        }
+
+        public async Task<TripRequest> GetTripRequestWithDetailsByIdAsync(int tripRequestId)
+        {
+            return await _context.TripRequests
+                .Include(x => x.Admin)
+                .Include(x => x.Trip)
+                .FirstOrDefaultAsync(x => x.Id == tripRequestId);
+        }
+    }
+}
