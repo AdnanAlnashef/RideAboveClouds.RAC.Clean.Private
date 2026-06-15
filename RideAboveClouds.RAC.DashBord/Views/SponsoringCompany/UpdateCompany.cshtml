@@ -1,1 +1,702 @@
-﻿
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.UpdateSponsoringCompanyDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+        @Html.Raw(Context.Session.GetString("ErrorMessage"))
+    </div>
+
+    Context.Session.Remove("ErrorMessage");
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+    :root {
+        --primary-bg: #080c14;
+        --card-bg: #0e1420;
+        --accent-rose: #f43f5e;
+        --accent-rose-light: #fb7185;
+        --accent-amber: #f59e0b;
+        --border-color: #1a2235;
+        --text-light: #f1f5f9;
+        --text-muted: #64748b;
+        --text-soft: #94a3b8;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page {
+        padding: 28px 24px;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .breadcrumb a:hover {
+                color: var(--accent-rose-light);
+            }
+
+        .breadcrumb .sep {
+            color: var(--border-color);
+        }
+
+        .breadcrumb .current {
+            color: var(--text-soft);
+        }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text-light);
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 13.5px;
+    }
+
+    .company-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.25);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: var(--accent-rose-light);
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    /* ===== LAYOUT ===== */
+    .edit-layout {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* ===== FORM PANEL ===== */
+    .form-panel {
+        background: var(--card-bg);
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .form-panel-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border-color);
+        background: linear-gradient(135deg, rgba(244,63,94,0.06), transparent);
+    }
+
+    .form-panel-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-light);
+        margin-bottom: 3px;
+    }
+
+    .form-panel-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .form-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* ===== FIELD GROUPS ===== */
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .field-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0a101c;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(244,63,94,0.5);
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.1);
+        }
+
+    .form-textarea {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0a101c;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-light);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        resize: vertical;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        min-height: 90px;
+    }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: rgba(244,63,94,0.5);
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.1);
+        }
+
+    .form-divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 2px 0;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--accent-rose-light);
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(244,63,94,0.3), transparent);
+        }
+
+    /* ===== INFO PANEL ===== */
+    .info-panel {
+        background: var(--card-bg);
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .info-panel-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border-color);
+        background: linear-gradient(135deg, rgba(244,63,94,0.06), transparent);
+    }
+
+    .info-panel-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-light);
+        margin-bottom: 3px;
+    }
+
+    .info-panel-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .info-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* ===== PHOTO UPLOAD AREA ===== */
+    .photo-upload-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .photo-preview {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #070b12, #0a101c);
+        border: 2px dashed var(--border-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+        transition: border-color 0.2s, background 0.2s;
+    }
+
+        .photo-preview:hover {
+            border-color: rgba(244,63,94,0.4);
+            background: linear-gradient(135deg, #0a0f18, #0d131f);
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+    .photo-preview-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .photo-preview-empty-icon {
+        font-size: 32px;
+        opacity: 0.5;
+    }
+
+    .photo-input {
+        display: none;
+    }
+
+    .photo-upload-btn {
+        width: 100%;
+        padding: 11px 14px;
+        background: rgba(244,63,94,0.12);
+        border: 1px solid rgba(244,63,94,0.2);
+        border-radius: 10px;
+        color: var(--accent-rose-light);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .photo-upload-btn:hover {
+            background: rgba(244,63,94,0.2);
+            border-color: rgba(244,63,94,0.35);
+            color: var(--accent-rose);
+        }
+
+    /* ===== ACTOR INFO ===== */
+    .actor-info-row {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .actor-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .actor-value {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.2);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 13px;
+        color: var(--text-light);
+        font-weight: 500;
+        width: fit-content;
+    }
+
+    .actor-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-rose);
+        box-shadow: 0 0 8px rgba(244,63,94,0.6);
+        flex-shrink: 0;
+    }
+
+    /* ===== ACTIONS ===== */
+    .form-footer {
+        padding: 0 22px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        border: none;
+        border-radius: 12px;
+        color: #0a0600;
+        font-family: 'Syne', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(245,158,11,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(245,158,11,0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+        text-decoration: none;
+        padding: 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+
+        .btn-back:hover {
+            color: var(--text-soft);
+            background: rgba(255,255,255,0.04);
+        }
+
+    /* ===== GRID LAYOUT FOR 2 INPUTS ===== */
+    .field-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    @@media (max-width: 1100px) {
+        .edit-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .field-row-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a asp-controller="SponsoringCompany" asp-action="Index">Companies</a>
+        <span class="sep">›</span>
+        <span class="current">Update Company</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <div class="page-title">Update Company</div>
+            <div class="page-subtitle">Modify company and account information.</div>
+        </div>
+        <div class="company-badge">🏢 ID: @Model.Id</div>
+    </div>
+
+    <form asp-controller="SponsoringCompany" asp-action="UpdateCompany" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="CompanyActorId" />
+
+        <div class="edit-layout">
+
+            <!-- LEFT: FORM FIELDS -->
+            <div>
+
+                <!-- ===== COMPANY DETAILS ===== -->
+                <div class="form-panel">
+
+                    <div class="form-panel-header">
+                        <div class="form-panel-title">🏢 Company Details</div>
+                        <div class="form-panel-sub">Update company information</div>
+                    </div>
+
+                    <div class="form-body">
+
+                        <!-- COMPANY NAME -->
+                        <div class="field-group">
+                            <label class="field-label">Company Name</label>
+                            <input type="text" asp-for="CompanyName" class="form-input" placeholder="Enter company name" />
+                        </div>
+
+                        <!-- EMAIL OFFICIAL -->
+                        <div class="field-group">
+                            <label class="field-label">Official Email</label>
+                            <input type="email" asp-for="EmailOfficial" class="form-input" placeholder="Enter official email" />
+                        </div>
+
+                        <!-- OFFICIAL NUMBER -->
+                        <div class="field-group">
+                            <label class="field-label">Official Number</label>
+                            <input type="text" asp-for="OfficialNumber" class="form-input" placeholder="Enter official number" />
+                        </div>
+
+                        <!-- TAX NUMBER & COMMERCIAL REG -->
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label class="field-label">Tax Number</label>
+                                <input type="text" asp-for="TaxNumber" class="form-input" placeholder="Tax number" />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Commercial Reg.</label>
+                                <input type="text" asp-for="CommercialRegistrationNumber" class="form-input" placeholder="Reg. number" />
+                            </div>
+                        </div>
+
+                        <!-- ADDRESS -->
+                        <div class="field-group">
+                            <label class="field-label">Address</label>
+                            <textarea asp-for="Address" class="form-textarea" placeholder="Enter company address"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-divider" style="margin: 20px 0;"></div>
+
+                <!-- ===== ACCOUNT DETAILS ===== -->
+                <div class="form-panel">
+
+                    <div class="form-panel-header">
+                        <div class="form-panel-title">👤 Account Details</div>
+                        <div class="form-panel-sub">Update associated account information</div>
+                    </div>
+
+                    <div class="form-body">
+
+                        <!-- NAME FIELDS -->
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label class="field-label">First Name</label>
+                                <input type="text" asp-for="CompanyActor.FirstName" class="form-input" placeholder="First name" />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Last Name</label>
+                                <input type="text" asp-for="CompanyActor.LastName" class="form-input" placeholder="Last name" />
+                            </div>
+                        </div>
+
+                        <!-- DISPLAY NAME -->
+                        <div class="field-group">
+                            <label class="field-label">Display Name</label>
+                            <input type="text" asp-for="CompanyActor.DisplayName" class="form-input" placeholder="Display name" />
+                        </div>
+
+                        <!-- EMAIL & USERNAME -->
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label class="field-label">Email</label>
+                                <input type="email" asp-for="CompanyActor.Email" class="form-input" placeholder="Email address" />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Username</label>
+                                <input type="text" asp-for="CompanyActor.UserName" class="form-input" placeholder="Username" />
+                            </div>
+                        </div>
+
+                        <!-- NATIONAL ID & PHONE -->
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label class="field-label">National ID</label>
+                                <input type="text" asp-for="CompanyActor.NationalId" class="form-input" placeholder="National ID" />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Phone Number</label>
+                                <input type="tel" asp-for="CompanyActor.PhoneNumber" class="form-input" placeholder="Phone number" />
+                            </div>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="field-group">
+                            <label class="field-label">Password (Leave blank to keep current)</label>
+                            <input type="password" asp-for="CompanyActor.Password" class="form-input" placeholder="New password (optional)" />
+                        </div>
+
+                        <!-- GOVERNORATE & EXPERIENCE -->
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label class="field-label">Governorate</label>
+                                <input type="number" asp-for="CompanyActor.GovernorateId" class="form-input" placeholder="Governorate ID" />
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Experience Years</label>
+                                <input type="number" asp-for="CompanyActor.ExperianceYears" class="form-input" placeholder="Years" />
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="form-footer">
+                    <button type="submit" class="btn-submit">
+                        💾 Save Changes
+                    </button>
+                    <a asp-controller="SponsoringCompany" asp-action="Index" class="btn-back">
+                        ← Back to Companies
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: PHOTO PANEL -->
+            <div class="info-panel">
+
+                <div class="info-panel-header">
+                    <div class="info-panel-title">📸 Profile Photo</div>
+                    <div class="info-panel-sub">Update account photo</div>
+                </div>
+
+                <div class="info-body">
+
+                    <!-- PHOTO PREVIEW -->
+                    <div class="photo-upload-wrapper">
+                        <div class="photo-preview" id="photoPreview">
+                            @if (Model?.CompanyActor?.PhotoUrl != null)
+                            {
+                                <img id="photoImage" src="data:image/png;base64,@Model.CompanyActor.PhotoUrl" alt="Profile photo" />
+                            }
+                            else
+                            {
+                                <div class="photo-preview-empty">
+                                    <div class="photo-preview-empty-icon">📷</div>
+                                    <span>No photo selected</span>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- HIDDEN FILE INPUT -->
+                        <input type="file" id="photoInput" name="photo" class="photo-input" accept="image/*" />
+
+                        <!-- UPLOAD BUTTON -->
+                        <button type="button" class="photo-upload-btn" id="uploadBtn">
+                            📤 Choose Photo
+                        </button>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- ACCOUNT INFO -->
+                    <div class="actor-info-row">
+                        <span class="actor-label">Account Status</span>
+                        <div class="actor-value">
+                            <div class="actor-dot"></div>
+                            @Model.CompanyActor?.FirstName @Model.CompanyActor?.LastName
+                        </div>
+                    </div>
+
+                    <div class="actor-info-row">
+                        <span class="actor-label">Email</span>
+                        <div class="actor-value">
+                            <div class="actor-dot"></div>
+                            @Model.CompanyActor?.Email
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Photo upload handler
+        const uploadBtn = document.getElementById("uploadBtn");
+        const photoInput = document.getElementById("photoInput");
+        const photoPreview = document.getElementById("photoPreview");
+
+        uploadBtn.addEventListener("click", function() {
+            photoInput.click();
+        });
+
+        photoInput.addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Clear previous content
+                    photoPreview.innerHTML = '';
+
+                    // Create and append new image
+                    const img = document.createElement("img");
+                    img.src = event.target.result;
+                    img.id = "photoImage";
+                    photoPreview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

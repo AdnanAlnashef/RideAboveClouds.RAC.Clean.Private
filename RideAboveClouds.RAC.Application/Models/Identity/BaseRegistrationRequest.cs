@@ -26,5 +26,6 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         [Required]
         public int GovernorateId { get; set; }
         public int ExperianceYears { get; set; }
+        public string PhoneNumber { get; set; }
     }
 }

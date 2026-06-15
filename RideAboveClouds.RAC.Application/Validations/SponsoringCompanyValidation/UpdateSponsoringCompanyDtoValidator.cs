@@ -18,13 +18,9 @@ namespace RideAboveClouds.RAC.Application.Validations.SponsoringCompanyValidatio
                 .MinimumLength(4).WithMessage("Minimum lenght is for Company Name 4 char.")
                 .MustAsync(NameIsExist).WithMessage("Company Name was Exists.");
 
-            RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("Id is required.")
-                .GreaterThan(0).WithMessage("Id must be greater than 0");
-
             RuleFor(c => c.EmailOfficial)
                 .NotEmpty().WithMessage("Official Email is required.")
-                .Must(x => x.Contains("@"))
+                .Must(x => x.Contains("@")).WithMessage("Invalid email format.")
                 .MustAsync(EmailIsExist).WithMessage("Official Email was exists.");
 
             RuleFor(c => c.OfficialNumber)
@@ -43,22 +39,22 @@ namespace RideAboveClouds.RAC.Application.Validations.SponsoringCompanyValidatio
                 .NotEmpty().WithMessage("Commercial registration number is required.");
         }
 
-        private async Task<bool> OfficialNumberIsExist(string number, CancellationToken token)
+        private async Task<bool> OfficialNumberIsExist(UpdateSponsoringCompanyDto dto, string number, CancellationToken token)
         {
             var companies = await _companyRepository.GetAllAsync();
-            return companies.Any(c => c.OfficialNumber == number) == false;
+            return companies.Any(c => c.OfficialNumber == number && c.Id != dto.Id) == false;
         }
 
-        private async Task<bool> EmailIsExist(string email, CancellationToken token)
+        private async Task<bool> EmailIsExist(UpdateSponsoringCompanyDto dto, string email, CancellationToken token)
         {
             var companies = await _companyRepository.GetAllAsync();
-            return companies.Any(c => c.EmailOfficial.ToLower() == email.ToLower()) == false;
+            return companies.Any(c => c.EmailOfficial.ToLower() == email.ToLower() && c.Id != dto.Id) == false;
         }
 
-        private async Task<bool> NameIsExist(string name, CancellationToken token)
+        private async Task<bool> NameIsExist(UpdateSponsoringCompanyDto dto, string name, CancellationToken token)
         {
             var companies = await _companyRepository.GetAllAsync();
-            return companies.Any(c => c.CompanyName.ToLower() == name.ToLower()) == false;
+            return companies.Any(c => c.CompanyName.ToLower() == name.ToLower() && c.Id != dto.Id) == false;
         }
     }
 }

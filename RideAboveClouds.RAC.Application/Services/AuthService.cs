@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Models.Identity;
-using RideAboveClouds.RAC.Application.Validations;
 using RideAboveClouds.RAC.Application.Validations.RegistrationValidation;
 using RideAboveClouds.RAC.Domain;
 

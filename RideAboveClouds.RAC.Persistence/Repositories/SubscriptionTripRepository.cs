@@ -12,6 +12,14 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
 
         }
 
+        public async Task<List<SubscriptionTrip>> GetAllSubsciptionTripsByUserIdAsync(int userId)
+        {
+            var subs = await _context.SubscriptionTrips.Include(s => s.Trip).Include(s => s.Subscriber)
+                .Where(s => s.SubscriberId == userId).ToListAsync();
+
+            return subs;
+        }
+
         public async Task<List<SubscriptionTrip>> GetAllSubscriptionTripsWithDetailesAsync()
         {
             var subs = await _context.SubscriptionTrips.Include(x => x.Subscriber).Include(x => x.Trip).ToListAsync();

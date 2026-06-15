@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Domain.Enums;
 using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
 namespace RideAboveClouds.RAC.Persistence.Repositories
@@ -9,6 +10,22 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
     {
         public TripRepository(RACDatabaseContext dbContext) : base(dbContext)
         {
+        }
+
+        public async Task<List<Trip>> GetAllFreeAcceptedTripsAsync()
+        {
+            var trips = await _context.Trips.Include(x => x.Track).Include(x => x.User)
+                .Where(t => t.TripType == TripType.Free && t.Status == true).ToListAsync();
+
+            return trips;
+        }
+
+        public async Task<List<Trip>> GetAllPaidAcceptedTripsAsync()
+        {
+            var trips = await _context.Trips.Include(x => x.Track).Include(x => x.User)
+                .Where(t => t.TripType == TripType.Paid && t.Status == true).ToListAsync();
+
+            return trips;
         }
 
         public async Task<List<Trip>> GetAllTripsWithDetailsAsync()

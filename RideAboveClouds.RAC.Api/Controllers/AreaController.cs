@@ -18,7 +18,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _areaService = areaService;
         }
 
-        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<AreaDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<AreaDto>>> GetAll()
@@ -28,7 +27,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(areas);
         }
 
-        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(AreaDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<AreaDto>> Get([FromRoute] int id)

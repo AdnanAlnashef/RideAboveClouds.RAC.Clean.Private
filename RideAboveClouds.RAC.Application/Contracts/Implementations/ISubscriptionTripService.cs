@@ -8,5 +8,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task DeleteSubscriptionTripAsync(int subscriptionId);
         Task<List<SubscriptionTripDto>> GetAllSubscriptionTripsAsync();
         Task<SubscriptionTripDto> GetSubscriptionTripByIdAsync(int subscriptionId);
+        Task<List<SubscriptionTripDto>> GetAllSubscriptionTripsByUserIdAsync(int userId);
     }
 }

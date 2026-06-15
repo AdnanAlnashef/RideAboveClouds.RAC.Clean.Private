@@ -62,9 +62,19 @@ namespace RideAboveClouds.RAC.Application.Services
             var subsDto = _mapper.Map<List<SubscriptionTripDto>>(subs);
 
             foreach (var sub in subsDto)
-            {
                 sub.Subscriber = await _userServiceIdentity.GetUserByIdAsync(sub.Subscriber.ApplicationUserId);
-            }
+
+            return subsDto;
+        }
+
+        public async Task<List<SubscriptionTripDto>> GetAllSubscriptionTripsByUserIdAsync(int userId)
+        {
+            var subs = await _subscriptionTripRepository.GetAllSubsciptionTripsByUserIdAsync(userId);
+
+            var subsDto = _mapper.Map<List<SubscriptionTripDto>>(subs);
+
+            foreach (var sub in subsDto)
+                sub.Subscriber = await _userServiceIdentity.GetUserByIdAsync(sub.Subscriber.ApplicationUserId);
 
             return subsDto;
         }

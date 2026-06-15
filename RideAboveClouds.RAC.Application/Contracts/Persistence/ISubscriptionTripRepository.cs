@@ -7,5 +7,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
         Task<List<SubscriptionTrip>> GetAllSubscriptionTripsWithDetailesAsync();
         Task<SubscriptionTrip> GetSubscriptionTripByIdAsync(int id);
         Task<SubscriptionTrip> GetSubscriptionTripByConfirmationCodeAsync(int userId, Guid codeConfirmation);
+        Task<List<SubscriptionTrip>> GetAllSubsciptionTripsByUserIdAsync(int userId);
     }
 }

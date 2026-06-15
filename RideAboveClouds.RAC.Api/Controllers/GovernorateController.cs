@@ -18,7 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _governorateService = overnorateService;
         }
 
-        [Authorize]
+
         [HttpGet]
         [ProducesResponseType(typeof(List<GovernorateDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<GovernorateDto>>> GetAll()
@@ -28,7 +28,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(governorates);
         }
         
-        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(GovernorateDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<GovernorateDto>> Get([FromRoute] int id)

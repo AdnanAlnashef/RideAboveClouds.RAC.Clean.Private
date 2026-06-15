@@ -55,8 +55,9 @@ namespace RideAboveClouds.RAC.Identity.Services
             {
                 trip.TripType = TripType.Free;
             }
+            else throw new BadRequestException("Create Trip failed.");
 
-            trip.Status = false;
+                trip.Status = false;
 
             int id = await _tripRepository.CreateAsync(trip);
 
@@ -95,7 +96,12 @@ namespace RideAboveClouds.RAC.Identity.Services
         {
             var trips = await _tripRepository.GetAllTripsWithDetailsAsync();
 
-            return _mapper.Map<List<TripDto>>(trips);
+            var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            foreach (var trip in tripsDto)
+                trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            return tripsDto;
         }
 
         public async Task<TripDto> GetTripByIdAsync(int id)
@@ -105,7 +111,11 @@ namespace RideAboveClouds.RAC.Identity.Services
             if (trip == null)
                 throw new NotFoundException("This trip not exists.", id);
 
-            return _mapper.Map<TripDto>(trip);
+            var tripDto = _mapper.Map<TripDto>(trip);
+
+            tripDto.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            return tripDto;
         }
 
         public async Task ChangeStatusTripAsync(int id, bool status)
@@ -118,6 +128,30 @@ namespace RideAboveClouds.RAC.Identity.Services
             trip.Status = status;
 
             await _tripRepository.UpdateAsync(trip);
+        }
+
+        public async Task<List<TripDto>> GetAllFreeAcceptedTripsAsync()
+        {
+            var trips = await _tripRepository.GetAllFreeAcceptedTripsAsync();
+
+            var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            foreach (var trip in tripsDto)
+                trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            return tripsDto;
+        }
+
+        public async Task<List<TripDto>> GetAllPaidAcceptedTripsAsync()
+        {
+            var trips = await _tripRepository.GetAllPaidAcceptedTripsAsync();
+
+            var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            foreach (var trip in tripsDto)
+                trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            return tripsDto;
         }
     }
 }

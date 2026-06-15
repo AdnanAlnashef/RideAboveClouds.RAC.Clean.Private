@@ -87,14 +87,35 @@ namespace RideAboveClouds.RAC.Application.Services
             var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyDto.Id);
             var user = await _userServiceIdentity.GetUserByIdAsync(company.CompanyActor.ApplicationUserId);
 
-            var companyDomain = _mapper.Map<SponsoringCompany>(companyDto);
-
             if (companyDto.CompanyActor.PhotoUrl is null)
-                companyDto.CompanyActor.PhotoUrl = user.PhotoUrl;
+                companyDto.CompanyActor.PhotoUrl = user.PhotoUrl; 
 
-            await _sponsoringCompanyRepository.UpdateAsync(companyDomain);
-            await _userServiceIdentity.UpdateUserAsync(companyDto.CompanyActor, companyDomain.CompanyActor.ApplicationUserId);
-            await _userRepository.UpdateAsync(companyDomain.CompanyActor);
+            if (string.IsNullOrWhiteSpace(companyDto.CompanyActor.Password))
+                companyDto.CompanyActor.Password = user.Password;
+
+            company.CompanyName = companyDto.CompanyName;
+            company.Address = companyDto.Address;
+            company.EmailOfficial = companyDto.EmailOfficial;
+            company.OfficialNumber = companyDto.OfficialNumber;
+            company.TaxNumber = companyDto.TaxNumber;
+            company.CommercialRegistrationNumber = companyDto.CommercialRegistrationNumber;
+
+            user.FirstName = companyDto.CompanyActor.FirstName;
+            user.LastName = companyDto.CompanyActor.LastName;
+            user.DisplayName = companyDto.CompanyActor.DisplayName;
+            user.Email = companyDto.CompanyActor.Email;
+            user.UserName = companyDto.CompanyActor.UserName;
+            user.PhoneNumber = companyDto.CompanyActor.PhoneNumber;
+            user.NationalId = companyDto.CompanyActor.NationalId;
+            user.GovernorateId = companyDto.CompanyActor.GovernorateId;
+            user.PhotoUrl = companyDto.CompanyActor.PhotoUrl;
+            user.ExperianceYears = companyDto.CompanyActor.ExperianceYears;
+
+            var updateUserDto = _mapper.Map<UpdateUserDto>(user);
+
+            await _sponsoringCompanyRepository.UpdateAsync(company);
+            await _userServiceIdentity.UpdateUserAsync(updateUserDto, user.ApplicationUserId);
+            await _userRepository.UpdateAsync(company.CompanyActor);
         }
     }
 }

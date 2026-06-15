@@ -7812,6 +7812,9 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
         [System.Text.Json.Serialization.JsonPropertyName("experianceYears")]
         public int ExperianceYears { get; set; }
 
+        [System.Text.Json.Serialization.JsonPropertyName("phoneNumber")]
+        public string PhoneNumber { get; set; }
+
         [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
@@ -8139,6 +8142,9 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
 
         [System.Text.Json.Serialization.JsonPropertyName("experianceYears")]
         public int ExperianceYears { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("phoneNumber")]
+        public string PhoneNumber { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("registrationType")]
         public RegistrationTypeForSuperAdmin RegistrationType { get; set; }
@@ -8519,6 +8525,9 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
 
         [System.Text.Json.Serialization.JsonPropertyName("experianceYears")]
         public int ExperianceYears { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("phoneNumber")]
+        public string PhoneNumber { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("registrationType")]
         public RegistrationType RegistrationType { get; set; }

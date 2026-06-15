@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -18,10 +19,19 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _subscriptionTripService = subscriptionTripService;
         }
 
-        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,PaymentPoint")]
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<SubscriptionTripDto>>> GetAll()
+        {
+            return Ok(await _subscriptionTripService.GetAllSubscriptionTripsAsync());
+        }
+
+        [Authorize]
+        [HttpGet("all-for-subscriber/{userId}")]
+        [SwaggerOperation(OperationId = "GetAllSubscriptionTripsByUserId")]
+        [ProducesResponseType(typeof(List<SubscriptionTripDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<SubscriptionTripDto>>> GetAllByUserId([FromRoute] int userId)
         {
             return Ok(await _subscriptionTripService.GetAllSubscriptionTripsAsync());
         }

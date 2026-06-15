@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Application.DTOs.TripDtos;
+﻿using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
@@ -15,5 +10,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<List<TripDto>> GetAllTripsAsync();
         Task<TripDto> GetTripByIdAsync(int id);
         Task ChangeStatusTripAsync(int id, bool status);
+        Task<List<TripDto>> GetAllFreeAcceptedTripsAsync();
+        Task<List<TripDto>> GetAllPaidAcceptedTripsAsync();
     }
 }
