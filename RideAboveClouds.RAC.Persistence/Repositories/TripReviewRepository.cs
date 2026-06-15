@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
@@ -18,6 +16,7 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.TripReviews
                 .Include(x => x.Subscriber)
                 .Include(x => x.Trip)
+                .Include(x => x.Trip.Track)
                 .ToListAsync();
         }
 
@@ -26,6 +25,7 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.TripReviews
                 .Include(x => x.Subscriber)
                 .Include(x => x.Trip)
+                .Include(x => x.Trip.Track)
                 .FirstOrDefaultAsync(x => x.Id == tripReviewId);
         }
     }

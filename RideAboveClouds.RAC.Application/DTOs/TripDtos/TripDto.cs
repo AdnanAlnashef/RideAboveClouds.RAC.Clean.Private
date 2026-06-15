@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
+﻿using RideAboveClouds.RAC.Application.DTOs.TrackDtos;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 
 namespace RideAboveClouds.RAC.Application.DTOs.TripDtos

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Domain.Enums;
-
+﻿
 namespace RideAboveClouds.RAC.Application.DTOs.TripDtos
 {
     public class CreateTripDto
