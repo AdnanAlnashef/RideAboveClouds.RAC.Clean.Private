@@ -102,22 +102,34 @@ namespace RideAboveClouds.RAC.Application.Services
             {
                 var user = users.FirstOrDefault(x => x.Id == points[i].UserId);
                 var applicationUser = usersIdentity.FirstOrDefault(x => x.ApplicationUserId == user.ApplicationUserId);
-                pointsDto[i].ApplicationUserId = user.ApplicationUserId;
-                pointsDto[i].FirstName = applicationUser.FirstName;
-                pointsDto[i].LastName = applicationUser.LastName;
-                pointsDto[i].DisplayName = applicationUser.DisplayName;
-                pointsDto[i].UserName = applicationUser.UserName;
-                pointsDto[i].NationalId = applicationUser.NationalId;
-                pointsDto[i].GovernorateId = applicationUser.GovernorateId;
-                pointsDto[i].PhotoUrl = applicationUser.PhotoUrl;
-                pointsDto[i].IsActive = applicationUser.IsActive;
-                pointsDto[i].Banned = applicationUser.Banned;
-                pointsDto[i].ExperianceYears = user.ExperianceYears;
-                pointsDto[i].Email = applicationUser.Email;
-                pointsDto[i].Password = applicationUser.Password;
+                pointsDto[i].User.ApplicationUserId = user.ApplicationUserId;
+                pointsDto[i].User.FirstName = applicationUser.FirstName;
+                pointsDto[i].User.LastName = applicationUser.LastName;
+                pointsDto[i].User.DisplayName = applicationUser.DisplayName;
+                pointsDto[i].User.UserName = applicationUser.UserName;
+                pointsDto[i].User.NationalId = applicationUser.NationalId;
+                pointsDto[i].User.GovernorateId = applicationUser.GovernorateId;
+                pointsDto[i].User.PhotoUrl = applicationUser.PhotoUrl;
+                pointsDto[i].User.IsActive = applicationUser.IsActive;
+                pointsDto[i].User.Banned = applicationUser.Banned;
+                pointsDto[i].User.ExperianceYears = user.ExperianceYears;
+                pointsDto[i].User.Email = applicationUser.Email;
+                pointsDto[i].User.Password = applicationUser.Password;
             }
 
             return pointsDto;
+        }
+
+        public async Task<List<PaymentPointDto>> GetAllPaymentPointsByGovernorateAsync(int governorateId)
+        {
+            var paymentPoints = await _paymentPointRepository.GetAllPaymentPointsWithDetailsAsync();
+
+            var paymentPointsDto = _mapper.Map<List<PaymentPointDto>>(paymentPoints);
+
+            foreach (var point in paymentPointsDto)
+                point.User = await _userServiceIdentity.GetUserByIdAsync(point.User.ApplicationUserId);
+
+            return paymentPointsDto.Where(x => x.User.GovernorateId == governorateId).ToList();
         }
 
         public async Task<PaymentPointDto> GetPaymentPointByIdAsync(int pointId)
@@ -132,20 +144,20 @@ namespace RideAboveClouds.RAC.Application.Services
 
             var pointDto = _mapper.Map<PaymentPointDto>(point);
 
-            pointDto.ApplicationUserId = user.ApplicationUserId;
-            pointDto.FirstName = applicationUser.FirstName;
-            pointDto.LastName = applicationUser.LastName;
-            pointDto.DisplayName = applicationUser.DisplayName;
-            pointDto.UserName = applicationUser.UserName;
-            pointDto.NationalId = applicationUser.NationalId;
-            pointDto.GovernorateId = applicationUser.GovernorateId;
-            pointDto.PhotoUrl = applicationUser.PhotoUrl;
-            pointDto.IsActive = applicationUser.IsActive;
-            pointDto.Banned = applicationUser.Banned;
-            pointDto.ExperianceYears = user.ExperianceYears;
-            pointDto.Email = applicationUser.Email;
-            pointDto.Password = applicationUser.Password;
-            pointDto.Governorate = _mapper.Map<GovernorateDto>(await _governorateRepository.GetByIdAsync(applicationUser.GovernorateId));
+            pointDto.User.ApplicationUserId = user.ApplicationUserId;
+            pointDto.User.FirstName = applicationUser.FirstName;
+            pointDto.User.LastName = applicationUser.LastName;
+            pointDto.User.DisplayName = applicationUser.DisplayName;
+            pointDto.User.UserName = applicationUser.UserName;
+            pointDto.User.NationalId = applicationUser.NationalId;
+            pointDto.User.GovernorateId = applicationUser.GovernorateId;
+            pointDto.User.PhotoUrl = applicationUser.PhotoUrl;
+            pointDto.User.IsActive = applicationUser.IsActive;
+            pointDto.User.Banned = applicationUser.Banned;
+            pointDto.User.ExperianceYears = user.ExperianceYears;
+            pointDto.User.Email = applicationUser.Email;
+            pointDto.User.Password = applicationUser.Password;
+            pointDto.User.Governorate = _mapper.Map<GovernorateDto>(await _governorateRepository.GetByIdAsync(applicationUser.GovernorateId));
 
             return pointDto;
         }
@@ -157,7 +169,14 @@ namespace RideAboveClouds.RAC.Application.Services
             if (point is null)
                 throw new NotFoundException("Payment point was not found.", userId);
 
-            return _mapper.Map<PaymentPointDto>(point);
+            var pointDto = _mapper.Map<PaymentPointDto>(point);
+
+            pointDto.User = await _userServiceIdentity.GetUserByIdAsync(point.User.ApplicationUserId);
+            pointDto.User.Id = point.User.Id;
+            pointDto.User.ExperianceYears = point.User.ExperianceYears;
+            pointDto.User.ApplicationUserId = point.User.ApplicationUserId;
+
+            return pointDto;
         }
 
         public async Task UdpdatePaymentPointAsync(UpdatePaymentPointDto paymentPoint)

@@ -2,6 +2,7 @@
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.ShopeDtos;
+using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.ShopeValidation;
 using RideAboveClouds.RAC.Domain;
@@ -11,12 +12,15 @@ namespace RideAboveClouds.RAC.Application.Services
     public class ShopeService : IShopeService
     {
         private readonly IShopeRepository _shopeRepository;
+        private readonly IShopePackageRepository _shopePackageRepository;
         private readonly IMapper _mapper;
 
-        public ShopeService(IShopeRepository shopeRepository, IMapper mapper)
+        public ShopeService(IShopeRepository shopeRepository, IMapper mapper,
+            IShopePackageRepository shopePackageRepository)
         {
             _shopeRepository = shopeRepository;
             _mapper = mapper;
+            _shopePackageRepository = shopePackageRepository;
         }
 
         public async Task<Guid> AddShopeAsync(CreateShopeDto shopeDto)
@@ -53,6 +57,21 @@ namespace RideAboveClouds.RAC.Application.Services
             var shopesDto = _mapper.Map<List<ShopeDto>>(shopes);
 
             return shopesDto;
+        }
+
+        public async Task<List<ShopeDto>> GetAllShopesByGovernorateAsync(int governorateId)
+        {
+            List<ShopeDto> ShopesDto = new List<ShopeDto>();
+
+            var packages = await _shopePackageRepository.GetAllShopePackagesWithDetailsAsync();
+
+            var packagesDto = _mapper.Map<List<ShopePackageDto>>(packages);
+
+            foreach (var pack in packagesDto)
+                if (pack.Status == true && pack.Shope.Area.GovernorateId == governorateId)
+                    ShopesDto.Add(pack.Shope);
+
+            return ShopesDto;
         }
 
         public async Task<ShopeDto> GetShopeByCodeAsync(Guid code)

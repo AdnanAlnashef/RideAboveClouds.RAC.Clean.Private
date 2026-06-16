@@ -59,7 +59,7 @@ namespace RideAboveClouds.RAC.Application.Services
         }
 
         public async Task<RegistrationResponse> Register(CompanyRegistrationRequest companyRegistrationRequest)
-        {
+         {
             var registerCompanyValidator1 = new CompanyRegistrationRequestValidator(_companyRepository);
             var registerCompanyValidator2 = new BaseRegistrationRequestValidator(_userServiceIdentity);
             var validateResult1 = await registerCompanyValidator1.ValidateAsync(companyRegistrationRequest);

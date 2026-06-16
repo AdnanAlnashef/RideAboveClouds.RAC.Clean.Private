@@ -18,7 +18,7 @@ namespace RideAboveClouds.RAC.Persistence
             });
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-            services.AddScoped<ISponsoringCompanyRepository, CompanyRepository>();
+            services.AddScoped<ISponsoringCompanyRepository, SponsoringCompanyRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
             services.AddScoped<ITripRepository, TripRepository>();

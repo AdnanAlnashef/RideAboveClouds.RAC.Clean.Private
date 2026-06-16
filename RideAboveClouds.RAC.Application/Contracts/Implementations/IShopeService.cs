@@ -11,5 +11,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<ShopeDto> GetShopeByIdAsync(int shopeId);
         Task<bool> ShopeIsExistsAsync(Guid code);
         Task<ShopeDto> GetShopeByCodeAsync(Guid code);
+        Task<List<ShopeDto>> GetAllShopesByGovernorateAsync(int governorateId);
     }
 }

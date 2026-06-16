@@ -565,8 +565,8 @@
                 {
                     <tr class="data-row"
                         data-name="@point.ChashPointName.ToLower()"
-                        data-email="@point.Email.ToLower()"
-                        data-gov="@point.GovernorateId.ToString().ToLower()">
+                        data-email="@point.User.Email.ToLower()"
+                        data-gov="@point.User.GovernorateId.ToString().ToLower()">
 
                         <td style="color: var(--text-muted); font-size: 10px;" class="row-index">@rowIndex</td>
 
@@ -575,12 +575,12 @@
                         </td>
 
                         <td style="color: var(--text-muted); max-width: 140px;">
-                            @point.Email
+                            @point.User.Email
                         </td>
 
                         <td style="text-align:center;">
                             <span style="font-size: 11px; color: #cbd5e1; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border-color);">
-                                @point.GovernorateId
+                                @point.User.GovernorateId
                             </span>
                         </td>
 

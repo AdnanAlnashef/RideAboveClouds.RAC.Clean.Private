@@ -2,6 +2,7 @@
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.SponsoringCompanyDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -28,6 +29,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<ActionResult<SponsoringCompanyDto>> Get([FromRoute] int id)
         {
             return Ok(await _sponsoringCompanyService.GetCompanyByIdAsync(id));
+        }
+
+        [HttpGet("get-by-userId/{userId}")]
+        [SwaggerOperation(OperationId = "GetCompanyByUserId")]
+        [ProducesResponseType(typeof(SponsoringCompanyDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<SponsoringCompanyDto>> GetByUserId([FromRoute] int userId)
+        {
+            return Ok(await _sponsoringCompanyService.GetCompanyByUserIdAsync(userId));
         }
 
         [HttpPut]

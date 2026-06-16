@@ -5,9 +5,9 @@ using RideAboveClouds.RAC.Persistence.DatabaseContext;
 
 namespace RideAboveClouds.RAC.Persistence.Repositories
 {
-    public class CompanyRepository : GenericRepository<SponsoringCompany>, ISponsoringCompanyRepository
+    public class SponsoringCompanyRepository : GenericRepository<SponsoringCompany>, ISponsoringCompanyRepository
     {
-        public CompanyRepository(RACDatabaseContext context) : base(context)
+        public SponsoringCompanyRepository(RACDatabaseContext context) : base(context)
         {
 
         }
@@ -23,6 +23,14 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
         {
             var company = await _context.SponsoringCompanies.Include(c => c.CompanyActor)
                 .FirstOrDefaultAsync(c => c.Id == id);
+
+            return company;
+        }
+
+        public async Task<SponsoringCompany> GetCompanyWithDetailsByUserIdAsync(int userId)
+        {
+            var company = await _context.SponsoringCompanies.Include(c => c.CompanyActor)
+                .FirstOrDefaultAsync(c => c.CompanyActorId == userId);
 
             return company;
         }

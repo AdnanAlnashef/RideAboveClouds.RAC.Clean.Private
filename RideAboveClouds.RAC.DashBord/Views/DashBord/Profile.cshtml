@@ -1,0 +1,913 @@
+﻿@using RideAboveClouds.RAC.DashBord.Services.Base
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var role = TokenHelper.GetRole();
+    var userId = TokenHelper.GetUserId();
+
+    var userDto = Model as UserDto;
+    var paymentDto = Model as PaymentPointDto;
+    var companyDto = Model as SponsoringCompanyDto;
+
+    string displayName = userDto?.DisplayName
+                      ?? paymentDto?.User.DisplayName
+                      ?? companyDto?.CompanyName
+                      ?? "Unknown";
+
+    string initials = "";
+    if (userDto != null)
+        initials = $"{userDto.FirstName?.FirstOrDefault()}{userDto.LastName?.FirstOrDefault()}";
+    else if (paymentDto != null)
+        initials = $"{paymentDto.User.FirstName?.FirstOrDefault()}{paymentDto.User.LastName?.FirstOrDefault()}";
+    else if (companyDto != null)
+        initials = string.Concat(companyDto.CompanyName?.Split(' ')
+                       .Take(3).Select(w => w.FirstOrDefault()));
+
+    string? photoBase64 = userDto?.PhotoUrl ?? paymentDto?.User.PhotoUrl;
+    bool isActive = userDto?.IsActive ?? paymentDto?.User.IsActive ?? true;
+    bool isBanned = userDto?.Banned ?? paymentDto?.User.Banned ?? false;
+}
+
+@section Styles {
+    <style>
+        :root {
+            --primary-bg: #0b0f19;
+            --card-bg: #111827;
+            --accent-rose: #f43f5e;
+            --accent-rose-light: #fb7185;
+            --border-color: #1f2937;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 320px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            z-index: 0;
+        }
+
+        .map-overlay-badge {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.88);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 5px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .map-overlay-badge span {
+                color: var(--accent-rose-light);
+                font-weight: 600;
+            }
+        /* Dark tile filter */
+        .leaflet-tile-pane {
+            filter: brightness(0.75) saturate(0.5) hue-rotate(180deg) invert(1);
+        }
+
+        .leaflet-container {
+            background: #0b0f19;
+            font-family: Inter, sans-serif;
+        }
+        /* Override Leaflet popup with dark theme */
+        .rac-popup .leaflet-popup-content-wrapper {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        .rac-popup .leaflet-popup-content {
+            margin: 0 !important;
+            line-height: 1 !important;
+        }
+
+        .rac-popup .leaflet-popup-tip-container {
+            display: none !important;
+        }
+
+        .profile-wrap {
+            padding: 1.5rem 2rem;
+            max-width: 100%; /* ← was 960px, let it fill the content area */
+            margin: 0 auto;
+        }
+
+        /* ── Hero ────────────────────────────────────────── */
+        .profile-hero {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-rose), var(--accent-rose-light));
+        }
+
+        /* ── Avatar ──────────────────────────────────────── */
+        .avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-circle {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-rose);
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-initials {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-rose);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--accent-rose-light);
+        }
+
+            .avatar-initials.company-avatar {
+                border-radius: 16px;
+                font-size: 18px;
+            }
+
+        .status-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--card-bg);
+        }
+
+        .dot-active {
+            background: #22c55e;
+        }
+
+        .dot-banned {
+            background: var(--danger);
+        }
+
+        .dot-inactive {
+            background: var(--text-muted);
+        }
+
+        /* ── Hero info ───────────────────────────────────── */
+        .hero-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-role {
+            background: rgba(244,63,94,.15);
+            color: var(--accent-rose-light);
+            border: 1px solid rgba(244,63,94,.3);
+        }
+
+        .badge-active {
+            background: rgba(34,197,94,.12);
+            color: #4ade80;
+            border: 1px solid rgba(34,197,94,.25);
+        }
+
+        .badge-banned {
+            background: rgba(239,68,68,.12);
+            color: #f87171;
+            border: 1px solid rgba(239,68,68,.25);
+        }
+
+        .badge-inactive {
+            background: rgba(148,163,184,.1);
+            color: var(--text-muted);
+            border: 1px solid rgba(148,163,184,.2);
+        }
+
+        .badge-warning {
+            background: rgba(250,177,60,.1);
+            color: #fbbf24;
+            border: 1px solid rgba(250,177,60,.3);
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+            .meta-item i {
+                font-size: 15px;
+                color: var(--accent-rose);
+            }
+
+        /* ── Sections ────────────────────────────────────── */
+        .section-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ── Info cards ──────────────────────────────────── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* ← force 3 columns */
+            gap: 1rem;
+        }
+
+        /* On smaller screens drop to 2 */
+        @@media (max-width: 700px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .info-card {
+            background: #0b0f19;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+        }
+
+            .info-card .label {
+                font-size: 11px;
+                color: var(--text-muted);
+                margin-bottom: 5px;
+                text-transform: uppercase;
+                letter-spacing: .06em;
+            }
+
+            .info-card .value {
+                font-size: 15px;
+                color: var(--text-light);
+                font-weight: 500;
+                word-break: break-all;
+            }
+
+        /* ── Stat cards (Payment Point) ──────────────────── */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+            .stat-card .stat-val {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--accent-rose-light);
+                margin-bottom: 4px;
+            }
+
+            .stat-card .stat-lbl {
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+
+        /* ── Map placeholder ─────────────────────────────── */
+        .map-preview {
+            width: 100%;
+            height: 120px;
+            background: #0f172a;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* ── Company actor row ───────────────────────────── */
+        .actor-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .actor-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 1.5px solid var(--accent-rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-rose-light);
+            flex-shrink: 0;
+        }
+
+        @@media (max-width: 600px) {
+            .profile-hero {
+                flex-direction: column;
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+}
+
+<div class="profile-wrap">
+
+    @* ══════════════════════════════════════════════════
+       HERO CARD — common structure, data differs by DTO
+       ══════════════════════════════════════════════════ *@
+    <div class="profile-hero">
+        <div class="hero-accent"></div>
+
+        <div class="avatar-wrap">
+            @if (!string.IsNullOrEmpty(photoBase64))
+            {
+                <img class="avatar-circle"
+                     src="data:image/jpeg;base64,@photoBase64"
+                     alt="Profile photo" />
+            }
+            else
+            {
+                <div class="avatar-initials @(companyDto != null ? "company-avatar" : "")">
+                    @initials.ToUpper()
+                </div>
+            }
+            <span class="status-dot @(isBanned ? "dot-banned" : isActive ? "dot-active" : "dot-inactive")"></span>
+        </div>
+
+        <div class="hero-info">
+            <div class="hero-name">@displayName</div>
+            <div class="hero-sub">
+                @if (userDto != null)
+                {
+                    <span>@("@")@userDto.UserName</span>
+                    <span style="margin:0 6px;opacity:.4">·</span>
+                    <span>ID #@userDto.Id</span>
+                }
+                else if (paymentDto != null)
+                {
+                    <span>@("@")@paymentDto.User.UserName</span>
+                    <span style="margin:0 6px;opacity:.4">·</span>
+                    <span>ID #@paymentDto.Id</span>
+                }
+                else if (companyDto != null)
+                {
+                    <span>Company · ID #@companyDto.Id</span>
+                }
+            </div>
+
+            <div class="badges">
+                @switch (role)
+                {
+                    case "Administrator":
+                        <span class="badge badge-role"><i class="ti ti-shield-check"></i> Administrator</span>
+                        break;
+                    case "SuperAdmin":
+                        <span class="badge badge-role"><i class="ti ti-crown"></i> Super Admin</span>
+                        break;
+                    case "Supervisor":
+                        <span class="badge badge-role"><i class="ti ti-eye"></i> Supervisor</span>
+                        break;
+                    case "PaymentPoint":
+                        <span class="badge badge-role"><i class="ti ti-cash"></i> Payment Point</span>
+                        if (paymentDto != null)
+                        {
+                            <span class="badge @(paymentDto.IsActivePoint ? "badge-active" : "badge-warning")">
+                                <i class="ti @(paymentDto.IsActivePoint ? "ti-map-pin" : "ti-map-pin-off")"></i>
+                                @(paymentDto.IsActivePoint ? "Point online" : "Point offline")
+                            </span>
+                        }
+                        break;
+                    case "Company":
+                        <span class="badge badge-role"><i class="ti ti-building"></i> Sponsoring Company</span>
+                        break;
+                }
+
+                @if (userDto != null || paymentDto != null)
+                {
+                    <span class="badge @(isActive ? "badge-active" : "badge-inactive")">
+                        <i class="ti @(isActive ? "ti-circle-check" : "ti-circle-x")"></i>
+                        @(isActive ? "Active" : "Inactive")
+                    </span>
+                    if (isBanned)
+                    {
+                        <span class="badge badge-banned"><i class="ti ti-ban"></i> Banned</span>
+                    }
+                }
+            </div>
+
+            <div class="hero-meta">
+                @if (userDto != null)
+                {
+                    <span class="meta-item"><i class="ti ti-mail"></i> @userDto.Email</span>
+                    <span class="meta-item"><i class="ti ti-phone"></i> @userDto.PhoneNumber</span>
+                    if (userDto.Governorate != null)
+                    {
+                        <span class="meta-item"><i class="ti ti-map-pin"></i> @userDto.Governorate.Name</span>
+                    }
+                }
+                else if (paymentDto != null)
+                {
+                    <span class="meta-item"><i class="ti ti-mail"></i> @paymentDto.User.Email</span>
+                    <span class="meta-item"><i class="ti ti-phone"></i> @paymentDto.User.PhoneNumber</span>
+                    <span class="meta-item"><i class="ti ti-building-store"></i> @paymentDto.ChashPointName</span>
+                }
+                else if (companyDto != null)
+                {
+                    <span class="meta-item"><i class="ti ti-mail"></i> @companyDto.EmailOfficial</span>
+                    <span class="meta-item"><i class="ti ti-phone"></i> @companyDto.OfficialNumber</span>
+                    <span class="meta-item"><i class="ti ti-map-pin"></i> @companyDto.Address</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* ══════════════════════════════════════════════════
+       USER (Admin / SuperAdmin / Supervisor)
+       ══════════════════════════════════════════════════ *@
+    @if (userDto != null)
+    {
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-id-badge"></i> Identity</div>
+            <div class="cards-grid">
+                <div class="info-card"><div class="label">First name</div><div class="value">@userDto.FirstName</div></div>
+                <div class="info-card"><div class="label">Last name</div><div class="value">@userDto.LastName</div></div>
+                <div class="info-card"><div class="label">Display name</div><div class="value">@userDto.DisplayName</div></div>
+                <div class="info-card"><div class="label">Username</div><div class="value">@userDto.UserName</div></div>
+                <div class="info-card"><div class="label">National ID</div><div class="value">@userDto.NationalId</div></div>
+                <div class="info-card"><div class="label">Experience</div><div class="value">@userDto.ExperianceYears years</div></div>
+                <div class="info-card"><div class="label">Governorate</div><div class="value">@(userDto.Governorate?.Name ?? "—")</div></div>
+                <div class="info-card"><div class="label">Phone</div><div class="value">@userDto.PhoneNumber</div></div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-lock"></i> Account status</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <span class="badge @(userDto.IsActive ? "badge-active" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
+                    <i class="ti @(userDto.IsActive ? "ti-circle-check" : "ti-circle-x")"></i>
+                    @(userDto.IsActive ? "Account active" : "Account inactive")
+                </span>
+                <span class="badge @(userDto.Banned ? "badge-banned" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
+                    <i class="ti @(userDto.Banned ? "ti-ban" : "ti-circle-dashed-check")"></i>
+                    @(userDto.Banned ? "Banned" : "Not banned")
+                </span>
+            </div>
+        </div>
+    }
+
+    @* ══════════════════════════════════════════════════
+       PAYMENT POINT
+       ══════════════════════════════════════════════════ *@
+    @if (paymentDto != null)
+    {
+        <div class="stat-row">
+            <div class="stat-card">
+                <div class="stat-val">$@paymentDto.WalletBalance.ToString("N2")</div>
+                <div class="stat-lbl">Wallet balance</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">$@paymentDto.TotalCommissionEarned.ToString("N2")</div>
+                <div class="stat-lbl">Total commission earned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">@paymentDto.CommissionRate.ToString("P1")</div>
+                <div class="stat-lbl">Commission rate</div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-building-store"></i> Point details</div>
+            <div class="cards-grid">
+                <div class="info-card"><div class="label">First name</div><div class="value">@paymentDto.User.FirstName</div></div>
+                <div class="info-card"><div class="label">Last name</div><div class="value">@paymentDto.User.LastName</div></div>
+                <div class="info-card"><div class="label">Cash point name</div><div class="value">@paymentDto.ChashPointName</div></div>
+                <div class="info-card"><div class="label">Address</div><div class="value">@paymentDto.Address</div></div>
+                <div class="info-card"><div class="label">National ID</div><div class="value">@paymentDto.User.NationalId</div></div>
+                <div class="info-card"><div class="label">Experience</div><div class="value">@paymentDto.User.ExperianceYears years</div></div>
+                <div class="info-card"><div class="label">Governorate</div><div class="value">@(paymentDto.User.Governorate?.Name ?? "—")</div></div>
+                <div class="info-card">
+                    <div class="label">Point status</div>
+                    <div class="value" style="color:@(paymentDto.IsActivePoint ? "#4ade80" : "#fbbf24")">
+                        @(paymentDto.IsActivePoint ? "Online" : "Offline")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-map-pin"></i> Location</div>
+            <div class="cards-grid" style="margin-bottom:1rem">
+                <div class="info-card">
+                    <div class="label">Latitude</div>
+                    <div class="value">@paymentDto.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Longitude</div>
+                    <div class="value">@paymentDto.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Address</div>
+                    <div class="value">@paymentDto.Address</div>
+                </div>
+            </div>
+            <div style="position:relative">
+                <div class="map-overlay-badge">
+                    <span>@paymentDto.ChashPointName</span>
+                    &nbsp;·&nbsp;
+                    @paymentDto.Latitude.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)° N,
+                    @paymentDto.Longitude.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)° E
+                </div>
+                <div id="payment-map" class="map-container"></div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-lock"></i> Account status</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <span class="badge @(paymentDto.User.IsActive ? "badge-active" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
+                    <i class="ti @(paymentDto.User.IsActive ? "ti-circle-check" : "ti-circle-x")"></i>
+                    @(paymentDto.User.IsActive ? "Active" : "Inactive")
+                </span>
+                <span class="badge @(paymentDto.User.Banned ? "badge-banned" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
+                    <i class="ti @(paymentDto.User.Banned ? "ti-ban" : "ti-circle-dashed-check")"></i>
+                    @(paymentDto.User.Banned ? "Banned" : "Not banned")
+                </span>
+            </div>
+        </div>
+    }
+
+    @* ══════════════════════════════════════════════════
+       COMPANY
+       ══════════════════════════════════════════════════ *@
+    @if (companyDto != null)
+    {
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-building"></i> Company details</div>
+            <div class="cards-grid">
+                <div class="info-card"><div class="label">Company name</div><div class="value">@companyDto.CompanyName</div></div>
+                <div class="info-card"><div class="label">Official number</div><div class="value">@companyDto.OfficialNumber</div></div>
+                <div class="info-card"><div class="label">Tax number</div><div class="value">@companyDto.TaxNumber</div></div>
+                <div class="info-card"><div class="label">Commercial reg. no.</div><div class="value">@companyDto.CommercialRegistrationNumber</div></div>
+                <div class="info-card" style="grid-column:1/-1">
+                    <div class="label">Address</div>
+                    <div class="value">@companyDto.Address</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title"><i class="ti ti-map-pin"></i> Company location</div>
+            <div style="position:relative">
+                <div class="map-overlay-badge">
+                    <span>@companyDto.CompanyName</span>
+                    &nbsp;·&nbsp; @companyDto.Address
+                </div>
+                <div id="company-map" class="map-container"></div>
+            </div>
+        </div>
+
+        @if (companyDto.CompanyActor != null)
+        {
+            var actor = companyDto.CompanyActor;
+            var actorInitials = $"{actor.FirstName?.FirstOrDefault()}{actor.LastName?.FirstOrDefault()}".ToUpper();
+            <div class="section-block">
+                <div class="section-title"><i class="ti ti-user-circle"></i> Company actor</div>
+                <div class="actor-row">
+                    <div class="actor-avatar">@actorInitials</div>
+                    <div>
+                        <div style="font-size:15px;font-weight:500;color:var(--text-light)">
+                            @actor.FirstName @actor.LastName
+                        </div>
+                        <div style="font-size:13px;color:var(--text-muted)">
+                            @("@")@actor.UserName · @actor.Email
+                        </div>
+                    </div>
+                    <span class="badge badge-role" style="margin-left:auto">
+                        <i class="ti ti-briefcase"></i> Actor
+                    </span>
+                </div>
+            </div>
+        }
+    }
+
+</div>
+
+@* ══════════════════════════════════════════════════
+   SCRIPTS — place at the very bottom of the view
+   ══════════════════════════════════════════════════ *@
+@section Scripts {
+    <script>
+        (function () {
+
+            /* ── Shared dark tile layer ───────────────────── */
+            function makeTiles() {
+                return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© <a href="https://www.openstreetmap.org/copyright" ' +
+                                 'style="color:#94a3b8">OpenStreetMap</a>',
+                    maxZoom: 19
+                });
+            }
+
+            /* ── Custom rose pin icon ─────────────────────── */
+            function roseIcon(label) {
+                var safe = label.length > 22 ? label.substring(0, 22) + '…' : label;
+                return L.divIcon({
+                    className: '',
+                    html:
+                        '<div style="display:flex;flex-direction:column;align-items:center;' +
+                        'filter:drop-shadow(0 4px 14px rgba(244,63,94,.55))">' +
+                          '<div style="background:#f43f5e;color:#fff;font-family:Inter,sans-serif;' +
+                          'font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;' +
+                          'white-space:nowrap;box-shadow:0 2px 8px rgba(244,63,94,.4)">' +
+                          safe + '</div>' +
+                          '<div style="width:2px;height:10px;background:#f43f5e"></div>' +
+                          '<div style="width:10px;height:10px;border-radius:50%;background:#f43f5e;' +
+                          'box-shadow:0 0 0 4px rgba(244,63,94,.2)"></div>' +
+                        '</div>',
+                    iconAnchor: [0, 0],
+                    popupAnchor: [0, -28]
+                });
+            }
+
+            /* ── Dark styled popup ────────────────────────── */
+            function buildPopup(title, rows) {
+                var rowsHtml = rows.map(function(r) {
+                    return '<div style="display:flex;justify-content:space-between;gap:20px;' +
+                           'padding:6px 0;border-bottom:1px solid #1f2937">' +
+                             '<span style="color:#94a3b8;font-size:11px;text-transform:uppercase;' +
+                             'letter-spacing:.05em;white-space:nowrap;flex-shrink:0">' + r[0] + '</span>' +
+                             '<span style="color:#f8fafc;font-size:13px;font-weight:500;' +
+                             'text-align:right">' + r[1] + '</span>' +
+                           '</div>';
+                }).join('');
+                return '<div style="background:#111827;border:1px solid #1f2937;border-radius:10px;' +
+                       'padding:14px 16px;min-width:230px;font-family:Inter,sans-serif">' +
+                         '<div style="font-size:14px;font-weight:600;color:#fb7185;margin-bottom:10px">' +
+                         title + '</div>' +
+                         rowsHtml +
+                       '</div>';
+            }
+
+            /* ── Pulse dashed ring around pin ────────────── */
+            function addPulse(map, lat, lng) {
+                L.circle([lat, lng], {
+                    radius: 80,
+                    color: '#f43f5e',
+                    fillColor: '#f43f5e',
+                    fillOpacity: 0.07,
+                    weight: 1.5,
+                    dashArray: '5 5'
+                }).addTo(map);
+            }
+
+            /* ══════════════════════════════════════════════
+               PAYMENT POINT MAP
+               ══════════════════════════════════════════════ */
+            @if (paymentDto != null)
+            {
+                    <text>
+                (function () {
+                    var lat = @paymentDto.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    var lng = @paymentDto.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    var pointName  = '@Html.Raw(paymentDto.ChashPointName?.Replace("'", "\\'").Replace("\n", " "))';
+                    var address    = '@Html.Raw(paymentDto.Address?.Replace("'", "\\'").Replace("\n", " "))';
+                    var wallet     = '$@paymentDto.WalletBalance.ToString("N2")';
+                    var commission = '@paymentDto.CommissionRate.ToString("P1", System.Globalization.CultureInfo.InvariantCulture)';
+                    var status     = '@(paymentDto.IsActivePoint ? "🟢 Online" : "🔴 Offline")';
+
+                    var map = L.map('payment-map', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: false,
+                        scrollWheelZoom: false
+                    });
+
+                    makeTiles().addTo(map);
+                    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+                    addPulse(map, lat, lng);
+
+                    var popupContent = buildPopup(pointName, [
+                        ['Status',     status],
+                        ['Address',    address],
+                        ['Wallet',     wallet],
+                        ['Commission', commission]
+                    ]);
+
+                    L.marker([lat, lng], { icon: roseIcon(pointName) })
+                        .addTo(map)
+                        .bindPopup(L.popup({
+                            closeButton: false,
+                            className: 'rac-popup',
+                            offset: [0, -8]
+                        }).setContent(popupContent))
+                        .openPopup();
+                })();
+                    </text>
+            }
+
+            /* ══════════════════════════════════════════════
+               COMPANY MAP  (geocode address via Nominatim)
+               ══════════════════════════════════════════════ */
+            @if (companyDto != null)
+            {
+                    <text>
+                (function () {
+                    var address     = '@Html.Raw(companyDto.Address?.Replace("'", "\\'").Replace("\n", " "))';
+                    var companyName = '@Html.Raw(companyDto.CompanyName?.Replace("'", "\\'").Replace("\n", " "))';
+                    var taxNo       = '@Html.Raw(companyDto.TaxNumber?.Replace("'", "\\'"))';
+                    var regNo       = '@Html.Raw(companyDto.CommercialRegistrationNumber?.Replace("'", "\\'"))';
+                    var phone       = '@Html.Raw(companyDto.OfficialNumber?.Replace("'", "\\'"))';
+
+                    /* Start centred on Syria while geocoding */
+                    var map = L.map('company-map', {
+                        center: [34.8021, 38.9968],
+                        zoom: 5,
+                        zoomControl: false,
+                        scrollWheelZoom: false
+                    });
+
+                    makeTiles().addTo(map);
+                    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+                    /* Loading indicator */
+                    var loadDiv = document.createElement('div');
+                    loadDiv.style.cssText =
+                        'position:absolute;inset:0;z-index:500;display:flex;align-items:center;' +
+                        'justify-content:center;background:rgba(11,15,25,.6);backdrop-filter:blur(4px);' +
+                        'gap:10px;color:#94a3b8;font-size:13px;font-family:Inter,sans-serif;' +
+                        'border-radius:10px;pointer-events:none';
+                    loadDiv.innerHTML =
+                        '<svg style="animation:spin 1s linear infinite;width:18px;height:18px;' +
+                        'color:#f43f5e" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                        'stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24' +
+                        'l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>' +
+                        'Resolving address…';
+                    document.getElementById('company-map').appendChild(loadDiv);
+
+                    fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
+                          encodeURIComponent(address), {
+                        headers: { 'Accept-Language': 'en', 'User-Agent': 'RAC-Dashboard/1.0' }
+                    })
+                    .then(function(r) { return r.json(); })
+                    .then(function(results) {
+                        loadDiv.remove();
+                        if (!results || !results.length) {
+                            showMapError('company-map', 'Could not resolve address');
+                            return;
+                        }
+                        var lat = parseFloat(results[0].lat);
+                        var lng = parseFloat(results[0].lon);
+
+                        map.flyTo([lat, lng], 15, { duration: 1.4, easeLinearity: 0.3 });
+
+                        addPulse(map, lat, lng);
+
+                        var popupContent = buildPopup(companyName, [
+                            ['Address', address],
+                            ['Tax no.', taxNo],
+                            ['Reg. no.', regNo],
+                            ['Contact', phone]
+                        ]);
+
+                        L.marker([lat, lng], { icon: roseIcon(companyName) })
+                            .addTo(map)
+                            .bindPopup(L.popup({
+                                closeButton: false,
+                                className: 'rac-popup',
+                                offset: [0, -8]
+                            }).setContent(popupContent))
+                            .openPopup();
+                    })
+                    .catch(function() {
+                        loadDiv.remove();
+                        showMapError('company-map', 'Network error — could not load map');
+                    });
+
+                    function showMapError(id, msg) {
+                        var el = document.getElementById(id);
+                        el.innerHTML =
+                            '<div style="height:100%;display:flex;align-items:center;justify-content:center;' +
+                            'gap:10px;color:#94a3b8;font-size:13px;font-family:Inter,sans-serif">' +
+                            '<i class="ti ti-map-off" style="font-size:22px;color:#f43f5e"></i>' +
+                            msg + '</div>';
+                    }
+                })();
+                    </text>
+            }
+
+        })();
+    </script>
+
+    <style>
+        @@keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+}

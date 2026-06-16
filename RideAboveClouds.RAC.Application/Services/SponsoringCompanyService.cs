@@ -6,7 +6,6 @@ using RideAboveClouds.RAC.Application.DTOs.SponsoringCompanyDtos;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.SponsoringCompanyValidation;
-using RideAboveClouds.RAC.Domain;
 
 namespace RideAboveClouds.RAC.Application.Services
 {
@@ -72,6 +71,18 @@ namespace RideAboveClouds.RAC.Application.Services
             var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
 
             companyDto.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(companyDto.CompanyActor.ApplicationUserId);
+
+            return companyDto;
+        }
+
+        public async Task<SponsoringCompanyDto> GetCompanyByUserIdAsync(int userId)
+        {
+            var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(userId);
+
+            if (company is null)
+                throw new NotFoundException("This Company was not found.", userId);
+
+            var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
 
             return companyDto;
         }

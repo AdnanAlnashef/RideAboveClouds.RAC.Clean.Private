@@ -18,6 +18,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             var plans = await _context.ShopePackages
                 .Include(sp => sp.Shope)
                 .Include(sp => sp.ShopePachagePlan)
+                .Include(sp => sp.Shope.Area)
+                .Include(sp => sp.Shope.Area.Governorate)
                 .ToListAsync();
 
             return plans;
@@ -28,6 +30,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             var plan = await _context.ShopePackages
                 .Include(sp => sp.Shope)
                 .Include(sp => sp.ShopePachagePlan)
+                .Include(sp => sp.Shope.Area)
+                .Include(sp => sp.Shope.Area.Governorate)
                 .FirstOrDefaultAsync(p => p.ShopePachagePlan.ConfirmationCode == codeConfirmation && p.ShopeId == userId);
 
             return plan;
@@ -38,6 +42,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             var plan = await _context.ShopePackages
                 .Include(sp => sp.Shope)
                 .Include(sp => sp.ShopePachagePlan)
+                .Include(sp => sp.Shope.Area)
+                .Include(sp => sp.Shope.Area.Governorate)
                 .FirstOrDefaultAsync(sp => sp.Id == id);
 
             return plan;

@@ -6,6 +6,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    @RenderSection("Styles", required: false)
+
     <title>RAC COMMAND — @ViewData["Title"]</title>
     <style>
         @@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
@@ -752,7 +755,8 @@
                     </div>
                 </div>
                 <div class="sb-footer-links">
-                    <a href="#">
+                    <a asp-controller="DashBord" asp-action="Profile" asp-route-userId="@TokenHelper.GetUserId()"
+                        asp-route-role="@TokenHelper.GetRole()">
                         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
                         <span>Profile</span>
                     </a>
@@ -805,9 +809,9 @@
         </div>
     </div>
 
-    @RenderSection("Scripts", required: false)
-
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    @RenderSection("Scripts", required: false)
 
 
     <script>

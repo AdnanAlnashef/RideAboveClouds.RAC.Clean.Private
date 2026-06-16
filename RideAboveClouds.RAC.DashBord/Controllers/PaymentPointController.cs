@@ -71,28 +71,28 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var paymentPointDto = new UpdatePaymentPointVM
             {
                 Id = paymentPoint.Id,
-                ApplicationUserId = paymentPoint.ApplicationUserId,
-                FirstName = paymentPoint.FirstName,
-                LastName = paymentPoint.LastName,
-                Email = paymentPoint.Email,
-                Password = paymentPoint.Password,
-                ExperianceYears = paymentPoint.ExperianceYears,
-                PhoneNumber = paymentPoint.PhoneNumber,
-                NationalId = paymentPoint.NationalId,
+                ApplicationUserId = paymentPoint.User.ApplicationUserId,
+                FirstName = paymentPoint.User.FirstName,
+                LastName = paymentPoint.User.LastName,
+                Email = paymentPoint.User.Email,
+                Password = paymentPoint.User.Password,
+                ExperianceYears = paymentPoint.User.ExperianceYears,
+                PhoneNumber = paymentPoint.User.PhoneNumber,
+                NationalId = paymentPoint.User.NationalId,
                 UserId = paymentPoint.UserId,
                 ChashPointName = paymentPoint.ChashPointName,
                 Address = paymentPoint.Address,
-                PhotoUrl = paymentPoint.PhotoUrl,
-                Banned = paymentPoint.Banned,
-                IsActive = paymentPoint.IsActive,
+                PhotoUrl = paymentPoint.User.PhotoUrl,
+                Banned = paymentPoint.User.Banned,
+                IsActive = paymentPoint.User.IsActive,
                 IsActivePoint = paymentPoint.IsActivePoint,
                 WalletBalance = paymentPoint.WalletBalance,
                 TotalCommissionEarned = paymentPoint.TotalCommissionEarned,
                 CommissionRate = paymentPoint.CommissionRate,
                 Longitude = paymentPoint.Longitude,
                 Latitude = paymentPoint.Latitude,
-                DisplayName = paymentPoint.DisplayName,
-                UserName = paymentPoint.UserName
+                DisplayName = paymentPoint.User.DisplayName,
+                UserName = paymentPoint.User.UserName
             };
 
             return View(paymentPointDto);
