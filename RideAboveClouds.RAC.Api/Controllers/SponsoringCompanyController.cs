@@ -39,6 +39,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _sponsoringCompanyService.GetCompanyByUserIdAsync(userId));
         }
 
+        [HttpGet("get-by-applicationUserId/{applicationUserId}")]
+        [SwaggerOperation(OperationId = "GetCompanyByApplicationUserId")]
+        [ProducesResponseType(typeof(SponsoringCompanyDto), StatusCodes.Status200OK)]
+        public async Task<ActionResult<SponsoringCompanyDto>> GetByUserId([FromRoute] string applicationUserId)
+        {
+            return Ok(await _sponsoringCompanyService.GetCompanyByApplicationUserId(applicationUserId));
+        }
+
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]

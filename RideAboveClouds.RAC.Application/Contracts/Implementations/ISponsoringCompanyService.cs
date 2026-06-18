@@ -10,5 +10,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task UpdateCompanyAsync(UpdateSponsoringCompanyDto companyDto);
         Task AcceptAccountAsync(int companyId, bool isActive);
         Task<SponsoringCompanyDto> GetCompanyByUserIdAsync(int userId);
+        Task<SponsoringCompanyDto> GetCompanyByApplicationUserId(string applicationUserId);
     }
 }

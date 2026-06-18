@@ -19,6 +19,12 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return companies;
         }
 
+        public async Task<SponsoringCompany> GetCompanyByApplicationUserIdAsync(string applicationUserId)
+        {
+            return await _context.SponsoringCompanies.Include(c => c.CompanyActor)
+                .FirstOrDefaultAsync(c => c.CompanyActor.ApplicationUserId == applicationUserId);
+        }
+
         public async Task<SponsoringCompany> GetCompanyWithDetailsByIdAsync(int id)
         {
             var company = await _context.SponsoringCompanies.Include(c => c.CompanyActor)

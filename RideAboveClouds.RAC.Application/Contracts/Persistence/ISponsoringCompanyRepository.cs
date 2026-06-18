@@ -7,5 +7,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
         Task<List<SponsoringCompany>> GetAllCompaniesWithDetailsAsync();
         Task<SponsoringCompany> GetCompanyWithDetailsByIdAsync(int id);
         Task<SponsoringCompany> GetCompanyWithDetailsByUserIdAsync(int userId);
+        Task<SponsoringCompany> GetCompanyByApplicationUserIdAsync(string applicationUserId);
     }
 }

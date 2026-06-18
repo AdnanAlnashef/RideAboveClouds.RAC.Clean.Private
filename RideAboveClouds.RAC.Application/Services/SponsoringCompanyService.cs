@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using System.ComponentModel.Design;
+using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -58,15 +59,41 @@ namespace RideAboveClouds.RAC.Application.Services
 
             foreach (var com in companiesDto)
             {
+                int id = com.CompanyActor.Id;
+                int ex = com.CompanyActor.ExperianceYears;
+                string appId = com.CompanyActor.ApplicationUserId;
                 com.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(com.CompanyActor.ApplicationUserId);
+                com.CompanyActor.Id = id;
+                com.CompanyActor.ApplicationUserId = appId;
+                com.CompanyActor.ExperianceYears = ex;
             }
 
             return companiesDto;
         }
 
+        public async Task<SponsoringCompanyDto> GetCompanyByApplicationUserId(string applicationUserId)
+        {
+            var company = await _sponsoringCompanyRepository.GetCompanyByApplicationUserIdAsync(applicationUserId);
+
+            if (company is null)
+                throw new NotFoundException("This Company was not found.", applicationUserId);
+
+            var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
+
+            companyDto.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(applicationUserId);
+            companyDto.CompanyActor.Id = company.Id;
+            companyDto.CompanyActor.ApplicationUserId = applicationUserId;
+            companyDto.CompanyActor.ExperianceYears = company.CompanyActor.ExperianceYears;
+
+            return companyDto;
+        }
+
         public async Task<SponsoringCompanyDto> GetCompanyByIdAsync(int companyId)
         {
             var company = await _sponsoringCompanyRepository.GetCompanyWithDetailsByIdAsync(companyId);
+
+            if (company is null)
+                throw new NotFoundException("This Company was not found.", companyId);
 
             var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
 
@@ -83,6 +110,11 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new NotFoundException("This Company was not found.", userId);
 
             var companyDto = _mapper.Map<SponsoringCompanyDto>(company);
+
+            companyDto.CompanyActor = await _userServiceIdentity.GetUserByIdAsync(company.CompanyActor.ApplicationUserId);
+            companyDto.CompanyActor.Id = company.Id;
+            companyDto.CompanyActor.ApplicationUserId = company.CompanyActor.ApplicationUserId;
+            companyDto.CompanyActor.ExperianceYears = company.CompanyActor.ExperianceYears;
 
             return companyDto;
         }
