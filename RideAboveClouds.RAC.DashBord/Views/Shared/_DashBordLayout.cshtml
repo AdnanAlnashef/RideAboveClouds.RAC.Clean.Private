@@ -1,7 +1,7 @@
-﻿@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper;
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper;
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -9,7 +9,7 @@
 
     @RenderSection("Styles", required: false)
 
-    <title>RAC COMMAND — @ViewData["Title"]</title>
+    <title><span id="app-title-prefix-dash" data-i18n="app_title_prefix_dash">RAC COMMAND</span> <span data-i18n="app_title_separator_dash">—</span> @ViewData["Title"]</title>
     <style>
         @@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
@@ -639,24 +639,24 @@
                     <svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3" /><circle cx="19" cy="17" r="3" /><path d="M9 9l3-4 2 3h3M9 9l-4 8M12 8l5 9" /></svg>
                 </div>
                 <div class="sb-logo-text">
-                    <div class="sb-logo-title">RAC</div>
-                    <div class="sb-logo-sub">Command</div>
+                    <div class="sb-logo-title" data-i18n="layout_dash_title">RAC</div>
+                    <div class="sb-logo-sub" data-i18n="layout_dash_subtitle">Command</div>
                 </div>
             </div>
 
-            <button class="sb-cta">⚡ INITIALIZE RIDE</button>
-            <div class="sb-nav-label">Primary Systems</div>
+            <button class="sb-cta" data-i18n="layout_initialize_ride">⚡ INITIALIZE RIDE</button>
+            <div class="sb-nav-label" data-i18n="layout_primary_systems">Primary Systems</div>
 
             <nav class="sb-nav" id="main-nav">
                 <a asp-controller="DashBord" asp-action="Index" data-id="dashboard">
                     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
-                    <span>Dashboard</span>
+                    <span data-i18n="layout_nav_dashboard">Dashboard</span>
                 </a>
                 @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator")
                 {
                     <a asp-controller="User" asp-action="Index" data-id="users">
                         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                        <span>Users</span>
+                        <span data-i18n="layout_nav_users">Users</span>
                     </a>
                     <a asp-controller="PaymentPoint" asp-action="Index" data-id="paymentpoints">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -667,23 +667,23 @@
                             <!-- Check mark -->
                             <path d="M9 15l2 2 4-4"></path>
                         </svg>
-                        <span>Payment Point</span>
+                        <span data-i18n="layout_nav_payment_point">Payment Point</span>
                     </a>
                     <a asp-controller="ShopePackagePlan" asp-action="Index" data-id="plans">
                         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="6" height="12" rx="2" /><rect x="9" y="4" width="6" height="16" rx="2" /><rect x="15" y="8" width="6" height="10" rx="2" /><path d="M11 12l1.5 1.5L15 11" /></svg>
-                        <span>Shop Plans</span>
+                        <span data-i18n="layout_nav_shop_plans">Shop Plans</span>
                     </a>
                     <a asp-controller="RiderPackagePlan" asp-action="Index" data-id="plans">
                         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="6" height="12" rx="2" /><rect x="9" y="4" width="6" height="16" rx="2" /><rect x="15" y="8" width="6" height="10" rx="2" /><path d="M11 12l1.5 1.5L15 11" /></svg>
-                        <span>Rider Plans</span>
+                        <span data-i18n="layout_nav_rider_plans">Rider Plans</span>
                     </a>
                     <a asp-controller="Governorate" asp-action="Index" data-id="governorate">
                         <svg viewBox="0 0 24 24"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z" /><path d="M9 3v15" /><path d="M15 6v15" /></svg>
-                        <span>Governorate</span>
+                        <span data-i18n="layout_nav_governorate">Governorate</span>
                     </a>
                     <a asp-controller="Area" asp-action="Index" data-id="area">
                         <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                        <span>Areas</span>
+                        <span data-i18n="layout_nav_areas">Areas</span>
                     </a>
                 }
                 @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator" ||
@@ -701,11 +701,11 @@
                             <!-- Airplane -->
                             <path d="M19.5 4.5L21 3L20 6L23 7L20 8L21 11L19.5 9.5L17 10.5L18 8L16 6L18.5 6.5L19.5 4.5Z" fill="currentColor" />
                         </svg>
-                        <span>Trips</span>
+                        <span data-i18n="layout_nav_trips">Trips</span>
                     </a>
                     <a asp-controller="Track" asp-action="Index" data-id="tracks">
                         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none" /><circle cx="14" cy="12" r="1.5" fill="currentColor" stroke="none" /><circle cx="18" cy="18" r="1.5" fill="currentColor" stroke="none" /></svg>
-                        <span>Tracks</span>
+                        <span data-i18n="layout_nav_tracks">Tracks</span>
                     </a>
                 }
                 @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator" ||
@@ -719,7 +719,7 @@
                             <path d="M8 15h3" />
                             <circle cx="16" cy="16" r="2" />
                         </svg>
-                        <span>Payments Shope Package</span>
+                        <span data-i18n="layout_nav_payments_shope_package">Payments Shope Package</span>
                     </a>
                     <a asp-controller="PaymentsRiderPackage" asp-action="Index" data-id="rider-payments">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -730,7 +730,7 @@
                             <path d="M12 9v4" />
                             <path d="M10.5 11.5h3" />
                         </svg>
-                        <span>Payments Rider Package</span>
+                        <span data-i18n="layout_nav_payments_rider_package">Payments Rider Package</span>
                     </a>
                     <a asp-controller="PaymentsSubscriptionTrip" asp-action="Index" data-id="rider-payments">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -741,7 +741,7 @@
                             <path d="M12 9v4" />
                             <path d="M10.5 11.5h3" />
                         </svg>
-                        <span>Payments Subscription Trip</span>
+                        <span data-i18n="layout_nav_payments_subscription_trip">Payments Subscription Trip</span>
                     </a>
                 }
             </nav>
@@ -758,11 +758,11 @@
                     <a asp-controller="DashBord" asp-action="Profile" asp-route-userId="@TokenHelper.GetUserId()"
                         asp-route-role="@TokenHelper.GetRole()">
                         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
-                        <span>Profile</span>
+                        <span data-i18n="layout_profile">Profile</span>
                     </a>
                     <a asp-controller="Auth" asp-action="Logout">
                         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
-                        <span>Logout</span>
+                        <span data-i18n="layout_nav_logout">Logout</span>
                     </a>
                 </div>
             </div>
@@ -773,9 +773,10 @@
             <div class="topbar">
                 <div class="search-bar">
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-                    <input type="text" placeholder="Search operations, riders, tracks…">
+                    <input type="text" data-i18n-placeholder="layout_search_placeholder" placeholder="Search operations, riders, tracks…">
                 </div>
                 <div class="topbar-right">
+                    <partial name="_LangToggle" />
                     <button class="tb-icon-btn">
                         <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
                         <span class="notif-dot"></span>
@@ -786,7 +787,7 @@
                     <div class="tb-user">
                         <div class="tb-user-info">
                             <div class="tb-user-name">Marcus Vane</div>
-                            <div class="tb-user-sub">Session: ACTIVE</div>
+                            <div class="tb-user-sub" data-i18n="layout_session_active">Session: ACTIVE</div>
                         </div>
                         <div class="tb-avatar">MV</div>
                     </div>
@@ -798,11 +799,11 @@
 
                 <!-- PAGE FOOTER -->
                 <div class="page-footer">
-                    <div class="footer-copy">© 2025 RIDE ABOVE CLOUDS · v2.4.1</div>
+                    <div class="footer-copy" data-i18n="layout_footer_copyright">© 2025 RIDE ABOVE CLOUDS · v2.4.1</div>
                     <div class="footer-links">
-                        <a href="#">DOCS</a>
-                        <a href="#">STATUS</a>
-                        <a href="#">SUPPORT</a>
+                        <a href="#" data-i18n="layout_footer_docs">DOCS</a>
+                        <a href="#" data-i18n="layout_footer_status">STATUS</a>
+                        <a href="#" data-i18n="layout_footer_support">SUPPORT</a>
                     </div>
                 </div>
             </main>
@@ -813,6 +814,7 @@
 
     @RenderSection("Scripts", required: false)
 
+    <partial name="_I18nPartial" />
 
     <script>
         /* ─── Sidebar nav active state ─── */

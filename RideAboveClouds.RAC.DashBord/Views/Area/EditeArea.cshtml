@@ -212,9 +212,9 @@
 
         <div class="form-header">
 
-            <h2>Edit Area</h2>
+            <h2 data-i18n="area_edit_title">Edit Area</h2>
 
-            <span>
+            <span data-i18n="area_edit_subtitle">
                 Update selected area
             </span>
 
@@ -234,10 +234,11 @@
                 <!-- NAME -->
                 <div class="form-group">
 
-                    <label asp-for="Name"></label>
+                    <label asp-for="Name" data-i18n="label_name"></label>
 
                     <input asp-for="Name"
                            class="form-control"
+                           data-i18n-placeholder="common_enter_name"
                            placeholder="Enter name" />
 
                     <span asp-validation-for="Name"></span>
@@ -247,12 +248,12 @@
                 <!-- GOVERNORATE -->
                 <div class="form-group">
 
-                    <label asp-for="GovernorateId"></label>
+                    <label asp-for="GovernorateId" data-i18n="label_governorate"></label>
 
                     <select asp-for="GovernorateId"
                             asp-items="@(new SelectList(ViewBag.Governorates, "Id", "Name"))"
                             class="custom-select">
-                        <option value="">-- Select Governorate --</option>
+                        <option value="" data-i18n="common_select_governorate">-- Select Governorate --</option>
                     </select>
 
                     <span asp-validation-for="GovernorateId"></span>
@@ -266,12 +267,14 @@
 
                 <a asp-controller="Area"
                    asp-action="Index"
-                   class="btn btn-cancel">
+                   class="btn btn-cancel"
+                   data-i18n="common_cancel">
                     Cancel
                 </a>
 
                 <button type="submit"
-                        class="btn btn-create">
+                        class="btn btn-create"
+                        data-i18n="common_save_changes">
                     Save Changes
                 </button>
 

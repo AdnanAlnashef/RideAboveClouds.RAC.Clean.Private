@@ -398,12 +398,16 @@
     <!-- Login card -->
     <div class="card">
 
+        <div style="position:absolute;top:16px;right:16px;z-index:2;">
+            <partial name="_LangToggle" />
+        </div>
+
         <!-- Header -->
         <div class="header">
             <div class="logo-mark">🚲</div>
             <div class="title-block">
-                <div class="brand-name">RideAboveClouds</div>
-                <div class="brand-sub">Admin Panel</div>
+                <div class="brand-name" data-i18n="auth_brand_name">RideAboveClouds</div>
+                <div class="brand-sub" data-i18n="auth_brand_sub">Admin Panel</div>
             </div>
         </div>
 
@@ -426,35 +430,39 @@
 
             <!-- Email -->
             <div class="field">
-                <div class="field-label">Mission Identifier</div>
+                <div class="field-label" data-i18n="auth_label_email">Mission Identifier</div>
                 <input class="input"
                        asp-for="Email"
                        type="email"
+                       data-i18n-placeholder="auth_placeholder_email"
                        placeholder="command@rac.system"
                        autocomplete="email" />
             </div>
 
             <!-- Password -->
             <div class="field">
-                <div class="field-label">Encrypted Key</div>
+                <div class="field-label" data-i18n="auth_label_password">Encrypted Key</div>
                 <input class="input"
                        asp-for="Password"
                        type="password"
+                       data-i18n-placeholder="auth_placeholder_password"
                        placeholder="••••••••••••"
                        autocomplete="current-password" />
             </div>
 
-            <button type="submit" class="btn">Authenticate</button>
+            <button type="submit" class="btn" data-i18n="auth_submit">Authenticate</button>
 
         </form>
 
         <!-- Footer -->
         <div class="footer">
-            <span class="footer-text">SECURE SESSION · RAC SYSTEM</span>
+            <span class="footer-text" data-i18n="auth_footer">SECURE SESSION · RAC SYSTEM</span>
             <span class="footer-dot"></span>
         </div>
 
     </div>
+
+    <partial name="_I18nPartial" />
 
 </body>
 </html>

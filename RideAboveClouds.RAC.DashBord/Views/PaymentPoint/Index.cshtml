@@ -496,10 +496,10 @@
 
     <div class="page-header">
         <div class="page-title">
-            <h2>💳 Payment Points</h2>
-            <span style="color: var(--text-muted); font-size: 13px;">Manage cash points & commissions</span>
+            <h2>💳 <span data-i18n="payment_point_index_title">Payment Points</span></h2>
+            <span style="color: var(--text-muted); font-size: 13px;" data-i18n="payment_point_index_subtitle">Manage cash points & commissions</span>
         </div>
-        <a class="btn" asp-controller="PaymentPoint" asp-action="AddPaymentPoint">
+        <a class="btn" asp-controller="PaymentPoint" asp-action="AddPaymentPoint" data-i18n="payment_point_add">
             ＋ Add Payment Point
         </a>
     </div>
@@ -509,22 +509,22 @@
         <div class="card">
             <span class="card-icon">🏪</span>
             <h3>@Model.Count()</h3>
-            <span>Total Points</span>
+            <span data-i18n="payment_point_total_points">Total Points</span>
         </div>
         <div class="card">
             <span class="card-icon">✅</span>
             <h3>@Model.Count(p => p.IsActivePoint)</h3>
-            <span>Active Points</span>
+            <span data-i18n="payment_point_active_points">Active Points</span>
         </div>
         <div class="card">
             <span class="card-icon">💰</span>
             <h3>@Model.Sum(p => p.WalletBalance).ToString("N0")</h3>
-            <span>Total Wallet Balance</span>
+            <span data-i18n="payment_point_total_wallet">Total Wallet Balance</span>
         </div>
         <div class="card">
             <span class="card-icon">📈</span>
             <h3>@Model.Sum(p => p.TotalCommissionEarned).ToString("N0")</h3>
-            <span>Total Commissions</span>
+            <span data-i18n="payment_point_total_commissions">Total Commissions</span>
         </div>
     </div>
 
@@ -534,11 +534,12 @@
         <input type="text"
                id="searchInput"
                class="search-input"
+               data-i18n-placeholder="payment_point_search_placeholder"
                placeholder="Search by name, email, governorate…"
                autocomplete="off"
                oninput="handleSearch(this.value)" />
-        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">✕</button>
-        <span class="search-count" id="searchCount">@Model.Count() results</span>
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" data-i18n-title="common_clear_search" title="Clear search">✕</button>
+        <span class="search-count" id="searchCount">@Model.Count() <span data-i18n="common_results">results</span></span>
     </div>
 
     <!-- Table -->
@@ -547,14 +548,14 @@
             <thead>
                 <tr>
                     <th style="width:30px;">#</th>
-                    <th>Point Name</th>
-                    <th>Email</th>
-                    <th style="width:80px;">Governorate</th>
-                    <th style="width:100px;">Wallet Balance</th>
-                    <th style="width:110px;">Total Commission</th>
-                    <th style="width:90px;">Commission Rate</th>
-                    <th style="width:70px;">Status</th>
-                    <th style="width:100px; text-align:center;">Actions</th>
+                    <th data-i18n="payment_point_col_point_name">Point Name</th>
+                    <th data-i18n="label_email">Email</th>
+                    <th data-i18n="label_governorate">Governorate</th>
+                    <th data-i18n="payment_point_col_wallet">Wallet Balance</th>
+                    <th data-i18n="payment_point_col_commission">Total Commission</th>
+                    <th data-i18n="payment_point_col_commission_rate">Commission Rate</th>
+                    <th data-i18n="common_status">Status</th>
+                    <th style="width:100px; text-align:center;" data-i18n="common_actions">Actions</th>
                 </tr>
             </thead>
             <tbody id="tableBody">

@@ -173,9 +173,9 @@
 
         <div class="form-header">
 
-            <h2>Edit Governorate</h2>
+            <h2 data-i18n="governorate_edit_title">Edit Governorate</h2>
 
-            <span>
+            <span data-i18n="governorate_edit_subtitle">
                 Update selected name
             </span>
 
@@ -196,10 +196,11 @@
 
                 <div class="form-group">
 
-                    <label asp-for="Name"></label>
+                    <label asp-for="Name" data-i18n="label_name"></label>
 
                     <input asp-for="Name"
                            class="form-control"
+                           data-i18n-placeholder="common_enter_name"
                            placeholder="Enter name" />
 
                     <span asp-validation-for="Name"></span>
@@ -214,12 +215,14 @@
 
                 <a asp-controller="Governorate"
                    asp-action="Index"
-                   class="btn btn-cancel">
+                   class="btn btn-cancel"
+                   data-i18n="common_cancel">
                     Cancel
                 </a>
 
                 <button type="submit"
-                        class="btn btn-create">
+                        class="btn btn-create"
+                        data-i18n="common_save_changes">
                     Save Changes
                 </button>
 

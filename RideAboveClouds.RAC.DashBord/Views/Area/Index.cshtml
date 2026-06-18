@@ -169,15 +169,16 @@
     <div class="page-header">
 
         <div>
-            <h2>Governorates Management</h2>
-            <span style="color: var(--text-muted)">
-                Manage all governorates in the system
+            <h2 data-i18n="area_index_title">Areas Management</h2>
+            <span style="color: var(--text-muted)" data-i18n="area_index_subtitle">
+                Manage all areas in the system
             </span>
         </div>
 
         <a class="btn"
            asp-controller="Area"
-           asp-action="AddArea">
+           asp-action="AddArea"
+           data-i18n="area_add">
             + Add Area
         </a>
 
@@ -190,10 +191,10 @@
 
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Governorate</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
+                    <th data-i18n="common_name">Name</th>
+                    <th data-i18n="label_governorate">Governorate</th>
+                    <th data-i18n="common_edit">Edit</th>
+                    <th data-i18n="common_delete">Delete</th>
                 </tr>
             </thead>
 
@@ -222,7 +223,7 @@
                                asp-action="DeleteArea"
                                asp-route-id="@item.Id"
                                class="icon-btn delete-icon"
-                               onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to delete this item?');">
+                               onclick="event.preventDefault(); openModal(this.href, RacI18n.t('common_delete_confirm'));">
                                 🗑
                             </a>
                         </td>
@@ -243,17 +244,17 @@
 
     <div class="modal-box">
 
-        <div class="modal-title">Confirm Action</div>
+        <div class="modal-title" data-i18n="common_confirm_action">Confirm Action</div>
 
-        <div class="modal-text" id="modalMessage">Are you sure?</div>
+        <div class="modal-text" id="modalMessage" data-i18n="common_are_you_sure">Are you sure?</div>
 
         <div class="modal-actions">
 
-            <button class="modal-btn modal-cancel" onclick="closeModal()">
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">
                 Cancel
             </button>
 
-            <button class="modal-btn modal-confirm" id="modalConfirmBtn">
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn" data-i18n="common_confirm">
                 Confirm
             </button>
 

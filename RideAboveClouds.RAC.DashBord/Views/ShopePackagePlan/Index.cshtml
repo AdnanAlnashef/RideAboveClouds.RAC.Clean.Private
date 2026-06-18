@@ -357,13 +357,14 @@
 
     <div class="page-header">
         <div>
-            <h2>Package Plans Management</h2>
-            <span style="color: var(--text-muted)">Manage shop package plans</span>
+            <h2 data-i18n="shope_package_plan_index_title">Package Plans Management</h2>
+            <span style="color: var(--text-muted)" data-i18n="shope_package_plan_index_subtitle">Manage shop package plans</span>
         </div>
 
         <a class="btn"
            asp-controller="ShopePackagePlan"
-           asp-action="CreatePackagePlan">
+           asp-action="CreatePackagePlan"
+           data-i18n="shope_package_plan_add">
             + Add Plan
         </a>
     </div>
@@ -372,17 +373,17 @@
 
         <div class="card">
             <h3>@(Model?.Count() ?? 0)</h3>
-            <span>Total Plans</span>
+            <span data-i18n="shope_package_plan_total_plans">Total Plans</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => p.IsActive) ?? 0)</h3>
-            <span>Active</span>
+            <span data-i18n="common_active">Active</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => !p.IsActive) ?? 0)</h3>
-            <span>Inactive</span>
+            <span data-i18n="common_inactive">Inactive</span>
         </div>
 
         <div class="card">
@@ -394,7 +395,7 @@
                 }
                 @averagePrice.ToString("F2")
             </h3>
-            <span>Avg. Price</span>
+            <span data-i18n="common_avg_price">Avg. Price</span>
         </div>
 
     </div>
@@ -414,11 +415,12 @@
         <input class="search-input"
                id="searchInput"
                type="text"
+               data-i18n-placeholder="shope_package_plan_search_placeholder"
                placeholder="Search by name, price, duration, or confirmation code..."
                autocomplete="off"
                spellcheck="false" />
 
-        <button class="search-clear" id="searchClear" title="Clear search">
+        <button class="search-clear" id="searchClear" data-i18n-title="common_clear_search" title="Clear search">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                 <path d="M18 6 6 18M6 6l12 12" />
@@ -428,15 +430,15 @@
         <div class="search-divider"></div>
 
         <select class="search-filter" id="statusFilter" title="Filter by status">
-            <option value="all">All Status</option>
-            <option value="active">Active Only</option>
-            <option value="inactive">Inactive Only</option>
+            <option value="all" data-i18n="shope_package_plan_filter_all">All Status</option>
+            <option value="active" data-i18n="shope_package_plan_filter_active">Active Only</option>
+            <option value="inactive" data-i18n="shope_package_plan_filter_inactive">Inactive Only</option>
         </select>
 
         <div class="search-divider"></div>
 
         <span class="search-results-count" id="resultsCount">
-            @(Model?.Count() ?? 0) plans
+            @(Model?.Count() ?? 0) <span data-i18n="shope_package_plan_results_suffix">plans</span>
         </span>
 
     </div>
@@ -447,14 +449,14 @@
 
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Duration (Days)</th>
-                    <th>Price</th>
-                    <th>Confirmation Code</th>
-                    <th>Status</th>
-                    <th>Toggle Active</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
+                    <th data-i18n="common_name">Name</th>
+                    <th data-i18n="label_duration_days">Duration (Days)</th>
+                    <th data-i18n="label_price">Price</th>
+                    <th data-i18n="label_confirmation_code">Confirmation Code</th>
+                    <th data-i18n="common_status">Status</th>
+                    <th data-i18n="common_toggle">Toggle Active</th>
+                    <th data-i18n="common_edit">Edit</th>
+                    <th data-i18n="common_delete">Delete</th>
                 </tr>
             </thead>
 
@@ -488,7 +490,7 @@
                                    asp-route-id="@plan.Id"
                                    asp-route-isActive="@(plan.IsActive ? false : true)"
                                    class="icon-btn @(plan.IsActive ? "active-icon" : "inactive-icon")"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to change the activation status of this plan?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('shope_package_plan_confirm_toggle'));">
 
                                     @(plan.IsActive ? "✔" : "✖")
 
@@ -509,7 +511,7 @@
                                    asp-action="DeletePackagePlan"
                                    asp-route-id="@plan.Id"
                                    class="icon-btn delete-icon"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to delete this plan?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('shope_package_plan_confirm_delete'));">
                                     🗑
                                 </a>
                             </td>
@@ -538,20 +540,20 @@
 <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
 
-        <div class="modal-title">
+        <div class="modal-title" data-i18n="common_confirm_action">
             Confirm Action
         </div>
 
-        <div class="modal-text" id="modalMessage">
+        <div class="modal-text" id="modalMessage" data-i18n="common_are_you_sure">
             Are you sure?
         </div>
 
         <div class="modal-actions">
-            <button class="modal-btn modal-cancel" onclick="closeModal()">
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">
                 Cancel
             </button>
 
-            <button class="modal-btn modal-confirm" id="modalConfirmBtn">
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn" data-i18n="common_confirm">
                 Confirm
             </button>
         </div>
@@ -664,7 +666,7 @@
                 }
             });
 
-            resultsCount.textContent = visible + (visible === 1 ? " plan" : " plans");
+            resultsCount.textContent = visible + ' ' + RacI18n.t('shope_package_plan_results_suffix');
 
             let noResults = document.getElementById("noResultsRow");
 
@@ -672,7 +674,7 @@
                 if (!noResults) {
                     const tr = document.createElement("tr");
                     tr.id = "noResultsRow";
-                    tr.innerHTML = '<td colspan="8" class="empty-row">No results match your search</td>';
+                    tr.innerHTML = '<td colspan="8" class="empty-row">' + RacI18n.t('shope_package_plan_no_search') + '</td>';
                     tbody.appendChild(tr);
                 }
             } else {

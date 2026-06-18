@@ -531,13 +531,13 @@
     <!-- HEADER -->
     <div class="page-header">
         <div class="header-left">
-            <h2>Tracks Management</h2>
-            <p>Manage and monitor all system tracks</p>
+            <h2 data-i18n="track_index_title">Tracks Management</h2>
+            <p data-i18n="track_index_subtitle">Manage and monitor all system tracks</p>
         </div>
         <a class="btn-add"
            asp-controller="Track"
            asp-action="CreateTrack">
-            <span class="plus">+</span> Add Track
+            <span class="plus">+</span> <span data-i18n="track_add">Add Track</span>
         </a>
     </div>
 
@@ -554,17 +554,17 @@
         <div class="stat-card">
             <span class="stat-icon">🛤</span>
             <div class="stat-value">@Model.Count()</div>
-            <div class="stat-label">Total Tracks</div>
+            <div class="stat-label" data-i18n="track_total_tracks">Total Tracks</div>
         </div>
         <div class="stat-card">
             <span class="stat-icon">📏</span>
             <div class="stat-value">@Model.Sum(t => t.TotalDistance).ToString("F1")</div>
-            <div class="stat-label">Total Distance (km)</div>
+            <div class="stat-label" data-i18n="track_total_distance">Total Distance (km)</div>
         </div>
         <div class="stat-card">
             <span class="stat-icon">⏱</span>
             <div class="stat-value">@(Model.Any() ? Model.Average(t => t.ExpectedTime).ToString("F0") : "0")</div>
-            <div class="stat-label">Avg Expected Time (min)</div>
+            <div class="stat-label" data-i18n="track_avg_time">Avg Expected Time (min)</div>
         </div>
     </div>
 
@@ -573,7 +573,7 @@
 
         <div class="table-header-bar">
             <div class="dot"></div>
-            <span>@Model.Count() tracks loaded</span>
+            <span>@Model.Count() <span data-i18n="track_loaded_count">tracks loaded</span></span>
         </div>
 
         <div class="table-scroll">
@@ -593,17 +593,17 @@
                 </colgroup>
                 <thead>
                     <tr>
-                        <th title="Starting Longitude">Lng (Start)</th>
-                        <th title="Starting Latitude">Lat (Start)</th>
-                        <th title="Ending Longitude">Lng (End)</th>
-                        <th title="Ending Latitude">Lat (End)</th>
-                        <th>Distance</th>
-                        <th>Exp. Time</th>
-                        <th>Start Point</th>
-                        <th>End Point</th>
-                        <th>Map</th>
-                        <th>Edit</th>
-                        <th>Del</th>
+                        <th data-i18n-title="track_col_lng_start" title="Starting Longitude" data-i18n="track_col_lng_start">Lng (Start)</th>
+                        <th data-i18n-title="track_col_lat_start" title="Starting Latitude" data-i18n="track_col_lat_start">Lat (Start)</th>
+                        <th data-i18n-title="track_col_lng_end" title="Ending Longitude" data-i18n="track_col_lng_end">Lng (End)</th>
+                        <th data-i18n-title="track_col_lat_end" title="Ending Latitude" data-i18n="track_col_lat_end">Lat (End)</th>
+                        <th data-i18n="track_col_distance">Distance</th>
+                        <th data-i18n="track_col_exp_time">Exp. Time</th>
+                        <th data-i18n="track_col_start_point">Start Point</th>
+                        <th data-i18n="track_col_end_point">End Point</th>
+                        <th data-i18n="track_col_map">Map</th>
+                        <th data-i18n="common_edit">Edit</th>
+                        <th data-i18n="track_col_del">Del</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -625,6 +625,7 @@
                                    asp-action="ViewMap"
                                    asp-route-id="@track.Id"
                                    class="icon-btn map-btn"
+                                   data-i18n-title="track_view_on_map"
                                    title="View on Map">
                                     🗺
                                 </a>
@@ -636,6 +637,7 @@
                                    asp-action="EditTrack"
                                    asp-route-id="@track.Id"
                                    class="icon-btn edit-btn"
+                                   data-i18n-title="track_edit_track"
                                    title="Edit Track">
                                     ✏
                                 </a>
@@ -647,8 +649,9 @@
                                    asp-action="DeleteTrack"
                                    asp-route-id="@track.Id"
                                    class="icon-btn delete-btn"
+                                   data-i18n-title="common_delete"
                                    title="Delete Track"
-                                   onclick="event.preventDefault(); openModal(this.href, 'This action will permanently delete the selected track.');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('track_delete_confirm'));">
                                     🗑
                                 </a>
                             </td>
@@ -666,13 +669,13 @@
 <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-icon">🗑️</div>
-        <div class="modal-title">Delete Track</div>
-        <div class="modal-text" id="modalMessage">
+        <div class="modal-title" data-i18n="track_delete_title">Delete Track</div>
+        <div class="modal-text" id="modalMessage" data-i18n="track_delete_confirm">
             This action will permanently delete the selected track.
         </div>
         <div class="modal-actions">
-            <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
-            <button class="modal-btn modal-confirm" id="modalConfirmBtn">Delete</button>
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">Cancel</button>
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn" data-i18n="common_delete">Delete</button>
         </div>
     </div>
 </div>

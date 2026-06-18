@@ -1,0 +1,132 @@
+<!-- Language switch confirmation modal -->
+<div id="rac-lang-modal" class="rac-lang-modal-overlay" style="display:none;">
+    <div class="rac-lang-modal-box">
+        <div id="rac-lang-modal-title" class="rac-lang-modal-title" data-i18n="lang_switch_title">Switch Language</div>
+        <div id="rac-lang-modal-message" class="rac-lang-modal-message" data-i18n="lang_switch_confirm">Are you sure you want to switch language?</div>
+        <div class="rac-lang-modal-actions">
+            <button type="button" id="rac-lang-modal-cancel" class="rac-lang-modal-btn rac-lang-modal-cancel" data-i18n="common_cancel">Cancel</button>
+            <button type="button" id="rac-lang-modal-confirm" class="rac-lang-modal-btn rac-lang-modal-confirm" data-i18n="common_confirm">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rac-lang-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    }
+
+    .rac-lang-modal-box {
+        background: #111827;
+        border: 1px solid #1f2937;
+        padding: 28px 32px;
+        border-radius: 14px;
+        width: 380px;
+        max-width: 92vw;
+        text-align: center;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .rac-lang-modal-title {
+        color: #f8fafc;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 0.3px;
+    }
+
+    .rac-lang-modal-message {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 22px;
+        line-height: 1.5;
+    }
+
+    .rac-lang-modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .rac-lang-modal-btn {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: opacity 0.15s;
+    }
+
+    .rac-lang-modal-btn:hover {
+        opacity: 0.9;
+    }
+
+    .rac-lang-modal-confirm {
+        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        color: #fff;
+    }
+
+    .rac-lang-modal-cancel {
+        background: #1f2937;
+        color: #f8fafc;
+    }
+
+    .rac-lang-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        cursor: pointer;
+        color: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 5px 10px;
+        transition: background 0.15s, border-color 0.15s;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+    }
+
+    .rac-lang-toggle-btn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .rac-lang-toggle-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+    }
+
+    .navbar .rac-lang-toggle-btn {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.2);
+        margin-right: 8px;
+    }
+
+    .topbar .rac-lang-toggle-btn {
+        color: var(--text2, #8ba0bc);
+        border-color: var(--border2, #243352);
+        height: 30px;
+    }
+
+    .topbar .rac-lang-toggle-btn:hover {
+        color: var(--text, #e8edf5);
+        background: var(--surface3, #182034);
+    }
+</style>
+
+<script src="~/js/lang/en.js" asp-append-version="true"></script>
+<script src="~/js/lang/ar.js" asp-append-version="true"></script>
+<script src="~/js/i18n.js" asp-append-version="true"></script>

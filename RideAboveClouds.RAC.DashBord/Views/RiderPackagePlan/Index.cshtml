@@ -233,13 +233,14 @@
 
     <div class="page-header">
         <div>
-            <h2>Rider Package Plans</h2>
-            <span style="color: var(--text-muted)">Manage rider plans</span>
+            <h2 data-i18n="rider_package_plan_index_title">Rider Package Plans</h2>
+            <span style="color: var(--text-muted)" data-i18n="rider_package_plan_index_subtitle">Manage rider plans</span>
         </div>
 
         <a class="btn"
            asp-controller="RiderPackagePlan"
-           asp-action="CreatePackagePlan">
+           asp-action="CreatePackagePlan"
+           data-i18n="rider_package_plan_add">
             + Add Plan
         </a>
     </div>
@@ -248,17 +249,17 @@
 
         <div class="card">
             <h3>@(Model?.Count() ?? 0)</h3>
-            <span>Total</span>
+            <span data-i18n="common_total">Total</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => p.IsActive) ?? 0)</h3>
-            <span>Active</span>
+            <span data-i18n="common_active">Active</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => !p.IsActive) ?? 0)</h3>
-            <span>Inactive</span>
+            <span data-i18n="common_inactive">Inactive</span>
         </div>
 
         <div class="card">
@@ -268,7 +269,7 @@
                 }
                 @avg.ToString("F2")
             </h3>
-            <span>Avg Price</span>
+            <span data-i18n="common_avg_price">Avg Price</span>
         </div>
 
     </div>
@@ -278,15 +279,15 @@
         <table>
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Duration</th>
-                    <th>Trip Number</th>
-                    <th>Price</th>
-                    <th>Confirmation</th>
-                    <th>Status</th>
-                    <th>Toggle</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
+                    <th data-i18n="common_name">Name</th>
+                    <th data-i18n="rider_package_plan_col_duration">Duration</th>
+                    <th data-i18n="label_trip_number">Trip Number</th>
+                    <th data-i18n="label_price">Price</th>
+                    <th data-i18n="rider_package_plan_col_confirmation">Confirmation</th>
+                    <th data-i18n="common_status">Status</th>
+                    <th data-i18n="rider_package_plan_col_toggle">Toggle</th>
+                    <th data-i18n="common_edit">Edit</th>
+                    <th data-i18n="common_delete">Delete</th>
                 </tr>
             </thead>
 
@@ -322,7 +323,7 @@
                                    asp-route-id="@plan.Id"
                                    asp-route-isActive="@(plan.IsActive ? false : true)"
                                    class="icon-btn @(plan.IsActive ? "active-icon" : "inactive-icon")"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Change status?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('common_change_status'));">
                                     @(plan.IsActive ? "✔" : "✖")
                                 </a>
                             </td>
@@ -341,7 +342,7 @@
                                    asp-action="DeletePackagePlan"
                                    asp-route-id="@plan.Id"
                                    class="icon-btn delete-icon"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Delete this plan?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('rider_package_plan_confirm_delete'));">
                                     🗑
                                 </a>
                             </td>
@@ -352,7 +353,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="9" class="empty-row">
+                        <td colspan="9" class="empty-row" data-i18n="rider_package_plan_no_results">
                             No plans found
                         </td>
                     </tr>
@@ -368,11 +369,11 @@
 <!-- Modal نفس السابق -->
 <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
-        <div id="modalMessage">Are you sure?</div>
+        <div id="modalMessage" data-i18n="common_are_you_sure">Are you sure?</div>
 
         <div class="modal-actions">
-            <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
-            <button class="modal-btn modal-confirm" id="modalConfirmBtn">Confirm</button>
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">Cancel</button>
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn" data-i18n="common_confirm">Confirm</button>
         </div>
     </div>
 </div>

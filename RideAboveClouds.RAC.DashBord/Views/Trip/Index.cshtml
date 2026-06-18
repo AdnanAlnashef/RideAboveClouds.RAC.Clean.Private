@@ -262,13 +262,14 @@
 
     <div class="page-header">
         <div>
-            <h2>Trips Management</h2>
-            <span style="color: var(--text-muted)">Manage all trips in the system</span>
+            <h2 data-i18n="trip_index_title">Trips Management</h2>
+            <span style="color: var(--text-muted)" data-i18n="trip_index_subtitle">Manage all trips in the system</span>
         </div>
 
         <a class="btn"
            asp-controller="Trip"
-           asp-action="AddTrip">
+           asp-action="AddTrip"
+           data-i18n="trip_add">
             + Add Trip
         </a>
     </div>
@@ -277,17 +278,17 @@
 
         <div class="card">
             <h3>@(Model?.Count() ?? 0)</h3>
-            <span>Total Trips</span>
+            <span data-i18n="trip_total_trips">Total Trips</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => p.Status) ?? 0)</h3>
-            <span>Acceptable Trips</span>
+            <span data-i18n="trip_acceptable">Acceptable Trips</span>
         </div>
 
         <div class="card">
             <h3>@(Model?.Count(p => !p.Status) ?? 0)</h3>
-            <span>Not Acceptable Trips</span>
+            <span data-i18n="trip_not_acceptable">Not Acceptable Trips</span>
         </div>
 
     </div>
@@ -298,16 +299,16 @@
 
             <thead>
                 <tr>
-                    <th>Range Riders</th>
-                    <th>Cost</th>
-                    <th>Date Time</th>
-                    <th>Confirmation Code</th>
-                    <th>Trip Type</th>
-                    <th>Orginator</th>
-                    <th>Track Id</th>
-                    <th>Status</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
+                    <th data-i18n="label_range_riders">Range Riders</th>
+                    <th data-i18n="label_cost">Cost</th>
+                    <th data-i18n="label_datetime">Date Time</th>
+                    <th data-i18n="label_confirmation_code">Confirmation Code</th>
+                    <th data-i18n="trip_col_trip_type">Trip Type</th>
+                    <th data-i18n="label_originator">Orginator</th>
+                    <th data-i18n="trip_col_track_id">Track Id</th>
+                    <th data-i18n="common_status">Status</th>
+                    <th data-i18n="common_edit">Edit</th>
+                    <th data-i18n="common_delete">Delete</th>
                 </tr>
             </thead>
 
@@ -343,7 +344,7 @@
                                    asp-route-id="@trip.Id"
                                    asp-route-status="@(trip.Status ? false : true)"
                                    class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon")"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to change the activation status of this trip?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_status'));">
 
                                     @(trip.Status ? "✔" : "✖")
 
@@ -364,7 +365,7 @@
                                    asp-action="DeleteTrip"
                                    asp-route-id="@trip.Id"
                                    class="icon-btn delete-icon"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Are you sure you want to delete this trip?');">
+                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_delete'));">
                                     🗑
                                 </a>
                             </td>
@@ -375,7 +376,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="8" class="empty-row">
+                        <td colspan="8" class="empty-row" data-i18n="trip_no_results">
                             No trips found
                         </td>
                     </tr>
@@ -393,20 +394,20 @@
 <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
 
-        <div class="modal-title">
+        <div class="modal-title" data-i18n="common_confirm_action">
             Confirm Action
         </div>
 
-        <div class="modal-text" id="modalMessage">
+        <div class="modal-text" id="modalMessage" data-i18n="common_are_you_sure">
             Are you sure?
         </div>
 
         <div class="modal-actions">
-            <button class="modal-btn modal-cancel" onclick="closeModal()">
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">
                 Cancel
             </button>
 
-            <button class="modal-btn modal-confirm" id="modalConfirmBtn">
+            <button class="modal-btn modal-confirm" id="modalConfirmBtn" data-i18n="common_confirm">
                 Confirm
             </button>
         </div>

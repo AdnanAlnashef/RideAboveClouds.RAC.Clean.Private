@@ -406,12 +406,12 @@
 <!-- PAGE HEADER -->
 <div class="page-head">
     <div>
-        <div class="page-title">Dashboard Overview</div>
-        <div class="page-sub">MON, 15 JUL 2025 &nbsp;·&nbsp; ALL SYSTEMS NOMINAL</div>
+        <div class="page-title" data-i18n="dashboard_title">Dashboard Overview</div>
+        <div class="page-sub">MON, 15 JUL 2025 &nbsp;·&nbsp; <span data-i18n="dashboard_subtitle">ALL SYSTEMS NOMINAL</span></div>
     </div>
     <div class="live-badge">
         <span class="live-dot"></span>
-        LIVE FEED
+        <span data-i18n="dashboard_live_feed">LIVE FEED</span>
     </div>
 </div>
 
@@ -422,10 +422,10 @@
     <div class="card net-card">
         <div class="net-card-head">
             <div>
-                <div class="net-label">Active Riders / Network Load</div>
+                <div class="net-label" data-i18n="dashboard_active_riders">Active Riders / Network Load</div>
                 <div style="display:flex;align-items:baseline">
                     <span class="net-value" id="rider-count">1,284</span>
-                    <span class="net-unit">RIDERS</span>
+                    <span class="net-unit" data-i18n="dashboard_riders_unit">RIDERS</span>
                 </div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
@@ -445,7 +445,7 @@
 
     <!-- Active Region -->
     <div class="card region-card">
-        <div class="region-label">Active Region</div>
+        <div class="region-label" data-i18n="dashboard_active_region">Active Region</div>
         <div class="region-map">
             <svg viewBox="0 0 290 120" preserveAspectRatio="none">
                 <defs>
@@ -466,11 +466,11 @@
             </svg>
         </div>
         <div class="region-name-bar">
-            MENA — Ride Network
-            <div class="region-name-sub">SECTOR 7 · NODE CLUSTER ALPHA</div>
+            <span data-i18n="dashboard_region_name">MENA — Ride Network</span>
+            <div class="region-name-sub" data-i18n="dashboard_region_sub">SECTOR 7 · NODE CLUSTER ALPHA</div>
         </div>
         <div class="region-latency">
-            <div class="region-lat-label">Network Latency</div>
+            <div class="region-lat-label" data-i18n="dashboard_network_latency">Network Latency</div>
             <div class="region-lat-val">18ms ▼</div>
         </div>
     </div>
@@ -482,7 +482,7 @@
     <!-- Mission 1 — LIVE -->
     <div class="card mission-card">
         <div class="mc-header">
-            <div class="mc-tag live"><span class="live-flash"></span>LIVE</div>
+            <div class="mc-tag live"><span class="live-flash"></span><span data-i18n="dashboard_mission_live">LIVE</span></div>
             <div class="mc-id">OP-2284</div>
         </div>
         <div class="mc-title">Mountain Circuit</div>
@@ -490,11 +490,11 @@
         <div class="mc-divider"></div>
         <div class="mc-stats">
             <div>
-                <div class="mc-stat-label">Riders</div>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_riders">Riders</div>
                 <div class="mc-stat-val accent">142</div>
             </div>
             <div>
-                <div class="mc-stat-label">Intensity</div>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_intensity">Intensity</div>
                 <div class="intensity-dots">
                     <span class="idot on"></span><span class="idot on"></span><span class="idot on"></span>
                     <span class="idot off"></span><span class="idot off"></span>
@@ -508,7 +508,7 @@
         <div class="mc-header">
             <div class="mc-tag sched">
                 <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                SCHEDULED
+                <span data-i18n="dashboard_mission_scheduled">SCHEDULED</span>
             </div>
             <div class="mc-id">OP-2291</div>
         </div>
@@ -517,11 +517,11 @@
         <div class="mc-divider"></div>
         <div class="mc-stats">
             <div>
-                <div class="mc-stat-label">Registered</div>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_registered">Registered</div>
                 <div class="mc-stat-val green">89</div>
             </div>
             <div>
-                <div class="mc-stat-label">Intensity</div>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_intensity">Intensity</div>
                 <div class="intensity-dots">
                     <span class="idot on"></span><span class="idot on"></span>
                     <span class="idot off"></span><span class="idot off"></span><span class="idot off"></span>
@@ -535,7 +535,7 @@
         <div class="mc-header">
             <div class="mc-tag last">
                 <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-3.5" /></svg>
-                ARCHIVED
+                <span data-i18n="dashboard_mission_archived">ARCHIVED</span>
             </div>
             <div class="mc-id">OP-2271</div>
         </div>
@@ -544,12 +544,12 @@
         <div class="mc-divider"></div>
         <div class="mc-stats">
             <div>
-                <div class="mc-stat-label">Finished</div>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_finished">Finished</div>
                 <div class="mc-stat-val">204</div>
             </div>
             <div>
-                <div class="mc-stat-label">Result</div>
-                <span class="status-chip chip-archive">COMPLETE</span>
+                <div class="mc-stat-label" data-i18n="dashboard_stat_result">Result</div>
+                <span class="status-chip chip-archive" data-i18n="dashboard_status_complete">COMPLETE</span>
             </div>
         </div>
     </div>
