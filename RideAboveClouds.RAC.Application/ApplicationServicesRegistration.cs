@@ -12,7 +12,6 @@ namespace RideAboveClouds.RAC.Application
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             services.AddAutoMapper(Assembly.GetExecutingAssembly());
-            //services.AddAutoMapper(typeof(TripProfile));
 
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
@@ -32,12 +31,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<ISponsoringCompanyService, SponsoringCompanyService>();
             services.AddScoped<ITripRequestService, TripRequestService>();
             services.AddScoped<ITripReviewService, TripReviewService>();
-
-            //services.AddAutoMapper(typeof(GetUserListQueryHandler).Assembly);
-
-            //zain and rayan were here  :);
-
-            //services.AddMediatR(typeof(GetUserListQueryHandler).Assembly);
+            services.AddScoped<ISupervisorMissionService, SupervisorMissionService>();
 
             services.AddSwaggerGen(options =>
             {

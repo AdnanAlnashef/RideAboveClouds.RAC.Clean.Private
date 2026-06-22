@@ -59,9 +59,16 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = registrationRequset.DisplayName,
                 NationalId = registrationRequset.NationalId,
-                GovernorateId = registrationRequset.GovernorateId,
-                PhotoUrl = registrationRequset.PhotoUrl
+                GovernorateId = registrationRequset.GovernorateId
             };
+
+            if (registrationRequset.PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await registrationRequset.PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
 
             user.IsActive = registrationRequset.RegistrationType == RegistrationType.Rider ? true : false;
 
@@ -101,9 +108,16 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = companyRegistrationRequest.DisplayName,
                 NationalId = companyRegistrationRequest.NationalId,
-                GovernorateId = companyRegistrationRequest.GovernorateId,
-                PhotoUrl = companyRegistrationRequest.PhotoUrl
+                GovernorateId = companyRegistrationRequest.GovernorateId
             };
+
+            if (companyRegistrationRequest.PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await companyRegistrationRequest.PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
 
             var result = await _userManager.CreateAsync(user, companyRegistrationRequest.Password);
 
@@ -134,9 +148,16 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = paymentRegistrationRequest.DisplayName,
                 NationalId = paymentRegistrationRequest.NationalId,
-                GovernorateId = paymentRegistrationRequest.GovernorateId,
-                PhotoUrl = paymentRegistrationRequest.PhotoUrl
+                GovernorateId = paymentRegistrationRequest.GovernorateId
             };
+
+            if (paymentRegistrationRequest.PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await paymentRegistrationRequest.PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
 
             var result = await _userManager.CreateAsync(user, paymentRegistrationRequest.Password);
 

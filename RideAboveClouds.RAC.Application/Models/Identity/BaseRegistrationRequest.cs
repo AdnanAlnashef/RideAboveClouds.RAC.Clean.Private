@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace RideAboveClouds.RAC.Application.Models.Identity
 {
@@ -27,5 +28,6 @@ namespace RideAboveClouds.RAC.Application.Models.Identity
         public int GovernorateId { get; set; }
         public int ExperianceYears { get; set; }
         public string PhoneNumber { get; set; }
+        public IFormFile? PhotoFile { get; set; }
     }
 }

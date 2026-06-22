@@ -114,8 +114,17 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new BadRequestException("Validation failed.", validationResult);
 
             var usr = await _userRepository.GetByIdAsync(user.Id);
+
             if (usr is null)
                 throw new NotFoundException("This user not exists.", user.Id);
+
+            if (user.PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await user.PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+            }
 
             await _userServiceIdentity.UpdateUserAsync(user, usr.ApplicationUserId);
 
