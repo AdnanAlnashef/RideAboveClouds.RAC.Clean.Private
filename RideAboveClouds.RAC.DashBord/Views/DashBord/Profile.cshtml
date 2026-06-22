@@ -427,7 +427,7 @@
             {
                 <img class="avatar-circle"
                      src="data:image/jpeg;base64,@photoBase64"
-                     alt="Profile photo" />
+                     alt="" data-i18n-aria="profile_photo_alt" aria-label="Profile photo" />
             }
             else
             {
@@ -455,7 +455,7 @@
                 }
                 else if (companyDto != null)
                 {
-                    <span>Company · ID #@companyDto.Id</span>
+                    <span data-i18n="profile_company_id_label">Company · ID #@companyDto.Id</span>
                 }
             </div>
 
@@ -463,26 +463,33 @@
                 @switch (role)
                 {
                     case "Administrator":
-                        <span class="badge badge-role"><i class="ti ti-shield-check"></i> Administrator</span>
+                        <span class="badge badge-role"><i class="ti ti-shield-check"></i> <span data-i18n="profile_admin_role">Administrator</span></span>
                         break;
                     case "SuperAdmin":
-                        <span class="badge badge-role"><i class="ti ti-crown"></i> Super Admin</span>
+                        <span class="badge badge-role"><i class="ti ti-crown"></i> <span data-i18n="profile_super_admin_role">Super Admin</span></span>
                         break;
                     case "Supervisor":
-                        <span class="badge badge-role"><i class="ti ti-eye"></i> Supervisor</span>
+                        <span class="badge badge-role"><i class="ti ti-eye"></i> <span data-i18n="profile_supervisor_role">Supervisor</span></span>
                         break;
                     case "PaymentPoint":
-                        <span class="badge badge-role"><i class="ti ti-cash"></i> Payment Point</span>
+                        <span class="badge badge-role"><i class="ti ti-cash"></i> <span data-i18n="profile_payment_point_role">Payment Point</span></span>
                         if (paymentDto != null)
                         {
                             <span class="badge @(paymentDto.IsActivePoint ? "badge-active" : "badge-warning")">
                                 <i class="ti @(paymentDto.IsActivePoint ? "ti-map-pin" : "ti-map-pin-off")"></i>
-                                @(paymentDto.IsActivePoint ? "Point online" : "Point offline")
+                                @if (paymentDto.IsActivePoint)
+                                {
+                                    <span data-i18n="profile_point_online">Point online</span>
+                                }
+                                else
+                                {
+                                    <span data-i18n="profile_point_offline">Point offline</span>
+                                }
                             </span>
                         }
                         break;
                     case "Company":
-                        <span class="badge badge-role"><i class="ti ti-building"></i> Sponsoring Company</span>
+                        <span class="badge badge-role"><i class="ti ti-building"></i> <span data-i18n="profile_sponsoring_company_role">Sponsoring Company</span></span>
                         break;
                 }
 
@@ -490,11 +497,18 @@
                 {
                     <span class="badge @(isActive ? "badge-active" : "badge-inactive")">
                         <i class="ti @(isActive ? "ti-circle-check" : "ti-circle-x")"></i>
-                        @(isActive ? "Active" : "Inactive")
+                        @if (isActive)
+                        {
+                            <span data-i18n="common_active">Active</span>
+                        }
+                        else
+                        {
+                            <span data-i18n="common_inactive">Inactive</span>
+                        }
                     </span>
                     if (isBanned)
                     {
-                        <span class="badge badge-banned"><i class="ti ti-ban"></i> Banned</span>
+                        <span class="badge badge-banned"><i class="ti ti-ban"></i> <span data-i18n="common_banned">Banned</span></span>
                     }
                 }
             </div>
@@ -531,29 +545,43 @@
     @if (userDto != null)
     {
         <div class="section-block">
-            <div class="section-title"><i class="ti ti-id-badge"></i> Identity</div>
+            <div class="section-title"><i class="ti ti-id-badge"></i> <span data-i18n="profile_section_identity">Identity</span></div>
             <div class="cards-grid">
-                <div class="info-card"><div class="label">First name</div><div class="value">@userDto.FirstName</div></div>
-                <div class="info-card"><div class="label">Last name</div><div class="value">@userDto.LastName</div></div>
-                <div class="info-card"><div class="label">Display name</div><div class="value">@userDto.DisplayName</div></div>
-                <div class="info-card"><div class="label">Username</div><div class="value">@userDto.UserName</div></div>
-                <div class="info-card"><div class="label">National ID</div><div class="value">@userDto.NationalId</div></div>
-                <div class="info-card"><div class="label">Experience</div><div class="value">@userDto.ExperianceYears years</div></div>
-                <div class="info-card"><div class="label">Governorate</div><div class="value">@(userDto.Governorate?.Name ?? "—")</div></div>
-                <div class="info-card"><div class="label">Phone</div><div class="value">@userDto.PhoneNumber</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_first_name">First name</div><div class="value">@userDto.FirstName</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_last_name">Last name</div><div class="value">@userDto.LastName</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_display_name">Display name</div><div class="value">@userDto.DisplayName</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_username">Username</div><div class="value">@userDto.UserName</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_national_id">National ID</div><div class="value">@userDto.NationalId</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_experience_years">Experience</div><div class="value">@userDto.ExperianceYears <span data-i18n="profile_years_suffix">years</span></div></div>
+                <div class="info-card"><div class="label" data-i18n="label_governorate">Governorate</div><div class="value">@(userDto.Governorate?.Name ?? "—")</div></div>
+                <div class="info-card"><div class="label" data-i18n="label_phone_number">Phone</div><div class="value">@userDto.PhoneNumber</div></div>
             </div>
         </div>
 
         <div class="section-block">
-            <div class="section-title"><i class="ti ti-lock"></i> Account status</div>
+            <div class="section-title"><i class="ti ti-lock"></i> <span data-i18n="profile_section_account_status">Account status</span></div>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
                 <span class="badge @(userDto.IsActive ? "badge-active" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
                     <i class="ti @(userDto.IsActive ? "ti-circle-check" : "ti-circle-x")"></i>
-                    @(userDto.IsActive ? "Account active" : "Account inactive")
+                    @if (userDto.IsActive)
+                    {
+                        <span data-i18n="profile_account_active">Account active</span>
+                    }
+                    else
+                    {
+                        <span data-i18n="profile_account_inactive">Account inactive</span>
+                    }
                 </span>
                 <span class="badge @(userDto.Banned ? "badge-banned" : "badge-inactive")" style="padding:8px 18px;font-size:13px">
                     <i class="ti @(userDto.Banned ? "ti-ban" : "ti-circle-dashed-check")"></i>
-                    @(userDto.Banned ? "Banned" : "Not banned")
+                    @if (userDto.Banned)
+                    {
+                        <span data-i18n="common_banned">Banned</span>
+                    }
+                    else
+                    {
+                        <span data-i18n="profile_not_banned">Not banned</span>
+                    }
                 </span>
             </div>
         </div>
@@ -567,20 +595,20 @@
         <div class="stat-row">
             <div class="stat-card">
                 <div class="stat-val">$@paymentDto.WalletBalance.ToString("N2")</div>
-                <div class="stat-lbl">Wallet balance</div>
+                <div class="stat-lbl" data-i18n="profile_wallet_balance">Wallet balance</div>
             </div>
             <div class="stat-card">
                 <div class="stat-val">$@paymentDto.TotalCommissionEarned.ToString("N2")</div>
-                <div class="stat-lbl">Total commission earned</div>
+                <div class="stat-lbl" data-i18n="profile_total_commission_earned">Total commission earned</div>
             </div>
             <div class="stat-card">
                 <div class="stat-val">@paymentDto.CommissionRate.ToString("P1")</div>
-                <div class="stat-lbl">Commission rate</div>
+                <div class="stat-lbl" data-i18n="profile_commission_rate">Commission rate</div>
             </div>
         </div>
 
         <div class="section-block">
-            <div class="section-title"><i class="ti ti-building-store"></i> Point details</div>
+            <div class="section-title"><i class="ti ti-building-store"></i> <span data-i18n="profile_point_details">Point details</span></div>
             <div class="cards-grid">
                 <div class="info-card"><div class="label">First name</div><div class="value">@paymentDto.User.FirstName</div></div>
                 <div class="info-card"><div class="label">Last name</div><div class="value">@paymentDto.User.LastName</div></div>
@@ -792,10 +820,10 @@
                     addPulse(map, lat, lng);
 
                     var popupContent = buildPopup(pointName, [
-                        ['Status',     status],
-                        ['Address',    address],
-                        ['Wallet',     wallet],
-                        ['Commission', commission]
+                        [RacI18n.t('common_status'),     status],
+                        [RacI18n.t('label_address'),    address],
+                        [RacI18n.t('map_wallet'),     wallet],
+                        [RacI18n.t('map_commission'), commission]
                     ]);
 
                     L.marker([lat, lng], { icon: roseIcon(pointName) })
@@ -846,7 +874,7 @@
                         'color:#f43f5e" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
                         'stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24' +
                         'l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>' +
-                        'Resolving address…';
+                        RacI18n.t('map_resolving_address');
                     document.getElementById('company-map').appendChild(loadDiv);
 
                     fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
@@ -857,7 +885,7 @@
                     .then(function(results) {
                         loadDiv.remove();
                         if (!results || !results.length) {
-                            showMapError('company-map', 'Could not resolve address');
+                            showMapError('company-map', RacI18n.t('map_could_not_resolve_address'));
                             return;
                         }
                         var lat = parseFloat(results[0].lat);
@@ -868,10 +896,10 @@
                         addPulse(map, lat, lng);
 
                         var popupContent = buildPopup(companyName, [
-                            ['Address', address],
-                            ['Tax no.', taxNo],
-                            ['Reg. no.', regNo],
-                            ['Contact', phone]
+                            [RacI18n.t('label_address'), address],
+                            [RacI18n.t('map_tax_no'), taxNo],
+                            [RacI18n.t('map_reg_no'), regNo],
+                            [RacI18n.t('map_contact'), phone]
                         ]);
 
                         L.marker([lat, lng], { icon: roseIcon(companyName) })
@@ -885,7 +913,7 @@
                     })
                     .catch(function() {
                         loadDiv.remove();
-                        showMapError('company-map', 'Network error — could not load map');
+                        showMapError('company-map', RacI18n.t('map_network_error_load_map'));
                     });
 
                     function showMapError(id, msg) {

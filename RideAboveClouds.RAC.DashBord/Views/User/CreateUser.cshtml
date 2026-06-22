@@ -793,21 +793,21 @@
 </style>
 <!-- ── Breadcrumb ── -->
 <div class="breadcrumb">
-	<span>USERS</span>
+	<span data-i18n="user_create_breadcrumb_users">USERS</span>
 	<span class="sep">›</span>
-	<span>CREATE NEW USER</span>
+	<span data-i18n="user_create_breadcrumb_new">CREATE NEW USER</span>
 </div>
 
 <!-- ── Page Header ── -->
 <div class="page-head">
 	<div class="page-head-left">
-		<div class="page-title">CREATE_USER</div>
+		<div class="page-title" data-i18n="user_create_title">CREATE_USER</div>
 	</div>
 	<div class="admin-badge">
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
 		</svg>
-		SUPER ADMIN ONLY
+		<span data-i18n="user_create_admin_badge">SUPER ADMIN ONLY</span>
 	</div>
 </div>
 
@@ -826,25 +826,25 @@
 	══════════════════════════════ -->
 	<div class="section">
 		<div class="section-divider">
-			<div class="section-label">01 &nbsp; Account &nbsp; Identity</div>
+			<div class="section-label" data-i18n="user_create_section_account">01 &nbsp; Account &nbsp; Identity</div>
 		</div>
 
 		<!-- Username + Email -->
 		<div class="form-row">
 			<div class="field">
-				<label>Username</label>
-				<input asp-for="UserName" placeholder="tactical_operator_01" />
+				<label data-i18n="label_username">Username</label>
+				<input asp-for="UserName" data-i18n-placeholder="username_placeholder" placeholder="tactical_operator_01" />
 			</div>
 			<div class="field">
-				<label>Email Address</label>
-				<input type="email" asp-for="Email" placeholder="ops@rideaboveclouds.com" />
+				<label data-i18n="user_create_label_email_address">Email Address</label>
+				<input type="email" asp-for="Email" data-i18n-placeholder="email_address_placeholder" placeholder="ops@rideaboveclouds.com" />
 			</div>
 		</div>
 
 		<!-- Password + Confirm -->
 		<div class="form-row">
 			<div class="field">
-				<label>Password</label>
+				<label data-i18n="label_password">Password</label>
 				<div class="input-wrap">
 					<input type="password" asp-for="Password" placeholder="••••••••••••" />
 					<button type="button" class="eye-btn">
@@ -865,7 +865,7 @@
 
 		<div class="form-row trio">
 			<div class="field">
-				<label>Governorate</label>
+				<label data-i18n="label_governorate">Governorate</label>
 
 				<select asp-for="GovernorateId" class="custom-select">
 					@if (ViewBag.governorates != null)
@@ -884,7 +884,7 @@
 		══════════════════════════════ -->
 		<div class="section">
 			<div class="section-divider">
-				<div class="section-label">02 &nbsp; Role &nbsp; Assignment</div>
+				<div class="section-label" data-i18n="user_create_section_role">02 &nbsp; Role &nbsp; Assignment</div>
 			</div>
 
 			<input type="hidden" asp-for="RegistrationType" />
@@ -899,8 +899,8 @@
 							<circle cx="12" cy="12" r="3" />
 						</svg>
 					</div>
-					<div class="role-name">Supervisor</div>
-					<div class="role-desc">Can monitor squad live rides and telemetry.</div>
+					<div class="role-name" data-i18n="user_create_role_supervisor">Supervisor</div>
+					<div class="role-desc" data-i18n="user_create_role_desc_supervisor_v2">Can monitor squad live rides and telemetry.</div>
 				</div>
 
 				<!-- ADMINISTRATOR -->
@@ -911,8 +911,8 @@
 							<path d="M8 21h8m-4-4v4" />
 						</svg>
 					</div>
-					<div class="role-name">Administrator</div>
-					<div class="role-desc">Full access to squad management and routing.</div>
+					<div class="role-name" data-i18n="user_create_role_administrator">Administrator</div>
+					<div class="role-desc" data-i18n="user_create_role_desc_admin_v2">Full access to squad management and routing.</div>
 				</div>
 			</div>
 		</div>
@@ -922,36 +922,36 @@
 		══════════════════════════════ -->
 		<div class="section">
 			<div class="section-divider">
-				<div class="section-label">03 &nbsp; Profile &nbsp; Details</div>
+				<div class="section-label" data-i18n="user_create_section_profile">03 &nbsp; Profile &nbsp; Details</div>
 			</div>
 
 			<!-- First Name + Last Name + Avatar -->
 			<div class="profile-top-row">
 				<div class="field">
-					<label>FirstName</label>
+					<label data-i18n="label_first_name">FirstName</label>
 					<input type="text" asp-for="FirstName" placeholder="John" />
 				</div>
 				<div class="field">
-					<label>LastName</label>
+					<label data-i18n="label_last_name">LastName</label>
 					<input type="text" asp-for="LastName" placeholder="Doe" />
 				</div>
 			</div>
 			<div class="form-row">
 
 				<div class="field">
-					<label>Display Name</label>
+					<label data-i18n="label_display_name">Display Name</label>
 					<input type="text" asp-for="DisplayName" placeholder="crazy" />
 				</div>
 
 				<div class="field">
-					<label>National ID</label>
+					<label data-i18n="label_national_id">National ID</label>
 					<input asp-for="NationalId" placeholder="XXXXXXXXXXX" />
 				</div>
 
 			</div>
 			<div class="form-row single">
 				<div class="field">
-					<label>Experiance years</label>
+					<label data-i18n="label_experience_years">Experiance years</label>
 					<input type="text"
 						   asp-for="ExperianceYears" />
 				</div>
@@ -959,7 +959,7 @@
 			</div>
 			<!-- Profile Image URL -->
 			<div class="field">
-				<label>Profile Image</label>
+				<label data-i18n="common_photo">Profile Image</label>
 
 				<div class="file-upload">
 					<input type="file" asp-for="PhotoUrl" id="photoUpload" />
@@ -979,7 +979,7 @@
 
 						</svg>
 
-						<span>Choose Profile Image</span>
+						<span data-i18n="user_create_choose_profile_image">Choose Profile Image</span>
 
 					</label>
 				</div>
@@ -998,17 +998,17 @@
 						<line x1="12" y1="17" x2="12.01" y2="17" />
 					</svg>
 				</div>
-				<p class="warn-text">
+				<p class="warn-text" data-i18n="user_create_warning_immediate">
 					This action will immediately create an active account. Credentials will be sent via encrypted email channel.
 				</p>
 			</div>
 			<div class="action-btns">
 
-				<a class="btn-cancel" asp-controller="User" asp-action="Index">
+				<a class="btn-cancel" asp-controller="User" asp-action="Index" data-i18n="common_cancel">
 					CANCEL
 				</a>
 
-				<button class="btn-create" type="submit">
+				<button class="btn-create" type="submit" data-i18n="user_create_submit_account">
 
 					<!-- 🔥 New Smaller Icon -->
 					<svg viewBox="0 0 24 24"
@@ -1024,8 +1024,8 @@
 
 					</svg>
 
-					CREATE ACCOUNT
-				</button>
+                    CREATE ACCOUNT
+                </button>
 
 			</div>
 		</div>

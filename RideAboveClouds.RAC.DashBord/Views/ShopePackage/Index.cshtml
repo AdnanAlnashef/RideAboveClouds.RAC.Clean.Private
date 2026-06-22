@@ -843,8 +843,8 @@
             <span class="pp-badge-dot"></span>
             SUBSCRIPTION PLANS
         </div>
-        <h1 class="pp-title">CHOOSE YOUR <span class="accent">PLAN</span></h1>
-        <p class="pp-subtitle">Select the package that fits your store</p>
+        <h1 class="pp-title"><span data-i18n="shope_package_title_prefix">CHOOSE YOUR</span> <span class="accent" data-i18n="shope_package_title_accent">PLAN</span></h1>
+        <p class="pp-subtitle" data-i18n="shope_package_subtitle">Select the package that fits your store</p>
         <div class="pp-scan"></div>
     </div>
 
@@ -856,8 +856,8 @@
                     <path d="M2 19h20M2 19l3-9 5 5 2-6 2 6 5-5 3 9" />
                 </svg>
             </div>
-            <div class="pp-empty-title">No Plans Available</div>
-            <div class="pp-empty-text">There are currently no subscription packages to display.</div>
+            <div class="pp-empty-title" data-i18n="shope_package_no_plans_title">No Plans Available</div>
+            <div class="pp-empty-text" data-i18n="shope_package_no_plans_text">There are currently no subscription packages to display.</div>
         </div>
     }
     else
@@ -1016,17 +1016,17 @@
                 <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
         </div>
-        <div class="pp-modal-title">Confirm Subscription</div>
-        <div class="pp-modal-sub">You are about to subscribe to</div>
+        <div class="pp-modal-title" data-i18n="shope_package_index_confirm_subscription">Confirm Subscription</div>
+        <div class="pp-modal-sub" data-i18n="shope_package_confirm_about">You are about to subscribe to</div>
         <div class="pp-modal-plan-name" id="confirmPlanName">—</div>
         <div class="pp-modal-plan-price" id="confirmPlanPrice">—</div>
         <div class="pp-modal-divider"></div>
-        <p class="pp-modal-msg">
-            Are you sure you want to subscribe to this package?<br>This action will initiate your subscription immediately.
+        <p class="pp-modal-msg" data-i18n="shope_package_confirm_msg">
+            Are you sure you want to subscribe to this package? This action will initiate your subscription immediately.
         </p>
         <div class="pp-modal-btns">
-            <button class="pp-btn-cancel" onclick="closeConfirm()">Cancel</button>
-            <button class="pp-btn-confirm" id="confirmBtn" onclick="doSubscribe()">Yes, Subscribe</button>
+            <button class="pp-btn-cancel" onclick="closeConfirm()" data-i18n="common_cancel">Cancel</button>
+            <button class="pp-btn-confirm" id="confirmBtn" onclick="doSubscribe()" data-i18n="shope_package_index_yes_subscribe">Yes, Subscribe</button>
         </div>
     </div>
 </div>
@@ -1039,13 +1039,13 @@
                 <polyline points="20 6 9 17 4 12" />
             </svg>
         </div>
-        <div class="pp-success-title">Subscribed!</div>
-        <div class="pp-success-msg">Successfully subscribed to</div>
+        <div class="pp-success-title" data-i18n="shope_package_subscribed">Subscribed!</div>
+        <div class="pp-success-msg" data-i18n="shope_package_subscribed_msg">Successfully subscribed to</div>
         <div class="pp-success-plan" id="successPlanName">—</div>
         <div class="pp-success-bar">
             <div class="pp-success-bar-fill" id="successBarFill"></div>
         </div>
-        <div class="pp-success-redirect">Redirecting to your store...</div>
+        <div class="pp-success-redirect" data-i18n="shope_package_redirecting">Redirecting to your store...</div>
     </div>
 </div>
 
@@ -1058,8 +1058,8 @@
                 <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
         </div>
-        <div class="pp-error-title">حدث خطأ ما!</div>
-        <div class="pp-error-msg" id="errorModalMsg">تعذر إكمال عملية الاشتراك حالياً، جاري إعادتك للمتجر...</div>
+        <div class="pp-error-title" data-i18n="shope_package_index_error_title">Something went wrong!</div>
+        <div class="pp-error-msg" id="errorModalMsg" data-i18n="shope_package_index_error_msg">Unable to complete subscription at this time, redirecting to store...</div>
         <div class="pp-success-bar" style="background: rgba(255,26,66,0.1)">
             <div class="pp-success-bar-fill" id="errorBarFill" style="background: linear-gradient(90deg, #ff1a42, #ff6080);"></div>
         </div>
@@ -1083,7 +1083,7 @@
         document.getElementById('confirmOverlay').classList.remove('visible');
         var btn = document.getElementById('confirmBtn');
         btn.disabled = false;
-        btn.textContent = 'Yes, Subscribe';
+        btn.textContent = RacI18n.t('shope_package_index_yes_subscribe');
         pendingPlanId = null;
         pendingPlanName = null;
     }
@@ -1092,7 +1092,7 @@
         if (!pendingPlanId) return;
         var btn = document.getElementById('confirmBtn');
         btn.disabled = true;
-        btn.textContent = 'Processing...';
+        btn.textContent = RacI18n.t('common_processing');
 
         var planName = pendingPlanName;
         var url = '@Url.Action("CreateShopePackage", "ShopePackage")?ShopeId=' + SHOPE_ID + '&ShopePachagePlanId=' + pendingPlanId;

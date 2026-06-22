@@ -1039,26 +1039,26 @@
         <div class="map-modal-header">
             <div class="map-modal-header-icon">🗺️</div>
             <div>
-                <h3>اختر الموقع على الخريطة</h3>
-                <p>انقر على أي نقطة لتحديد إحداثيات نقطة الدفع</p>
+                <h3 data-i18n="payment_point_modal_pick_location_map">Pick Location on Map</h3>
+                <p data-i18n="payment_point_modal_click_to_set">Click any point on the map to set payment point coordinates</p>
             </div>
             <button class="map-modal-close" onclick="closeMapModal()" type="button">✕</button>
         </div>
 
         <div class="map-modal-info-bar">
             <span>📌</span>
-            <span>انقر على الخريطة لتثبيت الموقع — يمكنك تحريك الدبوس بعد وضعه</span>
+            <span data-i18n="payment_point_modal_click_place_pin">Click on the map to place the pin — you can drag it after placing</span>
         </div>
 
         <div id="map-leaflet"></div>
 
         <div class="map-modal-footer">
             <div class="map-coords-preview">
-                <div><span>خط الطول: </span><strong id="previewLng">—</strong></div>
-                <div><span>خط العرض: </span><strong id="previewLat">—</strong></div>
+                <div><span data-i18n="payment_point_modal_lng">LNG</span>: <strong id="previewLng">—</strong></div>
+                <div><span data-i18n="payment_point_modal_lat">LAT</span>: <strong id="previewLat">—</strong></div>
             </div>
-            <button class="map-confirm-btn" id="confirmMapBtn" onclick="confirmLocation()" type="button" disabled>
-                ✔ تأكيد الموقع
+            <button class="map-confirm-btn" id="confirmMapBtn" onclick="confirmLocation()" type="button" disabled data-i18n="payment_point_modal_confirm_location">
+                ✔ Confirm Location
             </button>
         </div>
 
@@ -1071,8 +1071,8 @@
         <div class="form-hero">
             <div class="hero-icon-wrap">💳</div>
             <div class="hero-text">
-                <h2>New Payment Point</h2>
-                <span>Register a new payment point in the system</span>
+                <h2 data-i18n="payment_point_create_title">New Payment Point</h2>
+                <span data-i18n="payment_point_create_subtitle">Register a new payment point in the system</span>
             </div>
             <div class="hero-steps">
                 <div class="step-dot active"></div>
@@ -1095,7 +1095,7 @@
                 <div class="section-block">
                     <div class="section-label">
                         <div class="section-label-icon">👤</div>
-                        <span class="section-label-text">Personal Information</span>
+                        <span class="section-label-text" data-i18n="payment_point_section_personal">Personal Information</span>
                         <div class="section-label-line"></div>
                     </div>
                     <div class="form-grid">
@@ -1136,7 +1136,7 @@
                 <div class="section-block">
                     <div class="section-label">
                         <div class="section-label-icon">🔐</div>
-                        <span class="section-label-text">Account Credentials</span>
+                        <span class="section-label-text" data-i18n="payment_point_section_credentials">Account Credentials</span>
                         <div class="section-label-line"></div>
                     </div>
                     <div class="form-grid">
@@ -1165,7 +1165,7 @@
                 <div class="section-block">
                     <div class="section-label">
                         <div class="section-label-icon">🏪</div>
-                        <span class="section-label-text">Point Details</span>
+                        <span class="section-label-text" data-i18n="payment_point_section_point">Point Details</span>
                         <div class="section-label-line"></div>
                     </div>
                     <div class="form-grid">
@@ -1237,16 +1237,17 @@
                                 <button type="button"
                                         class="map-open-btn"
                                         onclick="openMapModal()"
-                                        title="اختر من الخريطة">
+                                        data-i18n-title="map_pick_from_map"
+                                        title="Pick from Map">
                                     🗺️
-                                    <span class="map-btn-tooltip">اختر من الخريطة</span>
+                                    <span class="map-btn-tooltip" data-i18n="map_pick_from_map">Pick from Map</span>
                                 </button>
 
                             </div>
 
                             <!-- Live coordinates display -->
-                            <div class="coord-display" id="coordDisplay">
-                                📌 لم يتم تحديد موقع بعد — انقر على أيقونة الخريطة
+                            <div class="coord-display" id="coordDisplay" data-i18n="map_no_location_yet">
+                                📌 No location selected yet — click the map icon
                             </div>
                         </div>
 
@@ -1269,7 +1270,7 @@
                 <div class="section-block">
                     <div class="section-label">
                         <div class="section-label-icon">💰</div>
-                        <span class="section-label-text">Financial Settings</span>
+                        <span class="section-label-text" data-i18n="payment_point_section_financial">Financial Settings</span>
                         <div class="section-label-line"></div>
                     </div>
                     <div class="form-grid">

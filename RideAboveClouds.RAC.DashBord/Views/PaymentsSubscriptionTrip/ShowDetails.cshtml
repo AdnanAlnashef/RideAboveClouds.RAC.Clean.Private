@@ -585,9 +585,9 @@
 
     <!-- ── Breadcrumb ── -->
     <div class="dp-bread">
-        <a asp-controller="PaymentsSubscriptionTrip" asp-action="Index">Trip Subscriptions</a>
+        <a asp-controller="PaymentsSubscriptionTrip" asp-action="Index" data-i18n="payments_subscription_trip_breadcrumb">Trip Subscriptions</a>
         <span>›</span>
-        <span class="cur">Subscription Details</span>
+        <span class="cur" data-i18n="payments_subscription_trip_show_title">Subscription Details</span>
         <span class="id-chip">Sub #@Model.SubscriberId / Trip #@Model.TripId</span>
     </div>
 

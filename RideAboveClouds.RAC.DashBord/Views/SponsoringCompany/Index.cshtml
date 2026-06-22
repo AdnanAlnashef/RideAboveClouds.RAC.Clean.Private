@@ -594,9 +594,9 @@
         <div class="page-title">
             <h2>
                 <svg width="22" height="22" style="color:#f43f5e;"><use href="#ico-companies" /></svg>
-                Sponsoring Companies
+                <span data-i18n="sponsoring_company_index_title">Sponsoring Companies</span>
             </h2>
-            <span style="color:var(--text-muted);font-size:13px;">View and manage company sponsors</span>
+            <span style="color:var(--text-muted);font-size:13px;" data-i18n="sponsoring_company_index_subtitle_v2">View and manage company sponsors</span>
         </div>
     </div>
 
@@ -608,7 +608,7 @@
             </div>
             <div class="card-body">
                 <h3>@Model.Count()</h3>
-                <span>Total Companies</span>
+                <span data-i18n="sponsoring_company_stat_total">Total Companies</span>
             </div>
         </div>
         <div class="card">
@@ -617,7 +617,7 @@
             </div>
             <div class="card-body">
                 <h3>@Model.Count(c => c.CompanyActor != null && c.CompanyActor.IsActive)</h3>
-                <span>Active Actors</span>
+                <span data-i18n="sponsoring_company_stat_active_actors">Active Actors</span>
             </div>
         </div>
         <div class="card">
@@ -626,7 +626,7 @@
             </div>
             <div class="card-body">
                 <h3>@Model.Count(c => c.CompanyActor != null && c.CompanyActor.Banned)</h3>
-                <span>Banned Actors</span>
+                <span data-i18n="sponsoring_company_stat_banned_actors">Banned Actors</span>
             </div>
         </div>
     </div>
@@ -639,11 +639,12 @@
         <input type="text"
                id="searchInput"
                class="search-input"
+               data-i18n-placeholder="sponsoring_company_search_placeholder"
                placeholder="Search by company name, email, registration…"
                autocomplete="off"
                oninput="handleSearch(this.value)" />
-        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">✕</button>
-        <span class="search-count" id="searchCount">@Model.Count() results</span>
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search" data-i18n-title="common_clear_search">✕</button>
+        <span class="search-count" id="searchCount">@Model.Count() <span data-i18n="common_results">results</span></span>
     </div>
 
     <!-- Table -->
@@ -652,13 +653,13 @@
             <thead>
                 <tr>
                     <th style="width:32px;">#</th>
-                    <th>Company Name</th>
-                    <th>Official Email</th>
-                    <th>Phone</th>
-                    <th>Reg. Number</th>
-                    <th>Company Actor</th>
-                    <th style="width:80px; text-align:center;">Actor Status</th>
-                    <th style="width:110px; text-align:center;">Actions</th>
+                    <th data-i18n="label_company_name">Company Name</th>
+                    <th data-i18n="label_official_email">Official Email</th>
+                    <th data-i18n="sponsoring_company_col_phone">Phone</th>
+                    <th data-i18n="sponsoring_company_col_reg_number">Reg. Number</th>
+                    <th data-i18n="sponsoring_company_col_company_actor">Company Actor</th>
+                    <th style="width:80px; text-align:center;" data-i18n="sponsoring_company_col_actor_status">Actor Status</th>
+                    <th style="width:110px; text-align:center;" data-i18n="common_actions">Actions</th>
                 </tr>
             </thead>
             <tbody id="tableBody">
@@ -725,14 +726,14 @@
                             {
                                 <span class="badge badge-active">
                                     <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
-                                    Active
+                                    <span data-i18n="common_active">Active</span>
                                 </span>
                             }
                             else
                             {
                                 <span class="badge badge-inactive">
                                     <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
-                                    Inactive
+                                    <span data-i18n="common_inactive">Inactive</span>
                                 </span>
                             }
                         </td>
@@ -803,11 +804,11 @@
         <div class="modal-icon-wrap danger" id="modalIconWrap">
             <svg width="26" height="26" id="modalIcon" style="color:#ef4444;"><use href="#ico-warn" /></svg>
         </div>
-        <div class="modal-title">Confirm Action</div>
-        <div class="modal-text" id="modalMessage">Are you sure?</div>
+        <div class="modal-title" data-i18n="common_confirm_action">Confirm Action</div>
+        <div class="modal-text" id="modalMessage" data-i18n="common_are_you_sure">Are you sure?</div>
         <div class="modal-actions">
-            <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
-            <button class="modal-btn modal-confirm-danger" id="modalConfirmBtn">Confirm</button>
+            <button class="modal-btn modal-cancel" onclick="closeModal()" data-i18n="common_cancel">Cancel</button>
+            <button class="modal-btn modal-confirm-danger" id="modalConfirmBtn" data-i18n="common_confirm">Confirm</button>
         </div>
     </div>
 </div>
@@ -848,11 +849,11 @@
             const noRow = document.createElement("tr");
             noRow.id = "noResultsRow";
             noRow.className = "no-results-row";
-            noRow.innerHTML = '<td colspan="8">No results found for "<strong>' + value + '</strong>"</td>';
+            noRow.innerHTML = '<td colspan="8">' + RacI18n.t('sponsoring_company_no_results') + ' "<strong>' + value + '</strong>"</td>';
             tbody.appendChild(noRow);
         }
 
-        countEl.textContent = visible + " / " + totalCount + " results";
+        countEl.textContent = visible + " / " + totalCount + " " + RacI18n.t('common_results');
     }
 
     function clearSearch() {

@@ -334,8 +334,8 @@
     <div class="form-container">
 
         <div class="form-header">
-            <h2>Create Package Plan</h2>
-            <span>Add a new shop package plan to the system</span>
+            <h2 data-i18n="shope_package_plan_create_title">Create Package Plan</h2>
+            <span data-i18n="shope_package_plan_create_subtitle">Add a new shop package plan to the system</span>
         </div>
 
         <div asp-validation-summary="All"></div>
@@ -348,45 +348,48 @@
 
                 <!-- NAME -->
                 <div class="form-group">
-                    <label asp-for="Name">Plan Name</label>
+                    <label asp-for="Name" data-i18n="rider_package_plan_label_plan_name">Plan Name</label>
                     <input asp-for="Name"
                            class="form-control"
+                           data-i18n-placeholder="rider_package_plan_placeholder_name"
                            placeholder="Enter plan name" />
                     <span asp-validation-for="Name" class="field-validation-error"></span>
                 </div>
 
                 <!-- DURATION IN DAYS -->
                 <div class="form-group">
-                    <label asp-for="DurationInDays">Duration (Days)</label>
+                    <label asp-for="DurationInDays" data-i18n="label_duration_days">Duration (Days)</label>
                     <input asp-for="DurationInDays"
                            type="number"
                            min="1"
                            class="form-control"
+                           data-i18n-placeholder="shope_package_plan_placeholder_duration_days"
                            placeholder="Enter duration in days" />
                     <span asp-validation-for="DurationInDays" class="field-validation-error"></span>
                 </div>
 
                 <!-- PRICE -->
                 <div class="form-group">
-                    <label asp-for="Price">Price ($)</label>
+                    <label asp-for="Price" data-i18n="label_price">Price ($)</label>
                     <input asp-for="Price"
                            type="number"
                            step="0.01"
                            min="0"
                            class="form-control"
+                           data-i18n-placeholder="rider_package_plan_placeholder_price"
                            placeholder="Enter price" />
                     <span asp-validation-for="Price" class="field-validation-error"></span>
                 </div>
 
                 <!-- IS ACTIVE -->
                 <div class="toggle-group">
-                    <label>Active Status</label>
+                    <label data-i18n="rider_package_plan_label_active_status">Active Status</label>
                     <div class="toggle-wrapper">
                         <label class="switch">
                             <input asp-for="IsActive" type="checkbox" />
                             <span class="slider"></span>
                         </label>
-                        <span class="toggle-label">Plan is active and available</span>
+                        <span class="toggle-label" data-i18n="rider_package_plan_toggle_active">Plan is active and available</span>
                     </div>
                 </div>
 
@@ -397,12 +400,14 @@
 
                 <a asp-controller="ShopePackagePlan"
                    asp-action="Index"
-                   class="btn btn-cancel">
+                   class="btn btn-cancel"
+                   data-i18n="common_cancel">
                     ✕ Cancel
                 </a>
 
                 <button type="submit"
-                        class="btn btn-create">
+                        class="btn btn-create"
+                        data-i18n="shope_package_plan_create_btn">
                     ✚ Create Plan
                 </button>
 

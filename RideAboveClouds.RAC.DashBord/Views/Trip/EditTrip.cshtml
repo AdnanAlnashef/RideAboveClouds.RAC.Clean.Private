@@ -579,15 +579,15 @@
         <!-- Edit Mode Banner -->
         <div class="edit-banner">
             <span class="edit-banner-dot"></span>
-            You are editing an existing trip — changes will be saved immediately upon confirmation.
+            <span data-i18n="trip_edit_banner">You are editing an existing trip — changes will be saved immediately upon confirmation.</span>
             <span class="edit-banner-id">ID #@Model.Id</span>
         </div>
 
         <div class="form-header">
             <div class="form-header-icon">✏️</div>
             <div>
-                <h2>Edit Trip</h2>
-                <span>Modify the trip details below and save your changes</span>
+                <h2 data-i18n="trip_edit_title">Edit Trip</h2>
+                <span data-i18n="trip_edit_subtitle_save">Modify the trip details below and save your changes</span>
             </div>
         </div>
 
@@ -606,18 +606,19 @@
 
                 <!-- ── TRIP DETAILS ── -->
                 <div class="section-label">
-                    <span>📋 Trip Details</span>
+                    <span data-i18n="trip_create_section_ride">📋 Trip Details</span>
                 </div>
 
                 <!-- RANGE RIDERS -->
                 <div class="form-group">
                     <label asp-for="RangeRiders">
-                        <span class="lbl-icon">👥</span> Range Riders
+                        <span class="lbl-icon">👥</span> <span data-i18n="label_range_riders">Range Riders</span>
                     </label>
                     <input asp-for="RangeRiders"
                            type="number"
                            min="1"
                            class="form-control"
+                           data-i18n-placeholder="trip_placeholder_riders"
                            placeholder="Number of riders" />
                     <span asp-validation-for="RangeRiders" class="field-validation-error"></span>
                 </div>
@@ -625,13 +626,14 @@
                 <!-- COST -->
                 <div class="form-group">
                     <label asp-for="Cost">
-                        <span class="lbl-icon">💲</span> Cost ($)
+                        <span class="lbl-icon">💲</span> <span data-i18n="label_cost">Cost ($)</span>
                     </label>
                     <input asp-for="Cost"
                            type="number"
                            step="0.01"
                            min="0"
                            class="form-control"
+                           data-i18n-placeholder="trip_placeholder_cost"
                            placeholder="Enter trip cost" />
                     <span asp-validation-for="Cost" class="field-validation-error"></span>
                 </div>
@@ -639,7 +641,7 @@
                 <!-- DATE & TIME -->
                 <div class="form-group">
                     <label asp-for="DateTime">
-                        <span class="lbl-icon">📅</span> Date &amp; Time
+                        <span class="lbl-icon">📅</span> <span data-i18n="label_datetime">Date &amp; Time</span>
                     </label>
                     <input asp-for="DateTime"
                            type="datetime-local"
@@ -650,27 +652,27 @@
                 <!-- STATUS -->
                 <div class="toggle-group">
                     <label>
-                        <span class="lbl-icon">⚡</span> Trip Status
+                        <span class="lbl-icon">⚡</span> <span data-i18n="trip_create_ride_status">Trip Status</span>
                     </label>
                     <div class="toggle-wrapper">
                         <label class="switch">
                             <input asp-for="Status" type="checkbox" />
                             <span class="slider"></span>
                         </label>
-                        <span class="toggle-label">Trip is active and available</span>
-                        <span class="toggle-status" id="statusBadge">Inactive</span>
+                        <span class="toggle-label" data-i18n="trip_toggle_active_label">Trip is active and available</span>
+                        <span class="toggle-status" id="statusBadge" data-i18n="common_inactive">Inactive</span>
                     </div>
                 </div>
 
                 <!-- ── ASSIGNMENTS ── -->
                 <div class="section-label">
-                    <span>🔗 Assignments</span>
+                    <span data-i18n="trip_create_section_assignments">🔗 Assignments</span>
                 </div>
 
                 <!-- ORIGINATOR ID -->
                 <div class="form-group">
                     <label asp-for="OriginatorId">
-                        <span class="lbl-icon">👤</span> Originator
+                        <span class="lbl-icon">👤</span> <span data-i18n="label_originator">Originator</span>
                     </label>
                     <div class="select-wrapper has-value" id="originatorWrapper">
                         <select asp-for="OriginatorId"
@@ -689,7 +691,7 @@
                                 <polyline points="6 9 12 15 18 9" />
                             </svg>
                         </div>
-                        <span class="select-badge" id="originatorBadge">Selected</span>
+                        <span class="select-badge" id="originatorBadge" data-i18n="common_selected">Selected</span>
                     </div>
                     <span asp-validation-for="OriginatorId" class="field-validation-error"></span>
                 </div>
@@ -697,7 +699,7 @@
                 <!-- TRACK ID -->
                 <div class="form-group">
                     <label asp-for="TrackId">
-                        <span class="lbl-icon">🗺️</span> Track
+                        <span class="lbl-icon">🗺️</span> <span data-i18n="label_track">Track</span>
                     </label>
                     <div class="select-wrapper has-value" id="trackWrapper">
                         <select asp-for="TrackId"
@@ -716,7 +718,7 @@
                                 <polyline points="6 9 12 15 18 9" />
                             </svg>
                         </div>
-                        <span class="select-badge" id="trackBadge">Selected</span>
+                        <span class="select-badge" id="trackBadge" data-i18n="common_selected">Selected</span>
                     </div>
                     <span asp-validation-for="TrackId" class="field-validation-error"></span>
                 </div>
@@ -727,11 +729,12 @@
             <div class="actions">
                 <a asp-controller="Trip"
                    asp-action="Index"
-                   class="btn btn-cancel">
+                   class="btn btn-cancel"
+                   data-i18n="common_cancel">
                     ✕ Cancel
                 </a>
 
-                <button type="submit" class="btn btn-save">
+                <button type="submit" class="btn btn-save" data-i18n="common_save_changes">
                     💾 Save Changes
                 </button>
             </div>
@@ -761,11 +764,12 @@
             const statusBadge = document.getElementById('statusBadge');
 
             function sync() {
-                statusBadge.textContent = checkbox.checked ? 'Active' : 'Inactive';
+                statusBadge.textContent = checkbox.checked ? RacI18n.t('common_active') : RacI18n.t('common_inactive');
             }
 
             checkbox.addEventListener('change', sync);
             sync();
+            document.addEventListener('rac:i18n-updated', sync);
         })();
     </script>
 }

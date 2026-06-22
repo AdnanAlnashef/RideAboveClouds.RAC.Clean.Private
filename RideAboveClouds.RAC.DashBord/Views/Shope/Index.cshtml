@@ -20,10 +20,10 @@
                 </svg>
             </div>
 
-            <div style="font-size:18px;font-weight:900;color:#fff;text-align:center;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px">SHOP CREATED</div>
-            <div style="font-size:10px;letter-spacing:3px;color:#8a9ab5;text-transform:uppercase;text-align:center;margin-bottom:30px">STORE REGISTERED SUCCESSFULLY</div>
+            <div style="font-size:18px;font-weight:900;color:#fff;text-align:center;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px" data-i18n="shope_created_title">SHOP CREATED</div>
+            <div style="font-size:10px;letter-spacing:3px;color:#8a9ab5;text-transform:uppercase;text-align:center;margin-bottom:30px" data-i18n="shope_created_subtitle">STORE REGISTERED SUCCESSFULLY</div>
 
-            <div style="font-size:9px;letter-spacing:3px;color:#ff6080;text-transform:uppercase;margin-bottom:8px;text-align:center">YOUR STORE CODE</div>
+            <div style="font-size:9px;letter-spacing:3px;color:#ff6080;text-transform:uppercase;margin-bottom:8px;text-align:center" data-i18n="shope_created_code_label">YOUR STORE CODE</div>
 
             <div style="background:rgba(255,26,66,0.06);border:1px solid rgba(255,26,66,0.25);border-radius:10px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px">
                 <span id="shopCodeText" style="font-family:monospace;font-size:14px;color:#fff;letter-spacing:2px;font-weight:700;word-break:break-all;flex:1;user-select:all">@TempData["Code"]</span>
@@ -37,14 +37,15 @@
                 </div>
             </div>
 
-            <div style="font-size:9px;letter-spacing:1.5px;color:#445060;text-align:center;margin-bottom:28px;font-family:Arial,sans-serif">
+            <div style="font-size:9px;letter-spacing:1.5px;color:#445060;text-align:center;margin-bottom:28px;font-family:Arial,sans-serif" data-i18n="shope_created_save_warning">
                 Save this code — it cannot be retrieved later.
             </div>
 
             <div style="height:1px;background:rgba(255,255,255,0.06);margin-bottom:24px"></div>
 
-            <button onclick="document.getElementById('shop-code-overlay').remove()"
-                    style="width:100%;padding:15px 24px;border-radius:8px;background:linear-gradient(135deg,#ff1a42 0%,#cc0030 100%);border:1px solid rgba(255,80,100,0.5);box-shadow:0 0 18px rgba(255,26,66,0.3);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-family:'Arial Black',Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#fff;transition:all .18s">
+                <button onclick="document.getElementById('shop-code-overlay').remove()"
+                    style="width:100%;padding:15px 24px;border-radius:8px;background:linear-gradient(135deg,#ff1a42 0%,#cc0030 100%);border:1px solid rgba(255,80,100,0.5);box-shadow:0 0 18px rgba(255,26,66,0.3);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-family:'Arial Black',Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#fff;transition:all .18s"
+                    data-i18n="shope_created_ok">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                     <polyline points="9 22 9 12 15 12 15 22" />
@@ -1079,8 +1080,8 @@
         INDEX CONTROLLER
     </div>
 
-    <h1 class="sc-title">STORE <span class="red">MANAGER</span></h1>
-    <p class="sc-sub">POWERED CONTROL PANEL</p>
+    <h1 class="sc-title"><span data-i18n="shope_index_title_prefix">STORE</span> <span class="red" data-i18n="shope_index_title_accent">MANAGER</span></h1>
+    <p class="sc-sub" data-i18n="shope_index_subtitle">POWERED CONTROL PANEL</p>
 
     <div class="sc-buttons">
 
@@ -1090,8 +1091,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                 </span>
                 <span class="sc-btn-text">
-                    <span class="sc-btn-label">New Shop</span>
-                    <span class="sc-btn-desc">Create &amp; launch a new store</span>
+                    <span class="sc-btn-label" data-i18n="shope_index_new_shop">New Shop</span>
+                    <span class="sc-btn-desc" data-i18n="shope_index_new_shop_desc">Create &amp; launch a new store</span>
                 </span>
                 <span class="sc-btn-arrow">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -1108,8 +1109,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffaa40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
                 </span>
                 <span class="sc-btn-text">
-                    <span class="sc-btn-label">Edit Shop</span>
-                    <span class="sc-btn-desc">Modify &amp; update your store</span>
+                    <span class="sc-btn-label" data-i18n="shope_index_edit_shop">Edit Shop</span>
+                    <span class="sc-btn-desc" data-i18n="shope_index_edit_shop_desc">Modify &amp; update your store</span>
                 </span>
                 <span class="sc-btn-arrow" style="color:#ffaa40">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -1126,8 +1127,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 19l3-9 5 5 2-6 2 6 5-5 3 9" /></svg>
                 </span>
                 <span class="sc-btn-text">
-                    <span class="sc-btn-label">Subscribe Plan</span>
-                    <span class="sc-btn-desc">Upgrade your subscription</span>
+                    <span class="sc-btn-label" data-i18n="shope_index_subscribe_plan">Subscribe Plan</span>
+                    <span class="sc-btn-desc" data-i18n="shope_index_subscribe_plan_desc">Upgrade your subscription</span>
                 </span>
                 <span class="sc-btn-arrow" style="color:#ff4060">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -1142,8 +1143,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="7" y1="9" x2="17" y2="9" /><line x1="7" y1="13" x2="13" y2="13" /></svg>
                 </span>
                 <span class="sc-btn-text">
-                    <span class="sc-btn-label">My Subscription</span>
-                    <span class="sc-btn-desc">Manage your active plan</span>
+                    <span class="sc-btn-label" data-i18n="shope_index_my_subscription">My Subscription</span>
+                    <span class="sc-btn-desc" data-i18n="shope_index_my_subscription_desc">Manage your active plan</span>
                 </span>
                 <span class="sc-btn-arrow" style="color:#8a9ab5">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -1190,7 +1191,7 @@
                 <div class="sc-guid-seg" id="seg5" style="width:48px"></div>
             </div>
 
-            <div class="sc-modal-label">SHOP GUID CODE</div>
+            <div class="sc-modal-label" data-i18n="shope_modal_guid_label">SHOP GUID CODE</div>
 
             <div class="sc-guid-input-wrap">
                 <input type="text"
@@ -1208,11 +1209,11 @@
                 </button>
             </div>
 
-            <div class="sc-guid-hint" id="modalHint">FORMAT: 8-4-4-4-12 HEXADECIMAL CHARACTERS</div>
-            <div class="sc-guid-error" id="modalError">⚠ INVALID GUID FORMAT — PLEASE CHECK AND TRY AGAIN</div>
+            <div class="sc-guid-hint" id="modalHint" data-i18n="shope_modal_guid_hint">FORMAT: 8-4-4-4-12 ALPHANUMERIC CHARACTERS (32 CHARS + 4 DASHES)</div>
+            <div class="sc-guid-error" id="modalError" data-i18n="shope_modal_guid_error">⚠ INVALID GUID FORMAT — PLEASE CHECK AND TRY AGAIN</div>
 
             <div class="sc-modal-actions">
-                <button class="sc-modal-cancel" onclick="closeModal()">Cancel</button>
+                <button class="sc-modal-cancel" onclick="closeModal()" data-i18n="common_cancel">Cancel</button>
                 <button class="sc-modal-confirm" id="modalConfirmBtn" onclick="confirmModal()">
                     <span id="modalConfirmText">PROCEED</span>
                 </button>
@@ -1292,10 +1293,10 @@
 
     const modeConfig = {
         edit: {
-            title: 'EDIT SHOP',
-            subtitle: 'ENTER SHOP CODE TO CONTINUE',
-            hint: 'FORMAT: 8-4-4-4-12 ALPHANUMERIC CHARACTERS (32 CHARS + 4 DASHES)',
-            confirmText: 'EDIT SHOP',
+            title: RacI18n.t('shope_modal_edit_title'),
+            subtitle: RacI18n.t('shope_modal_edit_subtitle'),
+            hint: RacI18n.t('shope_modal_guid_hint'),
+            confirmText: RacI18n.t('shope_modal_edit_title'),
             confirmClass: 'edit',
             iconWrapClass: 'edit',
             segClass: 'edit-color',
@@ -1304,10 +1305,10 @@
             icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffaa40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`
         },
         sub: {
-            title: 'SUBSCRIBE PLAN',
-            subtitle: 'ENTER YOUR SHOP CODE TO UPGRADE',
-            hint: 'FORMAT: 8-4-4-4-12 ALPHANUMERIC CHARACTERS (32 CHARS + 4 DASHES)',
-            confirmText: 'SUBSCRIBE',
+            title: RacI18n.t('shope_modal_sub_title'),
+            subtitle: RacI18n.t('shope_modal_sub_subtitle'),
+            hint: RacI18n.t('shope_modal_guid_hint'),
+            confirmText: RacI18n.t('shope_modal_subscribe'),
             confirmClass: 'sub',
             iconWrapClass: 'sub',
             segClass: '',
@@ -1316,10 +1317,10 @@
             icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 19l3-9 5 5 2-6 2 6 5-5 3 9"/></svg>`
         },
         detail: {
-            title: 'MY SUBSCRIPTION',
-            subtitle: 'ENTER SHOP CODE TO VIEW DETAILS',
-            hint: 'FORMAT: 8-4-4-4-12 ALPHANUMERIC CHARACTERS (32 CHARS + 4 DASHES)',
-            confirmText: 'VIEW DETAILS',
+            title: RacI18n.t('shope_modal_detail_title'),
+            subtitle: RacI18n.t('shope_modal_detail_subtitle'),
+            hint: RacI18n.t('shope_modal_guid_hint'),
+            confirmText: RacI18n.t('shope_modal_view_details'),
             confirmClass: 'detail',
             iconWrapClass: 'detail',
             segClass: 'detail-color',
@@ -1375,6 +1376,7 @@
     }
 
     function showError() {
+        document.getElementById('modalError').textContent = RacI18n.t('shope_modal_guid_error');
         document.getElementById('modalError').classList.add('show');
     }
 
