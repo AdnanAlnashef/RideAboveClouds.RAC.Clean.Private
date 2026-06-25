@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
@@ -24,9 +23,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         //[Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet]
         [ProducesResponseType(typeof(List<UserDto>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<UserDto>>> GetAll()
+        public async Task<ActionResult<List<UserDto>>> GetAll([FromBody] string? role)
         {
-            var users = await _userService.GetUsersAsync();
+            var users = await _userService.GetUsersAsync(role);
             return Ok(users);
         }
 
@@ -37,6 +36,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         {
             var response = await _userService.GetUserByIdAsync(id);
             return Ok(response);
+        }
+
+        [HttpGet("all/by-governorate/{adminId}")]
+        [SwaggerOperation(OperationId = "GetAllUsersByGovernorate")]
+        [ProducesResponseType(typeof(List<UserDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<UserDto>>> GetAllByGovernorate([FromRoute] string adminId)
+        {
+            var users = await _userService.GetAllUsersByGovernorateAdminAsync(adminId);
+            return Ok(users);
         }
 
         //[Authorize(Roles = "Administrator,SuperAdmin")]
@@ -57,7 +65,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
 
             var response = new RegistrationResponse { UserId = userId };
 
-            return CreatedAtAction(nameof(Get), new { id = userId }, response);
+            return CreatedAtAction(nameof(GetByApplicationUserId), new { applicationUserId = userId }, response);
         }
 
         //[Authorize(Roles = "Administrator,SuperAdmin")]

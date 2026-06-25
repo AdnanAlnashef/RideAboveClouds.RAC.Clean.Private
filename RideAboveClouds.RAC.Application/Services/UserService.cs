@@ -44,19 +44,19 @@ namespace RideAboveClouds.RAC.Application.Services
             return user;
         }
 
-        public async Task<List<UserDto>> GetUsersAsync()
+        public async Task<List<UserDto>> GetUsersAsync(string? role)
         {
             var usersDomain = await _userRepository.GetAllAsync();
 
-            var users = await _userServiceIdentity.GetUsersAsync();
+            var users = await _userServiceIdentity.GetUsersAsync(role);
 
-            for (int i = 0; i < usersDomain.Count(); i++)
+            for (int i = 0; i < users.Count(); i++)
             {
-                for (int j = 0; j < users.Count(); j++)
-                    if (usersDomain[i].ApplicationUserId == users[j].ApplicationUserId)
+                for (int j = 0; j < usersDomain.Count(); j++)
+                    if (usersDomain[j].ApplicationUserId == users[i].ApplicationUserId)
                     {
-                        users[j].ExperianceYears = usersDomain[i].ExperianceYears;
-                        users[j].Id = usersDomain[i].Id;
+                        users[i].ExperianceYears = usersDomain[j].ExperianceYears;
+                        users[i].Id = usersDomain[j].Id;
                         break;
                     }
             }
@@ -212,6 +212,32 @@ namespace RideAboveClouds.RAC.Application.Services
                 .ToList();
 
             return result;
+        }
+
+        public async Task<List<UserDto>> GetAllUsersByGovernorateAdminAsync(string adminId)
+        {
+            var admin = await _userServiceIdentity.GetUserByIdAsync(adminId);
+
+            if (admin is null)
+                throw new NotFoundException("This admin was not found.", adminId);
+
+            var users = await _userRepository.GetAllAsync();
+            var usersDto = await _userServiceIdentity.GetAllUsersByGovernorateAsync(admin.GovernorateId);
+
+            for (int i = 0; i < usersDto.Count; i++)
+            {
+                for (int j = 0; j < users.Count; j++)
+                {
+                    if (usersDto[i].ApplicationUserId == users[j].ApplicationUserId)
+                    {
+                        usersDto[i].Id = users[j].Id;
+                        usersDto[i].ExperianceYears = users[j].ExperianceYears;
+                        break;
+                    }
+                }
+            }
+
+            return usersDto;
         }
     }
 }

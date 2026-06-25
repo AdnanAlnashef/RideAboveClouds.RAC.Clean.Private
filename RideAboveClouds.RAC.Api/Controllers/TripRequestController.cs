@@ -61,5 +61,16 @@ namespace RideAboveClouds.RAC.Api.Controllers
             await _tripRequestService.DeleteTripRequestAsync(id);
             return NoContent();
         }
+
+        [HttpPatch("{id}")]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> ChangeStatus([FromRoute] int id, [FromBody] bool status)
+        {
+            await _tripRequestService.ChangeStatusForTripRequestAsync(id, status);
+            return NoContent();
+        }
     }
 }

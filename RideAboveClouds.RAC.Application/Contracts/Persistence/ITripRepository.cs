@@ -9,5 +9,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
         Task<Trip> GetTripByConfrimationCodeAsync(Guid codeConfirmation);
         Task<List<Trip>> GetAllFreeAcceptedTripsAsync();
         Task<List<Trip>> GetAllPaidAcceptedTripsAsync();
+        Task ChangeStatusForTripAsync(int tripId, bool status);
     }
 }

@@ -1,0 +1,857 @@
+﻿@model RideAboveClouds.RAC.DashBord.Services.Base.TripRequestDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+        @Html.Raw(Context.Session.GetString("ErrorMessage"))
+    </div>
+
+    Context.Session.Remove("ErrorMessage");
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+    :root {
+        --card-bg: #0e1420;
+        --accent-rose: #f43f5e;
+        --accent-rose-light: #fb7185;
+        --accent-amber: #f59e0b;
+        --accent-green: #10b981;
+        --border-color: #1a2235;
+        --text-light: #f1f5f9;
+        --text-muted: #64748b;
+        --text-soft: #94a3b8;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page {
+        padding: 28px 24px;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .breadcrumb a:hover {
+                color: var(--accent-rose-light);
+            }
+
+        .breadcrumb .sep {
+            color: var(--border-color);
+        }
+
+        .breadcrumb .current {
+            color: var(--text-soft);
+        }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text-light);
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 13.5px;
+    }
+
+    .request-id-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.25);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: var(--accent-rose-light);
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    /* ===== STATUS BADGE ===== */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .status-badge.approved {
+            background: rgba(16,185,129,0.1);
+            color: #10b981;
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+
+        .status-badge.rejected {
+            background: rgba(244,63,94,0.1);
+            color: #f43f5e;
+            border: 1px solid rgba(244,63,94,0.2);
+        }
+
+        .status-badge.pending {
+            background: rgba(251,191,36,0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251,191,36,0.2);
+        }
+
+    /* ===== LAYOUT ===== */
+    .details-layout {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* ===== MAP PANEL ===== */
+    .map-panel {
+        background: var(--card-bg);
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .map-panel-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .map-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Syne', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-light);
+    }
+
+    .map-status {
+        font-size: 12px;
+        color: var(--text-muted);
+        background: rgba(255,255,255,0.04);
+        padding: 4px 10px;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+    }
+
+        .map-status.loading {
+            color: #fbbf24;
+            border-color: rgba(251,191,36,0.3);
+            background: rgba(251,191,36,0.06);
+        }
+
+        .map-status.done {
+            color: var(--accent-green);
+            border-color: rgba(16,185,129,0.3);
+            background: rgba(16,185,129,0.06);
+        }
+
+        .map-status.error {
+            color: var(--accent-rose);
+            border-color: rgba(244,63,94,0.3);
+            background: rgba(244,63,94,0.06);
+        }
+
+    #map {
+        height: 460px;
+        width: 100%;
+    }
+
+    /* ===== METRICS BAR ===== */
+    .metrics-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--border-color);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .metric-item {
+        background: var(--card-bg);
+        padding: 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @@keyframes shimmer {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    .metric-item.loading::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(244,63,94,0.06), transparent);
+        animation: shimmer 1.2s infinite;
+    }
+
+    .metric-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .metric-value {
+        font-family: 'Syne', sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text-light);
+        line-height: 1;
+    }
+
+    .metric-unit {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 400;
+    }
+
+    .route-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 10px;
+        background: rgba(16,185,129,0.1);
+        color: #10b981;
+        border: 1px solid rgba(16,185,129,0.2);
+        margin-top: 4px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+        .route-badge.visible {
+            opacity: 1;
+        }
+
+    @@keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.4;
+        }
+    }
+
+    .route-badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #10b981;
+        animation: pulse 2s infinite;
+    }
+
+    .map-hint {
+        padding: 12px 20px;
+        background: rgba(244,63,94,0.04);
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--text-muted);
+    }
+
+    .hint-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-rose);
+        flex-shrink: 0;
+    }
+
+    /* ===== INFO PANEL ===== */
+    .info-panel {
+        background: var(--card-bg);
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .info-panel-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border-color);
+        background: linear-gradient(135deg, rgba(244,63,94,0.06), transparent);
+    }
+
+    .info-panel-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-light);
+        margin-bottom: 3px;
+    }
+
+    .info-panel-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .info-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* ===== DETAIL ROW ===== */
+    .detail-row {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .detail-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .detail-value {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.2);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 14px;
+        color: var(--text-light);
+        font-weight: 500;
+        width: fit-content;
+    }
+
+    .detail-value-text {
+        font-size: 14px;
+        color: var(--text-light);
+        font-weight: 500;
+        padding: 4px 0;
+    }
+
+    .detail-value-null {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    /* ===== NESTED OBJECT SECTION ===== */
+    .nested-section {
+        background: rgba(0,0,0,0.2);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 4px;
+    }
+
+    .nested-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent-rose-light);
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .nested-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .nested-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .nested-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .nested-value {
+        font-size: 13px;
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .nested-value-null {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    /* ===== REJECTION BOX ===== */
+    .rejection-box {
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.2);
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 4px;
+    }
+
+    .rejection-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #f43f5e;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .rejection-text {
+        font-size: 14px;
+        color: var(--text-light);
+        line-height: 1.5;
+    }
+
+    /* ===== ACTIONS ===== */
+    .info-footer {
+        padding: 0 22px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+        text-decoration: none;
+        padding: 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+
+        .btn-back:hover {
+            color: var(--text-soft);
+            background: rgba(255,255,255,0.04);
+        }
+
+    @@media (max-width: 1100px) {
+        .details-layout {
+            grid-template-columns: 1fr;
+        }
+
+        #map {
+            height: 380px;
+        }
+
+        .nested-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a asp-controller="TripRequest" asp-action="Index" data-i18n="trip_request_breadcrumb">Trip Requests</a>
+        <span class="sep">›</span>
+        <span class="current" data-i18n="trip_request_details_title">Request #@Model.Id</span>
+    </div>
+
+    <div class="page-header">
+        <div>
+            <div class="page-title" data-i18n="trip_request_details_title">Trip Request Details</div>
+            <div class="page-subtitle" data-i18n="trip_request_details_subtitle">View complete information about this trip request</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="status-badge @(Model.Status ? "approved" : "rejected")">
+                @(Model.Status ? "✔ Approved" : "✖ Rejected")
+            </span>
+            <div class="request-id-badge">✦ REQ #@Model.Id</div>
+        </div>
+    </div>
+
+    <div class="details-layout">
+
+        <!-- LEFT: MAP -->
+        <div class="map-panel">
+
+            <div class="map-panel-header">
+                <div class="map-panel-title"><span data-i18n="track_map_title">🗺 Route Map</span></div>
+                <span class="map-status loading" id="mapStatus" data-i18n="track_map_loading">Loading bike route...</span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="metrics-bar">
+                <div class="metric-item loading" id="distanceMetric">
+                    <span class="metric-label" data-i18n="track_col_distance">Distance</span>
+                    <span class="metric-value">
+                        <span id="distanceVal">@Model.Trip?.Track?.TotalDistance.ToString("0.00")</span>
+                        <span class="metric-unit" style="font-size:13px" data-i18n="unit_km">km</span>
+                    </span>
+                    <div class="route-badge" id="routeBadge">
+                        <div class="route-badge-dot"></div>
+                        <span data-i18n="bike_route_badge">Bike Route</span>
+                    </div>
+                </div>
+                <div class="metric-item loading" id="timeMetric">
+                    <span class="metric-label" data-i18n="est_time_bike_label">Est. Time (bike)</span>
+                    <span class="metric-value">
+                        <span id="timeVal">@Model.Trip?.Track?.ExpectedTime.ToString("0")</span>
+                        <span class="metric-unit" style="font-size:13px" data-i18n="unit_min">min</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="map-hint">
+                <div class="hint-dot"></div>
+                <span data-i18n="track_view_map_hint">Route follows real cycling paths via OpenStreetMap data.</span>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: INFO -->
+        <div class="info-panel">
+
+            <div class="info-panel-header">
+                <div class="info-panel-title" data-i18n="trip_request_info_title">Request Information</div>
+                <div class="info-panel-sub" data-i18n="trip_request_info_sub">Complete request details</div>
+            </div>
+
+            <div class="info-body">
+
+                <!-- Request Status -->
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="trip_request_status">Request Status</span>
+                    <div class="detail-value">
+                        @if (Model.Status)
+                        {
+                            <span style="color: #10b981;">✔</span>
+                            <span data-i18n="trip_request_approved">Approved</span>
+                        }
+                        else
+                        {
+                            <span style="color: #f43f5e;">✖</span>
+                            <span data-i18n="trip_request_rejected">Rejected</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Rejection Reason (if applicable) -->
+                @if (!Model.Status && !string.IsNullOrEmpty(Model.ReasonForReject))
+                {
+                    <div class="rejection-box">
+                        <div class="rejection-title" data-i18n="trip_request_rejection_reason">Rejection Reason</div>
+                        <div class="rejection-text">@Model.ReasonForReject</div>
+                    </div>
+                }
+
+                <!-- Admin Information -->
+                @if (Model.Admin != null)
+                {
+                    <div class="nested-section">
+                        <div class="nested-title" data-i18n="trip_request_processed_by">Processed By (Admin)</div>
+                        <div class="nested-grid">
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_first_name">First Name</span>
+                                <span class="nested-value">@Model.Admin.FirstName</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_last_name">Last Name</span>
+                                <span class="nested-value">@Model.Admin.LastName</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_email">Email</span>
+                                <span class="nested-value">@Model.Admin.Email</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_username">Username</span>
+                                <span class="nested-value">@Model.Admin.UserName</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Trip Details -->
+                @if (Model.Trip != null)
+                {
+                    <div class="nested-section">
+                        <div class="nested-title" data-i18n="trip_request_trip_details">Trip Details</div>
+                        <div class="nested-grid">
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_trip_id">Trip ID</span>
+                                <span class="nested-value">#@Model.Trip.Id</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_trip_type">Trip Type</span>
+                                <span class="nested-value">@Model.Trip.TripType</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_cost">Cost</span>
+                                <span class="nested-value">@Model.Trip.Cost.ToString("0.00")</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_riders">Riders</span>
+                                <span class="nested-value">@Model.Trip.RangeRiders</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_datetime">Date & Time</span>
+                                <span class="nested-value">@Model.Trip.DateTime.ToString("yyyy-MM-dd HH:mm")</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_confirmation_code">Confirmation Code</span>
+                                <span class="nested-value" style="font-family: 'Courier New', monospace; font-size: 12px;">@Model.Trip.ConfirmationCode</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trip User (Originator) -->
+                    @if (Model.Trip.User != null)
+                    {
+                        <div class="nested-section">
+                            <div class="nested-title" data-i18n="trip_request_trip_originator">Trip Originator</div>
+                            <div class="nested-grid">
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_first_name">First Name</span>
+                                    <span class="nested-value">@Model.Trip.User.FirstName</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_last_name">Last Name</span>
+                                    <span class="nested-value">@Model.Trip.User.LastName</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_email">Email</span>
+                                    <span class="nested-value">@Model.Trip.User.Email</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_phone_number">Phone</span>
+                                    <span class="nested-value">@Model.Trip.User.PhoneNumber</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Track Information -->
+                    @if (Model.Trip.Track != null)
+                    {
+                        <div class="nested-section">
+                            <div class="nested-title" data-i18n="track_details_title">Track Information</div>
+                            <div class="nested-grid">
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="track_col_start_point">Start Point</span>
+                                    <span class="nested-value">@Model.Trip.Track.StartingPoint?.Name</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="track_col_end_point">End Point</span>
+                                    <span class="nested-value">@Model.Trip.Track.EndingPoint?.Name</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="track_col_distance">Distance</span>
+                                    <span class="nested-value">@Model.Trip.Track.TotalDistance.ToString("0.00") km</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="track_col_exp_time">Expected Time</span>
+                                    <span class="nested-value">@Model.Trip.Track.ExpectedTime.ToString("0") min</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+            </div>
+
+            <div class="info-footer">
+                <a asp-controller="TripRequest" asp-action="Index" class="btn-back">
+                    ← <span data-i18n="trip_request_back">Back to Trip Requests</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (typeof L === "undefined") return;
+
+            var track = @(Model.Trip?.Track != null ? 
+                "new Object(" + System.Text.Json.JsonSerializer.Serialize(new {
+                    startLat = Model.Trip.Track.StartingAreaLatitude,
+                    startLng = Model.Trip.Track.StartingAreaLongitude,
+                    endLat = Model.Trip.Track.EndingAreaLatitude,
+                    endLng = Model.Trip.Track.EndingAreaLongitude,
+                    distance = Model.Trip.Track.TotalDistance,
+                    time = Model.Trip.Track.ExpectedTime
+                }) + ")" : "null");
+
+            if (!track) {
+                document.getElementById("mapStatus").textContent = "No track data available";
+                document.getElementById("mapStatus").className = "map-status error";
+                document.getElementById("distanceMetric").classList.remove("loading");
+                document.getElementById("timeMetric").classList.remove("loading");
+                return;
+            }
+
+            var start = { lat: track.startLat, lng: track.startLng };
+            var end = { lat: track.endLat, lng: track.endLng };
+
+            var map = L.map('map');
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            setTimeout(function () { map.invalidateSize(); }, 300);
+
+            var statusEl = document.getElementById("mapStatus");
+            var routeBadge = document.getElementById("routeBadge");
+            var distanceMetric = document.getElementById("distanceMetric");
+            var timeMetric = document.getElementById("timeMetric");
+            var distanceVal = document.getElementById("distanceVal");
+            var timeVal = document.getElementById("timeVal");
+
+            // Custom icons
+            var startIcon = L.divIcon({
+                html: '<div style="width:14px;height:14px;background:#f43f5e;border:2px solid white;border-radius:50%;box-shadow:0 0 10px rgba(244,63,94,0.8);"></div>',
+                iconSize: [14,14], iconAnchor: [7,7], className: ''
+            });
+            var endIcon = L.divIcon({
+                html: '<div style="width:14px;height:14px;background:#10b981;border:2px solid white;border-radius:50%;box-shadow:0 0 10px rgba(16,185,129,0.8);"></div>',
+                iconSize: [14,14], iconAnchor: [7,7], className: ''
+            });
+
+            // Place markers
+            L.marker([start.lat, start.lng], { icon: startIcon })
+                .addTo(map)
+                .bindPopup('<b style="color:#f43f5e">Start Point</b>');
+
+            L.marker([end.lat, end.lng], { icon: endIcon })
+                .addTo(map)
+                .bindPopup('<b style="color:#10b981">End Point</b>');
+
+            // Fetch real bike route via OSRM
+            var url = "https://router.project-osrm.org/route/v1/bike/"
+                + start.lng + "," + start.lat + ";"
+                + end.lng + "," + end.lat
+                + "?overview=full&geometries=geojson&steps=false";
+
+            fetch(url)
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+
+                    if (!data.routes || data.routes.length === 0) {
+                        statusEl.textContent = "No route found";
+                        statusEl.className = "map-status error";
+                        distanceMetric.classList.remove("loading");
+                        timeMetric.classList.remove("loading");
+                        return;
+                    }
+
+                    var route = data.routes[0];
+                    var distKm = route.distance / 1000;
+                    var timeMin = route.duration / 60;
+
+                    // Draw route
+                    var routeLayer = L.geoJSON(route.geometry, {
+                        style: {
+                            color: '#f43f5e',
+                            weight: 4,
+                            opacity: 0.85,
+                            lineCap: 'round',
+                            lineJoin: 'round'
+                        }
+                    }).addTo(map);
+
+                    map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
+
+                    // Update metrics with real route data
+                    distanceVal.innerText = distKm.toFixed(2);
+                    timeVal.innerText = Math.round(timeMin);
+
+                    distanceMetric.classList.remove("loading");
+                    timeMetric.classList.remove("loading");
+                    routeBadge.classList.add("visible");
+
+                    statusEl.textContent = "Bike route loaded";
+                    statusEl.className = "map-status done";
+                })
+                .catch(function () {
+                    // Fallback: straight dashed line
+                    var fallback = L.polyline([
+                        [start.lat, start.lng],
+                        [end.lat, end.lng]
+                    ], { color: '#f43f5e', weight: 3, opacity: 0.6, dashArray: '8, 6' }).addTo(map);
+
+                    map.fitBounds(fallback.getBounds(), { padding: [40, 40] });
+
+                    distanceMetric.classList.remove("loading");
+                    timeMetric.classList.remove("loading");
+
+                    statusEl.textContent = "Routing unavailable";
+                    statusEl.className = "map-status error";
+                });
+
+        });
+    </script>
+}

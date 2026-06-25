@@ -47,18 +47,22 @@ namespace RideAboveClouds.RAC.Identity.Services
                 IsActive = user.IsActive,
                 Banned = user.Banned,
                 PhotoUrl = user.PhotoUrl,
-                Password = user.PasswordHash
+                Password = user.PasswordHash,
+                PhoneNumber = user.PhoneNumber
             };
         }
 
-        public async Task<List<UserDto>> GetUsersAsync()
+        public async Task<List<UserDto>> GetUsersAsync(string? role)
         {
-            //if (!await _roleManager.RoleExistsAsync(roleName))
-            //{
-            //    throw new NotFoundException("Ther", roleName);
-            //}
+            IList<ApplicationUser> users = new List<ApplicationUser>();
+            if (!string.IsNullOrWhiteSpace(role))
+            {
+                users = await _userManager.GetUsersInRoleAsync(role);
+            }
 
-            var users = await _userManager.Users.Where(x => x.Id.ToString() != "be95b123-31f7-4311-ae7d-5ebd2199651c").ToListAsync();
+            users = await _userManager.Users.Where(x => x.Id.ToString() != "be95b123-31f7-4311-ae7d-5ebd2199651c")
+                .ToListAsync();
+
             return users.Select(q => new UserDto
             {
                 ApplicationUserId = q.Id,
@@ -72,7 +76,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 PhotoUrl = q.PhotoUrl,
                 NationalId = q.NationalId,
                 Email = q.Email,
-                Password = q.PasswordHash
+                Password = q.PasswordHash,
+                PhoneNumber = q.PhoneNumber
             }).ToList();
         }
 
@@ -120,6 +125,55 @@ namespace RideAboveClouds.RAC.Identity.Services
         {
             var user = await _userManager.FindByIdAsync(userId);
             await _userManager.DeleteAsync(user);
+        }
+
+        public async Task<UserDto?> GetAdminByGovernorateAsync(int governorateId)
+        {
+            var admins = await _userManager.GetUsersInRoleAsync("Administrator");
+
+            var user = admins.FirstOrDefault(x => x.GovernorateId == governorateId);
+
+            if (user == null)
+                return null;
+
+            return new UserDto
+            {
+                ApplicationUserId = user.Id,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                DisplayName = user.DisplayName,
+                UserName = user.UserName,
+                NationalId = user.NationalId,
+                GovernorateId = user.GovernorateId,
+                IsActive = user.IsActive,
+                Banned = user.Banned,
+                PhotoUrl = user.PhotoUrl,
+                Password = user.PasswordHash,
+                PhoneNumber = user.PhoneNumber
+            };
+        }
+
+        public async Task<List<UserDto>> GetAllUsersByGovernorateAsync(int governorateId)
+        {
+            var users = await _userManager.Users.Where(u => u.GovernorateId == governorateId).ToListAsync();
+
+            return users.Select(q => new UserDto
+            {
+                ApplicationUserId = q.Id,
+                FirstName = q.FirstName,
+                LastName = q.LastName,
+                UserName = q.UserName,
+                DisplayName = q.DisplayName,
+                GovernorateId = q.GovernorateId,
+                IsActive = q.IsActive,
+                Banned = q.Banned,
+                PhotoUrl = q.PhotoUrl,
+                NationalId = q.NationalId,
+                Email = q.Email,
+                Password = q.PasswordHash,
+                PhoneNumber = q.PhoneNumber
+            }).ToList();
         }
     }
 }

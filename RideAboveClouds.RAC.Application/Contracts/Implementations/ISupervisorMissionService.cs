@@ -9,5 +9,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<int> AddSupervisorMissionAsync(CreateSupervisorMissionDto supervisorMissionDto);
         Task UpdateSupervisorMissionAsync(UpdateSuperMissionDto superMissionDto);
         Task DeleteSupervisorMissionAsync(int supervisorMissionId);
+        Task ChangeStatusForSupervisorMissionAsync(int missionId, bool status);
     }
 }

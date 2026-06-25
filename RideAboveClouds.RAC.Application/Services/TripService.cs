@@ -3,6 +3,7 @@ using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
+using RideAboveClouds.RAC.Application.DTOs.TripRequestDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.TripValidation;
 using RideAboveClouds.RAC.Domain;
@@ -15,15 +16,17 @@ namespace RideAboveClouds.RAC.Identity.Services
         private readonly ITripRepository _tripRepository;
         private readonly IUserServiceIdentity _userService;
         private readonly IUserRepository _userRepository;
+        private readonly ITripRequestService _tripRequestService;
         private readonly IMapper _mapper;
 
         public TripService(ITripRepository tripRepository, IMapper mapper, IUserRepository userRepository
-            ,IUserServiceIdentity userServiceIdentity)
+            ,IUserServiceIdentity userServiceIdentity, ITripRequestService tripRequestService)
         {
             _tripRepository = tripRepository;
             _mapper = mapper;
             _userRepository = userRepository;
             _userService = userServiceIdentity;
+            _tripRequestService = tripRequestService;
         }
 
         public async Task<int> AddTripAsync(CreateTripDto dto)
@@ -32,6 +35,8 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             if (user is null)
                 throw new NotFoundException("This user not found.", dto.OrginatorId);
+
+            var userDto = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
             var applicationUser = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
@@ -60,9 +65,22 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             trip.Status = false;
 
-            int id = await _tripRepository.CreateAsync(trip);
+            int tripId = await _tripRepository.CreateAsync(trip);
 
-            return id;
+            var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+
+            if (admin is null)
+                throw new NotFoundException("This admin was not found.", userDto.GovernorateId);
+
+            var request = new CreateTripRequestDto
+            {
+                AdminId = admin.Id,
+                TripId = tripId
+            };
+
+            await _tripRequestService.AddTripRequestAsync(request);
+
+            return tripId;
         }
 
         public async Task UpdateTripAsync(UpdateTripDto dto)
@@ -78,8 +96,26 @@ namespace RideAboveClouds.RAC.Identity.Services
             if (trip == null)
                 throw new NotFoundException("This trip not found.", dto.Id);
 
+            var user = await _userRepository.GetByIdAsync(dto.OriginatorId);
+
+            if (user is null)
+                throw new NotFoundException("This orginitor was not found.", dto.OriginatorId);
+
+            var userDto = await _userService.GetUserByIdAsync(user.ApplicationUserId);
+
             _mapper.Map(dto, trip);
 
+            var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+
+            var request = new CreateTripRequestDto
+            {
+                AdminId = admin.Id,
+                TripId = dto.Id
+            };
+
+            await _tripRequestService.AddTripRequestAsync(request);
+
+            trip.Status = false;
             await _tripRepository.UpdateAsync(trip);
         }
 

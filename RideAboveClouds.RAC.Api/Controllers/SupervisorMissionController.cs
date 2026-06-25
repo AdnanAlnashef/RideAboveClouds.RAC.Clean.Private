@@ -9,25 +9,25 @@ namespace RideAboveClouds.RAC.Api.Controllers
     [ApiController]
     public class SupervisorMissionController : ControllerBase
     {
-        private readonly ISupervisorMissionService _SupervisorMissionService;
+        private readonly ISupervisorMissionService _supervisorMissionService;
 
         public SupervisorMissionController(ISupervisorMissionService supervisorMissionService)
         {
-            _SupervisorMissionService = supervisorMissionService;
+            _supervisorMissionService = supervisorMissionService;
         }
 
         [HttpGet]
         [ProducesResponseType(typeof(List<SupervisorMissionDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<SupervisorMissionDto>>> GetAll()
         {
-            return Ok(await _SupervisorMissionService.GetAllSupervisorMissionsAsync());
+            return Ok(await _supervisorMissionService.GetAllSupervisorMissionsAsync());
         }
 
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(SupervisorMissionDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<SupervisorMissionDto>> Get([FromRoute] int id)
         {
-            return Ok(await _SupervisorMissionService.GetSupervisorMissionByIdAsync(id));
+            return Ok(await _supervisorMissionService.GetSupervisorMissionByIdAsync(id));
         }
 
         [HttpPost]
@@ -36,7 +36,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Post([FromBody] CreateSupervisorMissionDto dto)
         {
-            int id = await _SupervisorMissionService.AddSupervisorMissionAsync(dto);
+            int id = await _supervisorMissionService.AddSupervisorMissionAsync(dto);
             return CreatedAtAction(nameof(Get), new { id }, dto);
         }
 
@@ -47,7 +47,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Put([FromBody] UpdateSuperMissionDto dto)
         {
-            await _SupervisorMissionService.UpdateSupervisorMissionAsync(dto);
+            await _supervisorMissionService.UpdateSupervisorMissionAsync(dto);
             return NoContent();
         }
 
@@ -57,7 +57,18 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesDefaultResponseType]
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
-            await _SupervisorMissionService.DeleteSupervisorMissionAsync(id);
+            await _supervisorMissionService.DeleteSupervisorMissionAsync(id);
+            return NoContent();
+        }
+
+        [HttpPatch("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> ChangeStatus([FromRoute] int id, [FromBody] bool status)
+        {
+            await _supervisorMissionService.ChangeStatusForSupervisorMissionAsync(id, status);
             return NoContent();
         }
     }

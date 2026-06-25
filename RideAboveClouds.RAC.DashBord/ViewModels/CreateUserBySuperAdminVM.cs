@@ -12,6 +12,7 @@ namespace RideAboveClouds.RAC.DashBord.ViewModels
         public string UserName { get; set; }
         public string Password { get; set; }
         public string NationalId { get; set; }
+        public string PhoneNumber { get; set; }
         public IFormFile? PhotoUrl { get; set; }
         public int GovernorateId { get; set; }
         public int ExperianceYears { get; set; }

@@ -40,6 +40,18 @@ namespace RideAboveClouds.RAC.Application.Services
             return id;
         }
 
+        public async Task ChangeStatusForSupervisorMissionAsync(int missionId, bool status)
+        {
+            var mission = await _supervisorMissionRepository.GetByIdAsync(missionId);
+
+            if (mission is null)
+                throw new NotFoundException("This mission not found.", missionId);
+
+            mission.Status = status;
+
+            await _supervisorMissionRepository.UpdateAsync(mission);
+        }
+
         public async Task DeleteSupervisorMissionAsync(int supervisorMissionId)
         {
             var super = await _supervisorMissionRepository.GetByIdAsync(supervisorMissionId);

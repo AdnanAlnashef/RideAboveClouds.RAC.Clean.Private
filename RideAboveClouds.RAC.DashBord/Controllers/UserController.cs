@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Collections.ObjectModel;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
@@ -15,9 +16,18 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? id = null)
         {
-            var users = await _client.UserAllAsync();
+            ICollection<UserDto> users = new Collection<UserDto>();
+            if (!string.IsNullOrWhiteSpace(id))
+            {
+                users = await _client.GetAllUsersByGovernorateAsync(id);
+            }
+            else
+            {
+                users = await _client.UserAllAsync();
+            }
+
             return View(users);
         }
 
@@ -58,7 +68,8 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 ExperianceYears = request.ExperianceYears,
                 RegistrationType = request.RegistrationType,
                 GovernorateId = request.GovernorateId,
-                UserName = request.UserName
+                UserName = request.UserName,
+                PhoneNumber = request.PhoneNumber
             };
             if (request.PhotoUrl is not null)
             {

@@ -12,6 +12,13 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
         {
         }
 
+        public async Task ChangeStatusForTripAsync(int tripId, bool status)
+        {
+            var trip = await _context.Trips.FirstOrDefaultAsync(t => t.Id == tripId);
+            trip.Status = status;
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<List<Trip>> GetAllFreeAcceptedTripsAsync()
         {
             var trips = await _context.Trips.Include(x => x.Track).Include(x => x.User)
