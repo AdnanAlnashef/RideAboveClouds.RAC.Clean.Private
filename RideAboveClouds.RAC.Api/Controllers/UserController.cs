@@ -56,6 +56,14 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _userService.GetUserByApplicationUserAsync(applicationUserId));
         }
 
+        [HttpGet("role/{userId}")]
+        [SwaggerOperation(OperationId = "GetRoleByUserId")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        public async Task<ActionResult<string>> GetRole([FromRoute] string userId)
+        {
+            return Ok(await _userService.GetRoleForUserAsync(userId));
+        }
+
         //[Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(typeof(RegistrationResponse), 201)]

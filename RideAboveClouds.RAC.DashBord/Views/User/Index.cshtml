@@ -1,4 +1,4 @@
-﻿@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.UserDto>
+﻿@model ICollection<RideAboveClouds.RAC.DashBord.ViewModels.UserWithRoleViewModel>
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
@@ -397,15 +397,15 @@
             <span data-i18n="user_total_users">Total Users</span>
         </div>
         <div class="card">
-            <h3>@Model.Count(u => u.IsActive)</h3>
+            <h3>@Model.Count(m => m.User.IsActive)</h3>
             <span data-i18n="common_active">Active</span>
         </div>
         <div class="card">
-            <h3>@Model.Count(u => u.Banned)</h3>
+            <h3>@Model.Count(m => m.User.Banned)</h3>
             <span data-i18n="common_banned">Banned</span>
         </div>
         <div class="card">
-            <h3>@Model.Count(u => !u.IsActive)</h3>
+            <h3>@Model.Count(m => !m.User.IsActive)</h3>
             <span data-i18n="common_inactive">Inactive</span>
         </div>
     </div>
@@ -413,7 +413,7 @@
     <!-- ===== SEARCH & FILTER BAR ===== -->
     <div class="search-filter-bar">
         <div class="search-wrapper">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><i class="fas fa-search"></i></span>
             <input type="text"
                    id="searchInput"
                    class="search-input"
@@ -423,15 +423,16 @@
         </div>
 
         <div class="role-select-wrapper">
-            <span class="select-icon">👤</span>
+            <span class="select-icon"><i class="fas fa-user"></i></span>
             <select id="roleFilter" class="role-select">
                 <option value="" data-i18n="common_all_roles">All Roles</option>
-                <option value="Rider" data-i18n="user_role_rider">🏍 Rider</option>
-                <option value="Supervisor" data-i18n="user_role_supervisor">🧑‍💼 Supervisor</option>
-                <option value="Admin" data-i18n="user_role_admin">🛡 Admin</option>
-                <option value="Company" data-i18n="user_role_company">🏢 Company</option>
+                <option value="Rider" data-i18n="user_role_rider">Rider</option>
+                <option value="Supervisor" data-i18n="user_role_supervisor">Supervisor</option>
+                <option value="Admin" data-i18n="user_role_admin">Admin</option>
+                <option value="Company" data-i18n="user_role_company">Company</option>
+                <option value="PaymentPoint" data-i18n="user_role_payment_point">Payment Point</option>
             </select>
-            <span class="select-chevron">▾</span>
+            <span class="select-chevron"><i class="fas fa-chevron-down"></i></span>
         </div>
 
         <div class="search-results-badge" id="resultsBadge">
@@ -459,8 +460,10 @@
             </thead>
 
             <tbody id="usersTableBody">
-                @foreach (var user in Model)
+                @foreach (var item in Model)
                 {
+                    var user = item.User;
+                    var role = item.Role ?? "";
                     <tr class="user-row"
                         data-firstname="@user.FirstName?.ToLower()"
                         data-lastname="@user.LastName?.ToLower()"
@@ -468,7 +471,7 @@
                         data-username="@user.UserName?.ToLower()"
                         data-displayname="@user.DisplayName?.ToLower()"
                         data-nationalid="@user.NationalId?.ToLower()"
-                        data-role="">
+                        data-role="@role.ToLower()">
 
                         <td style="width:36px; padding: 4px 6px;">
                             @if (!string.IsNullOrEmpty(user.PhotoUrl))
@@ -517,7 +520,7 @@
                                asp-route-isActive="@(user.IsActive ? false : true)"
                                class="icon-btn @(user.IsActive ? "active-icon" : "inactive-icon")"
                                onclick="event.preventDefault(); openModal(this.href, RacI18n.t('user_confirm_activation'));">
-                                @(user.IsActive ? "✔" : "✖")
+                                <i class="fas @(user.IsActive ? "fa-check" : "fa-times")"></i>
                             </a>
                         </td>
 
@@ -528,7 +531,7 @@
                                asp-route-isBanned="@(user.Banned ? false : true)"
                                class="icon-btn @(user.Banned ? "ban-icon" : "ok-icon")"
                                onclick="event.preventDefault(); openModal(this.href, RacI18n.t('user_confirm_ban'));">
-                                @(user.Banned ? "🚫" : "⭕")
+                                <i class="fas @(user.Banned ? "fa-ban" : "fa-circle")"></i>
                             </a>
                         </td>
 
@@ -538,7 +541,7 @@
                                asp-route-id="@user.Id"
                                class="icon-btn delete-icon"
                                onclick="event.preventDefault(); openModal(this.href, RacI18n.t('user_confirm_delete'));">
-                                🗑
+                                <i class="fas fa-trash"></i>
                             </a>
                         </td>
 

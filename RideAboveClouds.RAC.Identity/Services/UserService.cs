@@ -54,14 +54,18 @@ namespace RideAboveClouds.RAC.Identity.Services
 
         public async Task<List<UserDto>> GetUsersAsync(string? role)
         {
-            IList<ApplicationUser> users = new List<ApplicationUser>();
+            IList<ApplicationUser> users;
+
             if (!string.IsNullOrWhiteSpace(role))
             {
                 users = await _userManager.GetUsersInRoleAsync(role);
             }
-
-            users = await _userManager.Users.Where(x => x.Id.ToString() != "be95b123-31f7-4311-ae7d-5ebd2199651c")
-                .ToListAsync();
+            else
+            {
+                users = await _userManager.Users
+                    .Where(x => x.Id.ToString() != "be95b123-31f7-4311-ae7d-5ebd2199651c")
+                    .ToListAsync();
+            }
 
             return users.Select(q => new UserDto
             {
@@ -156,24 +160,38 @@ namespace RideAboveClouds.RAC.Identity.Services
 
         public async Task<List<UserDto>> GetAllUsersByGovernorateAsync(int governorateId)
         {
-            var users = await _userManager.Users.Where(u => u.GovernorateId == governorateId).ToListAsync();
+            var users = await _userManager.Users
+                .Where(u => u.GovernorateId == governorateId)
+                .ToListAsync();
 
-            return users.Select(q => new UserDto
+            var result = new List<UserDto>();
+
+            foreach (var user in users)
             {
-                ApplicationUserId = q.Id,
-                FirstName = q.FirstName,
-                LastName = q.LastName,
-                UserName = q.UserName,
-                DisplayName = q.DisplayName,
-                GovernorateId = q.GovernorateId,
-                IsActive = q.IsActive,
-                Banned = q.Banned,
-                PhotoUrl = q.PhotoUrl,
-                NationalId = q.NationalId,
-                Email = q.Email,
-                Password = q.PasswordHash,
-                PhoneNumber = q.PhoneNumber
-            }).ToList();
+                var roles = await _userManager.GetRolesAsync(user);
+
+                if (roles.Contains("Administrator") || roles.Contains("SuperAdmin"))
+                    continue;
+
+                result.Add(new UserDto
+                {
+                    ApplicationUserId = user.Id,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    UserName = user.UserName,
+                    DisplayName = user.DisplayName,
+                    GovernorateId = user.GovernorateId,
+                    IsActive = user.IsActive,
+                    Banned = user.Banned,
+                    PhotoUrl = user.PhotoUrl,
+                    NationalId = user.NationalId,
+                    Email = user.Email,
+                    Password = user.PasswordHash,
+                    PhoneNumber = user.PhoneNumber
+                });
+            }
+
+            return result;
         }
     }
 }

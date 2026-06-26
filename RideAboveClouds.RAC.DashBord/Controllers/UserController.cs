@@ -1,5 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
@@ -18,17 +17,80 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(string? id = null)
         {
-            ICollection<UserDto> users = new Collection<UserDto>();
+            List<UserWithRoleViewModel> enrichedUsers = new List<UserWithRoleViewModel>();
+
             if (!string.IsNullOrWhiteSpace(id))
             {
-                users = await _client.GetAllUsersByGovernorateAsync(id);
+                var users = await _client.GetAllUsersByGovernorateAsync(id);
+                var tasks = users.Select(async u =>
+                {
+                    return new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = await _client.GetRoleByUserIdAsync(u.ApplicationUserId)
+                    };
+                });
+                enrichedUsers = (await Task.WhenAll(tasks)).ToList();
             }
             else
             {
-                users = await _client.UserAllAsync();
+                try
+                {
+                    var riders = await _client.UserAllAsync("Rider");
+                    enrichedUsers.AddRange(riders.Select(u => new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = "Rider"
+                    }));
+                }
+                catch { }
+
+                try
+                {
+                    var supervisors = await _client.UserAllAsync("Supervisor");
+                    enrichedUsers.AddRange(supervisors.Select(u => new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = "Supervisor"
+                    }));
+                }
+                catch { }
+
+                try
+                {
+                    var admins = await _client.UserAllAsync("Administrator");
+                    enrichedUsers.AddRange(admins.Select(u => new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = "Admin"
+                    }));
+                }
+                catch { }
+
+                try
+                {
+                    var paymentPoints = await _client.UserAllAsync("PaymentPoint");
+                    enrichedUsers.AddRange(paymentPoints.Select(u => new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = "PaymentPoint"
+                    }));
+                }
+                catch { }
+
+                try
+                {
+                    var companies = await _client.UserAllAsync("Company");
+                    enrichedUsers.AddRange(companies.Select(u => new UserWithRoleViewModel
+                    {
+                        User = u,
+                        Role = "Company"
+                    }));
+                }
+                catch { }
             }
 
-            return View(users);
+            return View(enrichedUsers);
         }
 
         [HttpGet]

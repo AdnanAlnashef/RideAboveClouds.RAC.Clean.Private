@@ -165,8 +165,6 @@ namespace RideAboveClouds.RAC.Identity.Services
             {
                 await _userManager.AddToRoleAsync(user, "PaymentPoint");
 
-                //لازم ضيف هون طريقة تأنشأ مستخدم وتضيفو على الداتا بيز تبع الدوماين
-
                 return new RegistrationResponse() { UserId = user.Id };
             }
             else

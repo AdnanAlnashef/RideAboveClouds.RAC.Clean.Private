@@ -13,9 +13,16 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             _client = client;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? id = null)
         {
-            var points = await _client.PaymentPointAllAsync();
+            ICollection<PaymentPointDto> points;
+            if (id is not null)
+            {
+                var admin = await _client.GetByApplicationUserIdAsync(id);
+                points = await _client.GetAllByGovernorateAsync(admin.GovernorateId);
+            }
+            else
+                points = await _client.PaymentPointAllAsync();
             return View(points);
         }
 

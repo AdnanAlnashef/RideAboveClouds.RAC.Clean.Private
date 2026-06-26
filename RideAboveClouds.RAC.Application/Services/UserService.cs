@@ -239,5 +239,15 @@ namespace RideAboveClouds.RAC.Application.Services
 
             return usersDto;
         }
+
+        public async Task<string> GetRoleForUserAsync(string userId)
+        {
+            var roles = await _userServiceIdentity.GetRolesForUserAsync(userId);
+
+            if (roles is null)
+                throw new NotFoundException("Some thing errors.", userId);
+
+            return roles[0];
+        }
     }
 }
