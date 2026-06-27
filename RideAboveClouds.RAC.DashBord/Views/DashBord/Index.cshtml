@@ -1,577 +1,901 @@
-﻿@{
+﻿@model RideAboveClouds.RAC.DashBord.ViewModels.DashboardViewModel
+@using System.Text.Json
+@{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var chartData = JsonSerializer.Serialize(new
+    {
+        tripsByMonth = Model.TripsByMonth,
+        subscriptionsByMonth = Model.SubscriptionsByMonth,
+        tripsByType = Model.TripsByType,
+        usersByRole = Model.UsersByRole,
+        tripRequestStatus = Model.TripRequestStatus
+    });
 }
+
 @if (Context.Session.GetString("ErrorMessage") != null)
 {
-    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
+    <div class="dash-alert">
         @Html.Raw(Context.Session.GetString("ErrorMessage"))
     </div>
-
     Context.Session.Remove("ErrorMessage");
 }
+
+@section Styles {
 <style>
-    /* ─── SHARED CARD BASE ─── */
-    .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
+    .dash-page { padding: 4px 2px 24px; }
+
+    .dash-alert {
+        background: #7f1d1d;
+        color: #fff;
+        padding: 14px 16px;
         border-radius: 10px;
-        overflow: hidden;
-        transition: border-color .2s;
+        margin-bottom: 16px;
+        font-size: 13px;
     }
 
-        .card:hover {
-            border-color: var(--border3);
-        }
-
-    /* ─── PAGE HEADER ─── */
-    .page-head {
+    /* ── Header ── */
+    .dash-header {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-    }
-
-    .page-title {
-        font-size: 22px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: var(--text);
-        line-height: 1;
-        margin-bottom: 6px;
-    }
-
-    .page-sub {
-        font-size: 11.5px;
-        color: var(--text2);
-        font-family: var(--mono);
-    }
-
-    .live-badge {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        background: var(--surface2);
-        border: 1px solid var(--border2);
-        border-radius: 6px;
-        padding: 6px 12px;
-        font-size: 9px;
-        font-weight: 700;
-        color: var(--text2);
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        white-space: nowrap;
-        font-family: var(--mono);
-    }
-
-    .live-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green);
-        box-shadow: 0 0 8px var(--green);
-        animation: pulse 1.8s ease-in-out infinite;
-    }
-
-    /* ─── GRID ROW 1 ─── */
-    .grid-row1 {
-        display: grid;
-        grid-template-columns: 1fr 290px;
         gap: 16px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
     }
 
-    /* Network / bar-chart card */
-    .net-card {
-        padding: 20px 22px 0;
-    }
-
-    .net-card-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        margin-bottom: 6px;
-    }
-
-    .net-label {
-        font-size: 8.5px;
-        font-weight: 700;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: 1.4px;
-        margin-bottom: 5px;
-        font-family: var(--mono);
-    }
-
-    .net-value {
-        font-size: 38px;
+    .dash-header-main h1 {
+        font-size: 26px;
         font-weight: 800;
+        letter-spacing: -0.5px;
         color: var(--text);
-        line-height: 1;
-        letter-spacing: -2px;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .net-unit {
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--text3);
-        margin-left: 5px;
-        letter-spacing: 1px;
-        font-family: var(--mono);
-    }
-
-    .net-delta {
-        font-size: 9.5px;
-        font-weight: 700;
-        color: var(--cyan);
-        padding: 4px 9px;
-        background: rgba(6,182,212,.1);
-        border: 1px solid rgba(6,182,212,.2);
-        border-radius: 5px;
-        font-family: var(--mono);
-    }
-
-    /* Bar chart */
-    .bar-chart {
-        display: flex;
-        align-items: flex-end;
-        gap: 6px;
-        height: 100px;
-        padding: 12px 0 16px;
-    }
-
-    .bar {
-        flex: 1;
-        border-radius: 3px 3px 0 0;
-        background: var(--surface3);
-        transition: all .2s;
-        cursor: pointer;
-        min-height: 8px;
-        border-top: 1px solid transparent;
-    }
-
-        .bar:hover {
-            background: var(--surface4);
-            border-top-color: var(--border3);
-            transform: scaleY(1.04);
-            transform-origin: bottom;
-        }
-
-        .bar.accent {
-            background: linear-gradient(180deg, var(--accent), var(--accent-dim));
-            border-top-color: rgba(244,63,94,.5);
-        }
-
-            .bar.accent:hover {
-                filter: brightness(1.1);
-            }
-
-    /* Region card */
-    .region-card {
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .region-label {
-        font-size: 8.5px;
-        font-weight: 700;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: 1.4px;
-        padding: 14px 16px 10px;
-        flex-shrink: 0;
-        font-family: var(--mono);
-    }
-
-    .region-map {
-        flex: 1;
-        min-height: 120px;
-        background: radial-gradient(ellipse at 60% 40%, rgba(16,185,129,.15) 0%, transparent 55%), radial-gradient(ellipse at 25% 65%, rgba(6,182,212,.1) 0%, transparent 45%), linear-gradient(145deg, #0c1a2e 0%, #081220 100%);
-        position: relative;
-        overflow: hidden;
-    }
-
-        .region-map svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-    .region-name-bar {
-        padding: 9px 16px;
-        background: rgba(0,0,0,.25);
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--text);
-        letter-spacing: .4px;
-        flex-shrink: 0;
-    }
-
-    .region-name-sub {
-        font-size: 8.5px;
-        color: var(--text3);
-        margin-top: 1px;
-        font-family: var(--mono);
-    }
-
-    .region-latency {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 9px 16px;
-        border-top: 1px solid var(--border);
-        flex-shrink: 0;
-    }
-
-    .region-lat-label {
-        font-size: 8.5px;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: .8px;
-        font-family: var(--mono);
-    }
-
-    .region-lat-val {
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--green);
-        font-family: var(--mono);
-    }
-
-    /* ─── GRID ROW 2 ─── */
-    .grid-row2 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
-
-    .mission-card {
-        padding: 17px 19px;
-    }
-
-    .mc-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 13px;
-    }
-
-    .mc-tag {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 8px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .8px;
-        font-family: var(--mono);
-    }
-
-        .mc-tag.live {
-            color: var(--accent);
-        }
-
-        .mc-tag.sched {
-            color: var(--text2);
-        }
-
-        .mc-tag.last {
-            color: var(--text3);
-        }
-
-    .mc-id {
-        font-size: 7.5px;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: .6px;
-        background: var(--surface3);
-        padding: 2px 7px;
-        border-radius: 4px;
-        font-family: var(--mono);
-    }
-
-    .mc-title {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text);
-        letter-spacing: .4px;
-        margin-bottom: 3px;
-        text-transform: uppercase;
+        margin-bottom: 6px;
         line-height: 1.1;
     }
 
-    .mc-sup {
+    .dash-header-main p {
+        font-size: 12.5px;
+        color: var(--text2);
+        font-family: var(--mono);
+    }
+
+    .dash-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .dash-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(16,185,129,.1);
+        border: 1px solid rgba(16,185,129,.25);
+        border-radius: 999px;
+        padding: 7px 14px;
         font-size: 10px;
-        color: var(--text3);
+        font-weight: 700;
+        color: var(--green);
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        font-family: var(--mono);
+    }
+
+    .dash-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+        animation: dashPulse 1.8s ease-in-out infinite;
+    }
+
+    @@keyframes dashPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: .5; transform: scale(.85); }
+    }
+
+    .dash-quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--border2);
+        color: var(--text2);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+        transition: all .2s;
+    }
+
+    .dash-quick-link:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(244,63,94,.08);
+    }
+
+    .dash-quick-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ── KPI Grid ── */
+    .dash-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .dash-kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 18px 16px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color .2s, transform .2s;
+    }
+
+    .dash-kpi:hover {
+        border-color: var(--border3);
+        transform: translateY(-2px);
+    }
+
+    .dash-kpi::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        opacity: .07;
+        transform: translate(25%, -25%);
+    }
+
+    .dash-kpi.accent::after { background: var(--accent); }
+    .dash-kpi.cyan::after { background: var(--cyan); }
+    .dash-kpi.green::after { background: var(--green); }
+    .dash-kpi.amber::after { background: var(--amber); }
+
+    .dash-kpi-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
         margin-bottom: 14px;
     }
 
-    .mc-divider {
-        height: 1px;
-        background: var(--border);
-        margin-bottom: 12px;
-    }
-
-    .mc-stats {
+    .dash-kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
         display: flex;
-        gap: 22px;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
 
-    .mc-stat-label {
-        font-size: 7.5px;
-        font-weight: 700;
+    .dash-kpi-icon svg { width: 20px; height: 20px; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    .dash-kpi.accent .dash-kpi-icon { background: rgba(244,63,94,.15); color: var(--accent); }
+    .dash-kpi.cyan .dash-kpi-icon { background: rgba(6,182,212,.15); color: var(--cyan); }
+    .dash-kpi.green .dash-kpi-icon { background: rgba(16,185,129,.15); color: var(--green); }
+    .dash-kpi.amber .dash-kpi-icon { background: rgba(245,158,11,.15); color: var(--amber); }
+
+    .dash-kpi-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1;
+        letter-spacing: -1px;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 4px;
+    }
+
+    .dash-kpi-label {
+        font-size: 11px;
+        color: var(--text2);
+        font-weight: 500;
+    }
+
+    .dash-kpi-sub {
+        font-size: 10px;
         color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: .8px;
-        margin-bottom: 3px;
         font-family: var(--mono);
+        margin-top: 8px;
     }
 
-    .mc-stat-val {
+    .dash-kpi-sub strong { color: var(--green); font-weight: 700; }
+
+    /* ── Charts ── */
+    .dash-charts-row {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .dash-charts-row.equal { grid-template-columns: 1fr 1fr; }
+
+    .dash-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .dash-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dash-panel-title {
         font-size: 13px;
         font-weight: 700;
         color: var(--text);
+        letter-spacing: .3px;
     }
 
-        .mc-stat-val.accent {
-            color: var(--accent);
-        }
-
-        .mc-stat-val.green {
-            color: var(--green);
-        }
-
-    .intensity-dots {
-        display: flex;
-        align-items: center;
-        gap: 4px;
+    .dash-panel-sub {
+        font-size: 10px;
+        color: var(--text3);
+        font-family: var(--mono);
+        margin-top: 2px;
     }
 
-    .idot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-    }
-
-        .idot.on {
-            background: var(--accent);
-            box-shadow: 0 0 4px var(--accent);
-        }
-
-        .idot.off {
-            background: var(--surface3);
-            border: 1px solid var(--border2);
-        }
-
-    .status-chip {
-        display: inline-block;
-        font-size: 7.5px;
+    .dash-panel-badge {
+        font-size: 9px;
         font-weight: 700;
+        padding: 4px 8px;
+        border-radius: 5px;
+        background: var(--surface3);
+        color: var(--text3);
+        font-family: var(--mono);
+        letter-spacing: .5px;
         text-transform: uppercase;
-        letter-spacing: .8px;
-        padding: 2px 8px;
-        border-radius: 4px;
+    }
+
+    .dash-panel-body { padding: 16px 18px 18px; }
+
+    .dash-chart-wrap {
+        position: relative;
+        height: 240px;
+    }
+
+    .dash-chart-wrap.sm { height: 200px; }
+
+    /* ── Secondary stats strip ── */
+    .dash-strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .dash-strip-item {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        text-align: center;
+    }
+
+    .dash-strip-val {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dash-strip-lbl {
+        font-size: 9px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        margin-top: 3px;
         font-family: var(--mono);
     }
 
-    .chip-archive {
-        background: rgba(6,182,212,.1);
-        color: var(--cyan);
-        border: 1px solid rgba(6,182,212,.2);
+    /* ── Tables ── */
+    .dash-tables-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
     }
 
-    .live-flash {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 5px var(--accent);
-        animation: pulse 1.5s ease-in-out infinite;
+    .dash-table-wrap { overflow-x: auto; }
+
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
     }
 
-    /* Responsive overrides for rows */
+    .dash-table th {
+        text-align: start;
+        padding: 10px 14px;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        font-family: var(--mono);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+
+    .dash-table td {
+        padding: 11px 14px;
+        color: var(--text2);
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    .dash-table tr:last-child td { border-bottom: none; }
+
+    .dash-table tr:hover td { background: rgba(255,255,255,.02); }
+
+    .dash-table .trip-id {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text3);
+    }
+
+    .dash-badge {
+        display: inline-block;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        font-family: var(--mono);
+    }
+
+    .dash-badge.active { background: rgba(16,185,129,.12); color: var(--green); border: 1px solid rgba(16,185,129,.25); }
+    .dash-badge.inactive { background: rgba(77,98,130,.15); color: var(--text3); border: 1px solid var(--border2); }
+    .dash-badge.approved { background: rgba(6,182,212,.12); color: var(--cyan); border: 1px solid rgba(6,182,212,.25); }
+    .dash-badge.pending { background: rgba(245,158,11,.12); color: var(--amber); border: 1px solid rgba(245,158,11,.25); }
+
+    .dash-table-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .dash-table-link:hover { text-decoration: underline; }
+
+    .dash-empty {
+        text-align: center;
+        padding: 32px 16px;
+        color: var(--text3);
+        font-size: 12px;
+    }
+
+    @@media (max-width: 1200px) {
+        .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .dash-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
     @@media (max-width: 900px) {
-        .grid-row1 {
-            grid-template-columns: 1fr;
-        }
-
-        .grid-row2 {
-            grid-template-columns: 1fr;
-        }
+        .dash-charts-row,
+        .dash-charts-row.equal,
+        .dash-tables-row { grid-template-columns: 1fr; }
+        .dash-kpi-grid { grid-template-columns: 1fr; }
+        .dash-strip { grid-template-columns: repeat(2, 1fr); }
     }
 </style>
+}
 
-<!-- PAGE HEADER -->
-<div class="page-head">
-    <div>
-        <div class="page-title" data-i18n="dashboard_title">Dashboard Overview</div>
-        <div class="page-sub">MON, 15 JUL 2025 &nbsp;·&nbsp; <span data-i18n="dashboard_subtitle">ALL SYSTEMS NOMINAL</span></div>
+<div class="dash-page">
+
+    <!-- Header -->
+    <div class="dash-header">
+        <div class="dash-header-main">
+            <h1 data-i18n="dashboard_title">Dashboard Overview</h1>
+            <p>
+                <span id="dash-current-date"></span>
+                &nbsp;·&nbsp;
+                <span data-i18n="dashboard_subtitle">Real-time platform analytics</span>
+            </p>
+        </div>
+        <div class="dash-header-actions">
+            <div class="dash-live-badge">
+                <span class="dash-live-dot"></span>
+                <span data-i18n="dashboard_live_feed">Live Data</span>
+            </div>
+            <a href="@Url.Action("Index", "Trip")" class="dash-quick-link">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span data-i18n="layout_nav_trips">Trips</span>
+            </a>
+            <a href="@Url.Action("Index", "User")" class="dash-quick-link">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span data-i18n="layout_nav_users">Users</span>
+            </a>
+        </div>
     </div>
-    <div class="live-badge">
-        <span class="live-dot"></span>
-        <span data-i18n="dashboard_live_feed">LIVE FEED</span>
-    </div>
-</div>
 
-<!-- ROW 1 -->
-<div class="grid-row1">
-
-    <!-- Riders / Bar Chart -->
-    <div class="card net-card">
-        <div class="net-card-head">
-            <div>
-                <div class="net-label" data-i18n="dashboard_active_riders">Active Riders / Network Load</div>
-                <div style="display:flex;align-items:baseline">
-                    <span class="net-value" id="rider-count">1,284</span>
-                    <span class="net-unit" data-i18n="dashboard_riders_unit">RIDERS</span>
+    <!-- Primary KPIs -->
+    <div class="dash-kpi-grid">
+        <div class="dash-kpi accent">
+            <div class="dash-kpi-top">
+                <div class="dash-kpi-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
             </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-                <div class="net-delta">↑ 12.4%</div>
-                <div style="display:flex;gap:5px">
-                    <button class="chart-btn" style="background:var(--surface3);border:1px solid var(--border2);border-radius:5px;color:var(--text3);width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center">
-                        <svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
-                    </button>
-                    <button class="chart-btn" style="background:var(--surface3);border:1px solid var(--border2);border-radius:5px;color:var(--text3);width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center">
-                        <svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>
-                    </button>
+            <div class="dash-kpi-value">@Model.TotalUsers.ToString("N0")</div>
+            <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_users">Total Users</div>
+            <div class="dash-kpi-sub"><strong>@Model.TotalRiders</strong> <span data-i18n="dashboard_kpi_riders">riders</span></div>
+        </div>
+
+        <div class="dash-kpi cyan">
+            <div class="dash-kpi-top">
+                <div class="dash-kpi-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+            <div class="dash-kpi-value">@Model.TotalTrips.ToString("N0")</div>
+            <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_trips">Total Trips</div>
+            <div class="dash-kpi-sub"><strong>@Model.ActiveTrips</strong> <span data-i18n="dashboard_kpi_active">active</span></div>
+        </div>
+
+        <div class="dash-kpi green">
+            <div class="dash-kpi-top">
+                <div class="dash-kpi-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+            </div>
+            <div class="dash-kpi-value">@Model.SubscriptionsActive.ToString("N0")</div>
+            <div class="dash-kpi-label" data-i18n="dashboard_kpi_subscriptions">Active Subscriptions</div>
+            <div class="dash-kpi-sub"><span data-i18n="common_total">Total</span>: @Model.SubscriptionsTotal</div>
+        </div>
+
+        <div class="dash-kpi amber">
+            <div class="dash-kpi-top">
+                <div class="dash-kpi-icon">
+                    <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+            </div>
+            <div class="dash-kpi-value">@Model.TotalPaymentsRevenue.ToString("N0")</div>
+            <div class="dash-kpi-label" data-i18n="dashboard_kpi_revenue">Total Revenue</div>
+            <div class="dash-kpi-sub"><span data-i18n="dashboard_kpi_avg_trip">Avg trip</span>: @Model.AvgTripCost.ToString("N1")</div>
+        </div>
+    </div>
+
+    <!-- Secondary strip -->
+    <div class="dash-strip">
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.TotalTracks</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_tracks">Tracks</div>
+        </div>
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.TotalTrackDistanceKm.ToString("N0")</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_distance">Km Total</div>
+        </div>
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.TotalShops</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_shops">Shops</div>
+        </div>
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.ActivePaymentPoints</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_payment_points">Pay Points</div>
+        </div>
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.TripRequestsPending</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_pending_requests">Pending Req.</div>
+        </div>
+        <div class="dash-strip-item">
+            <div class="dash-strip-val">@Model.TotalGovernorates</div>
+            <div class="dash-strip-lbl" data-i18n="dashboard_strip_governorates">Governorates</div>
+        </div>
+    </div>
+
+    <!-- Charts row 1 -->
+    <div class="dash-charts-row">
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_chart_trips_trend">Trips Trend</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div>
+                </div>
+                <span class="dash-panel-badge" data-i18n="dashboard_chart_line">Line</span>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div>
+            </div>
+        </div>
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_chart_users_distribution">Users Distribution</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_chart_by_role">By role</div>
+                </div>
+                <span class="dash-panel-badge" data-i18n="dashboard_chart_doughnut">Doughnut</span>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts row 2 -->
+    <div class="dash-charts-row equal">
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_chart_trips_by_type">Trips by Type</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_chart_top_types">Top trip categories</div>
+                </div>
+                <span class="dash-panel-badge" data-i18n="dashboard_chart_bar">Bar</span>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-chart-wrap sm"><canvas id="chart-trips-type"></canvas></div>
+            </div>
+        </div>
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_chart_subscriptions">Subscription Growth</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div>
+                </div>
+                <span class="dash-panel-badge" data-i18n="dashboard_chart_area">Area</span>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-chart-wrap sm"><canvas id="chart-subscriptions"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts row 3 - trip requests -->
+    <div class="dash-charts-row" style="grid-template-columns: 1fr 2fr; margin-bottom: 18px;">
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_chart_trip_requests">Trip Requests</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_chart_approval_status">Approval status</div>
+                </div>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-chart-wrap sm"><canvas id="chart-trip-requests"></canvas></div>
+            </div>
+        </div>
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_financial_overview">Financial Overview</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_financial_sub">Platform wallet & packages</div>
+                </div>
+            </div>
+            <div class="dash-panel-body">
+                <div class="dash-kpi-grid" style="margin-bottom:0; grid-template-columns: repeat(4,1fr);">
+                    <div class="dash-kpi cyan" style="padding:14px;">
+                        <div class="dash-kpi-value" style="font-size:22px;">@Model.TotalWalletBalance.ToString("N0")</div>
+                        <div class="dash-kpi-label" data-i18n="dashboard_fin_wallet">Wallet Balance</div>
+                    </div>
+                    <div class="dash-kpi green" style="padding:14px;">
+                        <div class="dash-kpi-value" style="font-size:22px;">@Model.RiderPackagesTotal</div>
+                        <div class="dash-kpi-label" data-i18n="dashboard_fin_rider_packages">Rider Packages</div>
+                    </div>
+                    <div class="dash-kpi amber" style="padding:14px;">
+                        <div class="dash-kpi-value" style="font-size:22px;">@Model.ShopPackagesTotal</div>
+                        <div class="dash-kpi-label" data-i18n="dashboard_fin_shop_packages">Shop Packages</div>
+                    </div>
+                    <div class="dash-kpi accent" style="padding:14px;">
+                        <div class="dash-kpi-value" style="font-size:22px;">@Model.TotalAreas</div>
+                        <div class="dash-kpi-label" data-i18n="dashboard_fin_areas">Coverage Areas</div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="bar-chart" id="bar-chart"></div>
     </div>
 
-    <!-- Active Region -->
-    <div class="card region-card">
-        <div class="region-label" data-i18n="dashboard_active_region">Active Region</div>
-        <div class="region-map">
-            <svg viewBox="0 0 290 120" preserveAspectRatio="none">
-                <defs>
-                    <radialGradient id="glow1" cx="50%" cy="50%">
-                        <stop offset="0%" stop-color="#10b981" stop-opacity=".3" />
-                        <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
-                    </radialGradient>
-                </defs>
-                <path d="M20 90 Q60 40 110 55 T200 35 Q230 28 268 45"
-                      fill="none" stroke="rgba(16,185,129,.25)" stroke-width="1.5" stroke-dasharray="4 3" />
-                <path d="M40 100 Q85 60 140 70 T230 55 Q250 50 275 60"
-                      fill="none" stroke="rgba(6,182,212,.15)" stroke-width="1" stroke-dasharray="3 4" />
-                <circle cx="145" cy="52" r="30" fill="url(#glow1)" />
-                <circle cx="145" cy="52" r="5" fill="#10b981" opacity=".9" />
-                <circle cx="145" cy="52" r="9" fill="none" stroke="#10b981" stroke-width=".8" opacity=".5" />
-                <circle cx="200" cy="38" r="3.5" fill="#06b6d4" opacity=".8" />
-                <circle cx="95" cy="65" r="3" fill="#10b981" opacity=".6" />
-            </svg>
-        </div>
-        <div class="region-name-bar">
-            <span data-i18n="dashboard_region_name">MENA — Ride Network</span>
-            <div class="region-name-sub" data-i18n="dashboard_region_sub">SECTOR 7 · NODE CLUSTER ALPHA</div>
-        </div>
-        <div class="region-latency">
-            <div class="region-lat-label" data-i18n="dashboard_network_latency">Network Latency</div>
-            <div class="region-lat-val">18ms ▼</div>
-        </div>
-    </div>
-</div>
-
-<!-- ROW 2 -->
-<div class="grid-row2">
-
-    <!-- Mission 1 — LIVE -->
-    <div class="card mission-card">
-        <div class="mc-header">
-            <div class="mc-tag live"><span class="live-flash"></span><span data-i18n="dashboard_mission_live">LIVE</span></div>
-            <div class="mc-id">OP-2284</div>
-        </div>
-        <div class="mc-title">Mountain Circuit</div>
-        <div class="mc-sup">Northern Highland Zone · Tier 3</div>
-        <div class="mc-divider"></div>
-        <div class="mc-stats">
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_riders">Riders</div>
-                <div class="mc-stat-val accent">142</div>
-            </div>
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_intensity">Intensity</div>
-                <div class="intensity-dots">
-                    <span class="idot on"></span><span class="idot on"></span><span class="idot on"></span>
-                    <span class="idot off"></span><span class="idot off"></span>
+    <!-- Recent activity tables -->
+    <div class="dash-tables-row">
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_recent_trips">Recent Trips</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_recent_trips_sub">Latest scheduled rides</div>
                 </div>
+                <a href="@Url.Action("Index", "Trip")" class="dash-table-link" data-i18n="common_view">View</a>
+            </div>
+            <div class="dash-table-wrap">
+                @if (Model.RecentTrips.Any())
+                {
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="trip_col_trip_id">Trip ID</th>
+                                <th data-i18n="trip_col_trip_type">Type</th>
+                                <th data-i18n="label_track">Track</th>
+                                <th data-i18n="common_status">Status</th>
+                                <th data-i18n="label_cost">Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var trip in Model.RecentTrips)
+                            {
+                                <tr>
+                                    <td><span class="trip-id">#@trip.Id</span></td>
+                                    <td>@trip.TripType</td>
+                                    <td>@trip.TrackRoute</td>
+                                    <td>
+                                        @if (trip.Status)
+                                        {
+                                            <span class="dash-badge active" data-i18n="common_active">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="dash-badge inactive" data-i18n="common_inactive">Inactive</span>
+                                        }
+                                    </td>
+                                    <td>@trip.Cost.ToString("N1")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="dash-empty" data-i18n="trip_no_results">No trips found</div>
+                }
             </div>
         </div>
-    </div>
 
-    <!-- Mission 2 — SCHEDULED -->
-    <div class="card mission-card">
-        <div class="mc-header">
-            <div class="mc-tag sched">
-                <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                <span data-i18n="dashboard_mission_scheduled">SCHEDULED</span>
-            </div>
-            <div class="mc-id">OP-2291</div>
-        </div>
-        <div class="mc-title">Coastal Sprint</div>
-        <div class="mc-sup">Western Shoreline · Tier 2</div>
-        <div class="mc-divider"></div>
-        <div class="mc-stats">
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_registered">Registered</div>
-                <div class="mc-stat-val green">89</div>
-            </div>
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_intensity">Intensity</div>
-                <div class="intensity-dots">
-                    <span class="idot on"></span><span class="idot on"></span>
-                    <span class="idot off"></span><span class="idot off"></span><span class="idot off"></span>
+        <div class="dash-panel">
+            <div class="dash-panel-head">
+                <div>
+                    <div class="dash-panel-title" data-i18n="dashboard_recent_requests">Recent Trip Requests</div>
+                    <div class="dash-panel-sub" data-i18n="dashboard_recent_requests_sub">Latest approval queue</div>
                 </div>
+                <a href="@Url.Action("Index", "TripRequest")" class="dash-table-link" data-i18n="common_view">View</a>
             </div>
-        </div>
-    </div>
-
-    <!-- Mission 3 — ARCHIVED -->
-    <div class="card mission-card">
-        <div class="mc-header">
-            <div class="mc-tag last">
-                <svg style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-3.5" /></svg>
-                <span data-i18n="dashboard_mission_archived">ARCHIVED</span>
-            </div>
-            <div class="mc-id">OP-2271</div>
-        </div>
-        <div class="mc-title">Desert Endurance</div>
-        <div class="mc-sup">Southern Basin · Tier 5</div>
-        <div class="mc-divider"></div>
-        <div class="mc-stats">
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_finished">Finished</div>
-                <div class="mc-stat-val">204</div>
-            </div>
-            <div>
-                <div class="mc-stat-label" data-i18n="dashboard_stat_result">Result</div>
-                <span class="status-chip chip-archive" data-i18n="dashboard_status_complete">COMPLETE</span>
+            <div class="dash-table-wrap">
+                @if (Model.RecentTripRequests.Any())
+                {
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="trip_request_col_id">ID</th>
+                                <th data-i18n="trip_col_trip_type">Type</th>
+                                <th data-i18n="trip_request_col_admin">Processed By</th>
+                                <th data-i18n="common_status">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var req in Model.RecentTripRequests)
+                            {
+                                <tr>
+                                    <td><span class="trip-id">#@req.Id</span></td>
+                                    <td>@req.TripType</td>
+                                    <td>@req.AdminName</td>
+                                    <td>
+                                        @if (req.Status)
+                                        {
+                                            <span class="dash-badge approved" data-i18n="trip_request_approved">Approved</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="dash-badge pending" data-i18n="dashboard_request_pending">Pending</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="dash-empty" data-i18n="trip_request_no_results">No trip requests found</div>
+                }
             </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>
-        /* ─── Bar chart generation ─── */
-        const bars = [28,42,55,38,65,44,50,72,48,61,35,80,58,45,90,63,52,70,41,85];
-        const chart = document.getElementById('bar-chart');
-        bars.forEach((v, i) => {
-            const d = document.createElement('div');
-            d.className = 'bar' + (i === bars.length - 1 ? ' accent' : '');
-            d.style.height = (v / 90 * 80) + 'px';
-            chart.appendChild(d);
-        });
+        (function () {
+            const rawData = @Html.Raw(chartData);
 
-        /* ─── Live rider counter ─── */
-        const el = document.getElementById('rider-count');
-        setInterval(() => {
-            const v = 1284 + Math.floor((Math.random() - .45) * 8);
-            el.textContent = v.toLocaleString();
-        }, 3200);
+            const chartColors = {
+                accent: '#f43f5e',
+                accentSoft: 'rgba(244,63,94,0.15)',
+                cyan: '#06b6d4',
+                cyanSoft: 'rgba(6,182,212,0.15)',
+                green: '#10b981',
+                greenSoft: 'rgba(16,185,129,0.15)',
+                amber: '#f59e0b',
+                amberSoft: 'rgba(245,158,11,0.15)',
+                purple: '#8b5cf6',
+                text2: '#8ba0bc',
+                grid: 'rgba(26,37,64,0.8)'
+            };
+
+            const palette = [chartColors.accent, chartColors.cyan, chartColors.green, chartColors.amber, chartColors.purple, '#3b82f6'];
+
+            function t(key, fallback) {
+                return (window.RacI18n && RacI18n.t(key)) || fallback || key;
+            }
+
+            function resolveLabels(items) {
+                return (items || []).map(function (item) {
+                    return item.i18nKey ? t(item.i18nKey, item.label) : item.label;
+                });
+            }
+
+            function chartDefaults() {
+                Chart.defaults.color = chartColors.text2;
+                Chart.defaults.borderColor = chartColors.grid;
+                Chart.defaults.font.family = "'Space Grotesk', system-ui, sans-serif";
+            }
+
+            function formatDate() {
+                const el = document.getElementById('dash-current-date');
+                if (!el) return;
+                const lang = (window.RacI18n && RacI18n.getCurrentLang()) || 'en';
+                const locale = lang === 'ar' ? 'ar-EG' : 'en-US';
+                el.textContent = new Date().toLocaleDateString(locale, {
+                    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+                }).toUpperCase();
+            }
+
+            let charts = {};
+
+            function buildCharts() {
+                chartDefaults();
+                Object.values(charts).forEach(function (c) { if (c) c.destroy(); });
+                charts = {};
+
+                const tripsLabels = (rawData.tripsByMonth || []).map(function (x) { return x.label; });
+                const tripsValues = (rawData.tripsByMonth || []).map(function (x) { return x.value; });
+                const subsValues = (rawData.subscriptionsByMonth || []).map(function (x) { return x.value; });
+
+                charts.tripsTrend = new Chart(document.getElementById('chart-trips-trend'), {
+                    type: 'line',
+                    data: {
+                        labels: tripsLabels,
+                        datasets: [{
+                            label: t('dashboard_chart_trips_label', 'Trips'),
+                            data: tripsValues,
+                            borderColor: chartColors.accent,
+                            backgroundColor: chartColors.accentSoft,
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: chartColors.accent,
+                            pointBorderColor: '#0e1523',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
+                        }
+                    }
+                });
+
+                const roleItems = rawData.usersByRole || [];
+                charts.usersRole = new Chart(document.getElementById('chart-users-role'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: resolveLabels(roleItems),
+                        datasets: [{
+                            data: roleItems.map(function (x) { return x.value; }),
+                            backgroundColor: palette,
+                            borderColor: '#0e1523',
+                            borderWidth: 3,
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '62%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+
+                const typeItems = rawData.tripsByType || [];
+                charts.tripsType = new Chart(document.getElementById('chart-trips-type'), {
+                    type: 'bar',
+                    data: {
+                        labels: typeItems.map(function (x) { return x.label; }),
+                        datasets: [{
+                            label: t('dashboard_chart_trips_label', 'Trips'),
+                            data: typeItems.map(function (x) { return x.value; }),
+                            backgroundColor: palette.map(function (c) { return c + 'cc'; }),
+                            borderColor: palette,
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
+                        }
+                    }
+                });
+
+                charts.subscriptions = new Chart(document.getElementById('chart-subscriptions'), {
+                    type: 'line',
+                    data: {
+                        labels: tripsLabels,
+                        datasets: [{
+                            label: t('dashboard_kpi_subscriptions', 'Subscriptions'),
+                            data: subsValues,
+                            borderColor: chartColors.green,
+                            backgroundColor: chartColors.greenSoft,
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: chartColors.green
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
+                        }
+                    }
+                });
+
+                const reqItems = rawData.tripRequestStatus || [];
+                charts.tripRequests = new Chart(document.getElementById('chart-trip-requests'), {
+                    type: 'pie',
+                    data: {
+                        labels: resolveLabels(reqItems),
+                        datasets: [{
+                            data: reqItems.map(function (x) { return x.value; }),
+                            backgroundColor: [chartColors.cyan, chartColors.amber],
+                            borderColor: '#0e1523',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { padding: 12, usePointStyle: true, font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            formatDate();
+            buildCharts();
+
+            document.addEventListener('rac:i18n-updated', function () {
+                formatDate();
+                buildCharts();
+            });
+        })();
     </script>
 }
