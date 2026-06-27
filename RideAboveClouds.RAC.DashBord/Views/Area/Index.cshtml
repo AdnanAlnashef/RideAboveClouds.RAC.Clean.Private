@@ -175,12 +175,54 @@
             </span>
         </div>
 
-        <a class="btn"
-           asp-controller="Area"
-           asp-action="AddArea"
-           data-i18n="area_add">
-            + Add Area
-        </a>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            
+            <form method="get" asp-action="Index" style="display: flex; gap: 10px; align-items: center;">
+                <select name="governorateId" 
+                        onchange="this.form.submit()"
+                        style="background: var(--card-bg); 
+                               color: var(--text-light); 
+                               border: 1px solid var(--border-color); 
+                               padding: 10px 14px; 
+                               border-radius: 8px; 
+                               font-size: 14px;
+                               min-width: 200px;
+                               cursor: pointer;">
+                    <option value="" data-i18n="area_filter_all">All Governorates</option>
+                    @foreach (var gov in ViewBag.Governorates)
+                    {
+                        <option value="@gov.Id" 
+                                selected="@(ViewBag.SelectedGovernorateId != null && ViewBag.SelectedGovernorateId == gov.Id)">
+                            @gov.Name
+                        </option>
+                    }
+                </select>
+
+                @if (ViewBag.SelectedGovernorateId != null)
+                {
+                    <a asp-action="Index" 
+                       style="background: #1f2937; 
+                              color: var(--text-light); 
+                              padding: 10px 14px; 
+                              border-radius: 8px; 
+                              text-decoration: none; 
+                              font-size: 14px;
+                              display: inline-flex;
+                              align-items: center;
+                              gap: 6px;"
+                       data-i18n="area_clear_filter">
+                        ✕ Clear
+                    </a>
+                }
+            </form>
+
+            <a class="btn"
+               asp-controller="Area"
+               asp-action="AddArea"
+               data-i18n="area_add">
+                + Add Area
+            </a>
+        </div>
 
     </div>
 

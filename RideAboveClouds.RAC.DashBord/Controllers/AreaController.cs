@@ -12,9 +12,18 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             _client = client;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? governorateId)
         {
             var areas = await _client.AreaAllAsync();
+            
+            if (governorateId.HasValue)
+            {
+                areas = areas.Where(a => a.GovernorateId == governorateId.Value).ToList();
+            }
+            
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            ViewBag.SelectedGovernorateId = governorateId;
+            
             return View(areas);
         }
 

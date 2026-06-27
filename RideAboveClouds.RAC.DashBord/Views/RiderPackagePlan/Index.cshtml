@@ -182,6 +182,102 @@
         text-align: center;
         padding: 40px !important;
         color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .search-container {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .search-icon {
+        color: var(--text-muted);
+        font-size: 18px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-light);
+        font-size: 14px;
+        min-width: 0;
+    }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+    .search-divider {
+        width: 1px;
+        height: 20px;
+        background: var(--border-color);
+    }
+
+    .search-filter {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-muted);
+        font-size: 12px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: 0.2s;
+    }
+
+        .search-filter:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+        }
+
+        .search-filter option {
+            background: var(--card-bg);
+            color: var(--text-light);
+        }
+
+    .search-clear {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--text-muted);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        transition: 0.2s;
+        font-size: 16px;
+    }
+
+        .search-clear:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+        }
+
+    .search-results-count {
+        color: var(--text-muted);
+        font-size: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .highlight {
+        background: rgba(244, 63, 94, 0.2);
+        border-radius: 3px;
+        padding: 0 2px;
+        color: #fb7185;
     }
 
     .modal-overlay {
@@ -274,9 +370,53 @@
 
     </div>
 
+    <!-- Search Bar -->
+    <div class="search-container">
+
+        <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+            </svg>
+        </span>
+
+        <input class="search-input"
+               id="searchInput"
+               type="text"
+               data-i18n-placeholder="rider_package_plan_search_placeholder"
+               placeholder="Search by name, duration, trips, price, or confirmation code..."
+               autocomplete="off"
+               spellcheck="false" />
+
+        <button class="search-clear" id="searchClear" data-i18n-title="common_clear_search" title="Clear search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+        </button>
+
+        <div class="search-divider"></div>
+
+        <select class="search-filter" id="statusFilter" title="Filter by status">
+            <option value="all" data-i18n="rider_package_plan_filter_all">All Status</option>
+            <option value="active" data-i18n="common_active">Active Only</option>
+            <option value="inactive" data-i18n="common_inactive">Inactive Only</option>
+        </select>
+
+        <div class="search-divider"></div>
+
+        <span class="search-results-count" id="resultsCount">
+            @(Model?.Count() ?? 0) <span data-i18n="rider_package_plan_results_suffix">plans</span>
+        </span>
+
+    </div>
+
     <div class="table-container">
 
         <table>
+
             <thead>
                 <tr>
                     <th data-i18n="common_name">Name</th>
@@ -291,13 +431,13 @@
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody id="tableBody">
 
                 @if (Model != null && Model.Any())
                 {
                     foreach (var plan in Model)
                     {
-                        <tr>
+                        <tr data-active="@(plan.IsActive ? "true" : "false")">
 
                             <td>@plan.Name</td>
 
@@ -352,7 +492,7 @@
                 }
                 else
                 {
-                    <tr>
+                    <tr id="noResultsRow">
                         <td colspan="9" class="empty-row" data-i18n="rider_package_plan_no_results">
                             No plans found
                         </td>
@@ -394,6 +534,119 @@
 
     document.getElementById("modalConfirmBtn")
         .addEventListener("click", function () {
-            if (targetUrl) window.location.href = targetUrl;
+            if (targetUrl) {
+                window.location.href = targetUrl;
+            }
         });
+
+    // ── Search & Filter Logic ────────────────────────────────────────────────
+
+    (function () {
+
+        const searchInput   = document.getElementById("searchInput");
+        const statusFilter  = document.getElementById("statusFilter");
+        const clearBtn      = document.getElementById("searchClear");
+        const resultsCount  = document.getElementById("resultsCount");
+        const tbody         = document.getElementById("tableBody");
+
+        function escapeRegex(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function getRows() {
+            return Array.from(tbody.querySelectorAll("tr[data-active]"));
+        }
+
+        function highlightCell(cell, query) {
+            if (!cell.hasAttribute("data-original")) {
+                cell.setAttribute("data-original", cell.innerHTML);
+            }
+
+            const original = cell.getAttribute("data-original");
+
+            if (!query) {
+                cell.innerHTML = original;
+                return;
+            }
+
+            const regex = new RegExp("(" + escapeRegex(query) + ")", "gi");
+            cell.innerHTML = original.replace(
+                regex,
+                '<span class="highlight">$1</span>'
+            );
+        }
+
+        function applySearch() {
+
+            const query  = searchInput.value.trim().toLowerCase();
+            const status = statusFilter.value;
+            const rows   = getRows();
+
+            clearBtn.style.display = query ? "flex" : "none";
+
+            let visible = 0;
+
+            rows.forEach(function (row) {
+
+                const cells    = row.querySelectorAll("td");
+                const isActive = row.getAttribute("data-active") === "true";
+
+                const name     = cells[0].getAttribute("data-original") || cells[0].textContent;
+                const duration = cells[1].getAttribute("data-original") || cells[1].textContent;
+                const trips    = cells[2].getAttribute("data-original") || cells[2].textContent;
+                const price    = cells[3].getAttribute("data-original") || cells[3].textContent;
+                const code     = cells[4].getAttribute("data-original") || cells[4].textContent;
+
+                const matchStatus =
+                    status === "all" ||
+                    (status === "active"   &&  isActive) ||
+                    (status === "inactive" && !isActive);
+
+                const matchQuery =
+                    !query ||
+                    name.toLowerCase().includes(query)     ||
+                    duration.toLowerCase().includes(query) ||
+                    trips.toLowerCase().includes(query)    ||
+                    price.toLowerCase().includes(query)    ||
+                    code.toLowerCase().includes(query);
+
+                if (matchStatus && matchQuery) {
+                    row.style.display = "";
+                    visible++;
+                    highlightCell(cells[0], query);
+                    highlightCell(cells[1], query);
+                    highlightCell(cells[2], query);
+                    highlightCell(cells[3], query);
+                    highlightCell(cells[4], query);
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            resultsCount.textContent = visible + ' ' + RacI18n.t('rider_package_plan_results_suffix');
+
+            let noResults = document.getElementById("noResultsRow");
+
+            if (visible === 0) {
+                if (!noResults) {
+                    const tr = document.createElement("tr");
+                    tr.id = "noResultsRow";
+                    tr.innerHTML = '<td colspan="9" class="empty-row">' + RacI18n.t('rider_package_plan_no_search') + '</td>';
+                    tbody.appendChild(tr);
+                }
+            } else {
+                if (noResults) noResults.remove();
+            }
+        }
+
+        searchInput.addEventListener("input", applySearch);
+        statusFilter.addEventListener("change", applySearch);
+
+        clearBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            applySearch();
+            searchInput.focus();
+        });
+
+    })();
 </script>
