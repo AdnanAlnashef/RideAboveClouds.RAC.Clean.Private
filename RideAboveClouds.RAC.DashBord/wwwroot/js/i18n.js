@@ -5,6 +5,19 @@
     var currentLang = 'en';
     var pendingLang = null;
 
+    /* App name — always English regardless of UI language */
+    var BRAND_KEYS = {
+        'app_brand_name': true,
+        'app_document_title': true,
+        'layout_brand': true,
+        'layout_dash_title': true,
+        'layout_footer_copyright': true,
+        'auth_brand_name': true,
+        'auth_page_title': true,
+        'home_title': true,
+        'app_title_prefix_dash': true
+    };
+
     function getStoredLang() {
         try {
             return localStorage.getItem(STORAGE_KEY) || 'en';
@@ -20,9 +33,33 @@
         return window.RAC_I18N_EN || {};
     }
 
+    function isBrandKey(key) {
+        return !!(key && (BRAND_KEYS[key] || key.indexOf('brand_') === 0));
+    }
+
+    function getEnDictionary() {
+        return window.RAC_I18N_EN || {};
+    }
+
+    function resolveText(key, dict) {
+        if (isBrandKey(key)) {
+            var enDict = getEnDictionary();
+            return enDict[key] !== undefined ? enDict[key] : key;
+        }
+        if (dict[key] !== undefined) {
+            return dict[key];
+        }
+        var enDict = getEnDictionary();
+        return enDict[key] !== undefined ? enDict[key] : key;
+    }
+
     function t(key) {
-        var dict = getDictionary(currentLang);
-        return dict[key] !== undefined ? dict[key] : (window.RAC_I18N_EN && window.RAC_I18N_EN[key]) || key;
+        return resolveText(key, getDictionary(currentLang));
+    }
+
+    function applyBrandLock(el) {
+        el.setAttribute('lang', 'en');
+        el.setAttribute('dir', 'ltr');
     }
 
     function applyDir(lang) {
@@ -36,29 +73,39 @@
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
             var key = el.getAttribute('data-i18n');
-            if (dict[key] !== undefined) {
-                el.textContent = dict[key];
+            el.textContent = resolveText(key, dict);
+            if (isBrandKey(key)) {
+                applyBrandLock(el);
             }
+        });
+
+        document.querySelectorAll('[data-i18n-brand]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-brand') || 'app_brand_name';
+            el.textContent = resolveText(key, dict);
+            applyBrandLock(el);
         });
 
         document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
             var key = el.getAttribute('data-i18n-placeholder');
-            if (dict[key] !== undefined) {
-                el.setAttribute('placeholder', dict[key]);
+            var text = resolveText(key, dict);
+            if (text !== undefined) {
+                el.setAttribute('placeholder', text);
             }
         });
 
         document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
             var key = el.getAttribute('data-i18n-title');
-            if (dict[key] !== undefined) {
-                el.setAttribute('title', dict[key]);
+            var text = resolveText(key, dict);
+            if (text !== undefined) {
+                el.setAttribute('title', text);
             }
         });
 
         document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
             var key = el.getAttribute('data-i18n-aria');
-            if (dict[key] !== undefined) {
-                el.setAttribute('aria-label', dict[key]);
+            var text = resolveText(key, dict);
+            if (text !== undefined) {
+                el.setAttribute('aria-label', text);
             }
         });
 

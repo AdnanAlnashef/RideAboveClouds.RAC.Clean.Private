@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RideAboveClouds — Admin Panel</title>
+    <partial name="_RacHead" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
@@ -162,15 +162,20 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: var(--bg-elevated);
+            background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(244,63,94,0.08));
             border: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
             flex-shrink: 0;
             position: relative;
             box-shadow: 0 0 16px rgba(244,63,94,0.12);
+            color: var(--accent);
+        }
+
+        .logo-mark .rac-bike-icon {
+            width: 24px;
+            height: 24px;
         }
 
             .logo-mark::after {
@@ -404,9 +409,11 @@
 
         <!-- Header -->
         <div class="header">
-            <div class="logo-mark">🚲</div>
+            <div class="logo-mark">
+                <partial name="_RacBikeIcon" />
+            </div>
             <div class="title-block">
-                <div class="brand-name" data-i18n="auth_brand_name">RideAboveClouds</div>
+                <div class="brand-name rac-brand" lang="en" dir="ltr" data-i18n="app_brand_name">Ride Above Clouds</div>
                 <div class="brand-sub" data-i18n="auth_brand_sub">Admin Panel</div>
             </div>
         </div>
