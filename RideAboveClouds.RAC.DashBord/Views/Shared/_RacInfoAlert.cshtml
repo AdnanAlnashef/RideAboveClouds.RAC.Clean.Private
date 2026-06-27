@@ -1,0 +1,7 @@
+@if (Context.Session.GetString("InfoMessageKey") is string infoKey && !string.IsNullOrWhiteSpace(infoKey))
+{
+    <div class="rac-info-alert" role="status">
+        <span data-i18n="@infoKey">@infoKey</span>
+    </div>
+    Context.Session.Remove("InfoMessageKey");
+}
