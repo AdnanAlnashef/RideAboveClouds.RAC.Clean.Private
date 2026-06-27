@@ -1,4 +1,4 @@
-﻿@model RideAboveClouds.RAC.DashBord.Models.Auth.AuthRequest
+@model RideAboveClouds.RAC.DashBord.Models.Auth.AuthRequest
 @{
     Layout = null;
 }
@@ -391,7 +391,7 @@
         }
     </style>
 </head>
-<body>
+<body class="rac-auth-page">
 
     <!-- Background -->
     <div class="bg-layer">
@@ -403,7 +403,8 @@
     <!-- Login card -->
     <div class="card">
 
-        <div style="position:absolute;top:16px;right:16px;z-index:2;">
+        <div style="position:absolute;top:16px;right:16px;z-index:2;display:flex;align-items:center;gap:8px;">
+            <partial name="_ThemeToggle" view-data='new ViewDataDictionary(ViewData) { { "ThemeBtnClass", "rac-theme-toggle-btn" } }' />
             <partial name="_LangToggle" />
         </div>
 
@@ -420,14 +421,7 @@
 
         <div class="divider"></div>
 
-        @if (Context.Session.GetString("ErrorMessage") != null)
-        {
-            <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
-                @Html.Raw(Context.Session.GetString("ErrorMessage"))
-            </div>
-
-            Context.Session.Remove("ErrorMessage");
-        }
+        <partial name="_RacSessionAlert" />
 
         <!-- Form -->
         <form method="post" asp-controller="Auth" asp-action="Login">
@@ -470,6 +464,7 @@
     </div>
 
     <partial name="_I18nPartial" />
+    <script src="~/js/layout-theme.js" asp-append-version="true"></script>
 
 </body>
 </html>

@@ -1,0 +1,312 @@
+/* ═══════════════════════════════════════════════════════════
+   RAC Theme — Light mode (professional sky-ride palette)
+   Dark mode uses :root vars in _DashBordLayout.cshtml
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+    --bg: #080c15;
+    --surface: #0e1523;
+    --surface2: #121d2e;
+    --surface3: #182034;
+    --surface4: #1e2940;
+    --border: #1a2540;
+    --border2: #243352;
+    --border3: #2e3f5c;
+    --accent: #f43f5e;
+    --accent-dim: #c0304a;
+    --accent-glow: rgba(244, 63, 94, 0.18);
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --text: #e8edf5;
+    --text2: #8ba0bc;
+    --text3: #4d6282;
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.25);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="light"] {
+    --bg: #e8eef8;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --surface3: #f1f5f9;
+    --surface4: #e2e8f0;
+    --border: #dbe4f0;
+    --border2: #c8d5e6;
+    --border3: #b0c0d8;
+    --accent: #e11d48;
+    --accent-dim: #be123c;
+    --accent-glow: rgba(225, 29, 72, 0.14);
+    --cyan: #0891b2;
+    --green: #059669;
+    --amber: #d97706;
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #64748b;
+    --shadow-soft: 0 4px 24px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+html[data-theme="light"] .shell {
+    background: linear-gradient(135deg, #eef2f9 0%, #e4ecf7 50%, #eef2f9 100%);
+}
+
+html[data-theme="light"] .sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-color: var(--border);
+    box-shadow: 4px 0 28px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .sidebar::before {
+    opacity: 0.35;
+}
+
+html[data-theme="light"] .sb-logo-icon {
+    background: linear-gradient(135deg, #e11d48, #f43f5e);
+    box-shadow: 0 4px 18px rgba(225, 29, 72, 0.28);
+}
+
+html[data-theme="light"] .sb-cta {
+    box-shadow: 0 4px 16px rgba(225, 29, 72, 0.22);
+}
+
+html[data-theme="light"] .sb-nav a:hover {
+    background: rgba(225, 29, 72, 0.06);
+}
+
+html[data-theme="light"] .sb-nav a.active {
+    background: linear-gradient(90deg, rgba(225, 29, 72, 0.1), rgba(225, 29, 72, 0.03));
+    color: var(--text);
+}
+
+html[data-theme="light"] .topbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-color: var(--border);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .search-bar-inner {
+    background: #f8fafc;
+    border-color: var(--border2);
+}
+
+html[data-theme="light"] .search-bar:focus-within .search-bar-inner {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+html[data-theme="light"] .search-dropdown {
+    background: #ffffff;
+    border-color: var(--border2);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .search-dropdown-item:hover,
+html[data-theme="light"] .search-dropdown-item.active {
+    background: rgba(225, 29, 72, 0.06);
+}
+
+html[data-theme="light"] .search-item-icon {
+    background: var(--surface3);
+}
+
+html[data-theme="light"] .tb-icon-btn:hover,
+html[data-theme="light"] .rac-theme-toggle-btn:hover,
+html[data-theme="light"] .topbar .rac-lang-toggle-btn:hover {
+    background: var(--surface3);
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-theme-toggle-btn.is-light-active {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+html[data-theme="light"] .topbar .rac-theme-toggle-btn.is-light-active,
+html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn.is-light-active {
+    color: #4338ca;
+}
+
+html[data-theme="light"] .page-footer {
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .rac-avatar-super-admin {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(225, 29, 72, 0.1));
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+/* ── Public layout (_Layout) ── */
+html[data-theme="light"] .navbar.rac-navbar {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .navbar.rac-navbar .nav-link,
+html[data-theme="light"] .navbar.rac-navbar .navbar-brand {
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .navbar.rac-navbar .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+html[data-theme="light"] .navbar.rac-navbar .rac-lang-toggle-btn,
+html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn {
+    color: var(--text2);
+    border-color: var(--border2);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme="light"] .navbar.rac-navbar .rac-lang-toggle-btn:hover,
+html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn:hover {
+    background: var(--surface3);
+    color: var(--text);
+    border-color: var(--border3);
+}
+
+html[data-theme="light"] body {
+    background: var(--bg) !important;
+}
+
+/* ── Lang modal light ── */
+html[data-theme="light"] .rac-lang-modal-overlay {
+    background: rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .rac-lang-modal-box {
+    background: #ffffff;
+    border-color: var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .rac-lang-modal-title {
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-lang-modal-message {
+    color: var(--text2);
+}
+
+html[data-theme="light"] .rac-lang-modal-cancel {
+    background: var(--surface3);
+    color: var(--text);
+}
+
+/* ── Theme toggle button ── */
+.rac-theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.rac-theme-toggle-btn .rac-theme-icon {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+.rac-theme-toggle-btn .rac-theme-icon-sun {
+    color: var(--amber, #f59e0b);
+}
+
+.rac-theme-toggle-btn .rac-theme-icon-moon {
+    color: var(--cyan, #06b6d4);
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Topbar / navbar — icon color follows active theme */
+.topbar .rac-theme-toggle-btn .rac-theme-icon-sun,
+.navbar.rac-navbar .rac-theme-toggle-btn .rac-theme-icon-sun {
+    color: #fbbf24;
+}
+
+.topbar .rac-theme-toggle-btn:hover .rac-theme-icon-sun,
+.navbar.rac-navbar .rac-theme-toggle-btn:hover .rac-theme-icon-sun {
+    color: #fde68a;
+}
+
+html[data-theme="light"] .topbar .rac-theme-toggle-btn .rac-theme-icon-moon,
+html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn .rac-theme-icon-moon {
+    color: #4338ca;
+}
+
+html[data-theme="light"] .topbar .rac-theme-toggle-btn:hover .rac-theme-icon-moon,
+html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn:hover .rac-theme-icon-moon {
+    color: #6366f1;
+}
+
+.rac-theme-toggle-btn.is-animating .rac-theme-icon {
+    transform: rotate(30deg) scale(1.15);
+}
+
+.rac-theme-toggle-navbar {
+    margin-inline-end: 8px;
+}
+
+/* ── Auth login light ── */
+html[data-theme="light"] body.rac-auth-page {
+    background: linear-gradient(145deg, #eef2f9 0%, #e4ecf7 50%, #f0f4fa 100%) !important;
+}
+
+html[data-theme="light"] body.rac-auth-page .bg-layer {
+    opacity: 0.35;
+}
+
+html[data-theme="light"] body.rac-auth-page .card {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #dbe4f0;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="light"] body.rac-auth-page .brand-name {
+    color: #0f172a;
+}
+
+html[data-theme="light"] body.rac-auth-page .brand-sub,
+html[data-theme="light"] body.rac-auth-page .field-label,
+html[data-theme="light"] body.rac-auth-page .footer-text {
+    color: #64748b;
+}
+
+html[data-theme="light"] body.rac-auth-page .input {
+    background: #f8fafc;
+    border-color: #c8d5e6;
+    color: #0f172a;
+}
+
+html[data-theme="light"] body.rac-auth-page .input:focus {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+}
+
+html[data-theme="light"] body.rac-auth-page .rac-lang-toggle-btn,
+html[data-theme="light"] body.rac-auth-page .rac-theme-toggle-btn {
+    color: #475569;
+    border-color: #c8d5e6;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .dash-panel,
+html[data-theme="light"] .dash-kpi,
+html[data-theme="light"] .dash-strip-item {
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .dash-kpi:hover {
+    box-shadow: var(--shadow-card);
+}

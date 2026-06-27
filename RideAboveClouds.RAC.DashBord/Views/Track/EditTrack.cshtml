@@ -1,17 +1,10 @@
-﻿@model RideAboveClouds.RAC.DashBord.Services.Base.UpdateTrackDto
+@model RideAboveClouds.RAC.DashBord.Services.Base.UpdateTrackDto
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
 }
 
-@if (Context.Session.GetString("ErrorMessage") != null)
-{
-    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
-        @Html.Raw(Context.Session.GetString("ErrorMessage"))
-    </div>
-
-    Context.Session.Remove("ErrorMessage");
-}
+<partial name="_RacSessionAlert" />
 
 <style>
     @@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');

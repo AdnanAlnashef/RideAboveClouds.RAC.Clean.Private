@@ -1,0 +1,911 @@
+/* ═══════════════════════════════════════════════════════════
+   RAC Pages — Global theme support for all Views
+   Loaded last to override page-specific hardcoded colors
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Light: override ALL page-level CSS variables ── */
+html[data-theme="light"] {
+    --primary-bg: #eef2f9;
+    --card-bg: #ffffff;
+    --card-inner: #f8fafc;
+    --accent-rose: #e11d48;
+    --accent-rose-light: #f43f5e;
+    --accent-blue: #2563eb;
+    --accent-gold: #d97706;
+    --accent-gold-light: #f59e0b;
+    --accent-indigo: #4f46e5;
+    --accent-violet: #7c3aed;
+    --accent-sky: #0284c7;
+    --accent-green: #059669;
+    --accent-amber: #d97706;
+    --border-color: #dbe4f0;
+    --text-light: #0f172a;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #2563eb;
+    --input-bg: #f8fafc;
+    --input-border: #c8d5e6;
+    --purple: #7c3aed;
+    --blue: #2563eb;
+    --teal: #0d9488;
+    --bg: #eef2f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --surface3: #f1f5f9;
+    --surface4: #e2e8f0;
+    --border: #dbe4f0;
+    --border2: #c8d5e6;
+    --border3: #b0c0d8;
+    --border-focus: #94a3b8;
+    --accent: #e11d48;
+    --accent-dim: #be123c;
+    --accent-hover: #be123c;
+    --accent-glow: rgba(225, 29, 72, 0.14);
+    --cyan: #0891b2;
+    --green: #059669;
+    --amber: #d97706;
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #64748b;
+    --bg-void: #eef2f9;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-input: #f8fafc;
+    --border-subtle: #dbe4f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --shadow-soft: 0 4px 24px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* ── Session / error alerts ── */
+.rac-session-alert,
+.dash-alert,
+.alert-error,
+.error-session {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    box-shadow: 0 4px 16px rgba(127, 29, 29, 0.25);
+}
+
+html[data-theme="light"] .rac-session-alert,
+html[data-theme="light"] .dash-alert,
+html[data-theme="light"] .alert-error,
+html[data-theme="light"] .error-session {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    color: #991b1b;
+    border-color: #fecaca;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.1);
+}
+
+/* ── Generic page content inside dashboard main ── */
+html[data-theme="light"] main.page .page h2,
+html[data-theme="light"] main.page .page-title h2,
+html[data-theme="light"] main.page .page-header h2 {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] main.page .card:hover {
+    border-color: var(--border3);
+}
+
+html[data-theme="light"] main.page table tr:hover,
+html[data-theme="light"] main.page .table-container tr:hover {
+    background: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] main.page .icon-btn:hover {
+    background: rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] main.page select,
+html[data-theme="light"] main.page input[type="text"],
+html[data-theme="light"] main.page input[type="email"],
+html[data-theme="light"] main.page input[type="password"],
+html[data-theme="light"] main.page input[type="number"],
+html[data-theme="light"] main.page input[type="date"],
+html[data-theme="light"] main.page input[type="time"],
+html[data-theme="light"] main.page textarea {
+    color-scheme: light;
+}
+
+/* ── Generic confirmation modals (Area, Governorate, SponsoringCompany, etc.) ── */
+html[data-theme="light"] .modal-overlay {
+    background: rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .modal-box {
+    box-shadow: var(--shadow-card);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .modal-cancel,
+html[data-theme="light"] .sc-modal-cancel {
+    background: var(--surface3);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="light"] .modal-cancel:hover,
+html[data-theme="light"] .sc-modal-cancel:hover {
+    background: var(--surface4);
+}
+
+/* ── Shope Index modal (sc-*) ── */
+html[data-theme="light"] .sc-modal-overlay {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+html[data-theme="light"] .sc-modal {
+    background: #ffffff;
+    border-color: rgba(225, 29, 72, 0.2);
+    box-shadow: var(--shadow-card), 0 0 40px rgba(225, 29, 72, 0.08);
+}
+
+html[data-theme="light"] .sc-modal-title {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .sc-modal-title.edit {
+    color: #b45309;
+}
+
+html[data-theme="light"] .sc-modal-title.sub {
+    color: #e11d48;
+}
+
+html[data-theme="light"] .sc-modal-title.detail {
+    color: #475569;
+}
+
+html[data-theme="light"] .sc-modal-subtitle,
+html[data-theme="light"] .sc-modal-label,
+html[data-theme="light"] .sc-modal-close {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .sc-modal-close:hover {
+    color: var(--accent);
+}
+
+html[data-theme="light"] .sc-guid-input {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .sc-guid-input::placeholder {
+    color: var(--text-dim);
+}
+
+html[data-theme="light"] .sc-guid-hint {
+    color: var(--text-muted);
+}
+
+/* ── Shope hero / decorative (sc-root) ── */
+html[data-theme="light"] #sc-root {
+    background: linear-gradient(160deg, #eef2f9 0%, #e4ecf7 45%, #f0f4fa 100%);
+}
+
+html[data-theme="light"] .sc-title {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .sc-title .red {
+    color: #e11d48;
+}
+
+html[data-theme="light"] .sc-subtitle,
+html[data-theme="light"] .sc-desc {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .sc-badge {
+    border-color: rgba(225, 29, 72, 0.35);
+    color: #e11d48;
+    background: rgba(225, 29, 72, 0.06);
+}
+
+html[data-theme="light"] .sc-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .sc-card-title {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .sc-card-desc {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .sc-stat-val {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .sc-stat-lbl {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .sc-alert-error {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: #fecaca;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.12);
+}
+
+html[data-theme="light"] .sc-alert-title {
+    color: #991b1b;
+}
+
+html[data-theme="light"] .sc-alert-text {
+    color: #b91c1c;
+}
+
+html[data-theme="light"] .sc-alert-icon {
+    background: rgba(220, 38, 38, 0.1);
+    border-color: rgba(220, 38, 38, 0.2);
+    color: #dc2626;
+}
+
+html[data-theme="light"] .sc-alert-close {
+    color: #dc2626;
+}
+
+html[data-theme="light"] .sc-alert-close:hover {
+    color: #991b1b;
+}
+
+/* ── Home Index hero (rac2) ── */
+html[data-theme="light"] #rac2 {
+    background: linear-gradient(160deg, #eef2f9 0%, #e4ecf7 50%, #f0f4fa 100%);
+}
+
+html[data-theme="light"] .rac2-title {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .rac2-title .red {
+    color: #e11d48;
+}
+
+html[data-theme="light"] .rac2-sub {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .est-badge {
+    border-color: rgba(225, 29, 72, 0.35);
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme="light"] .rac2-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--border-color);
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .rac2-card p,
+html[data-theme="light"] .rac2-card span {
+    color: var(--text-muted);
+}
+
+/* ── Create/Update Shope (cr-*) & SuperAdmin Create (cs-*) ── */
+html[data-theme="light"] .cr-card,
+html[data-theme="light"] .cs-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .cr-section-title,
+html[data-theme="light"] .cs-section-title,
+html[data-theme="light"] .cr-label,
+html[data-theme="light"] .cs-label {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .cr-input,
+html[data-theme="light"] .cs-input,
+html[data-theme="light"] .cr-select,
+html[data-theme="light"] .cs-select,
+html[data-theme="light"] .cr-textarea,
+html[data-theme="light"] .cs-textarea {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .cr-input:focus,
+html[data-theme="light"] .cs-input:focus,
+html[data-theme="light"] .cr-select:focus,
+html[data-theme="light"] .cs-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+html[data-theme="light"] .cr-map-modal-backdrop,
+html[data-theme="light"] .cs-map-modal-backdrop {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+html[data-theme="light"] .cr-map-modal,
+html[data-theme="light"] .cs-map-modal {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .cr-map-modal-header,
+html[data-theme="light"] .cs-map-modal-header {
+    color: var(--text-light);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .cs-coord-hint,
+html[data-theme="light"] .cr-coord-hint {
+    color: var(--text-muted);
+}
+
+/* ── ShowDetails pages (sd-*) ── */
+html[data-theme="light"] .sd-card,
+html[data-theme="light"] .sd-profile-card,
+html[data-theme="light"] .sd-notify-card,
+html[data-theme="light"] .sd-package-metric-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .sd-card-title,
+html[data-theme="light"] .sd-section-title,
+html[data-theme="light"] .sd-name {
+    color: var(--text);
+}
+
+html[data-theme="light"] .sd-meta,
+html[data-theme="light"] .sd-label,
+html[data-theme="light"] .sd-value-muted {
+    color: var(--text2);
+}
+
+/* ── User Create (page-head, role-card) ── */
+html[data-theme="light"] .page-head {
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .page-title {
+    color: var(--text);
+}
+
+html[data-theme="light"] .role-card {
+    background: var(--surface2);
+    border-color: var(--border-color);
+    color: var(--text2);
+}
+
+html[data-theme="light"] .role-card:hover,
+html[data-theme="light"] .role-card.selected {
+    border-color: var(--accent);
+    background: rgba(225, 29, 72, 0.06);
+    color: var(--text);
+}
+
+html[data-theme="light"] .form-group label,
+html[data-theme="light"] .field-label {
+    color: var(--text2);
+}
+
+/* ── PaymentPoint ShowDetails ── */
+html[data-theme="light"] .finance-card,
+html[data-theme="light"] .status-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .finance-card h4,
+html[data-theme="light"] .status-card h4 {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .finance-card .value,
+html[data-theme="light"] .status-card .value {
+    color: var(--text-light);
+}
+
+/* ── ShopePackage Index (pp-*) ── */
+html[data-theme="light"] #pp-root {
+    background: linear-gradient(160deg, #eef2f9 0%, #e4ecf7 50%, #f0f4fa 100%);
+}
+
+html[data-theme="light"] .pp-title {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .pp-title .accent {
+    color: #e11d48;
+}
+
+html[data-theme="light"] .pp-subtitle,
+html[data-theme="light"] .pp-detail-key,
+html[data-theme="light"] .pp-quick-stat-lbl,
+html[data-theme="light"] .pp-empty-text {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .pp-badge {
+    border-color: rgba(225, 29, 72, 0.35);
+    color: #e11d48;
+    background: rgba(225, 29, 72, 0.06);
+}
+
+html[data-theme="light"] .pp-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(225, 29, 72, 0.18);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .pp-card:hover {
+    border-color: rgba(225, 29, 72, 0.4);
+    box-shadow: var(--shadow-card), 0 0 30px rgba(225, 29, 72, 0.08);
+}
+
+html[data-theme="light"] .pp-card.inactive {
+    border-color: var(--border-color);
+    opacity: 0.65;
+}
+
+html[data-theme="light"] .pp-plan-name,
+html[data-theme="light"] .pp-price,
+html[data-theme="light"] .pp-quick-stat-val,
+html[data-theme="light"] .pp-detail-val,
+html[data-theme="light"] .pp-empty-title,
+html[data-theme="light"] .pp-count-num {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .pp-price-period,
+html[data-theme="light"] .pp-currency {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .pp-details-panel {
+    background: var(--surface2);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .pp-overlay {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+html[data-theme="light"] .pp-modal {
+    background: #ffffff;
+    border-color: rgba(225, 29, 72, 0.25);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .pp-modal-title {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .pp-modal-text {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .pp-modal-cancel {
+    background: var(--surface3);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="light"] .pp-count-strip {
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .pp-subscribe-hint {
+    color: var(--text-muted);
+}
+
+/* ── Payment show details (dp-*, hero-*, sc payment sections) ── */
+html[data-theme="light"] .hero-logo,
+html[data-theme="light"] .hero-logo-placeholder {
+    background: var(--surface3);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="light"] .hero-shop-name,
+html[data-theme="light"] .hsc-value,
+html[data-theme="light"] .sc-title,
+html[data-theme="light"] .fv {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .hero-shop-email,
+html[data-theme="light"] .hsc-label,
+html[data-theme="light"] .hsc-sub,
+html[data-theme="light"] .sc-subtitle,
+html[data-theme="light"] .fl {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .hero-row,
+html[data-theme="light"] .sc,
+html[data-theme="light"] .guid-block {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .id-chip {
+    background: var(--surface2);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .guid-block-val {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .guid-block-label {
+    color: var(--text-muted);
+}
+
+/* ── Search inputs on list pages ── */
+html[data-theme="light"] .search-input {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .search-input::placeholder {
+    color: var(--text-dim);
+}
+
+html[data-theme="light"] .search-icon,
+html[data-theme="light"] .search-count {
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .search-clear {
+    color: var(--text-muted);
+    background: var(--surface3);
+}
+
+html[data-theme="light"] .balance-pill,
+html[data-theme="light"] .commission-pill {
+    background: var(--surface2);
+    border-color: var(--border-color);
+    color: var(--text-light);
+}
+
+/* ── Track Index stat cards ── */
+html[data-theme="light"] .stat-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .stat-value {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .stat-label {
+    color: var(--text-muted);
+}
+
+/* ── ShopePackage Index modals (legacy sp- alias) ── */
+html[data-theme="light"] .sp-modal-overlay {
+    background: rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .sp-modal {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .sp-modal-title {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .sp-modal-text {
+    color: var(--text-muted);
+}
+
+
+/* ── Profile map overlay ── */
+html[data-theme="light"] .map-overlay-badge {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+html[data-theme="light"] .map-overlay-badge span {
+    color: var(--accent);
+}
+
+html[data-theme="light"] .map-container .leaflet-tile {
+    filter: none;
+}
+
+/* ── Track / Trip forms ── */
+html[data-theme="light"] .form-section,
+html[data-theme="light"] .trip-section,
+html[data-theme="light"] .track-section {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="light"] .form-section h3,
+html[data-theme="light"] .section-title {
+    color: var(--text-light);
+}
+
+html[data-theme="light"] .validation-summary-errors {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+html[data-theme="light"] .validation-error {
+    color: var(--danger);
+}
+
+html[data-theme="light"] .field-validation-error,
+html[data-theme="light"] .text-danger {
+    color: var(--danger);
+}
+
+/* ── PaymentPoint / SponsoringCompany table inline styles ── */
+html[data-theme="light"] td[style*="color:#f8fafc"],
+html[data-theme="light"] td[style*="color: #f8fafc"],
+html[data-theme="light"] span[style*="color:#f8fafc"],
+html[data-theme="light"] span[style*="color: #f8fafc"],
+html[data-theme="light"] div[style*="color:#f8fafc"],
+html[data-theme="light"] div[style*="color: #f8fafc"] {
+    color: var(--text-light) !important;
+}
+
+html[data-theme="light"] [style*="color:#94a3b8"],
+html[data-theme="light"] [style*="color: #94a3b8"] {
+    color: var(--text-muted) !important;
+}
+
+html[data-theme="light"] [style*="background:#1f2937"],
+html[data-theme="light"] [style*="background: #1f2937"] {
+    background: var(--surface3) !important;
+    color: var(--text-light) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="light"] [style*="background:#7f1d1d"],
+html[data-theme="light"] [style*="background: #7f1d1d"] {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2) !important;
+    color: #991b1b !important;
+}
+
+/* ── Shope success popup inline styles ── */
+html[data-theme="light"] #shopCreatedOverlay .sc-success-box,
+html[data-theme="light"] [style*="background:rgba(8,12,20"] {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="light"] #shopCreatedOverlay [style*="color:#fff"],
+html[data-theme="light"] #shopCreatedOverlay [style*="color: #fff"] {
+    color: var(--text-light) !important;
+}
+
+/* ── Public Bootstrap layout (_Layout) ── */
+html[data-theme="light"] body {
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-main {
+    background: var(--bg);
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-main h1,
+html[data-theme="light"] .rac-main h2,
+html[data-theme="light"] .rac-main h3,
+html[data-theme="light"] .rac-main p {
+    color: var(--text);
+}
+
+html[data-theme="light"] .navbar.rac-navbar .text-white,
+html[data-theme="light"] .navbar.rac-navbar .nav-link.text-white {
+    color: var(--text) !important;
+}
+
+html[data-theme="light"] .footer {
+    background: var(--surface);
+    color: var(--text2);
+    border-color: var(--border);
+}
+
+/* ── Access Denied page ── */
+html[data-theme="light"] body.rac-access-denied {
+    background: linear-gradient(135deg, #eef2f9 0%, #e0e7ff 50%, #dbeafe 100%) !important;
+}
+
+html[data-theme="light"] body.rac-access-denied h1 {
+    color: #dc2626 !important;
+}
+
+html[data-theme="light"] body.rac-access-denied p {
+    color: #475569 !important;
+}
+
+/* ── Lang modal (uses vars when updated in partial) ── */
+html[data-theme="light"] .rac-lang-modal-overlay {
+    background: rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .rac-lang-modal-box {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .rac-lang-modal-title {
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-lang-modal-message {
+    color: var(--text2);
+}
+
+html[data-theme="light"] .rac-lang-modal-cancel {
+    background: var(--surface3);
+    color: var(--text);
+}
+
+html[data-theme="light"] .rac-lang-toggle-btn {
+    border-color: var(--border2);
+    color: var(--text2);
+}
+
+html[data-theme="light"] .rac-lang-toggle-btn:hover {
+    background: var(--surface3);
+    color: var(--text);
+    border-color: var(--border3);
+}
+
+html[data-theme="light"] .navbar .rac-lang-toggle-btn {
+    color: var(--text2);
+    border-color: var(--border2);
+}
+
+/* ── Dashboard page extras ── */
+html[data-theme="light"] .dash-quick-link:hover {
+    background: rgba(225, 29, 72, 0.06);
+}
+
+html[data-theme="light"] .dash-table-wrap {
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .dash-table th {
+    color: var(--text2);
+    background: var(--surface2);
+}
+
+html[data-theme="light"] .dash-table td {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .dash-table tr:hover td {
+    background: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] .dash-strip-item {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .dash-chart-wrap {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+/* ── Leaflet popups (Profile JS-generated) ── */
+html[data-theme="light"] .leaflet-popup-content-wrapper {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+html[data-theme="light"] .leaflet-popup-tip {
+    background: var(--surface);
+}
+
+html[data-theme="light"] .leaflet-container {
+    background: var(--surface2);
+}
+
+/* ── Bootstrap form controls in light on dark pages ── */
+html[data-theme="light"] .form-control,
+html[data-theme="light"] .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text);
+}
+
+html[data-theme="light"] .form-control:focus,
+html[data-theme="light"] .form-select:focus {
+    background-color: var(--input-bg);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+html[data-theme="light"] .table {
+    --bs-table-bg: var(--card-bg);
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--border-color);
+}
+
+html[data-theme="light"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: var(--surface2);
+    color: var(--text);
+}
+
+/* ── Search/filter bars with hardcoded dark bg ── */
+html[data-theme="light"] .search-bar,
+html[data-theme="light"] .filter-bar,
+html[data-theme="light"] .toolbar {
+    background: var(--surface2);
+    border-color: var(--border-color);
+    color: var(--text);
+}
+
+html[data-theme="light"] .no-results-row td {
+    color: var(--text-muted);
+}
+
+/* ── Badge / status pills ── */
+html[data-theme="light"] .badge-active,
+html[data-theme="light"] .status-active {
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+    border-color: rgba(5, 150, 105, 0.25);
+}
+
+html[data-theme="light"] .badge-inactive,
+html[data-theme="light"] .status-inactive,
+html[data-theme="light"] .badge-banned {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.2);
+}
+
+/* ── Code / mono blocks ── */
+html[data-theme="light"] code,
+html[data-theme="light"] .mono,
+html[data-theme="light"] .code-block {
+    background: var(--surface3);
+    color: var(--text);
+    border-color: var(--border-color);
+}
+
+/* ── Scrollbar (webkit) ── */
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: var(--border3);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+    background: var(--surface2);
+}

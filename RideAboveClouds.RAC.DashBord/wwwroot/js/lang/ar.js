@@ -93,6 +93,8 @@ window.RAC_I18N_AR = {
     "layout_role_guest": "زائر",
     "layout_session_active": "الجلسة: نشطة",
     "layout_theme_toggle": "اللون والسطوع",
+    "layout_theme_light": "الوضع الفاتح",
+    "layout_theme_dark": "الوضع الداكن",
     "layout_footer_copyright": "© 2025 Ride Above Clouds · v2.4.1",
     "layout_footer_docs": "الوثائق",
     "layout_footer_status": "الحالة",

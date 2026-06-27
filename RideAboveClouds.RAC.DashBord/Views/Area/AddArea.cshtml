@@ -1,16 +1,9 @@
-﻿@model RideAboveClouds.RAC.DashBord.Services.Base.CreateAreaDto
+@model RideAboveClouds.RAC.DashBord.Services.Base.CreateAreaDto
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
 }
-@if (Context.Session.GetString("ErrorMessage") != null)
-{
-    <div style="background:#7f1d1d;color:white;padding:14px;border-radius:10px;margin-bottom:15px;">
-        @Html.Raw(Context.Session.GetString("ErrorMessage"))
-    </div>
-
-    Context.Session.Remove("ErrorMessage");
-}
+<partial name="_RacSessionAlert" />
 <style>
 
     :root {

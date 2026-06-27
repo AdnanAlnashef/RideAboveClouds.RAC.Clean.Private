@@ -1,0 +1,7 @@
+@if (Context.Session.GetString("ErrorMessage") != null)
+{
+    <div class="rac-session-alert" role="alert">
+        @Html.Raw(Context.Session.GetString("ErrorMessage"))
+    </div>
+    Context.Session.Remove("ErrorMessage");
+}

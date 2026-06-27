@@ -93,6 +93,8 @@ window.RAC_I18N_EN = {
     "layout_role_guest": "Guest",
     "layout_session_active": "Session: ACTIVE",
     "layout_theme_toggle": "Theme & brightness",
+    "layout_theme_light": "Light mode",
+    "layout_theme_dark": "Dark mode",
     "layout_footer_copyright": "© 2025 Ride Above Clouds · v2.4.1",
     "layout_footer_docs": "DOCS",
     "layout_footer_status": "STATUS",
