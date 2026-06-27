@@ -1,0 +1,142 @@
+@model RideAboveClouds.RAC.DashBord.ViewModels.DashboardViewModel
+
+<div class="dash-header-actions">
+    <div class="dash-live-badge">
+        <span class="dash-live-dot"></span>
+        <span data-i18n="dashboard_live_feed">Live Data</span>
+    </div>
+    <a href="@Url.Action("Index", "Trip")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span data-i18n="layout_nav_trips">Trips</span>
+    </a>
+    <a href="@Url.Action("Index", "User")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span data-i18n="layout_nav_users">Users</span>
+    </a>
+</div>
+
+<div class="dash-kpi-grid">
+    <div class="dash-kpi accent">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.TotalUsers.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_users">Total Users</div>
+        <div class="dash-kpi-sub"><strong>@Model.TotalRiders</strong> <span data-i18n="dashboard_kpi_riders">riders</span></div>
+    </div>
+    <div class="dash-kpi cyan">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.TotalTrips.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_trips">Total Trips</div>
+        <div class="dash-kpi-sub"><strong>@Model.ActiveTrips</strong> <span data-i18n="dashboard_kpi_active">active</span></div>
+    </div>
+    <div class="dash-kpi green">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.SubscriptionsActive.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_kpi_subscriptions">Active Subscriptions</div>
+        <div class="dash-kpi-sub"><span data-i18n="common_total">Total</span>: @Model.SubscriptionsTotal</div>
+    </div>
+    <div class="dash-kpi amber">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.TotalPaymentsRevenue.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_kpi_revenue">Total Revenue</div>
+        <div class="dash-kpi-sub"><span data-i18n="dashboard_kpi_avg_trip">Avg trip</span>: @Model.AvgTripCost.ToString("N1")</div>
+    </div>
+</div>
+
+<div class="dash-strip">
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.TotalTracks</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_tracks">Tracks</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.TotalTrackDistanceKm.ToString("N0")</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_distance">Km Total</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.TotalShops</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_shops">Shops</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.ActivePaymentPoints</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_payment_points">Pay Points</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.TripRequestsPending</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_pending_requests">Pending Req.</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.TotalGovernorates</div><div class="dash-strip-lbl" data-i18n="dashboard_strip_governorates">Governorates</div></div>
+</div>
+
+<div class="dash-charts-row">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_trips_trend">Trips Trend</div><div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div></div><span class="dash-panel-badge" data-i18n="dashboard_chart_line">Line</span></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div></div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_users_distribution">Users Distribution</div><div class="dash-panel-sub" data-i18n="dashboard_chart_by_role">By role</div></div><span class="dash-panel-badge" data-i18n="dashboard_chart_doughnut">Doughnut</span></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div></div>
+    </div>
+</div>
+
+<div class="dash-charts-row equal">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_trips_by_type">Trips by Type</div><div class="dash-panel-sub" data-i18n="dashboard_chart_top_types">Top trip categories</div></div><span class="dash-panel-badge" data-i18n="dashboard_chart_bar">Bar</span></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap sm"><canvas id="chart-trips-type"></canvas></div></div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_subscriptions">Subscription Growth</div><div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div></div><span class="dash-panel-badge" data-i18n="dashboard_chart_area">Area</span></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap sm"><canvas id="chart-subscriptions"></canvas></div></div>
+    </div>
+</div>
+
+<div class="dash-charts-row" style="grid-template-columns: 1fr 2fr; margin-bottom: 18px;">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_trip_requests">Trip Requests</div><div class="dash-panel-sub" data-i18n="dashboard_chart_approval_status">Approval status</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap sm"><canvas id="chart-trip-requests"></canvas></div></div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_financial_overview">Financial Overview</div><div class="dash-panel-sub" data-i18n="dashboard_financial_sub">Platform wallet & packages</div></div></div>
+        <div class="dash-panel-body">
+            <div class="dash-kpi-grid" style="margin-bottom:0; grid-template-columns: repeat(4,1fr);">
+                <div class="dash-kpi cyan" style="padding:14px;"><div class="dash-kpi-value" style="font-size:22px;">@Model.TotalWalletBalance.ToString("N0")</div><div class="dash-kpi-label" data-i18n="dashboard_fin_wallet">Wallet Balance</div></div>
+                <div class="dash-kpi green" style="padding:14px;"><div class="dash-kpi-value" style="font-size:22px;">@Model.RiderPackagesTotal</div><div class="dash-kpi-label" data-i18n="dashboard_fin_rider_packages">Rider Packages</div></div>
+                <div class="dash-kpi amber" style="padding:14px;"><div class="dash-kpi-value" style="font-size:22px;">@Model.ShopPackagesTotal</div><div class="dash-kpi-label" data-i18n="dashboard_fin_shop_packages">Shop Packages</div></div>
+                <div class="dash-kpi accent" style="padding:14px;"><div class="dash-kpi-value" style="font-size:22px;">@Model.TotalAreas</div><div class="dash-kpi-label" data-i18n="dashboard_fin_areas">Coverage Areas</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="dash-tables-row">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_recent_trips">Recent Trips</div><div class="dash-panel-sub" data-i18n="dashboard_recent_trips_sub">Latest scheduled rides</div></div><a href="@Url.Action("Index", "Trip")" class="dash-table-link" data-i18n="common_view">View</a></div>
+        <div class="dash-table-wrap">
+            @if (Model.RecentTrips.Any())
+            {
+                <table class="dash-table">
+                    <thead><tr><th data-i18n="trip_col_trip_id">Trip ID</th><th data-i18n="trip_col_trip_type">Type</th><th data-i18n="label_track">Track</th><th data-i18n="common_status">Status</th><th data-i18n="label_cost">Cost</th></tr></thead>
+                    <tbody>
+                        @foreach (var trip in Model.RecentTrips)
+                        {
+                            <tr>
+                                <td><span class="trip-id">#@trip.Id</span></td>
+                                <td>@trip.TripType</td>
+                                <td>@trip.TrackRoute</td>
+                                <td><span class="dash-badge @(trip.Status ? "active" : "inactive")" data-i18n="@(trip.Status ? "common_active" : "common_inactive")">@(trip.Status ? "Active" : "Inactive")</span></td>
+                                <td>@trip.Cost.ToString("N1")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <div class="dash-empty" data-i18n="trip_no_results">No trips found</div> }
+        </div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_recent_requests">Recent Trip Requests</div><div class="dash-panel-sub" data-i18n="dashboard_recent_requests_sub">Latest approval queue</div></div><a href="@Url.Action("Index", "TripRequest")" class="dash-table-link" data-i18n="common_view">View</a></div>
+        <div class="dash-table-wrap">
+            @if (Model.RecentTripRequests.Any())
+            {
+                <table class="dash-table">
+                    <thead><tr><th data-i18n="trip_request_col_id">ID</th><th data-i18n="trip_col_trip_type">Type</th><th data-i18n="trip_request_col_admin">Processed By</th><th data-i18n="common_status">Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var req in Model.RecentTripRequests)
+                        {
+                            <tr>
+                                <td><span class="trip-id">#@req.Id</span></td>
+                                <td>@req.TripType</td>
+                                <td>@req.AdminName</td>
+                                <td><span class="dash-badge @(req.Status ? "approved" : "pending")" data-i18n="@(req.Status ? "trip_request_approved" : "dashboard_request_pending")">@(req.Status ? "Approved" : "Pending")</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <div class="dash-empty" data-i18n="trip_request_no_results">No trip requests found</div> }
+        </div>
+    </div>
+</div>

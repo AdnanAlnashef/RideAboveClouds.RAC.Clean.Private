@@ -10,7 +10,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
-    [CheckAccountStatus]
+    //[CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class PaymentsInPaymentPointController : ControllerBase

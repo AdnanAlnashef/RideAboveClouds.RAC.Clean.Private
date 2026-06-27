@@ -1,0 +1,114 @@
+@model RideAboveClouds.RAC.DashBord.ViewModels.DashboardViewModel
+
+<div class="dash-header-actions">
+    @if (!string.IsNullOrWhiteSpace(Model.CompanyName))
+    {
+        <div class="dash-live-badge">
+            <span class="dash-live-dot"></span>
+            <span>@Model.CompanyName</span>
+        </div>
+    }
+    <a href="@Url.Action("Index", "Trip")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span data-i18n="layout_nav_trips">Trips</span>
+    </a>
+    <a href="@Url.Action("Index", "TripRequest")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11h6M9 15h4"/></svg>
+        <span data-i18n="layout_nav_trip_requests">Trip Requests</span>
+    </a>
+</div>
+
+<div class="dash-kpi-grid">
+    <div class="dash-kpi accent">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.MyTrips.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_co_kpi_sponsored_trips">Sponsored Trips</div>
+        <div class="dash-kpi-sub"><strong>@Model.MyFreeTrips</strong> <span data-i18n="dashboard_co_kpi_free">free trips</span></div>
+    </div>
+    <div class="dash-kpi cyan">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.MyActiveTrips.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_co_kpi_active_trips">Active Trips</div>
+        <div class="dash-kpi-sub"><strong>@(Model.MyTrips - Model.MyActiveTrips)</strong> <span data-i18n="common_inactive">inactive</span></div>
+    </div>
+    <div class="dash-kpi green">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.MyApprovedRequests.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_request_approved">Approved Requests</div>
+        <div class="dash-kpi-sub"><strong>@Model.MyPendingRequests</strong> <span data-i18n="dashboard_request_pending">pending</span></div>
+    </div>
+    <div class="dash-kpi amber">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.TripRequestsTotal.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_chart_trip_requests">Trip Requests</div>
+        <div class="dash-kpi-sub" data-i18n="dashboard_co_kpi_requests_sub">Approval workflow</div>
+    </div>
+</div>
+
+<div class="dash-charts-row">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_co_chart_trips">My Trips Trend</div><div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div></div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_chart_trip_requests">Trip Requests</div><div class="dash-panel-sub" data-i18n="dashboard_chart_approval_status">Approval status</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-trip-requests"></canvas></div></div>
+    </div>
+</div>
+
+<div class="dash-charts-row equal" style="margin-bottom: 18px;">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_co_chart_status">Trip Status</div><div class="dash-panel-sub" data-i18n="dashboard_co_chart_status_sub">Active vs inactive</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap sm"><canvas id="chart-trips-type"></canvas></div></div>
+    </div>
+</div>
+
+<div class="dash-tables-row">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_co_recent_trips">My Sponsored Trips</div><div class="dash-panel-sub" data-i18n="dashboard_co_recent_trips_sub">Latest free rides</div></div><a href="@Url.Action("Index", "Trip")" class="dash-table-link" data-i18n="common_view">View</a></div>
+        <div class="dash-table-wrap">
+            @if (Model.RecentTrips.Any())
+            {
+                <table class="dash-table">
+                    <thead><tr><th data-i18n="trip_col_trip_id">Trip ID</th><th data-i18n="trip_col_trip_type">Type</th><th data-i18n="label_track">Track</th><th data-i18n="common_status">Status</th><th data-i18n="trip_col_riders">Riders</th></tr></thead>
+                    <tbody>
+                        @foreach (var trip in Model.RecentTrips)
+                        {
+                            <tr>
+                                <td><span class="trip-id">#@trip.Id</span></td>
+                                <td>@trip.TripType</td>
+                                <td>@trip.TrackRoute</td>
+                                <td><span class="dash-badge @(trip.Status ? "active" : "inactive")" data-i18n="@(trip.Status ? "common_active" : "common_inactive")">@(trip.Status ? "Active" : "Inactive")</span></td>
+                                <td>@trip.RangeRiders</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <div class="dash-empty" data-i18n="trip_no_results">No trips found</div> }
+        </div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_co_recent_requests">My Trip Requests</div><div class="dash-panel-sub" data-i18n="dashboard_recent_requests_sub">Latest approval queue</div></div><a href="@Url.Action("Index", "TripRequest")" class="dash-table-link" data-i18n="common_view">View</a></div>
+        <div class="dash-table-wrap">
+            @if (Model.RecentTripRequests.Any())
+            {
+                <table class="dash-table">
+                    <thead><tr><th data-i18n="trip_request_col_id">ID</th><th data-i18n="trip_col_trip_type">Type</th><th data-i18n="trip_request_col_admin">Processed By</th><th data-i18n="common_status">Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var req in Model.RecentTripRequests)
+                        {
+                            <tr>
+                                <td><span class="trip-id">#@req.Id</span></td>
+                                <td>@req.TripType</td>
+                                <td>@req.AdminName</td>
+                                <td><span class="dash-badge @(req.Status ? "approved" : "pending")" data-i18n="@(req.Status ? "trip_request_approved" : "dashboard_request_pending")">@(req.Status ? "Approved" : "Pending")</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <div class="dash-empty" data-i18n="trip_request_no_results">No trip requests found</div> }
+        </div>
+    </div>
+</div>

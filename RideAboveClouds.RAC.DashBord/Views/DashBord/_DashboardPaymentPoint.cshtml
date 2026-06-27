@@ -1,0 +1,114 @@
+@model RideAboveClouds.RAC.DashBord.ViewModels.DashboardViewModel
+@{
+    var pendingTotal = Model.PendingShopPackages + Model.PendingRiderPackages + Model.PendingSubscriptionTrips;
+}
+
+<div class="dash-header-actions">
+    @if (!string.IsNullOrWhiteSpace(Model.PointName))
+    {
+        <div class="dash-live-badge" style="@(Model.MyPointIsActive ? "" : "background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25);color:var(--amber);")">
+            <span class="dash-live-dot" style="@(Model.MyPointIsActive ? "" : "background:var(--amber);box-shadow:0 0 10px var(--amber);")"></span>
+            <span>@(Model.MyPointIsActive ? Model.PointName : Model.PointName + " · Offline")</span>
+        </div>
+    }
+    <a href="@Url.Action("Index", "PaymentsShopePackage")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/></svg>
+        <span data-i18n="layout_nav_payments_shope_package">Shop Packages</span>
+    </a>
+    <a href="@Url.Action("Index", "PaymentsRiderPackage")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><path d="M5 16l1-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2l1 5"/></svg>
+        <span data-i18n="layout_nav_payments_rider_package">Rider Packages</span>
+    </a>
+    <a href="@Url.Action("Index", "PaymentsSubscriptionTrip")" class="dash-quick-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span data-i18n="layout_nav_payments_subscription_trip">Subscriptions</span>
+    </a>
+</div>
+
+<div class="dash-kpi-grid">
+    <div class="dash-kpi accent">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.PendingShopPackages.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_pp_pending_shop">Pending Shop Packages</div>
+        <div class="dash-kpi-sub"><span data-i18n="dashboard_pp_awaiting_payment">Awaiting cash payment</span></div>
+    </div>
+    <div class="dash-kpi cyan">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><path d="M5 16l1-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2l1 5"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.PendingRiderPackages.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_pp_pending_rider">Pending Rider Packages</div>
+        <div class="dash-kpi-sub"><span data-i18n="dashboard_pp_awaiting_payment">Awaiting cash payment</span></div>
+    </div>
+    <div class="dash-kpi green">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.PendingSubscriptionTrips.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_pp_pending_subscriptions">Pending Subscriptions</div>
+        <div class="dash-kpi-sub"><span data-i18n="dashboard_pp_awaiting_payment">Awaiting cash payment</span></div>
+    </div>
+    <div class="dash-kpi amber">
+        <div class="dash-kpi-top"><div class="dash-kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
+        <div class="dash-kpi-value">@Model.MyWalletBalance.ToString("N0")</div>
+        <div class="dash-kpi-label" data-i18n="dashboard_fin_wallet">Wallet Balance</div>
+        <div class="dash-kpi-sub"><span data-i18n="dashboard_pp_commission">Commission</span>: @Model.MyCommissionEarned.ToString("N1")</div>
+    </div>
+</div>
+
+<div class="dash-strip">
+    <div class="dash-strip-item"><div class="dash-strip-val">@pendingTotal</div><div class="dash-strip-lbl" data-i18n="dashboard_pp_total_pending">Total Pending</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.ShopPackagesTotal</div><div class="dash-strip-lbl" data-i18n="dashboard_fin_shop_packages">Shop</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.RiderPackagesTotal</div><div class="dash-strip-lbl" data-i18n="dashboard_fin_rider_packages">Rider</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.SubscriptionsTotal</div><div class="dash-strip-lbl" data-i18n="dashboard_kpi_subscriptions">Subscriptions</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@Model.MyCommissionEarned.ToString("N0")</div><div class="dash-strip-lbl" data-i18n="dashboard_pp_commission">Commission</div></div>
+    <div class="dash-strip-item"><div class="dash-strip-val">@(Model.MyPointIsActive ? "✓" : "—")</div><div class="dash-strip-lbl" data-i18n="dashboard_pp_point_status">Point Status</div></div>
+</div>
+
+<div class="dash-charts-row">
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_pp_chart_pending">Pending Payments</div><div class="dash-panel-sub" data-i18n="dashboard_pp_chart_pending_sub">By payment type</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div></div>
+    </div>
+    <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_pp_chart_activity">Payment Activity</div><div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div></div></div>
+        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div></div>
+    </div>
+</div>
+
+<div class="dash-panel" style="margin-bottom: 18px;">
+    <div class="dash-panel-head">
+        <div>
+            <div class="dash-panel-title" data-i18n="dashboard_pp_recent_pending">Recent Pending Payments</div>
+            <div class="dash-panel-sub" data-i18n="dashboard_pp_recent_pending_sub">Awaiting confirmation at your point</div>
+        </div>
+    </div>
+    <div class="dash-table-wrap">
+        @if (Model.RecentPendingPayments.Any())
+        {
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="common_type">Type</th>
+                        <th data-i18n="dashboard_pp_col_customer">Customer</th>
+                        <th data-i18n="dashboard_pp_col_plan">Plan / Trip</th>
+                        <th data-i18n="label_cost">Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentPendingPayments)
+                    {
+                        <tr>
+                            <td><span class="dash-badge pending" data-i18n="@item.TypeI18nKey">Type</span></td>
+                            <td>@item.Title</td>
+                            <td>@item.Subtitle</td>
+                            <td>@item.Amount.ToString("N1")</td>
+                            <td><a href="@item.DetailsUrl" class="dash-table-link" data-i18n="common_view">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="dash-empty" data-i18n="dashboard_pp_no_pending">No pending payments right now</div>
+        }
+    </div>
+</div>

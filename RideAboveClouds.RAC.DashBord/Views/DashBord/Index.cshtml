@@ -1,9 +1,11 @@
 ﻿@model RideAboveClouds.RAC.DashBord.ViewModels.DashboardViewModel
 @using System.Text.Json
+@using RideAboveClouds.RAC.DashBord.ViewModels
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
     var chartData = JsonSerializer.Serialize(new
     {
+        scope = Model.Scope.ToString(),
         tripsByMonth = Model.TripsByMonth,
         subscriptionsByMonth = Model.SubscriptionsByMonth,
         tripsByType = Model.TripsByType,
@@ -17,10 +19,6 @@
 @section Styles {
 <style>
     .dash-page { padding: 4px 2px 24px; }
-
-    /* dash-alert styled via rac-pages.css (.rac-session-alert) */
-
-    /* ── Header ── */
     .dash-header {
         display: flex;
         align-items: flex-start;
@@ -29,7 +27,6 @@
         margin-bottom: 22px;
         flex-wrap: wrap;
     }
-
     .dash-header-main h1 {
         font-size: 26px;
         font-weight: 800;
@@ -38,20 +35,17 @@
         margin-bottom: 6px;
         line-height: 1.1;
     }
-
     .dash-header-main p {
         font-size: 12.5px;
         color: var(--text2);
         font-family: var(--mono);
     }
-
     .dash-header-actions {
         display: flex;
         align-items: center;
         gap: 10px;
         flex-wrap: wrap;
     }
-
     .dash-live-badge {
         display: inline-flex;
         align-items: center;
@@ -67,7 +61,6 @@
         text-transform: uppercase;
         font-family: var(--mono);
     }
-
     .dash-live-dot {
         width: 7px;
         height: 7px;
@@ -76,12 +69,10 @@
         box-shadow: 0 0 10px var(--green);
         animation: dashPulse 1.8s ease-in-out infinite;
     }
-
     @@keyframes dashPulse {
         0%, 100% { opacity: 1; transform: scale(1); }
         50% { opacity: .5; transform: scale(.85); }
     }
-
     .dash-quick-link {
         display: inline-flex;
         align-items: center;
@@ -96,23 +87,18 @@
         font-weight: 600;
         transition: all .2s;
     }
-
     .dash-quick-link:hover {
         border-color: var(--accent);
         color: var(--text);
         background: rgba(244,63,94,.08);
     }
-
     .dash-quick-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-    /* ── KPI Grid ── */
     .dash-kpi-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 14px;
         margin-bottom: 18px;
     }
-
     .dash-kpi {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -122,256 +108,97 @@
         overflow: hidden;
         transition: border-color .2s, transform .2s;
     }
-
-    .dash-kpi:hover {
-        border-color: var(--border3);
-        transform: translateY(-2px);
-    }
-
+    .dash-kpi:hover { border-color: var(--border3); transform: translateY(-2px); }
     .dash-kpi::after {
         content: '';
         position: absolute;
-        top: 0;
-        right: 0;
-        width: 80px;
-        height: 80px;
+        top: 0; right: 0;
+        width: 80px; height: 80px;
         border-radius: 50%;
         opacity: .07;
         transform: translate(25%, -25%);
     }
-
     .dash-kpi.accent::after { background: var(--accent); }
     .dash-kpi.cyan::after { background: var(--cyan); }
     .dash-kpi.green::after { background: var(--green); }
     .dash-kpi.amber::after { background: var(--amber); }
-
-    .dash-kpi-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        margin-bottom: 14px;
-    }
-
+    .dash-kpi-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
     .dash-kpi-icon {
-        width: 40px;
-        height: 40px;
+        width: 40px; height: 40px;
         border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
     }
-
     .dash-kpi-icon svg { width: 20px; height: 20px; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-
     .dash-kpi.accent .dash-kpi-icon { background: rgba(244,63,94,.15); color: var(--accent); }
     .dash-kpi.cyan .dash-kpi-icon { background: rgba(6,182,212,.15); color: var(--cyan); }
     .dash-kpi.green .dash-kpi-icon { background: rgba(16,185,129,.15); color: var(--green); }
     .dash-kpi.amber .dash-kpi-icon { background: rgba(245,158,11,.15); color: var(--amber); }
-
     .dash-kpi-value {
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--text);
-        line-height: 1;
-        letter-spacing: -1px;
-        font-variant-numeric: tabular-nums;
-        margin-bottom: 4px;
+        font-size: 28px; font-weight: 800; color: var(--text);
+        line-height: 1; letter-spacing: -1px;
+        font-variant-numeric: tabular-nums; margin-bottom: 4px;
     }
-
-    .dash-kpi-label {
-        font-size: 11px;
-        color: var(--text2);
-        font-weight: 500;
-    }
-
-    .dash-kpi-sub {
-        font-size: 10px;
-        color: var(--text3);
-        font-family: var(--mono);
-        margin-top: 8px;
-    }
-
+    .dash-kpi-label { font-size: 11px; color: var(--text2); font-weight: 500; }
+    .dash-kpi-sub { font-size: 10px; color: var(--text3); font-family: var(--mono); margin-top: 8px; }
     .dash-kpi-sub strong { color: var(--green); font-weight: 700; }
-
-    /* ── Charts ── */
-    .dash-charts-row {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr;
-        gap: 14px;
-        margin-bottom: 14px;
-    }
-
+    .dash-charts-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 14px; }
     .dash-charts-row.equal { grid-template-columns: 1fr 1fr; }
-
-    .dash-panel {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        overflow: hidden;
-    }
-
+    .dash-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .dash-panel-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 18px 12px;
-        border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 18px 12px; border-bottom: 1px solid var(--border);
     }
-
-    .dash-panel-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--text);
-        letter-spacing: .3px;
-    }
-
-    .dash-panel-sub {
-        font-size: 10px;
-        color: var(--text3);
-        font-family: var(--mono);
-        margin-top: 2px;
-    }
-
+    .dash-panel-title { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .3px; }
+    .dash-panel-sub { font-size: 10px; color: var(--text3); font-family: var(--mono); margin-top: 2px; }
     .dash-panel-badge {
-        font-size: 9px;
-        font-weight: 700;
-        padding: 4px 8px;
-        border-radius: 5px;
-        background: var(--surface3);
-        color: var(--text3);
-        font-family: var(--mono);
-        letter-spacing: .5px;
-        text-transform: uppercase;
+        font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 5px;
+        background: var(--surface3); color: var(--text3);
+        font-family: var(--mono); letter-spacing: .5px; text-transform: uppercase;
     }
-
     .dash-panel-body { padding: 16px 18px 18px; }
-
-    .dash-chart-wrap {
-        position: relative;
-        height: 240px;
-    }
-
+    .dash-chart-wrap { position: relative; height: 240px; }
     .dash-chart-wrap.sm { height: 200px; }
-
-    /* ── Secondary stats strip ── */
-    .dash-strip {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-
+    .dash-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
     .dash-strip-item {
-        background: var(--surface2);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px 14px;
-        text-align: center;
+        background: var(--surface2); border: 1px solid var(--border);
+        border-radius: 10px; padding: 12px 14px; text-align: center;
     }
-
-    .dash-strip-val {
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--text);
-        font-variant-numeric: tabular-nums;
-    }
-
+    .dash-strip-val { font-size: 18px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
     .dash-strip-lbl {
-        font-size: 9px;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: .6px;
-        margin-top: 3px;
-        font-family: var(--mono);
+        font-size: 9px; color: var(--text3); text-transform: uppercase;
+        letter-spacing: .6px; margin-top: 3px; font-family: var(--mono);
     }
-
-    /* ── Tables ── */
-    .dash-tables-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-    }
-
+    .dash-tables-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .dash-table-wrap { overflow-x: auto; }
-
-    .dash-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-    }
-
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .dash-table th {
-        text-align: start;
-        padding: 10px 14px;
-        font-size: 9px;
-        font-weight: 700;
-        color: var(--text3);
-        text-transform: uppercase;
-        letter-spacing: .7px;
-        font-family: var(--mono);
-        border-bottom: 1px solid var(--border);
-        white-space: nowrap;
+        text-align: start; padding: 10px 14px; font-size: 9px; font-weight: 700;
+        color: var(--text3); text-transform: uppercase; letter-spacing: .7px;
+        font-family: var(--mono); border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-
-    .dash-table td {
-        padding: 11px 14px;
-        color: var(--text2);
-        border-bottom: 1px solid var(--border);
-        vertical-align: middle;
-    }
-
+    .dash-table td { padding: 11px 14px; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: middle; }
     .dash-table tr:last-child td { border-bottom: none; }
-
     .dash-table tr:hover td { background: rgba(255,255,255,.02); }
-
-    .dash-table .trip-id {
-        font-family: var(--mono);
-        font-size: 10px;
-        color: var(--text3);
-    }
-
+    .dash-table .trip-id { font-family: var(--mono); font-size: 10px; color: var(--text3); }
     .dash-badge {
-        display: inline-block;
-        font-size: 9px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 4px;
-        text-transform: uppercase;
-        letter-spacing: .5px;
-        font-family: var(--mono);
+        display: inline-block; font-size: 9px; font-weight: 700;
+        padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+        letter-spacing: .5px; font-family: var(--mono);
     }
-
     .dash-badge.active { background: rgba(16,185,129,.12); color: var(--green); border: 1px solid rgba(16,185,129,.25); }
     .dash-badge.inactive { background: rgba(77,98,130,.15); color: var(--text3); border: 1px solid var(--border2); }
     .dash-badge.approved { background: rgba(6,182,212,.12); color: var(--cyan); border: 1px solid rgba(6,182,212,.25); }
     .dash-badge.pending { background: rgba(245,158,11,.12); color: var(--amber); border: 1px solid rgba(245,158,11,.25); }
-
-    .dash-table-link {
-        color: var(--accent);
-        text-decoration: none;
-        font-size: 11px;
-        font-weight: 600;
-    }
-
+    .dash-table-link { color: var(--accent); text-decoration: none; font-size: 11px; font-weight: 600; }
     .dash-table-link:hover { text-decoration: underline; }
-
-    .dash-empty {
-        text-align: center;
-        padding: 32px 16px;
-        color: var(--text3);
-        font-size: 12px;
-    }
-
+    .dash-empty { text-align: center; padding: 32px 16px; color: var(--text3); font-size: 12px; }
     @@media (max-width: 1200px) {
         .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
         .dash-strip { grid-template-columns: repeat(3, 1fr); }
     }
-
     @@media (max-width: 900px) {
-        .dash-charts-row,
-        .dash-charts-row.equal,
-        .dash-tables-row { grid-template-columns: 1fr; }
+        .dash-charts-row, .dash-charts-row.equal, .dash-tables-row { grid-template-columns: 1fr; }
         .dash-kpi-grid { grid-template-columns: 1fr; }
         .dash-strip { grid-template-columns: repeat(2, 1fr); }
     }
@@ -379,309 +206,32 @@
 }
 
 <div class="dash-page">
-
-    <!-- Header -->
     <div class="dash-header">
         <div class="dash-header-main">
-            <h1 data-i18n="dashboard_title">Dashboard Overview</h1>
+            <h1 data-i18n="@Model.TitleI18nKey">Dashboard</h1>
             <p>
                 <span id="dash-current-date"></span>
                 &nbsp;·&nbsp;
-                <span data-i18n="dashboard_subtitle">Real-time platform analytics</span>
+                <span data-i18n="@Model.SubtitleI18nKey">Analytics</span>
             </p>
         </div>
-        <div class="dash-header-actions">
-            <div class="dash-live-badge">
-                <span class="dash-live-dot"></span>
-                <span data-i18n="dashboard_live_feed">Live Data</span>
-            </div>
-            <a href="@Url.Action("Index", "Trip")" class="dash-quick-link">
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                <span data-i18n="layout_nav_trips">Trips</span>
-            </a>
-            <a href="@Url.Action("Index", "User")" class="dash-quick-link">
-                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                <span data-i18n="layout_nav_users">Users</span>
-            </a>
-        </div>
     </div>
 
-    <!-- Primary KPIs -->
-    <div class="dash-kpi-grid">
-        <div class="dash-kpi accent">
-            <div class="dash-kpi-top">
-                <div class="dash-kpi-icon">
-                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-            </div>
-            <div class="dash-kpi-value">@Model.TotalUsers.ToString("N0")</div>
-            <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_users">Total Users</div>
-            <div class="dash-kpi-sub"><strong>@Model.TotalRiders</strong> <span data-i18n="dashboard_kpi_riders">riders</span></div>
-        </div>
-
-        <div class="dash-kpi cyan">
-            <div class="dash-kpi-top">
-                <div class="dash-kpi-icon">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
-            </div>
-            <div class="dash-kpi-value">@Model.TotalTrips.ToString("N0")</div>
-            <div class="dash-kpi-label" data-i18n="dashboard_kpi_total_trips">Total Trips</div>
-            <div class="dash-kpi-sub"><strong>@Model.ActiveTrips</strong> <span data-i18n="dashboard_kpi_active">active</span></div>
-        </div>
-
-        <div class="dash-kpi green">
-            <div class="dash-kpi-top">
-                <div class="dash-kpi-icon">
-                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-            </div>
-            <div class="dash-kpi-value">@Model.SubscriptionsActive.ToString("N0")</div>
-            <div class="dash-kpi-label" data-i18n="dashboard_kpi_subscriptions">Active Subscriptions</div>
-            <div class="dash-kpi-sub"><span data-i18n="common_total">Total</span>: @Model.SubscriptionsTotal</div>
-        </div>
-
-        <div class="dash-kpi amber">
-            <div class="dash-kpi-top">
-                <div class="dash-kpi-icon">
-                    <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                </div>
-            </div>
-            <div class="dash-kpi-value">@Model.TotalPaymentsRevenue.ToString("N0")</div>
-            <div class="dash-kpi-label" data-i18n="dashboard_kpi_revenue">Total Revenue</div>
-            <div class="dash-kpi-sub"><span data-i18n="dashboard_kpi_avg_trip">Avg trip</span>: @Model.AvgTripCost.ToString("N1")</div>
-        </div>
-    </div>
-
-    <!-- Secondary strip -->
-    <div class="dash-strip">
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.TotalTracks</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_tracks">Tracks</div>
-        </div>
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.TotalTrackDistanceKm.ToString("N0")</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_distance">Km Total</div>
-        </div>
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.TotalShops</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_shops">Shops</div>
-        </div>
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.ActivePaymentPoints</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_payment_points">Pay Points</div>
-        </div>
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.TripRequestsPending</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_pending_requests">Pending Req.</div>
-        </div>
-        <div class="dash-strip-item">
-            <div class="dash-strip-val">@Model.TotalGovernorates</div>
-            <div class="dash-strip-lbl" data-i18n="dashboard_strip_governorates">Governorates</div>
-        </div>
-    </div>
-
-    <!-- Charts row 1 -->
-    <div class="dash-charts-row">
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_chart_trips_trend">Trips Trend</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div>
-                </div>
-                <span class="dash-panel-badge" data-i18n="dashboard_chart_line">Line</span>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div>
-            </div>
-        </div>
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_chart_users_distribution">Users Distribution</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_chart_by_role">By role</div>
-                </div>
-                <span class="dash-panel-badge" data-i18n="dashboard_chart_doughnut">Doughnut</span>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Charts row 2 -->
-    <div class="dash-charts-row equal">
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_chart_trips_by_type">Trips by Type</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_chart_top_types">Top trip categories</div>
-                </div>
-                <span class="dash-panel-badge" data-i18n="dashboard_chart_bar">Bar</span>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-chart-wrap sm"><canvas id="chart-trips-type"></canvas></div>
-            </div>
-        </div>
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_chart_subscriptions">Subscription Growth</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div>
-                </div>
-                <span class="dash-panel-badge" data-i18n="dashboard_chart_area">Area</span>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-chart-wrap sm"><canvas id="chart-subscriptions"></canvas></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Charts row 3 - trip requests -->
-    <div class="dash-charts-row" style="grid-template-columns: 1fr 2fr; margin-bottom: 18px;">
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_chart_trip_requests">Trip Requests</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_chart_approval_status">Approval status</div>
-                </div>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-chart-wrap sm"><canvas id="chart-trip-requests"></canvas></div>
-            </div>
-        </div>
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_financial_overview">Financial Overview</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_financial_sub">Platform wallet & packages</div>
-                </div>
-            </div>
-            <div class="dash-panel-body">
-                <div class="dash-kpi-grid" style="margin-bottom:0; grid-template-columns: repeat(4,1fr);">
-                    <div class="dash-kpi cyan" style="padding:14px;">
-                        <div class="dash-kpi-value" style="font-size:22px;">@Model.TotalWalletBalance.ToString("N0")</div>
-                        <div class="dash-kpi-label" data-i18n="dashboard_fin_wallet">Wallet Balance</div>
-                    </div>
-                    <div class="dash-kpi green" style="padding:14px;">
-                        <div class="dash-kpi-value" style="font-size:22px;">@Model.RiderPackagesTotal</div>
-                        <div class="dash-kpi-label" data-i18n="dashboard_fin_rider_packages">Rider Packages</div>
-                    </div>
-                    <div class="dash-kpi amber" style="padding:14px;">
-                        <div class="dash-kpi-value" style="font-size:22px;">@Model.ShopPackagesTotal</div>
-                        <div class="dash-kpi-label" data-i18n="dashboard_fin_shop_packages">Shop Packages</div>
-                    </div>
-                    <div class="dash-kpi accent" style="padding:14px;">
-                        <div class="dash-kpi-value" style="font-size:22px;">@Model.TotalAreas</div>
-                        <div class="dash-kpi-label" data-i18n="dashboard_fin_areas">Coverage Areas</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Recent activity tables -->
-    <div class="dash-tables-row">
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_recent_trips">Recent Trips</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_recent_trips_sub">Latest scheduled rides</div>
-                </div>
-                <a href="@Url.Action("Index", "Trip")" class="dash-table-link" data-i18n="common_view">View</a>
-            </div>
-            <div class="dash-table-wrap">
-                @if (Model.RecentTrips.Any())
-                {
-                    <table class="dash-table">
-                        <thead>
-                            <tr>
-                                <th data-i18n="trip_col_trip_id">Trip ID</th>
-                                <th data-i18n="trip_col_trip_type">Type</th>
-                                <th data-i18n="label_track">Track</th>
-                                <th data-i18n="common_status">Status</th>
-                                <th data-i18n="label_cost">Cost</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var trip in Model.RecentTrips)
-                            {
-                                <tr>
-                                    <td><span class="trip-id">#@trip.Id</span></td>
-                                    <td>@trip.TripType</td>
-                                    <td>@trip.TrackRoute</td>
-                                    <td>
-                                        @if (trip.Status)
-                                        {
-                                            <span class="dash-badge active" data-i18n="common_active">Active</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="dash-badge inactive" data-i18n="common_inactive">Inactive</span>
-                                        }
-                                    </td>
-                                    <td>@trip.Cost.ToString("N1")</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                }
-                else
-                {
-                    <div class="dash-empty" data-i18n="trip_no_results">No trips found</div>
-                }
-            </div>
-        </div>
-
-        <div class="dash-panel">
-            <div class="dash-panel-head">
-                <div>
-                    <div class="dash-panel-title" data-i18n="dashboard_recent_requests">Recent Trip Requests</div>
-                    <div class="dash-panel-sub" data-i18n="dashboard_recent_requests_sub">Latest approval queue</div>
-                </div>
-                <a href="@Url.Action("Index", "TripRequest")" class="dash-table-link" data-i18n="common_view">View</a>
-            </div>
-            <div class="dash-table-wrap">
-                @if (Model.RecentTripRequests.Any())
-                {
-                    <table class="dash-table">
-                        <thead>
-                            <tr>
-                                <th data-i18n="trip_request_col_id">ID</th>
-                                <th data-i18n="trip_col_trip_type">Type</th>
-                                <th data-i18n="trip_request_col_admin">Processed By</th>
-                                <th data-i18n="common_status">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var req in Model.RecentTripRequests)
-                            {
-                                <tr>
-                                    <td><span class="trip-id">#@req.Id</span></td>
-                                    <td>@req.TripType</td>
-                                    <td>@req.AdminName</td>
-                                    <td>
-                                        @if (req.Status)
-                                        {
-                                            <span class="dash-badge approved" data-i18n="trip_request_approved">Approved</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="dash-badge pending" data-i18n="dashboard_request_pending">Pending</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                }
-                else
-                {
-                    <div class="dash-empty" data-i18n="trip_request_no_results">No trip requests found</div>
-                }
-            </div>
-        </div>
-    </div>
+    @switch (Model.Scope)
+    {
+        case DashboardScope.Admin:
+            @await Html.PartialAsync("_DashboardAdmin", Model)
+            break;
+        case DashboardScope.Supervisor:
+            @await Html.PartialAsync("_DashboardSupervisor", Model)
+            break;
+        case DashboardScope.PaymentPoint:
+            @await Html.PartialAsync("_DashboardPaymentPoint", Model)
+            break;
+        case DashboardScope.Company:
+            @await Html.PartialAsync("_DashboardCompany", Model)
+            break;
+    }
 </div>
 
 @section Scripts {
@@ -689,47 +239,36 @@
     <script>
         (function () {
             const rawData = @Html.Raw(chartData);
+            const scope = rawData.scope || 'Admin';
 
             function getChartColors() {
                 const isLight = document.documentElement.getAttribute('data-theme') === 'light';
                 if (isLight) {
                     return {
-                        accent: '#e11d48',
-                        accentSoft: 'rgba(225,29,72,0.12)',
-                        cyan: '#0891b2',
-                        cyanSoft: 'rgba(8,145,178,0.12)',
-                        green: '#059669',
-                        greenSoft: 'rgba(5,150,105,0.12)',
-                        amber: '#d97706',
-                        amberSoft: 'rgba(217,119,6,0.12)',
-                        purple: '#7c3aed',
-                        text2: '#64748b',
-                        grid: 'rgba(203,213,225,0.9)'
+                        accent: '#e11d48', accentSoft: 'rgba(225,29,72,0.12)',
+                        cyan: '#0891b2', cyanSoft: 'rgba(8,145,178,0.12)',
+                        green: '#059669', greenSoft: 'rgba(5,150,105,0.12)',
+                        amber: '#d97706', amberSoft: 'rgba(217,119,6,0.12)',
+                        purple: '#7c3aed', text2: '#64748b', grid: 'rgba(203,213,225,0.9)'
                     };
                 }
                 return {
-                    accent: '#f43f5e',
-                    accentSoft: 'rgba(244,63,94,0.15)',
-                    cyan: '#06b6d4',
-                    cyanSoft: 'rgba(6,182,212,0.15)',
-                    green: '#10b981',
-                    greenSoft: 'rgba(16,185,129,0.15)',
-                    amber: '#f59e0b',
-                    amberSoft: 'rgba(245,158,11,0.15)',
-                    purple: '#8b5cf6',
-                    text2: '#8ba0bc',
-                    grid: 'rgba(26,37,64,0.8)'
+                    accent: '#f43f5e', accentSoft: 'rgba(244,63,94,0.15)',
+                    cyan: '#06b6d4', cyanSoft: 'rgba(6,182,212,0.15)',
+                    green: '#10b981', greenSoft: 'rgba(16,185,129,0.15)',
+                    amber: '#f59e0b', amberSoft: 'rgba(245,158,11,0.15)',
+                    purple: '#8b5cf6', text2: '#8ba0bc', grid: 'rgba(26,37,64,0.8)'
                 };
             }
 
             let chartColors = getChartColors();
             let palette = [];
+            let charts = {};
 
             function refreshPalette() {
                 chartColors = getChartColors();
                 palette = [chartColors.accent, chartColors.cyan, chartColors.green, chartColors.amber, chartColors.purple, '#3b82f6'];
             }
-            refreshPalette();
 
             function t(key, fallback) {
                 return (window.RacI18n && RacI18n.t(key)) || fallback || key;
@@ -757,34 +296,28 @@
                 }).toUpperCase();
             }
 
-            let charts = {};
-
-            function buildCharts() {
-                refreshPalette();
-                chartDefaults();
+            function destroyCharts() {
                 Object.values(charts).forEach(function (c) { if (c) c.destroy(); });
                 charts = {};
+            }
 
-                const tripsLabels = (rawData.tripsByMonth || []).map(function (x) { return x.label; });
-                const tripsValues = (rawData.tripsByMonth || []).map(function (x) { return x.value; });
-                const subsValues = (rawData.subscriptionsByMonth || []).map(function (x) { return x.value; });
-
-                charts.tripsTrend = new Chart(document.getElementById('chart-trips-trend'), {
+            function createLineChart(id, labels, values, color, soft, labelKey) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                charts[id] = new Chart(el, {
                     type: 'line',
                     data: {
-                        labels: tripsLabels,
+                        labels: labels,
                         datasets: [{
-                            label: t('dashboard_chart_trips_label', 'Trips'),
-                            data: tripsValues,
-                            borderColor: chartColors.accent,
-                            backgroundColor: chartColors.accentSoft,
+                            label: t(labelKey, 'Value'),
+                            data: values,
+                            borderColor: color,
+                            backgroundColor: soft,
                             borderWidth: 2.5,
                             fill: true,
                             tension: 0.4,
                             pointRadius: 4,
-                            pointBackgroundColor: chartColors.accent,
-                            pointBorderColor: '#0e1523',
-                            pointBorderWidth: 2
+                            pointBackgroundColor: color
                         }]
                     },
                     options: {
@@ -797,14 +330,17 @@
                         }
                     }
                 });
+            }
 
-                const roleItems = rawData.usersByRole || [];
-                charts.usersRole = new Chart(document.getElementById('chart-users-role'), {
+            function createDoughnutChart(id, items) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                charts[id] = new Chart(el, {
                     type: 'doughnut',
                     data: {
-                        labels: resolveLabels(roleItems),
+                        labels: resolveLabels(items),
                         datasets: [{
-                            data: roleItems.map(function (x) { return x.value; }),
+                            data: items.map(function (x) { return x.value; }),
                             backgroundColor: palette,
                             borderColor: '#0e1523',
                             borderWidth: 3,
@@ -823,15 +359,21 @@
                         }
                     }
                 });
+            }
 
-                const typeItems = rawData.tripsByType || [];
-                charts.tripsType = new Chart(document.getElementById('chart-trips-type'), {
+            function createBarChart(id, items, labelKey) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const barLabels = (items || []).map(function (x) {
+                    return x.i18nKey ? t(x.i18nKey, x.label) : x.label;
+                });
+                charts[id] = new Chart(el, {
                     type: 'bar',
                     data: {
-                        labels: typeItems.map(function (x) { return x.label; }),
+                        labels: barLabels,
                         datasets: [{
-                            label: t('dashboard_chart_trips_label', 'Trips'),
-                            data: typeItems.map(function (x) { return x.value; }),
+                            label: t(labelKey, 'Count'),
+                            data: items.map(function (x) { return x.value; }),
                             backgroundColor: palette.map(function (c) { return c + 'cc'; }),
                             borderColor: palette,
                             borderWidth: 1,
@@ -849,42 +391,18 @@
                         }
                     }
                 });
+            }
 
-                charts.subscriptions = new Chart(document.getElementById('chart-subscriptions'), {
-                    type: 'line',
-                    data: {
-                        labels: tripsLabels,
-                        datasets: [{
-                            label: t('dashboard_kpi_subscriptions', 'Subscriptions'),
-                            data: subsValues,
-                            borderColor: chartColors.green,
-                            backgroundColor: chartColors.greenSoft,
-                            borderWidth: 2.5,
-                            fill: true,
-                            tension: 0.4,
-                            pointRadius: 4,
-                            pointBackgroundColor: chartColors.green
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { grid: { display: false } },
-                            y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
-                        }
-                    }
-                });
-
-                const reqItems = rawData.tripRequestStatus || [];
-                charts.tripRequests = new Chart(document.getElementById('chart-trip-requests'), {
+            function createPieChart(id, items, colors) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                charts[id] = new Chart(el, {
                     type: 'pie',
                     data: {
-                        labels: resolveLabels(reqItems),
+                        labels: resolveLabels(items),
                         datasets: [{
-                            data: reqItems.map(function (x) { return x.value; }),
-                            backgroundColor: [chartColors.cyan, chartColors.amber],
+                            data: items.map(function (x) { return x.value; }),
+                            backgroundColor: colors || palette,
                             borderColor: '#0e1523',
                             borderWidth: 3
                         }]
@@ -900,6 +418,39 @@
                         }
                     }
                 });
+            }
+
+            function buildCharts() {
+                refreshPalette();
+                chartDefaults();
+                destroyCharts();
+
+                const monthLabels = (rawData.tripsByMonth || []).map(function (x) { return x.label; });
+                const tripsValues = (rawData.tripsByMonth || []).map(function (x) { return x.value; });
+                const subsValues = (rawData.subscriptionsByMonth || []).map(function (x) { return x.value; });
+
+                if (scope === 'Admin') {
+                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
+                    createDoughnutChart('chart-users-role', rawData.usersByRole || []);
+                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'dashboard_chart_trips_label');
+                    createLineChart('chart-subscriptions', monthLabels, subsValues, chartColors.green, chartColors.greenSoft, 'dashboard_kpi_subscriptions');
+                    createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
+                }
+                else if (scope === 'Supervisor') {
+                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
+                    createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
+                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'dashboard_chart_trips_label');
+                    createLineChart('chart-subscriptions', monthLabels, subsValues, chartColors.green, chartColors.greenSoft, 'dashboard_kpi_subscriptions');
+                }
+                else if (scope === 'PaymentPoint') {
+                    createDoughnutChart('chart-users-role', rawData.usersByRole || []);
+                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.cyan, chartColors.cyanSoft, 'dashboard_pp_chart_activity');
+                }
+                else if (scope === 'Company') {
+                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
+                    createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
+                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'common_status');
+                }
             }
 
             formatDate();

@@ -14,9 +14,9 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var pakcages = await _client.RiderPackageAllAsync();
+            var packages = await _client.GetAllRiderPackageAsync();
 
-            return View(pakcages);
+            return View(packages);
         }
 
         [HttpGet]
@@ -39,7 +39,11 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> ShowDetails(int id)
         {
-            var package = await _client.RiderPackageGETAsync(id);
+            var packages = await _client.GetAllRiderPackageAsync();
+            var package = packages.FirstOrDefault(p => p.Id == id);
+
+            if (package == null)
+                return NotFound();
 
             return View(package);
         }

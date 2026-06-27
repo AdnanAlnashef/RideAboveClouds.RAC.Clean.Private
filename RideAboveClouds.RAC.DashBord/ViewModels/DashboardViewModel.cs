@@ -1,7 +1,19 @@
 namespace RideAboveClouds.RAC.DashBord.ViewModels
 {
+    public enum DashboardScope
+    {
+        Admin,
+        Supervisor,
+        PaymentPoint,
+        Company
+    }
+
     public class DashboardViewModel
     {
+        public DashboardScope Scope { get; set; } = DashboardScope.Admin;
+        public string TitleI18nKey { get; set; } = "dashboard_title";
+        public string SubtitleI18nKey { get; set; } = "dashboard_subtitle";
+
         public int TotalUsers { get; set; }
         public int TotalRiders { get; set; }
         public int TotalSupervisors { get; set; }
@@ -35,31 +47,23 @@ namespace RideAboveClouds.RAC.DashBord.ViewModels
 
         public List<DashboardRecentTrip> RecentTrips { get; set; } = new();
         public List<DashboardRecentRequest> RecentTripRequests { get; set; } = new();
-    }
+        public List<DashboardRecentPayment> RecentPendingPayments { get; set; } = new();
 
-    public class DashboardChartPoint
-    {
-        public string Label { get; set; } = string.Empty;
-        public string I18nKey { get; set; } = string.Empty;
-        public double Value { get; set; }
-    }
+        public int MyTrips { get; set; }
+        public int MyActiveTrips { get; set; }
+        public int MyPendingRequests { get; set; }
+        public int MyApprovedRequests { get; set; }
+        public int MySubscriptions { get; set; }
 
-    public class DashboardRecentTrip
-    {
-        public int Id { get; set; }
-        public string TripType { get; set; } = string.Empty;
-        public DateTimeOffset DateTime { get; set; }
-        public bool Status { get; set; }
-        public int RangeRiders { get; set; }
-        public double Cost { get; set; }
-        public string TrackRoute { get; set; } = string.Empty;
-    }
+        public int PendingShopPackages { get; set; }
+        public int PendingRiderPackages { get; set; }
+        public int PendingSubscriptionTrips { get; set; }
+        public double MyWalletBalance { get; set; }
+        public double MyCommissionEarned { get; set; }
+        public bool MyPointIsActive { get; set; }
+        public string? PointName { get; set; }
 
-    public class DashboardRecentRequest
-    {
-        public int Id { get; set; }
-        public bool Status { get; set; }
-        public string TripType { get; set; } = string.Empty;
-        public string AdminName { get; set; } = string.Empty;
+        public string? CompanyName { get; set; }
+        public int MyFreeTrips { get; set; }
     }
 }

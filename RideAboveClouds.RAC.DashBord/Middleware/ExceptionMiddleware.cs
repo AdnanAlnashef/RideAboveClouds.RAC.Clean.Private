@@ -52,11 +52,27 @@ namespace RideAboveClouds.RAC.DashBord.Middleware
                     }
                     else
                     {
-                        message = problem?.Title ?? ex.Message;
+                        message = problem?.Title ?? problem?.Detail ?? ex.Message;
                     }
                 }
                 catch
                 {
+                    // API may return plain JSON { "Message": "..." } for 403
+                }
+
+                if (ex.StatusCode == 403 && !string.IsNullOrWhiteSpace(ex.Response))
+                {
+                    try
+                    {
+                        using var doc = JsonDocument.Parse(ex.Response);
+                        if (doc.RootElement.TryGetProperty("Message", out var msgProp))
+                        {
+                            var apiMessage = msgProp.GetString();
+                            if (!string.IsNullOrWhiteSpace(apiMessage))
+                                message = apiMessage;
+                        }
+                    }
+                    catch { /* ignore */ }
                 }
 
                 context.Session.SetString("ErrorMessage", message);
