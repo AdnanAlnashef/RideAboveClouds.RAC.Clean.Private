@@ -4,6 +4,7 @@ using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Middleware;
 using RideAboveClouds.RAC.DashBord.Services.Auth;
 using RideAboveClouds.RAC.DashBord.Services.Base;
+using RideAboveClouds.RAC.DashBord.Services.Layout;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,8 @@ builder.Services.AddHttpClient<IClient, Client>(client =>
 
 // Services
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ILayoutUserService, LayoutUserService>();
+builder.Services.AddScoped<IGlobalSearchService, GlobalSearchService>();
 
 var app = builder.Build();
 
@@ -60,6 +63,7 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+app.UseMiddleware<LayoutUserMiddleware>();
 app.UseMiddleware<ExceptionMiddleware>();
 
 app.MapControllerRoute(

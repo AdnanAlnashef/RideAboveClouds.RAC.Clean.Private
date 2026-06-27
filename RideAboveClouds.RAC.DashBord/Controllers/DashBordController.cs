@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
+using RideAboveClouds.RAC.DashBord.Services.Layout;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
@@ -8,10 +10,25 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
     public class DashBordController : Controller
     {
         private readonly IClient _client;
+        private readonly IGlobalSearchService _searchService;
+        private readonly TokenHelper _tokenHelper;
 
-        public DashBordController(IClient client)
+        public DashBordController(IClient client, IGlobalSearchService searchService, TokenHelper tokenHelper)
         {
             _client = client;
+            _searchService = searchService;
+            _tokenHelper = tokenHelper;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Search(string q)
+        {
+            var role = _tokenHelper.GetRole();
+            if (string.IsNullOrEmpty(role))
+                return Unauthorized();
+
+            var results = await _searchService.SearchAsync(q ?? string.Empty, role);
+            return Json(results);
         }
 
         public async Task<IActionResult> Index()
@@ -197,6 +214,9 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> Profile(string userId, string role)
         {
+            if (role == "SuperAdmin")
+                return RedirectToAction("Index");
+
             var userDto = await _client.GetByApplicationUserIdAsync(userId);
 
             switch (role)
@@ -204,10 +224,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 case "Administrator":
                     var user = await _client.UserGETAsync(userDto.Id);
                     return View(user);
-
-                case "SuperAdmin":
-                    var user1 = await _client.UserGETAsync(userDto.Id);
-                    return View(user1);
 
                 case "Supervisor":
                     var user2 = await _client.UserGETAsync(userDto.Id);

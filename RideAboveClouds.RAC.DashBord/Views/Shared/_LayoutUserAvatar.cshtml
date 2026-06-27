@@ -1,0 +1,25 @@
+@model RideAboveClouds.RAC.DashBord.ViewModels.LayoutUserViewModel
+@{
+    var prefix = ViewData["AvatarPrefix"] as string ?? "sb";
+    var avatarClass = $"{prefix}-avatar";
+    if (Model.IsSuperAdmin)
+    {
+        avatarClass += " rac-avatar-super-admin";
+    }
+}
+<div class="@avatarClass" title="@Model.DisplayName">
+    @if (!string.IsNullOrEmpty(Model.PhotoSrc))
+    {
+        <img src="@Model.PhotoSrc" alt="@Model.DisplayName" class="rac-avatar-img" />
+    }
+    else if (Model.IsSuperAdmin)
+    {
+        <svg class="rac-avatar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 4.8L20 8l-3.8 3.2L17 17l-5-2.8L7 17l.8-5.8L4 8l5.6-1.2L12 2z"/>
+        </svg>
+    }
+    else
+    {
+        @Model.Initials
+    }
+</div>
