@@ -261,6 +261,7 @@ window.RAC_I18N_EN = {
     "trip_index_title": "Trips Management",
     "trip_index_subtitle": "Manage all trips in the system",
     "trip_add": "+ Add Trip",
+    "trip_search_placeholder": "Search by confirmation code, type, user, track…",
     "trip_total_trips": "Total Trips",
     "trip_acceptable": "Acceptable Trips",
     "trip_not_acceptable": "Not Acceptable Trips",
