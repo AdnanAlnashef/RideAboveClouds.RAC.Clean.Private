@@ -202,56 +202,74 @@ html[data-theme="light"] .rac-lang-modal-cancel {
 
 /* ── Theme toggle button ── */
 .rac-theme-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    color: var(--text2) !important;
+    outline: none !important;
+}
+
+.rac-theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--border2) !important;
+    color: var(--text) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transform: scale(1.05);
+}
+
+.rac-theme-toggle-btn:active {
+    transform: scale(0.95);
 }
 
 .rac-theme-toggle-btn .rac-theme-icon {
-    width: 15px;
-    height: 15px;
+    width: 18px !important;
+    height: 18px !important;
     stroke: currentColor;
     fill: none;
-    stroke-width: 2;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
 }
 
 .rac-theme-toggle-btn .rac-theme-icon-sun {
-    color: var(--amber, #f59e0b);
+    color: #fbbf24 !important;
+    stroke: #fbbf24 !important;
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.4));
 }
 
 .rac-theme-toggle-btn .rac-theme-icon-moon {
-    color: var(--cyan, #06b6d4);
-    fill: currentColor;
-    stroke: none;
+    color: #818cf8 !important;
+    fill: #818cf8 !important;
+    stroke: none !important;
+    filter: drop-shadow(0 0 4px rgba(129, 140, 248, 0.4));
 }
 
-/* Topbar / navbar — icon color follows active theme */
-.topbar .rac-theme-toggle-btn .rac-theme-icon-sun,
-.navbar.rac-navbar .rac-theme-toggle-btn .rac-theme-icon-sun {
-    color: #fbbf24;
+html[data-theme="light"] .rac-theme-toggle-btn {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border-color: var(--border) !important;
+    color: var(--text2) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
 }
 
-.topbar .rac-theme-toggle-btn:hover .rac-theme-icon-sun,
-.navbar.rac-navbar .rac-theme-toggle-btn:hover .rac-theme-icon-sun {
-    color: #fde68a;
-}
-
-html[data-theme="light"] .topbar .rac-theme-toggle-btn .rac-theme-icon-moon,
-html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn .rac-theme-icon-moon {
-    color: #4338ca;
-}
-
-html[data-theme="light"] .topbar .rac-theme-toggle-btn:hover .rac-theme-icon-moon,
-html[data-theme="light"] .navbar.rac-navbar .rac-theme-toggle-btn:hover .rac-theme-icon-moon {
-    color: #6366f1;
+html[data-theme="light"] .rac-theme-toggle-btn:hover {
+    background: rgba(15, 23, 42, 0.08) !important;
+    border-color: var(--border2) !important;
+    color: var(--text) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
 }
 
 .rac-theme-toggle-btn.is-animating .rac-theme-icon {
-    transform: rotate(30deg) scale(1.15);
+    transform: rotate(45deg) scale(0.9);
 }
 
 .rac-theme-toggle-navbar {

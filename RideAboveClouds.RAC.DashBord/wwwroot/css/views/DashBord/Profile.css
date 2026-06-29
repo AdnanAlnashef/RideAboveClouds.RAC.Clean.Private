@@ -1,0 +1,386 @@
+:root {
+            --primary-bg: #0b0f19;
+            --card-bg: #111827;
+            --accent-rose: #f43f5e;
+            --accent-rose-light: #fb7185;
+            --border-color: #1f2937;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 320px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            z-index: 0;
+        }
+
+        .map-overlay-badge {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.88);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 5px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .map-overlay-badge span {
+                color: var(--accent-rose-light);
+                font-weight: 600;
+            }
+        /* Dark tile filter */
+        .leaflet-tile-pane {
+            filter: brightness(0.75) saturate(0.5) hue-rotate(180deg) invert(1);
+        }
+
+        .leaflet-container {
+            background: #0b0f19;
+            font-family: Inter, sans-serif;
+        }
+        /* Override Leaflet popup with dark theme */
+        .rac-popup .leaflet-popup-content-wrapper {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        .rac-popup .leaflet-popup-content {
+            margin: 0 !important;
+            line-height: 1 !important;
+        }
+
+        .rac-popup .leaflet-popup-tip-container {
+            display: none !important;
+        }
+
+        .profile-wrap {
+            padding: 1.5rem 2rem;
+            max-width: 100%; /* ← was 960px, let it fill the content area */
+            margin: 0 auto;
+        }
+
+        /* ── Hero ────────────────────────────────────────── */
+        .profile-hero {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-rose), var(--accent-rose-light));
+        }
+
+        /* ── Avatar ──────────────────────────────────────── */
+        .avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-circle {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-rose);
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-initials {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-rose);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--accent-rose-light);
+        }
+
+            .avatar-initials.company-avatar {
+                border-radius: 16px;
+                font-size: 18px;
+            }
+
+        .status-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--card-bg);
+        }
+
+        .dot-active {
+            background: #22c55e;
+        }
+
+        .dot-banned {
+            background: var(--danger);
+        }
+
+        .dot-inactive {
+            background: var(--text-muted);
+        }
+
+        /* ── Hero info ───────────────────────────────────── */
+        .hero-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-role {
+            background: rgba(244,63,94,.15);
+            color: var(--accent-rose-light);
+            border: 1px solid rgba(244,63,94,.3);
+        }
+
+        .badge-active {
+            background: rgba(34,197,94,.12);
+            color: #4ade80;
+            border: 1px solid rgba(34,197,94,.25);
+        }
+
+        .badge-banned {
+            background: rgba(239,68,68,.12);
+            color: #f87171;
+            border: 1px solid rgba(239,68,68,.25);
+        }
+
+        .badge-inactive {
+            background: rgba(148,163,184,.1);
+            color: var(--text-muted);
+            border: 1px solid rgba(148,163,184,.2);
+        }
+
+        .badge-warning {
+            background: rgba(250,177,60,.1);
+            color: #fbbf24;
+            border: 1px solid rgba(250,177,60,.3);
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+            .meta-item i {
+                font-size: 15px;
+                color: var(--accent-rose);
+            }
+
+        /* ── Sections ────────────────────────────────────── */
+        .section-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ── Info cards ──────────────────────────────────── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* ← force 3 columns */
+            gap: 1rem;
+        }
+
+        /* On smaller screens drop to 2 */
+        @media (max-width: 700px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .info-card {
+            background: #0b0f19;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+        }
+
+            .info-card .label {
+                font-size: 11px;
+                color: var(--text-muted);
+                margin-bottom: 5px;
+                text-transform: uppercase;
+                letter-spacing: .06em;
+            }
+
+            .info-card .value {
+                font-size: 15px;
+                color: var(--text-light);
+                font-weight: 500;
+                word-break: break-all;
+            }
+
+        /* ── Stat cards (Payment Point) ──────────────────── */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+            .stat-card .stat-val {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--accent-rose-light);
+                margin-bottom: 4px;
+            }
+
+            .stat-card .stat-lbl {
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+
+        /* ── Map placeholder ─────────────────────────────── */
+        .map-preview {
+            width: 100%;
+            height: 120px;
+            background: #0f172a;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* ── Company actor row ───────────────────────────── */
+        .actor-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .actor-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 1.5px solid var(--accent-rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-rose-light);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .profile-hero {
+                flex-direction: column;
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+@keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
