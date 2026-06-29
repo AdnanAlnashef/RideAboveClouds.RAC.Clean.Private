@@ -84,28 +84,33 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             await _tripRequestService.AddTripRequestAsync(request);
 
-            var adminsInGov = (await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+            var adminsInGov = (await _userService.GetUsersAsync("Administrator"))
+                .Where(a => a.GovernorateId == userDto.GovernorateId)
+                .ToList();
 
             var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
             string text = "";
             if (roles.Contains("Supervisor"))
             {
-                text = $"قام المشرف {creatorName} بتقديم طلب لرحلة مدفوعة جديدة.";
+                text = $"Administrator {creatorName} has submitted a new paid trip request.";
             }
             else if (roles.Contains("Company"))
             {
-                text = $"قامت الشركة الراعية {creatorName} بتقديم طلب لرحلة مجانية جديدة.";
+                text = $"Sponsor company {creatorName} has submitted a new free trip request.";
             }
 
-            var adminDomainUser = await _userRepository.GetUserByApplicationUserIdAsync(adminsInGov.ApplicationUserId);
-            if (adminDomainUser != null)
+            foreach (var adminDto in adminsInGov)
             {
-                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                var adminDomainUser = await _userRepository.GetUserByApplicationUserIdAsync(adminDto.ApplicationUserId);
+                if (adminDomainUser != null)
                 {
-                    Text = text,
-                    NotificationType = NotificationType.NewTripRequest,
-                    UserId = adminDomainUser.Id
-                });
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = text,
+                        NotificationType = NotificationType.NewTripRequest,
+                        UserId = adminDomainUser.Id
+                    });
+                }
             }
 
             return tripId;

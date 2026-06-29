@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Domain;
 using RideAboveClouds.RAC.Domain.Enums;
@@ -16,6 +16,7 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
         {
             var trip = await _context.Trips.FirstOrDefaultAsync(t => t.Id == tripId);
             trip.Status = status;
+
             await _context.SaveChangesAsync();
         }
 
@@ -50,8 +51,11 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
 
         public async Task<Trip> GetTripWithDetailsByIdAsync(int tripId)
         {
-            var trip = await _context.Trips.Include(x => x.Track).Include(x => x.User).FirstOrDefaultAsync
-                (x => x.Id == tripId);
+            var trip = await _context.Trips
+                .Include(x => x.Track).ThenInclude(t => t.StartingPoint)
+                .Include(x => x.Track).ThenInclude(t => t.EndingPoint)
+                .Include(x => x.User)
+                .FirstOrDefaultAsync(x => x.Id == tripId);
 
             return trip;
         }

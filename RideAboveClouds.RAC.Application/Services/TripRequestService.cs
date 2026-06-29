@@ -1,10 +1,12 @@
 using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
 using RideAboveClouds.RAC.Application.DTOs.TripRequestDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.TripRequestValidation;
 using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Services
 {
@@ -13,14 +15,16 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly ITripRequestRepository _tripRequestRepository;
         private readonly IUserRepository _userRepository;
         private readonly ITripRepository _tripRepository;
+        private readonly INotificationService _notificationService;
         private readonly IMapper _mapper;
 
-        public TripRequestService(ITripRequestRepository tripRequestRepository,
-            IUserRepository userRepository, ITripRepository tripRepository, IMapper mapper)
+        public TripRequestService(ITripRequestRepository tripRequestRepository, IUserRepository userRepository, 
+            ITripRepository tripRepository, INotificationService notificationService, IMapper mapper)
         {
             _tripRequestRepository = tripRequestRepository;
             _userRepository = userRepository;
             _tripRepository = tripRepository;
+            _notificationService = notificationService;
             _mapper = mapper;
         }
 
@@ -72,12 +76,24 @@ namespace RideAboveClouds.RAC.Application.Services
             if (trip is null)
                 throw new NotFoundException("Trip not found.", tripRequestDto.TripId);
 
+            var wasApproved = existing.Status;
+            var isApprovedNow = tripRequestDto.Status;
+
             if (tripRequestDto.Status == true)
                 await _tripRepository.ChangeStatusForTripAsync(tripRequestDto.TripId, true);
 
             _mapper.Map(tripRequestDto, existing);
 
             await _tripRequestRepository.UpdateAsync(existing);
+
+            if (!wasApproved && isApprovedNow)
+            {
+                await SendTripStatusNotifications(existing.Id, true);
+            }
+            else if (existing.Status == false && !string.IsNullOrEmpty(existing.ReasonForReject))
+            {
+                await SendTripStatusNotifications(existing.Id, false);
+            }
         }
 
         public async Task DeleteTripRequestAsync(int id)
@@ -114,12 +130,81 @@ namespace RideAboveClouds.RAC.Application.Services
             if (request is null)
                 throw new NotFoundException("This request not found.", tripRequestId);
 
+            var wasStatusChanged = request.Status != status;
             request.Status = status;
 
             if (status == true)
                 await _tripRepository.ChangeStatusForTripAsync(request.TripId, true);
 
             await _tripRequestRepository.UpdateAsync(request);
+
+            if (wasStatusChanged)
+            {
+                await SendTripStatusNotifications(tripRequestId, status);
+            }
+        }
+
+        private async Task SendTripStatusNotifications(int tripRequestId, bool isApproved)
+        {
+            var request = await _tripRequestRepository.GetTripRequestWithDetailsByIdAsync(tripRequestId);
+            if (request == null) return;
+
+            var trip = await _tripRepository.GetTripWithDetailsByIdAsync(request.TripId);
+            if (trip == null) return;
+
+            if (isApproved)
+            {
+                var allUsers = await _userRepository.GetAllAsync();
+                var trackName = (trip.Track != null && trip.Track.StartingPoint != null && trip.Track.EndingPoint != null)
+                    ? $"{trip.Track.StartingPoint.Name} to {trip.Track.EndingPoint.Name}"
+                    : "Not specified";
+                var rangeRiders = trip.RangeRiders;
+                var dateTime = trip.DateTime.ToString("g");
+                var cost = trip.Cost;
+
+                string textForAll;
+                if (trip.TripType == TripType.Free)
+                {
+                    textForAll = $"New free trip! Route: {trackName}, Capacity: {rangeRiders}, Date: {dateTime}.";
+                }
+                else
+                {
+                    textForAll = $"New trip! Route: {trackName}, Cost: {cost}, Capacity: {rangeRiders}, Date: {dateTime}.";
+                }
+
+                foreach (var user in allUsers)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = textForAll,
+                        NotificationType = trip.TripType == TripType.Free ? NotificationType.FreeTrip : NotificationType.NewTrip,
+                        UserId = user.Id
+                    });
+                }
+
+                string textForCreator = $"Your trip request has been approved successfully! Route: {trackName}.";
+                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                {
+                    Text = textForCreator,
+                    NotificationType = NotificationType.TripAccepted,
+                    UserId = trip.OrginatorId
+                });
+            }
+            else
+            {
+                string reasonText = string.IsNullOrEmpty(request.ReasonForReject)
+                    ? ""
+                    : $" Reason: {request.ReasonForReject}";
+
+                string textForCreator = $"Your trip request has been rejected by the administration.{reasonText}";
+
+                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                {
+                    Text = textForCreator,
+                    NotificationType = NotificationType.TripRejected,
+                    UserId = trip.OrginatorId
+                });
+            }
         }
     }
 }
