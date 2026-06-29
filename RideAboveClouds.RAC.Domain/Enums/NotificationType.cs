@@ -1,9 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using RideAboveClouds.RAC.Domain.Common;
 
 namespace RideAboveClouds.RAC.Domain.Enums
 {
@@ -14,6 +8,7 @@ namespace RideAboveClouds.RAC.Domain.Enums
         Ban,
         NewTrip,
         FreeTrip,
-        CreateAccount
+        CreateAccount,
+        NewTripRequest
     }
 }

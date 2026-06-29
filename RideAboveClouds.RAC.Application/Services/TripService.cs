@@ -1,7 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 using RideAboveClouds.RAC.Application.DTOs.TripRequestDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
@@ -17,16 +18,19 @@ namespace RideAboveClouds.RAC.Identity.Services
         private readonly IUserServiceIdentity _userService;
         private readonly IUserRepository _userRepository;
         private readonly ITripRequestService _tripRequestService;
+        private readonly INotificationService _notificationService;
         private readonly IMapper _mapper;
 
         public TripService(ITripRepository tripRepository, IMapper mapper, IUserRepository userRepository
-            ,IUserServiceIdentity userServiceIdentity, ITripRequestService tripRequestService)
+            ,IUserServiceIdentity userServiceIdentity, ITripRequestService tripRequestService,
+            INotificationService notificationService)
         {
             _tripRepository = tripRepository;
             _mapper = mapper;
             _userRepository = userRepository;
             _userService = userServiceIdentity;
             _tripRequestService = tripRequestService;
+            _notificationService = notificationService;
         }
 
         public async Task<int> AddTripAsync(CreateTripDto dto)
@@ -79,6 +83,30 @@ namespace RideAboveClouds.RAC.Identity.Services
             };
 
             await _tripRequestService.AddTripRequestAsync(request);
+
+            var adminsInGov = (await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+
+            var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
+            string text = "";
+            if (roles.Contains("Supervisor"))
+            {
+                text = $"قام المشرف {creatorName} بتقديم طلب لرحلة مدفوعة جديدة.";
+            }
+            else if (roles.Contains("Company"))
+            {
+                text = $"قامت الشركة الراعية {creatorName} بتقديم طلب لرحلة مجانية جديدة.";
+            }
+
+            var adminDomainUser = await _userRepository.GetUserByApplicationUserIdAsync(adminsInGov.ApplicationUserId);
+            if (adminDomainUser != null)
+            {
+                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                {
+                    Text = text,
+                    NotificationType = NotificationType.NewTripRequest,
+                    UserId = adminDomainUser.Id
+                });
+            }
 
             return tripId;
         }
