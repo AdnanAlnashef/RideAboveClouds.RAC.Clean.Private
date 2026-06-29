@@ -1,13 +1,13 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
-        --accent-rose: #f43f5e;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --success: #22c55e;
-        --danger: #ef4444;
-        --amber: #f59e0b;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
+        --accent-rose: var(--color-primary);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
+        --amber: var(--color-warning);
     }
 
     * {
@@ -197,7 +197,7 @@
         width: 32px;
         height: 32px;
         border-radius: 8px;
-        background: #1f2937;
+        background: var(--color-border);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -275,7 +275,7 @@
     /* ── PRIMARY btn ── */
     .btn {
         display: inline-block;
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         color: white;
         padding: 10px 18px;
         border-radius: 8px;
@@ -358,7 +358,7 @@
             width: 48px;
             height: 48px;
             border-radius: 10px;
-            background: #1f2937;
+            background: var(--color-border);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -426,7 +426,7 @@
     }
 
     .close-btn {
-        background: #1f2937;
+        background: var(--color-border);
         color: var(--text-light);
         border: none;
         padding: 9px 20px;
@@ -437,7 +437,7 @@
     }
 
         .close-btn:hover {
-            background: #374151;
+            background: var(--color-text-2);
         }
 
     /* ── Pay modal ── */
@@ -536,7 +536,7 @@
 
     .pay-cancel-btn {
         flex: 1;
-        background: #1f2937;
+        background: var(--color-border);
         color: var(--text-light);
         border: none;
         padding: 10px;
@@ -547,12 +547,12 @@
     }
 
         .pay-cancel-btn:hover {
-            background: #374151;
+            background: var(--color-text-2);
         }
 
     .pay-confirm-btn {
         flex: 2;
-        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        background: linear-gradient(135deg, var(--color-warning), var(--color-warning));
         color: #1a1a1a;
         border: none;
         padding: 10px;

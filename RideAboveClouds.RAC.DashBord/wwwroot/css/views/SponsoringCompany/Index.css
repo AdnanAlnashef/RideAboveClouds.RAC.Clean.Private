@@ -1,14 +1,14 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
-        --accent-rose: #f43f5e;
-        --accent-blue: #1e3a8a;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --success: #22c55e;
-        --danger: #ef4444;
-        --warning: #f59e0b;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
+        --accent-rose: var(--color-primary);
+        --accent-blue: var(--color-primary);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
+        --warning: var(--color-warning);
         --info: #3b82f6;
     }
 
@@ -196,14 +196,14 @@
 
     .badge-active {
         background: rgba(34,197,94,0.12);
-        color: #22c55e;
+        color: var(--color-success);
         border: 1px solid rgba(34,197,94,0.25);
     }
 
     .badge-inactive {
-        background: rgba(239,68,68,0.12);
-        color: #ef4444;
-        border: 1px solid rgba(239,68,68,0.25);
+        background: rgba(220, 38, 38, 0.12);
+        color: var(--color-danger);
+        border: 1px solid rgba(220, 38, 38, 0.25);
     }
 
     .pill-reg {
@@ -277,7 +277,7 @@
 
     .btn-toggle-off:hover {
         background: rgba(239,68,68,0.1) !important;
-        border-color: rgba(239,68,68,0.25) !important;
+        border-color: rgba(220, 38, 38, 0.25) !important;
     }
 
     .btn-delete svg {
@@ -286,7 +286,7 @@
 
     .btn-delete:hover {
         background: rgba(239,68,68,0.1) !important;
-        border-color: rgba(239,68,68,0.25) !important;
+        border-color: rgba(220, 38, 38, 0.25) !important;
     }
 
     .actions-cell {
@@ -330,8 +330,8 @@
         }
 
         .search-input:focus {
-            border-color: rgba(244,63,94,0.5);
-            box-shadow: 0 0 0 3px rgba(244,63,94,0.08);
+            border-color: rgba(27, 79, 216, 0.5);
+            box-shadow: 0 0 0 3px rgba(27, 79, 216, 0.08);
         }
 
     .search-clear {
@@ -355,7 +355,7 @@
 
         .search-clear:hover {
             background: rgba(239,68,68,0.15);
-            color: #ef4444;
+            color: var(--color-danger);
         }
 
     .search-count {
@@ -428,8 +428,8 @@
     }
 
         .modal-icon-wrap.danger {
-            background: rgba(239,68,68,0.12);
-            border: 1px solid rgba(239,68,68,0.25);
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(220, 38, 38, 0.25);
         }
 
         .modal-icon-wrap.warning {
@@ -468,17 +468,17 @@
     }
 
     .modal-confirm-danger {
-        background: linear-gradient(135deg,#ef4444,#f87171);
+        background: linear-gradient(135deg,var(--color-danger),#f87171);
         color: white;
     }
 
         .modal-confirm-danger:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
         }
 
     .modal-confirm-warning {
-        background: linear-gradient(135deg,#f59e0b,#fbbf24);
+        background: linear-gradient(135deg,var(--color-warning),var(--color-warning));
         color: white;
     }
 
@@ -488,8 +488,8 @@
         }
 
     .modal-cancel {
-        background: #1f2937;
-        color: #94a3b8;
+        background: var(--color-border);
+        color: var(--color-text-3);
         border: 1px solid var(--border-color);
     }
 

@@ -1,16 +1,16 @@
 :root {
-        --card-bg: #111827;
-        --card-inner: #0f172a;
-        --accent-rose: #f43f5e;
-        --accent-amber: #f59e0b;
+        --card-bg: var(--color-surface);
+        --card-inner: var(--color-surface-alt);
+        --accent-rose: var(--color-primary);
+        --accent-amber: var(--color-warning);
         --accent-blue: #3b82f6;
-        --accent-green: #22c55e;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --text-dim: #64748b;
-        --success: #22c55e;
-        --danger: #ef4444;
+        --accent-green: var(--color-success);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --text-dim: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
     }
 
     * {
@@ -110,14 +110,14 @@
         border: 2px solid var(--border-color);
         box-shadow: 0 4px 18px rgba(0,0,0,.4);
         display: block;
-        background: #1f2937;
+        background: var(--color-border);
     }
 
     .hero-logo-placeholder {
         width: 72px;
         height: 72px;
         border-radius: 14px;
-        background: #1f2937;
+        background: var(--color-border);
         border: 2px solid var(--border-color);
         display: flex;
         align-items: center;
@@ -427,7 +427,7 @@
         overflow: hidden;
         border: 1px solid var(--border-color);
         height: 110px;
-        background: #0f172a;
+        background: var(--color-surface-alt);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -523,7 +523,7 @@
     }
 
         .back-btn:hover {
-            background: #1f2937;
+            background: var(--color-border);
             border-color: var(--accent-rose);
             color: var(--accent-rose);
             transform: translateX(-3px);

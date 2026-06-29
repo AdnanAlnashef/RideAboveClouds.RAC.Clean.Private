@@ -50,7 +50,7 @@
         padding: 4px 18px;
         font-size: 9px;
         letter-spacing: 3.5px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         text-transform: uppercase;
         margin-bottom: 14px;
     }
@@ -59,7 +59,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #ff1a42;
+        background: var(--color-primary);
         animation: ppPulse 1.7s infinite;
     }
 
@@ -86,7 +86,7 @@
     }
 
         .pp-title .accent {
-            color: #ff1a42;
+            color: var(--color-primary);
         }
 
     .pp-subtitle {
@@ -203,7 +203,7 @@
         padding: 3px 10px;
         font-size: 8px;
         letter-spacing: 2px;
-        color: #445060;
+        color: var(--color-text-2);
         text-transform: uppercase;
         font-family: Arial, sans-serif;
     }
@@ -239,7 +239,7 @@
     .pp-currency {
         font-size: 14px;
         font-weight: 900;
-        color: #ff4060;
+        color: var(--color-primary-dark);
         letter-spacing: 1px;
         align-self: flex-start;
         margin-top: 6px;
@@ -256,7 +256,7 @@
     .pp-price-period {
         font-size: 10px;
         letter-spacing: 2px;
-        color: #445060;
+        color: var(--color-text-2);
         text-transform: uppercase;
         font-family: Arial, sans-serif;
         font-weight: 400;
@@ -285,7 +285,7 @@
     .pp-quick-stat-val {
         font-size: 14px;
         font-weight: 900;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         letter-spacing: 1px;
     }
 
@@ -363,7 +363,7 @@
         gap: 7px;
         font-size: 9px;
         letter-spacing: 2px;
-        color: #445060;
+        color: var(--color-text-2);
         text-transform: uppercase;
         font-family: Arial, sans-serif;
         font-weight: 400;
@@ -417,7 +417,7 @@
     .pp-empty-text {
         font-size: 12px;
         letter-spacing: 1px;
-        color: #445060;
+        color: var(--color-text-2);
         font-family: Arial, sans-serif;
         font-weight: 400;
     }
@@ -431,7 +431,7 @@
         margin-bottom: 32px;
         font-size: 9px;
         letter-spacing: 3px;
-        color: #445060;
+        color: var(--color-text-2);
         text-transform: uppercase;
         font-family: Arial, sans-serif;
     }
@@ -439,7 +439,7 @@
     .pp-count-num {
         font-size: 12px;
         font-weight: 900;
-        color: #ff4060;
+        color: var(--color-primary-dark);
         font-family: 'Arial Black', Arial, sans-serif;
     }
 
@@ -547,7 +547,7 @@
     .pp-modal-plan-name {
         font-size: 22px;
         font-weight: 900;
-        color: #ff4060;
+        color: var(--color-primary-dark);
         letter-spacing: 2px;
         text-transform: uppercase;
         text-align: center;
@@ -556,7 +556,7 @@
 
     .pp-modal-plan-price {
         font-size: 13px;
-        color: #445060;
+        color: var(--color-text-2);
         letter-spacing: 2px;
         font-family: Arial, sans-serif;
         text-align: center;
@@ -571,7 +571,7 @@
 
     .pp-modal-msg {
         font-size: 11px;
-        color: #445060;
+        color: var(--color-text-2);
         font-family: Arial, sans-serif;
         text-align: center;
         margin-bottom: 24px;
@@ -610,7 +610,7 @@
         border: 1px solid rgba(255,26,66,0.45);
         border-radius: 10px;
         padding: 12px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         font-size: 10px;
         letter-spacing: 2.5px;
         text-transform: uppercase;
@@ -700,7 +700,7 @@
     .pp-success-msg {
         font-size: 11px;
         letter-spacing: 1.5px;
-        color: #445060;
+        color: var(--color-text-2);
         text-transform: uppercase;
         font-family: Arial, sans-serif;
         margin-bottom: 6px;
@@ -762,7 +762,7 @@
 
     .pp-error-modal {
         background: #0c1220;
-        border: 1px solid #ff1a42;
+        border: 1px solid var(--color-primary);
         border-radius: 20px;
         padding: 40px 32px 32px;
         max-width: 380px;

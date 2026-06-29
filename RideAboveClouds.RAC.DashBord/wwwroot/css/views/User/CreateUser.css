@@ -9,7 +9,7 @@
 		--accent: #e8314a;
 		--accent-hover: #c9293f;
 		--accent-dim: rgba(232,49,74,0.15);
-		--green: #22c55e;
+		--green: var(--color-success);
 		--text: #e2e8f0;
 		--text2: #8a9ab8;
 		--text3: #4a5a78;
@@ -307,9 +307,9 @@
 		justify-content: center;
 		gap: 10px;
 		background: #020617;
-		border: 1px dashed #334155;
+		border: 1px dashed var(--color-border);
 		border-radius: 10px;
-		color: #cbd5e1;
+		color: var(--color-border);
 		font-size: 13px;
 		font-weight: 600;
 		cursor: pointer;
@@ -318,8 +318,8 @@
 
 		/* 🔥 Hover */
 		.file-label:hover {
-			border-color: #f43f5e;
-			background: #0f172a;
+			border-color: var(--color-primary);
+			background: var(--color-surface-alt);
 			box-shadow: 0 0 12px rgba(244, 63, 94, 0.18);
 		}
 
@@ -327,7 +327,7 @@
 		.file-label svg {
 			width: 18px;
 			height: 18px;
-			color: #f43f5e;
+			color: var(--color-primary);
 			flex-shrink: 0;
 		}
 
@@ -391,16 +391,16 @@
 
 		/* 🔥 Hover */
 		.role-card:hover {
-			border-color: #334155;
+			border-color: var(--color-border);
 			background: rgba(255,255,255,0.02);
 		}
 
 		/* 🔥 عند التحديد */
 		.role-card.selected {
-			border-color: #f43f5e;
-			background: rgba(244, 63, 94, 0.08);
+			border-color: var(--color-primary);
+			background: rgba(27, 79, 216, 0.08);
 			transform: translateY(-3px);
-			box-shadow: 0 0 0 1px rgba(244,63,94,0.4), 0 10px 25px rgba(244,63,94,0.15);
+			box-shadow: 0 0 0 1px rgba(244,63,94,0.4), 0 10px 25px rgba(27, 79, 216, 0.15);
 		}
 
 	/* 🔥 ICON CONTAINER */
@@ -424,7 +424,7 @@
 
 	/* 🔥 أيقونة الدور عند التحديد */
 	.role-card.selected .role-icon {
-		color: #f43f5e;
+		color: var(--color-primary);
 	}
 
 	/* 🔥 اسم الدور */
@@ -458,7 +458,7 @@
 		width: 20px;
 		height: 20px;
 		border-radius: 50%;
-		background: #f43f5e;
+		background: var(--color-primary);
 		color: white;
 		display: flex;
 		align-items: center;
@@ -481,8 +481,8 @@
 	}
 
 	.error-box {
-		background: rgba(239, 68, 68, 0.12);
-		border: 1px solid rgba(239, 68, 68, 0.4);
+		background: rgba(220, 38, 38, 0.12);
+		border: 1px solid rgba(220, 38, 38, 0.4);
 		color: #f87171;
 		padding: 14px 16px;
 		border-radius: 10px;
@@ -565,7 +565,7 @@
 
 	.btn {
 		display: inline-block;
-		background: linear-gradient(135deg, #f43f5e, #fb7185);
+		background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
 		color: white;
 		padding: 10px 18px;
 		border-radius: 8px;
@@ -628,16 +628,16 @@
 		width: 100%;
 		padding: 12px 14px;
 		background: #020617;
-		border: 1px solid #1e293b;
+		border: 1px solid var(--color-surface-alt);
 		border-radius: 8px;
-		color: #cbd5e1;
+		color: var(--color-border);
 		font-size: 14px;
 		outline: none;
 		cursor: pointer;
 		transition: all 0.25s ease;
 		appearance: none;
 		/* 🔥 سهم مخصص */
-		background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%);
+		background-image: linear-gradient(45deg, transparent 50%, var(--color-text-3) 50%), linear-gradient(135deg, var(--color-text-3) 50%, transparent 50%);
 		background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
 		background-size: 6px 6px;
 		background-repeat: no-repeat;
@@ -645,19 +645,19 @@
 
 		/* 🔥 Hover */
 		select:hover {
-			border-color: #334155;
-			background-color: #0f172a;
+			border-color: var(--color-border);
+			background-color: var(--color-surface-alt);
 		}
 
 		/* 🔥 Focus */
 		select:focus {
-			border-color: #f43f5e;
-			box-shadow: 0 0 12px rgba(244, 63, 94, 0.35);
+			border-color: var(--color-primary);
+			box-shadow: 0 0 12px rgba(27, 79, 216, 0.35);
 		}
 
 		/* 🔥 Options */
 		select option {
-			background: #0f172a;
+			background: var(--color-surface-alt);
 			color: #e2e8f0;
 		}
 
@@ -707,25 +707,25 @@
 
 	/* 🔥 Create Button */
 	.btn-create {
-		background: linear-gradient(135deg, #f43f5e, #fb7185);
+		background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
 		color: white;
 		box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
 	}
 
 		.btn-create:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 8px 18px rgba(244, 63, 94, 0.35);
+			box-shadow: 0 8px 18px rgba(27, 79, 216, 0.35);
 		}
 
 	/* 🔥 Cancel Button */
 	.btn-cancel {
-		background: #111827;
-		border: 1px solid #1f2937;
-		color: #cbd5e1;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		color: var(--color-border);
 	}
 
 		.btn-cancel:hover {
-			background: #1e293b;
+			background: var(--color-surface-alt);
 		}
 
 	/* 🔥 SVG */
@@ -737,7 +737,7 @@
 	/* Error box */
 	.error {
 		background: rgba(239,68,68,0.15);
-		border: 1px solid rgba(239,68,68,0.4);
+		border: 1px solid rgba(220, 38, 38, 0.4);
 		color: #f87171;
 		font-size: 11px;
 		padding: 10px;

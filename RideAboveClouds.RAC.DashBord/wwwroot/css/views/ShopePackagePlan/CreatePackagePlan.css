@@ -1,12 +1,12 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
-        --accent-rose: #f43f5e;
-        --accent-rose-light: #fb7185;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --danger: #ef4444;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
+        --accent-rose: var(--color-primary);
+        --accent-rose-light: var(--color-primary-dark);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --danger: var(--color-danger);
     }
 
     .page {
@@ -51,9 +51,9 @@
         }
 
     .validation-summary-errors {
-        background: rgba(239,68,68,0.12);
-        border: 1px solid rgba(239,68,68,0.4);
-        color: #fecaca;
+        background: rgba(220, 38, 38, 0.12);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        color: var(--color-danger);
         padding: 14px;
         border-radius: 10px;
         margin-bottom: 25px;
@@ -77,8 +77,8 @@
         }
 
     .form-control {
-        background: #0f172a;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         color: white;
         padding: 14px;
         border-radius: 10px;
@@ -88,17 +88,17 @@
     }
 
         .form-control::placeholder {
-            color: #64748b;
+            color: var(--color-text-3);
         }
 
         .form-control:focus {
             border-color: var(--accent-rose);
-            box-shadow: 0 0 0 4px rgba(244,63,94,0.2);
+            box-shadow: 0 0 0 4px var(--color-focus);
             transform: scale(1.01);
         }
 
     .field-validation-error {
-        color: #fca5a5;
+        color: var(--color-danger);
         margin-top: 6px;
         font-size: 13px;
     }
@@ -120,15 +120,15 @@
         align-items: center;
         gap: 14px;
         padding: 14px;
-        background: #0f172a;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         border-radius: 10px;
         transition: 0.3s ease;
     }
 
         .toggle-wrapper:has(input:checked) {
             border-color: var(--accent-rose);
-            box-shadow: 0 0 0 4px rgba(244,63,94,0.15);
+            box-shadow: 0 0 0 4px rgba(27, 79, 216, 0.15);
         }
 
     .switch {
@@ -147,7 +147,7 @@
     .slider {
         position: absolute;
         inset: 0;
-        background: #334155;
+        background: var(--color-border);
         border-radius: 999px;
         cursor: pointer;
         transition: 0.3s;
@@ -211,7 +211,7 @@
 
     /* زر الإضافة */
     .btn-create {
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         animation: pulse-glow 2.5s ease-in-out infinite;
     }
 
@@ -237,31 +237,31 @@
 
     /* زر الإلغاء */
     .btn-cancel {
-        background: #1e293b;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         animation: border-dance 3s linear infinite;
         background-size: 200% 200%;
     }
 
     @keyframes border-dance {
         0% {
-            border-color: #334155;
+            border-color: var(--color-border);
         }
 
         25% {
-            border-color: #f43f5e;
+            border-color: var(--color-primary);
         }
 
         50% {
-            border-color: #fb7185;
+            border-color: var(--color-primary-dark);
         }
 
         75% {
-            border-color: #f43f5e;
+            border-color: var(--color-primary);
         }
 
         100% {
-            border-color: #334155;
+            border-color: var(--color-border);
         }
     }
 
@@ -269,9 +269,9 @@
         background: #273549;
         transform: translateY(-3px);
         border-color: var(--danger);
-        box-shadow: 0 8px 20px rgba(239,68,68,0.25);
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
         animation: none;
-        color: #fca5a5;
+        color: var(--color-danger);
     }
 
     .btn-cancel:active {
@@ -303,7 +303,7 @@
     }
 
     .btn-cancel:hover {
-        color: #fca5a5;
+        color: var(--color-danger);
     }
 
     @media (max-width: 900px) {

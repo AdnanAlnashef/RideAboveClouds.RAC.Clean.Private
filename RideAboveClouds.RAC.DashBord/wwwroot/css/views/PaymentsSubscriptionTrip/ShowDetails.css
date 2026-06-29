@@ -1,18 +1,18 @@
 :root {
-        --card-bg: #111827;
-        --card-inner: #0f172a;
+        --card-bg: var(--color-surface);
+        --card-inner: var(--color-surface-alt);
         --accent-indigo: #6366f1;
         --accent-violet: #818cf8;
-        --accent-amber: #f59e0b;
+        --accent-amber: var(--color-warning);
         --accent-sky: #38bdf8;
-        --accent-green: #22c55e;
-        --accent-rose: #f43f5e;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --text-dim: #64748b;
-        --success: #22c55e;
-        --danger: #ef4444;
+        --accent-green: var(--color-success);
+        --accent-rose: var(--color-primary);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --text-dim: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
     }
 
     *, *::before, *::after {
@@ -111,14 +111,14 @@
         border: 2px solid var(--border-color);
         box-shadow: 0 4px 18px rgba(0,0,0,.4);
         display: block;
-        background: #1f2937;
+        background: var(--color-border);
     }
 
     .hero-avatar-ph {
         width: 72px;
         height: 72px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #1e1b4b, #1f2937);
+        background: linear-gradient(135deg, #1e1b4b, var(--color-border));
         border: 2px solid var(--border-color);
         display: flex;
         align-items: center;
@@ -450,7 +450,7 @@
         overflow: hidden;
         border: 1px solid var(--border-color);
         height: 110px;
-        background: linear-gradient(135deg, #0f172a, #1e1b4b);
+        background: linear-gradient(135deg, var(--color-surface-alt), #1e1b4b);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -523,7 +523,7 @@
     }
 
         .back-btn:hover {
-            background: #1f2937;
+            background: var(--color-border);
             border-color: var(--accent-indigo);
             color: var(--accent-violet);
             transform: translateX(-3px);

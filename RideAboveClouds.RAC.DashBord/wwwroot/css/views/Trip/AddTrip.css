@@ -1,12 +1,12 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
-        --accent-rose: #f43f5e;
-        --accent-rose-light: #fb7185;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --danger: #ef4444;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
+        --accent-rose: var(--color-primary);
+        --accent-rose-light: var(--color-primary-dark);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --danger: var(--color-danger);
     }
 
     .page {
@@ -79,14 +79,14 @@
         content: "";
         flex: 1;
         height: 1px;
-        background: linear-gradient(to right, rgba(244,63,94,0.35), transparent);
+        background: linear-gradient(to right, rgba(27, 79, 216, 0.35), transparent);
     }
 
     /* ── Validation ── */
     .validation-summary-errors {
-        background: rgba(239,68,68,0.12);
-        border: 1px solid rgba(239,68,68,0.4);
-        color: #fecaca;
+        background: rgba(220, 38, 38, 0.12);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        color: var(--color-danger);
         padding: 14px;
         border-radius: 10px;
         margin-bottom: 25px;
@@ -129,8 +129,8 @@
 
     /* ── Inputs ── */
     .form-control {
-        background: #0f172a;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         color: white;
         padding: 13px 14px;
         border-radius: 10px;
@@ -141,7 +141,7 @@
         box-sizing: border-box;
     }
 
-    .form-control::placeholder { color: #64748b; }
+    .form-control::placeholder { color: var(--color-text-3); }
 
     .form-control:focus {
         border-color: var(--accent-rose);
@@ -160,7 +160,7 @@
     }
 
     .field-validation-error {
-        color: #fca5a5;
+        color: var(--color-danger);
         margin-top: 6px;
         font-size: 12px;
         display: flex;
@@ -183,8 +183,8 @@
     }
 
     .select-wrapper select.form-control option {
-        background: #0f172a;
-        color: #f8fafc;
+        background: var(--color-surface-alt);
+        color: var(--color-text-1);
         padding: 10px;
     }
 
@@ -198,9 +198,9 @@
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        border-left: 1px solid #1e293b;
+        border-left: 1px solid var(--color-surface-alt);
         border-radius: 0 10px 10px 0;
-        background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(251,113,133,0.05));
+        background: linear-gradient(135deg, rgba(27, 79, 216, 0.08), rgba(251,113,133,0.05));
         transition: 0.3s;
     }
 
@@ -211,7 +211,7 @@
 
     .select-wrapper:focus-within .select-arrow {
         background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(251,113,133,0.12));
-        border-color: rgba(244,63,94,0.5);
+        border-color: rgba(27, 79, 216, 0.5);
     }
 
     .select-wrapper:focus-within .select-arrow svg {
@@ -231,7 +231,7 @@
         top: 50%;
         right: 52px;
         transform: translateY(-50%);
-        background: rgba(244,63,94,0.15);
+        background: rgba(27, 79, 216, 0.15);
         border: 1px solid rgba(244,63,94,0.3);
         color: var(--accent-rose-light);
         font-size: 10px;
@@ -278,8 +278,8 @@
         align-items: center;
         gap: 14px;
         padding: 13px 14px;
-        background: #0f172a;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         border-radius: 10px;
         transition: 0.3s ease;
         cursor: pointer;
@@ -287,7 +287,7 @@
 
     .toggle-wrapper:has(input:checked) {
         border-color: var(--accent-rose);
-        box-shadow: 0 0 0 4px rgba(244,63,94,0.15);
+        box-shadow: 0 0 0 4px rgba(27, 79, 216, 0.15);
     }
 
     .switch {
@@ -302,7 +302,7 @@
     .slider {
         position: absolute;
         inset: 0;
-        background: #334155;
+        background: var(--color-border);
         border-radius: 999px;
         cursor: pointer;
         transition: 0.3s;
@@ -337,15 +337,15 @@
         letter-spacing: 0.08em;
         padding: 2px 9px;
         border-radius: 20px;
-        background: #1e293b;
-        color: #64748b;
+        background: var(--color-surface-alt);
+        color: var(--color-text-3);
         transition: 0.3s;
         text-transform: uppercase;
     }
 
     .toggle-wrapper:has(input:checked) .toggle-label { color: var(--accent-rose-light); font-weight: 500; }
     .toggle-wrapper:has(input:checked) .toggle-status {
-        background: rgba(244,63,94,0.15);
+        background: rgba(27, 79, 216, 0.15);
         color: var(--accent-rose-light);
     }
 
@@ -377,7 +377,7 @@
     }
 
     .btn-create {
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         animation: pulse-glow 2.5s ease-in-out infinite;
     }
 
@@ -395,26 +395,26 @@
     .btn-create:active { transform: scale(0.97); }
 
     .btn-cancel {
-        background: #1e293b;
-        border: 1px solid #334155;
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
         animation: border-dance 3s linear infinite;
     }
 
     @keyframes border-dance {
-        0%   { border-color: #334155; }
-        25%  { border-color: #f43f5e; }
-        50%  { border-color: #fb7185; }
-        75%  { border-color: #f43f5e; }
-        100% { border-color: #334155; }
+        0%   { border-color: var(--color-border); }
+        25%  { border-color: var(--color-primary); }
+        50%  { border-color: var(--color-primary-dark); }
+        75%  { border-color: var(--color-primary); }
+        100% { border-color: var(--color-border); }
     }
 
     .btn-cancel:hover {
         background: #273549;
         transform: translateY(-3px);
         border-color: var(--danger);
-        box-shadow: 0 8px 20px rgba(239,68,68,0.25);
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
         animation: none;
-        color: #fca5a5;
+        color: var(--color-danger);
     }
 
     .btn-cancel:active { transform: scale(0.97); }
@@ -431,7 +431,7 @@
     .btn:hover::before { left: 100%; }
 
     .btn:link, .btn:visited, .btn:hover, .btn:active { text-decoration: none; color: white; }
-    .btn-cancel:hover { color: #fca5a5; }
+    .btn-cancel:hover { color: var(--color-danger); }
 
     @media (max-width: 900px) {
         .form-grid { grid-template-columns: 1fr; }

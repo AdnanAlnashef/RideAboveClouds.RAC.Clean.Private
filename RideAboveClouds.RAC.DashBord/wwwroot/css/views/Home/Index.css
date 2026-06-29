@@ -1,9 +1,20 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
+:root {
+    --primary-bg: var(--color-bg);
+    --card-bg: var(--color-surface);
+    --accent-rose: var(--color-primary);
+    --accent-rose-light: var(--color-primary-dark);
+    --border-color: var(--color-border);
+    --text-light: var(--color-text-1);
+    --text-muted: var(--color-text-2);
+    --danger: var(--color-danger);
+}
+
     #rac2 {
         width: 100%;
         min-height: 420px;
-        background: #080c14;
+        background: var(--primary-bg);
         position: relative;
         overflow: hidden;
         display: flex;
@@ -25,7 +36,7 @@
         left: 0;
         right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent 0%, #e01035 20%, #ff2050 50%, #e01035 80%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, #e01035 20%, var(--accent-rose) 50%, #e01035 80%, transparent 100%);
         box-shadow: 0 0 18px 6px rgba(220,20,60,0.5), 0 0 60px 20px rgba(220,20,60,0.15);
         z-index: 2;
     }
@@ -46,7 +57,7 @@
         font-size: clamp(28px, 4.5vw, 52px);
         font-weight: 900;
         letter-spacing: 4px;
-        color: #fff;
+        color: var(--text-light);
         text-align: center;
         margin-bottom: 4px;
         margin-top: 28px;
@@ -54,7 +65,7 @@
     }
 
         .rac2-title .red {
-            color: #ff1a42;
+            color: var(--color-primary);
             animation: titleGlow 2.5s infinite alternate;
         }
     @keyframes titleGlow {
@@ -70,12 +81,12 @@
     .est-badge {
         position: relative;
         z-index: 10;
-        border: 1.5px solid #ff1a42;
+        border: 1.5px solid var(--color-primary);
         border-radius: 20px;
         padding: 3px 14px;
         font-size: 11px;
         letter-spacing: 3px;
-        color: #fff;
+        color: var(--text-light);
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -86,7 +97,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #ff1a42;
+        background: var(--color-primary);
         display: inline-block;
     }
 
@@ -95,7 +106,7 @@
         z-index: 10;
         font-size: 11px;
         letter-spacing: 5px;
-        color: #8a9ab5;
+        color: var(--text-muted);
         text-align: center;
         margin-bottom: 18px;
         text-transform: uppercase;
@@ -244,7 +255,7 @@
         animation: bikeEnter 1.1s cubic-bezier(.22,1,.36,1) forwards, bikeRide 2.8s ease-in-out 1.1s infinite;
         z-index: 6;
         filter: drop-shadow(0 0 14px rgba(255,30,60,0.85)) drop-shadow(0 0 35px rgba(255,30,60,0.35));
-        color: #ff2050;
+        color: var(--accent-rose);
         font-size: 105px;
         line-height: 1;
     }
@@ -334,7 +345,7 @@
     .stat-num {
         font-size: 26px;
         font-weight: 900;
-        color: #fff;
+        color: var(--text-light);
         letter-spacing: 1px;
         line-height: 1.1;
     }
@@ -342,7 +353,7 @@
     .stat-lbl {
         font-size: 10px;
         letter-spacing: 4px;
-        color: #8a9ab5;
+        color: var(--text-muted);
         text-transform: uppercase;
         margin-top: 2px;
     }
@@ -350,7 +361,7 @@
     .stat-line {
         width: 30px;
         height: 2px;
-        background: #ff1a42;
+        background: var(--color-primary);
         margin: 6px auto 0;
         border-radius: 2px;
     }

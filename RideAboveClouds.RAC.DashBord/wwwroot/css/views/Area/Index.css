@@ -1,14 +1,14 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
-        --accent-rose: #f43f5e;
-        --accent-blue: #1e3a8a;
-        --border-color: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --success: #22c55e;
-        --danger: #ef4444;
-        --warning: #f59e0b;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
+        --accent-rose: var(--color-primary);
+        --accent-blue: var(--color-primary);
+        --border-color: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
+        --warning: var(--color-warning);
     }
 
     .page {
@@ -62,7 +62,7 @@
         }
 
     .btn {
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         color: white;
         padding: 10px 18px;
         border-radius: 8px;
@@ -82,11 +82,11 @@
     }
 
     .edit-icon {
-        color: #f59e0b;
+        color: var(--color-warning);
     }
 
     .delete-icon {
-        color: #ef4444;
+        color: var(--color-danger);
     }
 
     .icon-btn:hover {
@@ -140,11 +140,11 @@
     }
 
     .modal-confirm {
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         color: white;
     }
 
     .modal-cancel {
-        background: #1f2937;
+        background: var(--color-border);
         color: white;
     }

@@ -2,14 +2,14 @@
 
     :root {
         --card-bg: #0e1420;
-        --accent-rose: #f43f5e;
-        --accent-rose-light: #fb7185;
-        --accent-amber: #f59e0b;
-        --accent-green: #10b981;
+        --accent-rose: var(--color-primary);
+        --accent-rose-light: var(--color-primary-dark);
+        --accent-amber: var(--color-warning);
+        --accent-green: var(--color-success);
         --border-color: #1a2235;
         --text-light: #f1f5f9;
-        --text-muted: #64748b;
-        --text-soft: #94a3b8;
+        --text-muted: var(--color-text-3);
+        --text-soft: var(--color-text-3);
     }
 
     * {
@@ -139,7 +139,7 @@
         .form-textarea:focus {
             outline: none;
             border-color: var(--accent-rose);
-            box-shadow: 0 0 0 3px rgba(244,63,94,0.15);
+            box-shadow: 0 0 0 3px rgba(27, 79, 216, 0.15);
         }
 
         .form-input::placeholder {
@@ -158,7 +158,7 @@
     }
 
         .form-select option {
-            background: #1f2937;
+            background: var(--color-border);
             color: var(--text-light);
         }
 
@@ -228,23 +228,23 @@
     }
 
     .btn-primary {
-        background: linear-gradient(135deg, #f43f5e, #fb7185);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
         color: white;
         box-shadow: 0 4px 20px rgba(244, 63, 94, 0.3);
     }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(244, 63, 94, 0.5);
+            box-shadow: 0 8px 30px rgba(27, 79, 216, 0.5);
         }
 
     .btn-secondary {
-        background: #1f2937;
+        background: var(--color-border);
         color: white;
     }
 
         .btn-secondary:hover {
-            background: #374151;
+            background: var(--color-text-2);
         }
 
     @media (max-width: 768px) {

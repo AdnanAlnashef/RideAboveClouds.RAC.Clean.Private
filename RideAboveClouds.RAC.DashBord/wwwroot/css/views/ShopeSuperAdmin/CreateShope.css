@@ -1,15 +1,15 @@
 :root {
         --bg: #04060c;
         --surface: #0c1220;
-        --surface2: #111827;
+        --surface2: var(--color-surface);
         --border: rgba(255,255,255,.07);
         --border2: rgba(255,255,255,.1);
         --border3: rgba(255,255,255,.2);
         --text: #f0f4ff;
         --text2: #b8c8e0;
         --text3: #5a7090;
-        --accent: #f43f5e;
-        --green: #10b981;
+        --accent: var(--color-primary);
+        --green: var(--color-success);
     }
 
     *, *::before, *::after {
@@ -79,7 +79,7 @@
         padding: 3px 12px;
         font-size: 9px;
         letter-spacing: 2.5px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         text-transform: uppercase;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -88,7 +88,7 @@
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #ff1a42;
+        background: var(--color-primary);
         animation: bp 1.6s infinite;
     }
 
@@ -267,7 +267,7 @@
         .cs-sec-icon svg {
             width: 12px;
             height: 12px;
-            stroke: #ff4060;
+            stroke: var(--color-primary-dark);
             fill: none;
             stroke-width: 2;
             stroke-linecap: round;
@@ -277,7 +277,7 @@
     .cs-sec-title {
         font-size: 9px;
         letter-spacing: 3px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         text-transform: uppercase;
         font-weight: 700;
         font-family: 'JetBrains Mono', monospace;
@@ -458,7 +458,7 @@
     .cs-file-icon svg {
         width: 16px;
         height: 16px;
-        stroke: #ff4060;
+        stroke: var(--color-primary-dark);
         fill: none;
         stroke-width: 2;
         stroke-linecap: round;
@@ -487,7 +487,7 @@
     .field-validation-error,
     .text-danger {
         font-size: 10px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         font-family: 'JetBrains Mono', monospace;
         letter-spacing: .5px;
     }
@@ -517,7 +517,7 @@
         .cs-map-btn svg {
             width: 13px;
             height: 13px;
-            stroke: #ff6080;
+            stroke: var(--color-primary-dark);
             fill: none;
             stroke-width: 2;
             stroke-linecap: round;
@@ -618,7 +618,7 @@
         }
 
     .cs-btn-submit {
-        background: linear-gradient(135deg,#ff1a42,#cc0030);
+        background: linear-gradient(135deg,var(--color-primary),#cc0030);
         border: 1px solid rgba(255,80,100,.4) !important;
         color: #fff;
         box-shadow: 0 0 14px rgba(255,26,66,.28), 0 3px 14px rgba(255,26,66,.18);
@@ -670,7 +670,7 @@
         gap: 8px;
         font-size: 10px;
         letter-spacing: 2.5px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         text-transform: uppercase;
         font-weight: 700;
         font-family: 'JetBrains Mono', monospace;
@@ -679,7 +679,7 @@
         .cs-map-htitle svg {
             width: 13px;
             height: 13px;
-            stroke: #ff6080;
+            stroke: var(--color-primary-dark);
             fill: none;
             stroke-width: 2;
             stroke-linecap: round;
@@ -702,7 +702,7 @@
 
         .cs-map-close:hover {
             border-color: rgba(244,63,94,.4);
-            color: #ff6080;
+            color: var(--color-primary-dark);
         }
 
         .cs-map-close svg {
@@ -741,7 +741,7 @@
         }
 
     .cs-map-confirm {
-        background: linear-gradient(135deg,#ff1a42,#cc0030);
+        background: linear-gradient(135deg,var(--color-primary),#cc0030);
         border: none;
         border-radius: 5px;
         padding: 7px 18px;

@@ -1,14 +1,14 @@
 :root {
-        --primary-bg: #0b0f19;
-        --card-bg: #111827;
+        --primary-bg: var(--color-bg);
+        --card-bg: var(--color-surface);
         --accent: #6366f1;
         --accent-2: #818cf8;
-        --border: #1f2937;
-        --text-light: #f8fafc;
-        --text-muted: #94a3b8;
-        --success: #22c55e;
-        --danger: #ef4444;
-        --amber: #f59e0b;
+        --border: var(--color-border);
+        --text-light: var(--color-text-1);
+        --text-muted: var(--color-text-3);
+        --success: var(--color-success);
+        --danger: var(--color-danger);
+        --amber: var(--color-warning);
         --sky: #38bdf8;
     }
 
@@ -231,7 +231,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #1f2937;
+        background: var(--color-border);
         border: 1px solid var(--border);
         display: flex;
         align-items: center;
@@ -417,7 +417,7 @@
     }
 
     .close-btn {
-        background: #1f2937;
+        background: var(--color-border);
         color: var(--text-light);
         border: none;
         padding: 9px 20px;
@@ -428,7 +428,7 @@
     }
 
         .close-btn:hover {
-            background: #374151;
+            background: var(--color-text-2);
         }
 
     @keyframes slideUp {

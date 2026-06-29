@@ -25,6 +25,7 @@
         align-items: center;
         gap: 10px;
         flex-wrap: wrap;
+        margin-bottom: 22px; /* Pushes KPI grid down */
     }
     .dash-live-badge {
         display: inline-flex;
@@ -76,8 +77,8 @@
     .dash-kpi-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin-bottom: 18px;
+        gap: 20px; /* More breathing room between cards */
+        margin-bottom: 24px;
     }
     .dash-kpi {
         background: var(--surface);

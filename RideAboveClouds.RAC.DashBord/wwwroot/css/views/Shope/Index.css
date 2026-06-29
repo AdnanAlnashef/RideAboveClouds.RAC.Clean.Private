@@ -1,3 +1,13 @@
+:root {
+    --primary-bg: var(--color-bg);
+    --card-bg: var(--color-surface);
+    --accent-rose: var(--color-primary);
+    --accent-rose-light: var(--color-primary-dark);
+    --border-color: var(--color-border);
+    --text-light: var(--color-text-1);
+    --text-muted: var(--color-text-2);
+    --danger: var(--color-danger);
+}
 * {
         box-sizing: border-box;
         margin: 0;
@@ -42,7 +52,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ff5c76;
+        color: var(--accent-rose);
         box-shadow: 0 0 18px rgba(255, 40, 70, 0.15);
     }
 
@@ -51,7 +61,7 @@
     }
 
     .sc-alert-title {
-        color: #ffffff;
+        color: var(--text-light);
         font-size: 12px;
         font-weight: 900;
         letter-spacing: 2px;
@@ -61,7 +71,7 @@
     }
 
     .sc-alert-text {
-        color: #ffccd4;
+        color: var(--text-light);
         font-size: 13px;
         line-height: 1.6;
         letter-spacing: .4px;
@@ -71,7 +81,7 @@
     .sc-alert-close {
         background: transparent;
         border: none;
-        color: #ff8a9e;
+        color: var(--text-muted);
         cursor: pointer;
         font-size: 14px;
         transition: all .18s ease;
@@ -80,7 +90,7 @@
     }
 
         .sc-alert-close:hover {
-            color: #ffffff;
+            color: var(--text-light);
             transform: scale(1.1);
         }
 
@@ -105,7 +115,7 @@
     #sc-root {
         width: 100%;
         min-height: 600px;
-        background: #080c14;
+        background: var(--primary-bg);
         position: relative;
         overflow: hidden;
         display: flex;
@@ -145,12 +155,12 @@
     .sc-badge {
         position: relative;
         z-index: 10;
-        border: 1.5px solid #ff1a42;
+        border: 1.5px solid var(--color-primary);
         border-radius: 20px;
         padding: 3px 16px;
         font-size: 10px;
         letter-spacing: 3px;
-        color: #ff6080;
+        color: var(--color-primary-dark);
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -162,7 +172,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #ff1a42;
+        background: var(--color-primary);
         animation: badgePulse 1.6s infinite
     }
 
@@ -184,7 +194,7 @@
         font-size: clamp(22px,4vw,46px);
         font-weight: 900;
         letter-spacing: 3px;
-        color: #fff;
+        color: var(--text-light);
         text-align: center;
         text-transform: uppercase;
         margin-bottom: 4px;
@@ -192,7 +202,7 @@
     }
 
         .sc-title .red {
-            color: #ff1a42;
+            color: var(--color-primary);
             animation: titleGlow 2.5s infinite alternate
         }
 
@@ -211,7 +221,7 @@
         z-index: 10;
         font-size: 10px;
         letter-spacing: 5px;
-        color: #8a9ab5;
+        color: var(--text-muted);
         text-transform: uppercase;
         margin-bottom: 28px
     }
@@ -251,7 +261,7 @@
     }
 
     .sc-btn-primary .sc-btn-inner {
-        background: linear-gradient(135deg,#ff1a42 0%,#cc0030 100%);
+        background: linear-gradient(135deg,var(--color-primary) 0%,#cc0030 100%);
         border: 1px solid rgba(255,80,100,0.5);
         box-shadow: 0 0 18px rgba(255,26,66,0.35),0 4px 24px rgba(255,26,66,0.2)
     }
@@ -272,7 +282,7 @@
     }
 
     .sc-btn-secondary:hover .sc-btn-inner {
-        background: rgba(255,26,66,0.15);
+        background: var(--color-focus);
         border-color: rgba(255,26,66,0.75);
         transform: translateY(-3px) scale(1.02);
         box-shadow: 0 0 28px rgba(255,26,66,0.45),0 6px 20px rgba(255,26,66,0.2)
@@ -338,15 +348,15 @@
     }
 
     .sc-btn-primary .sc-btn-label {
-        color: #fff
+        color: var(--text-light)
     }
 
     .sc-btn-secondary .sc-btn-label {
-        color: #ff6080
+        color: var(--color-primary-dark)
     }
 
     .sc-btn-ghost .sc-btn-label {
-        color: #c0c8d8
+        color: var(--text-light)
     }
 
     .sc-btn-edit .sc-btn-label {
@@ -363,19 +373,19 @@
     }
 
     .sc-btn-primary .sc-btn-desc {
-        color: rgba(255,255,255,0.65)
+        color: var(--text-muted)
     }
 
     .sc-btn-secondary .sc-btn-desc {
-        color: rgba(255,80,100,0.6)
+        color: var(--text-muted)
     }
 
     .sc-btn-ghost .sc-btn-desc {
-        color: #556070
+        color: var(--text-muted)
     }
 
     .sc-btn-edit .sc-btn-desc {
-        color: rgba(255,170,64,0.6)
+        color: var(--text-muted)
     }
 
     .sc-btn-arrow {
@@ -383,15 +393,15 @@
         opacity: 0;
         transform: translateX(-6px);
         transition: opacity 0.18s,transform 0.18s;
-        color: #fff
+        color: var(--text-light)
     }
 
     .sc-btn-secondary .sc-btn-arrow {
-        color: #ff4060
+        color: var(--color-primary-dark)
     }
 
     .sc-btn-ghost .sc-btn-arrow {
-        color: #8a9ab5
+        color: var(--text-muted)
     }
 
     .sc-btn-edit .sc-btn-arrow {
@@ -467,7 +477,7 @@
     .sc-stat-num {
         font-size: 20px;
         font-weight: 900;
-        color: #fff;
+        color: var(--text-light);
         letter-spacing: 1px;
         line-height: 1.1
     }
@@ -475,7 +485,7 @@
     .sc-stat-lbl {
         font-size: 9px;
         letter-spacing: 3px;
-        color: #8a9ab5;
+        color: var(--text-muted);
         text-transform: uppercase;
         margin-top: 2px
     }
@@ -483,7 +493,7 @@
     .sc-stat-bar {
         width: 24px;
         height: 2px;
-        background: #ff1a42;
+        background: var(--color-primary);
         margin: 5px auto 0;
         border-radius: 2px
     }
@@ -568,7 +578,7 @@
     .sc-modal-top-bar {
         height: 3px;
         width: 100%;
-        background: linear-gradient(90deg, #ff1a42, #ff6080, #ff1a42);
+        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark), var(--color-primary));
         background-size: 200% 100%;
         animation: barSlide 2.5s linear infinite
     }
@@ -629,7 +639,7 @@
         font-weight: 900;
         letter-spacing: 2px;
         text-transform: uppercase;
-        color: #fff;
+        color: var(--text-light);
         line-height: 1.2
     }
 
@@ -638,17 +648,17 @@
         }
 
         .sc-modal-title.sub {
-            color: #ff6080
+            color: var(--color-primary-dark)
         }
 
         .sc-modal-title.detail {
-            color: #c0c8d8
+            color: var(--text-light)
         }
 
     .sc-modal-subtitle {
         font-size: 9px;
         letter-spacing: 2px;
-        color: #556070;
+        color: var(--text-muted);
         text-transform: uppercase;
         margin-top: 3px;
         font-family: Arial, sans-serif;
@@ -660,19 +670,19 @@
         border: none;
         cursor: pointer;
         padding: 4px;
-        color: #556070;
+        color: var(--text-muted);
         transition: color 0.15s;
         flex-shrink: 0
     }
 
         .sc-modal-close:hover {
-            color: #ff4060
+            color: var(--color-primary-dark)
         }
 
     .sc-modal-label {
         font-size: 9px;
         letter-spacing: 3px;
-        color: #8a9ab5;
+        color: var(--text-muted);
         text-transform: uppercase;
         margin-bottom: 8px;
         font-family: Arial, sans-serif;
@@ -692,15 +702,15 @@
         padding: 12px 46px 12px 14px;
         font-size: 12px;
         letter-spacing: 1.5px;
-        color: #e0e8f8;
+        color: var(--text-light);
         font-family: 'Courier New', monospace;
         outline: none;
         transition: border-color 0.18s, box-shadow 0.18s;
-        caret-color: #ff1a42
+        caret-color: var(--color-primary)
     }
 
         .sc-guid-input::placeholder {
-            color: #2e3a50;
+            color: var(--text-muted);
             letter-spacing: 1px
         }
 
@@ -728,20 +738,20 @@
         border: none;
         cursor: pointer;
         padding: 4px;
-        color: #556070;
+        color: var(--text-muted);
         transition: color 0.15s;
         display: flex;
         align-items: center
     }
 
         .sc-guid-paste-btn:hover {
-            color: #ff4060
+            color: var(--color-primary-dark)
         }
 
     .sc-guid-hint {
         font-size: 9px;
         letter-spacing: 1.5px;
-        color: #2e3a50;
+        color: var(--text-muted);
         font-family: Arial, sans-serif;
         font-weight: 400;
         margin-bottom: 22px;
@@ -751,7 +761,7 @@
     .sc-guid-error {
         font-size: 9px;
         letter-spacing: 1.5px;
-        color: #ff4060;
+        color: var(--color-primary-dark);
         font-family: Arial, sans-serif;
         font-weight: 400;
         margin-bottom: 14px;
@@ -774,7 +784,7 @@
         border-radius: 7px;
         background: rgba(255,255,255,0.04);
         border: 1px solid rgba(255,255,255,0.1);
-        color: #8a9ab5;
+        color: var(--text-muted);
         font-size: 10px;
         font-weight: 900;
         letter-spacing: 2px;
@@ -807,7 +817,7 @@
 
         .sc-modal-confirm.edit {
             background: linear-gradient(135deg, #ff8c1a, #cc5500);
-            color: #fff;
+            color: var(--text-light);
             box-shadow: 0 0 18px rgba(255,130,26,0.35)
         }
 
@@ -817,8 +827,8 @@
             }
 
         .sc-modal-confirm.sub {
-            background: linear-gradient(135deg, #ff1a42, #cc0030);
-            color: #fff;
+            background: linear-gradient(135deg, var(--color-primary), #cc0030);
+            color: var(--text-light);
             box-shadow: 0 0 18px rgba(255,26,66,0.35)
         }
 
@@ -830,7 +840,7 @@
         .sc-modal-confirm.detail {
             background: rgba(138,154,181,0.12);
             border: 1px solid rgba(138,154,181,0.3);
-            color: #c0c8d8;
+            color: var(--text-light);
             box-shadow: 0 0 12px rgba(138,154,181,0.1)
         }
 
@@ -874,7 +884,7 @@
     .sc-guid-seg {
         height: 2px;
         border-radius: 2px;
-        background: #ff1a42
+        background: var(--color-primary)
     }
 
         .sc-guid-seg.edit-color {
@@ -882,5 +892,5 @@
         }
 
         .sc-guid-seg.detail-color {
-            background: #8a9ab5
+            background: var(--text-muted)
         }
