@@ -4,7 +4,9 @@ using RideAboveClouds.RAC.Application;
 using RideAboveClouds.RAC.Identity;
 using RideAboveClouds.RAC.Persistence;
 using RideAboveClouds.RAC.SharedProject.Errors;
-
+using RideAboveClouds.RAC.Api.Hubs;
+using RideAboveClouds.RAC.Api.Services;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddPersistenceService(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddIdentityServices(builder.Configuration);
+builder.Services.AddSignalR();
+builder.Services.AddScoped<INotificationHubService, NotificationHubService>();
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -72,6 +76,7 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+app.MapHub<NotificationHub>("/hubs/notifications");
 app.MapControllers();
 
 app.Run();

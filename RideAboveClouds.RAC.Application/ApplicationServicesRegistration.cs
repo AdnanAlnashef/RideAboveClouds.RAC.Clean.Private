@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Services;
@@ -32,6 +32,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<ITripRequestService, TripRequestService>();
             services.AddScoped<ITripReviewService, TripReviewService>();
             services.AddScoped<ISupervisorMissionService, SupervisorMissionService>();
+            services.AddScoped<INotificationService, NotificationService>();
 
             services.AddSwaggerGen(options =>
             {

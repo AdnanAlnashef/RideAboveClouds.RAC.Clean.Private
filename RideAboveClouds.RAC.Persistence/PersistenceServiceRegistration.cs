@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -18,6 +18,7 @@ namespace RideAboveClouds.RAC.Persistence
             });
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            services.AddScoped<INotificationRepository, NotificationRepository>();
             services.AddScoped<ISponsoringCompanyRepository, SponsoringCompanyRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IPaymentPointRepository, PaymentPointRepository>();
