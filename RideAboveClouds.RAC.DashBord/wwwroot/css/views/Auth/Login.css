@@ -175,7 +175,7 @@
             }
 
         .title-block {
-            text-align: left;
+            text-align: start;
         }
 
         .brand-name {
@@ -279,7 +279,7 @@
 
             /* asp-validation-summary renders a ul — target it */
             .validation-error ul {
-                padding-left: 16px;
+                padding-inline-start: 16px;
             }
 
         /* ── Submit button ── */
@@ -375,4 +375,19 @@
                 width: 92vw;
                 padding: 36px 28px 32px;
             }
+        }
+
+        .rac-toggles-container {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        [dir="rtl"] .rac-toggles-container {
+            right: auto;
+            left: 16px;
         }

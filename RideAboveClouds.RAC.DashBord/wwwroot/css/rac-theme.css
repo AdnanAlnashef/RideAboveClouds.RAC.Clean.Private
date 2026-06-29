@@ -183,7 +183,7 @@ html[data-theme="light"] .topbar {
 }
 
 html[data-theme="light"] .search-bar-inner {
-    background: var(--color-text-1);
+    background: var(--color-surface);
     border-color: var(--border2);
 }
 

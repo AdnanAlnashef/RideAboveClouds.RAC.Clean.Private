@@ -849,5 +849,18 @@ window.RAC_I18N_AR = {
     "track_map_loading": "جاري تحميل مسار الدراجة…",
     "track_coord_updated": "تم التحديث",
     "payment_point_show_edit_btn": "تعديل نقطة الدفع",
-    "payment_point_no_location": "لا توجد إحداثيات موقع"
+    "payment_point_no_location": "لا توجد إحداثيات موقع",
+    "area_index_title": "إدارة المناطق",
+    "area_index_subtitle": "إدارة جميع المناطق المتاحة في النظام",
+    "area_filter_all": "كل المحافظات",
+    "area_clear_filter": "إلغاء التصفية",
+    "area_add": "إضافة منطقة",
+    "area_edit_title": "تعديل المنطقة",
+    "area_edit_subtitle": "تعديل تفاصيل المنطقة أدناه",
+    "area_create_title": "إنشاء منطقة",
+    "area_create_subtitle": "املاً النموذج أدناه لتسجيل منطقة جديدة",
+    "area_create_btn": "إنشاء منطقة",
+    "label_name": "الاسم",
+    "label_governorate": "المحافظة",
+    "common_select_governorate": "-- اختر المحافظة --"
 };

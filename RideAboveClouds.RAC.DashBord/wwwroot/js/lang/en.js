@@ -850,5 +850,18 @@ window.RAC_I18N_EN = {
     "payment_point_no_location": "No location coordinates available",
     "profile_company_id_label": "Company",
     "profile_photo_alt": "Profile photo",
-    "profile_years_suffix": "years"
+    "profile_years_suffix": "years",
+    "area_index_title": "Areas Management",
+    "area_index_subtitle": "Manage all areas in the system",
+    "area_filter_all": "All Governorates",
+    "area_clear_filter": "Clear Filter",
+    "area_add": "Add Area",
+    "area_edit_title": "Edit Area",
+    "area_edit_subtitle": "Modify the area details below",
+    "area_create_title": "Create Area",
+    "area_create_subtitle": "Fill out the form below to register a new area",
+    "area_create_btn": "Create Area",
+    "label_name": "Name",
+    "label_governorate": "Governorate",
+    "common_select_governorate": "-- Select Governorate --"
 };
