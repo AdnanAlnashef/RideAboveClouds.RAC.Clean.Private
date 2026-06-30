@@ -422,3 +422,72 @@
             grid-template-columns: 1fr;
         }
     }
+}
+
+/* ════════════════════════════════════════
+   LIGHT THEME OVERRIDES (Sleek & Premium)
+   ════════════════════════════════════════ */
+html[data-theme="light"] {
+    --primary-bg: #F5F7FA;
+    --card-bg: #FFFFFF;
+    --border-color: #E4E7ED;
+    --text-light: #0B0F19;
+    --text-muted: #5A6A85;
+    --text-soft: #2D3748;
+    --accent-rose: #1B4FD8;
+    --accent-rose-light: #1740AA;
+}
+
+/* Specific Light Theme Element Enhancements */
+html[data-theme="light"] .form-input,
+html[data-theme="light"] .form-textarea {
+    background: #FFFFFF !important;
+    border: 1px solid #DCDFE6 !important;
+    color: #0B0F19 !important;
+}
+
+html[data-theme="light"] .form-input:focus,
+html[data-theme="light"] .form-textarea:focus {
+    border-color: #1B4FD8 !important;
+    box-shadow: 0 0 0 3px rgba(27, 79, 216, 0.15) !important;
+}
+
+html[data-theme="light"] .form-panel-header {
+    background: linear-gradient(135deg, rgba(27, 79, 216, 0.04), transparent) !important;
+}
+
+html[data-theme="light"] .company-badge {
+    background: #E8EEFF !important;
+    border: 1px solid rgba(27, 79, 216, 0.25) !important;
+    color: #1B4FD8 !important;
+}
+
+html[data-theme="light"] .actor-value {
+    background: #E8EEFF !important;
+    border: 1px solid rgba(27, 79, 216, 0.15) !important;
+    color: #1B4FD8 !important;
+}
+
+html[data-theme="light"] .photo-upload-btn {
+    background: rgba(27, 79, 216, 0.08) !important;
+    border-color: rgba(27, 79, 216, 0.2) !important;
+    color: #1B4FD8 !important;
+}
+
+html[data-theme="light"] .photo-upload-btn:hover {
+    background: #1B4FD8 !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .btn-back {
+    color: #5A6A85 !important;
+}
+
+html[data-theme="light"] .btn-back:hover {
+    color: #0B0F19 !important;
+    background: rgba(0,0,0,0.03) !important;
+}
+
+html[data-theme="light"] .form-panel {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.02) !important;
+}
