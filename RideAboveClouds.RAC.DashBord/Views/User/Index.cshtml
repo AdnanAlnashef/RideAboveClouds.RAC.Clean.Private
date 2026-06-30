@@ -1,4 +1,5 @@
 @model ICollection<RideAboveClouds.RAC.DashBord.ViewModels.UserWithRoleViewModel>
+@inject TokenHelper TokenHelper
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
@@ -18,7 +19,10 @@
             <span style="color: var(--text-muted)" data-i18n="user_index_subtitle">Manage system users</span>
         </div>
 
-        <a class="btn" asp-controller="User" asp-action="CreateUser" data-i18n="user_add_user">+ Add User</a>
+        @if (TokenHelper.GetRole() == "SuperAdmin")
+        {
+            <a class="btn" asp-controller="User" asp-action="CreateUser" data-i18n="user_add_user">+ Add User</a>
+        }
     </div>
 
     <div class="stats">

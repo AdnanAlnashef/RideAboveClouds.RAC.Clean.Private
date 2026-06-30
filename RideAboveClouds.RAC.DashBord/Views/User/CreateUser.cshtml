@@ -1,6 +1,7 @@
 @using RideAboveClouds.RAC.Application.DTOs.GovernorateDots
 @using RideAboveClouds.RAC.DashBord.Services.Base
 @model RideAboveClouds.RAC.DashBord.ViewModels.CreateUserBySuperAdminVM
+@inject TokenHelper TokenHelper
 
 @{
 	Layout = "~/Views/Shared/_DashBordLayout.cshtml";
@@ -235,24 +236,27 @@
 					CANCEL
 				</a>
 
-				<button class="btn-create" type="submit" data-i18n="user_create_submit_account">
+				@if (TokenHelper.GetRole() == "SuperAdmin")
+				{
+					<button class="btn-create" type="submit" data-i18n="user_create_submit_account">
 
-					<!-- 🔥 New Smaller Icon -->
-					<svg viewBox="0 0 24 24"
-						 fill="none"
-						 stroke="currentColor"
-						 stroke-width="2"
-						 stroke-linecap="round"
-						 stroke-linejoin="round">
+						<!-- 🔥 New Smaller Icon -->
+						<svg viewBox="0 0 24 24"
+							 fill="none"
+							 stroke="currentColor"
+							 stroke-width="2"
+							 stroke-linecap="round"
+							 stroke-linejoin="round">
 
-						<circle cx="12" cy="12" r="9"></circle>
-						<line x1="12" y1="8" x2="12" y2="16"></line>
-						<line x1="8" y1="12" x2="16" y2="12"></line>
+							<circle cx="12" cy="12" r="9"></circle>
+							<line x1="12" y1="8" x2="12" y2="16"></line>
+							<line x1="8" y1="12" x2="16" y2="12"></line>
 
-					</svg>
+						</svg>
 
-                    CREATE ACCOUNT
-                </button>
+						CREATE ACCOUNT
+					</button>
+				}
 
 			</div>
 		</div>
