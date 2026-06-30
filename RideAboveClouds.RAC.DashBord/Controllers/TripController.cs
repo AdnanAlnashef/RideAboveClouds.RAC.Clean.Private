@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
@@ -6,9 +7,11 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
     public class TripController : Controller
     {
         private readonly IClient _client;
+        private readonly TokenHelper _tokenHelper;
 
-        public TripController(IClient client)
+        public TripController(IClient client, TokenHelper tokenHelper)
         {
+            _tokenHelper = tokenHelper;
             _client = client;
         }
 
@@ -35,7 +38,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> EditTrip(int id)
         {
-            ViewBag.Users = await _client.UserAllAsync("Supervisor");
+            ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             var trip = await _client.TripGETAsync(id);
             var tripUpd = new UpdateTripDto
@@ -57,7 +60,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> EditTrip(UpdateTripDto trip)
         {
-            ViewBag.Users = await _client.UserAllAsync("Supervisor");
+            ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             await _client.TripPUTAsync(trip);
             return RedirectToAction("Index");
@@ -66,7 +69,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> AddTrip()
         {
-            ViewBag.Users = await _client.UserAllAsync("Supervisor");
+            ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             return View();
         }
@@ -74,7 +77,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> AddTrip(CreateTripDto trip)
         {
-            ViewBag.Users = await _client.UserAllAsync("Supervisor");
+            ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             await _client.TripPOSTAsync(trip);
             return RedirectToAction("Index");

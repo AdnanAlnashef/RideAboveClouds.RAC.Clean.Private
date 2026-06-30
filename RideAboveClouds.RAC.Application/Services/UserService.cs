@@ -2,6 +2,7 @@
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 using RideAboveClouds.RAC.Application.DTOs.UserDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Models.Identity;
@@ -17,15 +18,18 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
         private readonly ISubscriptionTripRepository _subscriptionTripRepository;
+        private readonly IGovernorateRepository _governorateRepository;
 
         public UserService(IUserServiceIdentity userServiceIdentity, IIdentityServiceIdentity identityServiceIdentity, 
-            IUserRepository userRepository, IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository)
+            IUserRepository userRepository, IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository,
+            IGovernorateRepository governorateRepository)
         {
             _userServiceIdentity = userServiceIdentity;
             _identityServiceIdentity = identityServiceIdentity;
             _userRepository = userRepository;
             _mapper = mapper;
             _subscriptionTripRepository = subscriptionTripRepository;
+            _governorateRepository = governorateRepository;
         }
 
         public string UserId { get; }
@@ -38,6 +42,9 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new NotFoundException("The User : ", userId);
 
             var user = await _userServiceIdentity.GetUserByIdAsync(userDomain.ApplicationUserId);
+
+            user.Governorate = _mapper.Map<GovernorateDto>(await _governorateRepository.GetByIdAsync(user.GovernorateId));
+
             user.ExperianceYears = userDomain.ExperianceYears;
             user.Id = userId;
 
@@ -214,7 +221,7 @@ namespace RideAboveClouds.RAC.Application.Services
             return result;
         }
 
-        public async Task<List<UserDto>> GetAllUsersByGovernorateAdminAsync(string adminId)
+        public async Task<List<UserDto>> GetAllUsersByGovernorateAdminAsync(string adminId, string? role = null)
         {
             var admin = await _userServiceIdentity.GetUserByIdAsync(adminId);
 
@@ -222,7 +229,13 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new NotFoundException("This admin was not found.", adminId);
 
             var users = await _userRepository.GetAllAsync();
-            var usersDto = await _userServiceIdentity.GetAllUsersByGovernorateAsync(admin.GovernorateId);
+
+            List<UserDto> usersDto = new List<UserDto>();
+
+            if (!string.IsNullOrEmpty(role))
+                usersDto = await _userServiceIdentity.GetAllUsersByGovernorateWithRoleAsync(admin.GovernorateId, role);
+            else
+                usersDto = await _userServiceIdentity.GetAllUsersByGovernorateAsync(admin.GovernorateId);
 
             for (int i = 0; i < usersDto.Count; i++)
             {

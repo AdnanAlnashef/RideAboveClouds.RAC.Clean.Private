@@ -14,5 +14,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Identity
         Task DeleteUserAsync(string userId);
         Task<UserDto> GetAdminByGovernorateAsync(int governorateId);
         Task<List<UserDto>> GetAllUsersByGovernorateAsync(int governorateId);
+        Task<List<UserDto>> GetAllUsersByGovernorateWithRoleAsync(int governorateId, string role);
     }
 }

@@ -72,13 +72,14 @@ namespace RideAboveClouds.RAC.Identity.Services
             int tripId = await _tripRepository.CreateAsync(trip);
 
             var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+            var adminDomain = await _userRepository.GetUserByApplicationUserIdAsync(admin.ApplicationUserId);
 
             if (admin is null)
                 throw new NotFoundException("This admin was not found.", userDto.GovernorateId);
 
             var request = new CreateTripRequestDto
             {
-                AdminId = admin.Id,
+                AdminId = adminDomain.Id,
                 TripId = tripId
             };
 
@@ -139,10 +140,11 @@ namespace RideAboveClouds.RAC.Identity.Services
             _mapper.Map(dto, trip);
 
             var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
+            var adminDomain = await _userRepository.GetUserByApplicationUserIdAsync(admin.ApplicationUserId);
 
             var request = new CreateTripRequestDto
             {
-                AdminId = admin.Id,
+                AdminId = adminDomain.Id,
                 TripId = dto.Id
             };
 

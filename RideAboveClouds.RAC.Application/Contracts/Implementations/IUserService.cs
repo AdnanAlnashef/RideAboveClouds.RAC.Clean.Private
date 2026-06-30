@@ -15,7 +15,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task UpdateUserAsync(UpdateUserDto user);
         Task DeleteUserAsync(int userId);
         Task<List<UserForMobileApplicationDto>> GetFirst100UsersSortDescAsync();
-        Task<List<UserDto>> GetAllUsersByGovernorateAdminAsync(string adminId);
+        Task<List<UserDto>> GetAllUsersByGovernorateAdminAsync(string adminId, string? role = null);
         Task<string> GetRoleForUserAsync(string userId);
     }
 }

@@ -193,5 +193,41 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             return result;
         }
+
+        public async Task<List<UserDto>> GetAllUsersByGovernorateWithRoleAsync(int governorateId, string role)
+        {
+            var users = await _userManager.Users
+                .Where(u => u.GovernorateId == governorateId)
+                .ToListAsync();
+
+            var result = new List<UserDto>();
+
+            foreach (var user in users)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+
+                if (!roles.Contains(role))
+                    continue;
+
+                result.Add(new UserDto
+                {
+                    ApplicationUserId = user.Id,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    UserName = user.UserName,
+                    DisplayName = user.DisplayName,
+                    GovernorateId = user.GovernorateId,
+                    IsActive = user.IsActive,
+                    Banned = user.Banned,
+                    PhotoUrl = user.PhotoUrl,
+                    NationalId = user.NationalId,
+                    Email = user.Email,
+                    Password = user.PasswordHash,
+                    PhoneNumber = user.PhoneNumber
+                });
+            }
+
+            return result;
+        }
     }
 }

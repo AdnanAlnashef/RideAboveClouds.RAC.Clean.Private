@@ -41,9 +41,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [HttpGet("all/by-governorate/{adminId}")]
         [SwaggerOperation(OperationId = "GetAllUsersByGovernorate")]
         [ProducesResponseType(typeof(List<UserDto>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<UserDto>>> GetAllByGovernorate([FromRoute] string adminId)
+        public async Task<ActionResult<List<UserDto>>> GetAllByGovernorate([FromRoute] string adminId, [FromBody] string? role)
         {
-            var users = await _userService.GetAllUsersByGovernorateAdminAsync(adminId);
+            var users = await _userService.GetAllUsersByGovernorateAdminAsync(adminId, role);
             return Ok(users);
         }
 
