@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
@@ -59,7 +59,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = registrationRequset.DisplayName,
                 NationalId = registrationRequset.NationalId,
-                GovernorateId = registrationRequset.GovernorateId
+                GovernorateId = registrationRequset.GovernorateId,
+                PhoneNumber = registrationRequset.PhoneNumber
             };
 
             if (registrationRequset.PhotoFile is not null)
@@ -108,7 +109,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = companyRegistrationRequest.DisplayName,
                 NationalId = companyRegistrationRequest.NationalId,
-                GovernorateId = companyRegistrationRequest.GovernorateId
+                GovernorateId = companyRegistrationRequest.GovernorateId,
+                PhoneNumber = companyRegistrationRequest.PhoneNumber
             };
 
             if (companyRegistrationRequest.PhotoFile is not null)
@@ -148,7 +150,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 Banned = false,
                 DisplayName = paymentRegistrationRequest.DisplayName,
                 NationalId = paymentRegistrationRequest.NationalId,
-                GovernorateId = paymentRegistrationRequest.GovernorateId
+                GovernorateId = paymentRegistrationRequest.GovernorateId,
+                PhoneNumber = paymentRegistrationRequest.PhoneNumber
             };
 
             if (paymentRegistrationRequest.PhotoFile is not null)

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using Microsoft.AspNetCore.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Exceptions;
@@ -52,7 +52,8 @@ namespace RideAboveClouds.RAC.Identity.Services
                 GovernorateId = createUserBySuperAdminRequest.GovernorateId,
                 IsActive = createUserBySuperAdminRequest.IsActive,
                 Banned = createUserBySuperAdminRequest.Banned,
-                PhotoUrl = createUserBySuperAdminRequest.PhotoUrl
+                PhotoUrl = createUserBySuperAdminRequest.PhotoUrl,
+                PhoneNumber = createUserBySuperAdminRequest.PhoneNumber
             };
 
             var result = await _userManager.CreateAsync(user, createUserBySuperAdminRequest.Password);
