@@ -293,6 +293,7 @@ window.RAC_I18N_EN = {
     "user_role_supervisor": "Supervisor",
     "user_role_admin": "Admin",
     "user_role_company": "Company",
+    "user_role_payment_point": "Payment Point",
     "user_search_placeholder": "Search by name, email, username, national ID…",
     "user_col_username": "User Name",
     "user_col_exp_years": "Exp. Years",

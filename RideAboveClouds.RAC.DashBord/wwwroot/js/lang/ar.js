@@ -293,6 +293,7 @@ window.RAC_I18N_AR = {
     "user_role_supervisor": "مشرف",
     "user_role_admin": "مسؤول",
     "user_role_company": "شركة",
+    "user_role_payment_point": "نقطة دفع",
     "user_search_placeholder": "البحث بالاسم، البريد الإلكتروني، اسم المستخدم، الرقم القومي…",
     "user_col_username": "اسم المستخدم",
     "user_col_exp_years": "سنوات الخبرة",
