@@ -772,3 +772,129 @@
 			grid-template-columns: 1fr;
 		}
 	}
+}
+
+/* ════════════════════════════════════════
+   LIGHT THEME OVERRIDES (Sleek & Premium)
+   ════════════════════════════════════════ */
+html[data-theme="light"] {
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface2: #EFF1F5;
+    --surface3: #E4E7ED;
+    --border: #DCDFE6;
+    --border-focus: #1B4FD8;
+    --accent: #1B4FD8;
+    --accent-hover: #1740AA;
+    --accent-dim: rgba(27,79,216,0.1);
+    --text: #0B0F19;
+    --text2: #2D3748;
+    --text3: #5A6A85;
+}
+
+/* Specific Light Theme Enhancements */
+html[data-theme="light"] select {
+    background-color: #FFFFFF !important;
+    border-color: #DCDFE6 !important;
+    color: #0B0F19 !important;
+    background-image: linear-gradient(45deg, transparent 50%, #5A6A85 50%), linear-gradient(135deg, #5A6A85 50%, transparent 50%) !important;
+}
+
+html[data-theme="light"] select:hover {
+    border-color: #C0C4CC !important;
+    background-color: #F5F7FA !important;
+}
+
+html[data-theme="light"] select:focus {
+    border-color: #1B4FD8 !important;
+    box-shadow: 0 0 0 3px rgba(27, 79, 216, 0.15) !important;
+}
+
+html[data-theme="light"] select option {
+    background-color: #FFFFFF !important;
+    color: #0B0F19 !important;
+}
+
+/* Photo Upload Box (File Input Label) in Light Mode */
+html[data-theme="light"] .file-label {
+    background-color: #F8FAFC !important;
+    border: 1px dashed #CBD5E1 !important;
+    color: #475569 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] .file-label svg {
+    color: #1B4FD8 !important;
+}
+
+html[data-theme="light"] .file-label:hover {
+    border-color: #1B4FD8 !important;
+    background-color: #EFF6FF !important;
+    color: #1B4FD8 !important;
+    box-shadow: 0 4px 15px rgba(27, 79, 216, 0.08) !important;
+}
+
+/* Cancel Button in Light Mode */
+html[data-theme="light"] .btn-cancel {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D1D5DB !important;
+    color: #4B5563 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-theme="light"] .btn-cancel:hover {
+    background-color: #F3F4F6 !important;
+    border-color: #9CA3AF !important;
+    color: #1F2937 !important;
+}
+
+/* Action Bar & Warnings in Light Mode */
+html[data-theme="light"] .action-bar {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #E5E7EB !important;
+}
+
+html[data-theme="light"] .action-warning {
+    background-color: #FFFBEB !important;
+    border: 1px solid #FDE68A !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}
+
+html[data-theme="light"] .warn-text {
+    color: #B45309 !important;
+}
+
+html[data-theme="light"] .warn-icon svg {
+    color: #D97706 !important;
+}
+
+/* Strength segments */
+html[data-theme="light"] .strength-seg {
+    background-color: #E5E7EB !important;
+}
+
+/* Role Cards in Light Mode */
+html[data-theme="light"] .role-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+html[data-theme="light"] .role-card:hover {
+    border-color: #CBD5E1 !important;
+    background-color: #F8FAFC !important;
+}
+
+html[data-theme="light"] .role-card.selected {
+    border-color: #1B4FD8 !important;
+    background-color: #EFF6FF !important;
+    box-shadow: 0 0 0 1px rgba(27, 79, 216, 0.4), 0 8px 20px rgba(27, 79, 216, 0.08) !important;
+}
+
+html[data-theme="light"] .role-card.selected .role-name {
+    color: #1B4FD8 !important;
+}
+
+html[data-theme="light"] .role-card.selected .role-desc {
+    color: #475569 !important;
+}

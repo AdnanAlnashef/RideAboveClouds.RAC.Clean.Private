@@ -61,15 +61,9 @@
     <div class="dash-strip-item"><div class="dash-strip-val">@(Model.MyPointIsActive ? "✓" : "—")</div><div class="dash-strip-lbl" data-i18n="dashboard_pp_point_status">Point Status</div></div>
 </div>
 
-<div class="dash-charts-row">
-    <div class="dash-panel">
-        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_pp_chart_pending">Pending Payments</div><div class="dash-panel-sub" data-i18n="dashboard_pp_chart_pending_sub">By payment type</div></div></div>
-        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div></div>
-    </div>
-    <div class="dash-panel">
-        <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_pp_chart_activity">Payment Activity</div><div class="dash-panel-sub" data-i18n="dashboard_chart_last_6_months">Last 6 months</div></div></div>
-        <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-trips-trend"></canvas></div></div>
-    </div>
+<div class="dash-panel" style="margin-bottom: 18px;">
+    <div class="dash-panel-head"><div><div class="dash-panel-title" data-i18n="dashboard_pp_chart_pending">Pending Payments</div><div class="dash-panel-sub" data-i18n="dashboard_pp_chart_pending_sub">By payment type</div></div></div>
+    <div class="dash-panel-body"><div class="dash-chart-wrap"><canvas id="chart-users-role"></canvas></div></div>
 </div>
 
 <div class="dash-panel" style="margin-bottom: 18px;">

@@ -6,9 +6,6 @@
     var chartData = JsonSerializer.Serialize(new
     {
         scope = Model.Scope.ToString(),
-        tripsByMonth = Model.TripsByMonth,
-        subscriptionsByMonth = Model.SubscriptionsByMonth,
-        tripsByType = Model.TripsByType,
         usersByRole = Model.UsersByRole,
         tripRequestStatus = Model.TripRequestStatus
     });
@@ -240,31 +237,17 @@
                 chartDefaults();
                 destroyCharts();
 
-                const monthLabels = (rawData.tripsByMonth || []).map(function (x) { return x.label; });
-                const tripsValues = (rawData.tripsByMonth || []).map(function (x) { return x.value; });
-                const subsValues = (rawData.subscriptionsByMonth || []).map(function (x) { return x.value; });
-
                 if (scope === 'Admin') {
-                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
-                    createDoughnutChart('chart-users-role', rawData.usersByRole || []);
-                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'dashboard_chart_trips_label');
-                    createLineChart('chart-subscriptions', monthLabels, subsValues, chartColors.green, chartColors.greenSoft, 'dashboard_kpi_subscriptions');
                     createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
                 }
                 else if (scope === 'Supervisor') {
-                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
                     createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
-                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'dashboard_chart_trips_label');
-                    createLineChart('chart-subscriptions', monthLabels, subsValues, chartColors.green, chartColors.greenSoft, 'dashboard_kpi_subscriptions');
                 }
                 else if (scope === 'PaymentPoint') {
                     createDoughnutChart('chart-users-role', rawData.usersByRole || []);
-                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.cyan, chartColors.cyanSoft, 'dashboard_pp_chart_activity');
                 }
                 else if (scope === 'Company') {
-                    createLineChart('chart-trips-trend', monthLabels, tripsValues, chartColors.accent, chartColors.accentSoft, 'dashboard_chart_trips_label');
                     createPieChart('chart-trip-requests', rawData.tripRequestStatus || [], [chartColors.cyan, chartColors.amber]);
-                    createBarChart('chart-trips-type', rawData.tripsByType || [], 'common_status');
                 }
             }
 

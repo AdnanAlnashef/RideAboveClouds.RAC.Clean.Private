@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.Services.Layout;
@@ -97,8 +97,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var shopPackages = await shopPackagesTask ?? new List<ShopePackageDto>();
             var payments = await paymentsTask ?? new List<ProccesPaymentDto>();
 
-            var monthKeys = BuildMonthKeys();
-
             return new DashboardViewModel
             {
                 Scope = DashboardScope.Admin,
@@ -128,37 +126,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 TotalPaymentsRevenue = payments.Where(p => p.Status).Sum(p => p.PaidValue),
                 TotalWalletBalance = paymentPoints.Sum(p => p.WalletBalance),
                 AvgTripCost = trips.Count > 0 ? trips.Average(t => t.Cost) : 0,
-
-                TripsByMonth = monthKeys.Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = trips.Count(t => t.DateTime.Year == m.Year && t.DateTime.Month == m.Month)
-                }).ToList(),
-
-                SubscriptionsByMonth = monthKeys.Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = subscriptions.Count(s =>
-                        s.CreatedDate.HasValue &&
-                        s.CreatedDate.Value.Year == m.Year &&
-                        s.CreatedDate.Value.Month == m.Month)
-                }).ToList(),
-
-                TripsByType = trips
-                    .GroupBy(t => string.IsNullOrWhiteSpace(t.TripType) ? "Unknown" : t.TripType)
-                    .OrderByDescending(g => g.Count())
-                    .Take(6)
-                    .Select(g => new DashboardChartPoint { Label = g.Key, Value = g.Count() })
-                    .ToList(),
-
-                UsersByRole = new List<DashboardChartPoint>
-                {
-                    new() { Label = "Riders", I18nKey = "dashboard_role_riders", Value = riders.Count },
-                    new() { Label = "Supervisors", I18nKey = "dashboard_role_supervisors", Value = supervisors.Count },
-                    new() { Label = "Admins", I18nKey = "dashboard_role_admins", Value = admins.Count },
-                    new() { Label = "Companies", I18nKey = "dashboard_role_companies", Value = companies.Count },
-                    new() { Label = "Payment Points", I18nKey = "dashboard_role_payment_points", Value = paymentPointUsers.Count }
-                },
 
                 TripRequestStatus = new List<DashboardChartPoint>
                 {
@@ -200,7 +167,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         private async Task<DashboardViewModel> BuildSupervisorDashboardAsync()
         {
             var domainUserId = await GetCurrentDomainUserIdAsync();
-            var monthKeys = BuildMonthKeys();
 
             var tripsTask = SafeFetch(() => _client.TripAllAsync());
             var tripRequestsTask = SafeFetch(() => _client.TripRequestAllAsync());
@@ -240,32 +206,11 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 SubscriptionsTotal = mySubscriptions.Count,
                 SubscriptionsActive = mySubscriptions.Count(s => s.Status),
 
-                TripsByMonth = monthKeys.Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = myTrips.Count(t => t.DateTime.Year == m.Year && t.DateTime.Month == m.Month)
-                }).ToList(),
-
-                TripsByType = myTrips
-                    .GroupBy(t => string.IsNullOrWhiteSpace(t.TripType) ? "Unknown" : t.TripType)
-                    .OrderByDescending(g => g.Count())
-                    .Select(g => new DashboardChartPoint { Label = g.Key, Value = g.Count() })
-                    .ToList(),
-
                 TripRequestStatus = new List<DashboardChartPoint>
                 {
                     new() { Label = "Approved", I18nKey = "dashboard_request_approved", Value = myRequests.Count(r => r.Status) },
                     new() { Label = "Pending", I18nKey = "dashboard_request_pending", Value = myRequests.Count(r => !r.Status) }
                 },
-
-                SubscriptionsByMonth = monthKeys.Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = mySubscriptions.Count(s =>
-                        s.CreatedDate.HasValue &&
-                        s.CreatedDate.Value.Year == m.Year &&
-                        s.CreatedDate.Value.Month == m.Month)
-                }).ToList(),
 
                 RecentTrips = myTrips
                     .OrderByDescending(t => t.DateTime)
@@ -377,14 +322,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                     new() { Label = "Trip", I18nKey = "dashboard_pp_type_subscription", Value = subscriptions.Count }
                 },
 
-                TripsByMonth = BuildMonthKeys().Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = shopPackages.Count(p => p.CreatedDate?.Year == m.Year && p.CreatedDate?.Month == m.Month)
-                          + riderPackages.Count(p => p.CreatedDate?.Year == m.Year && p.CreatedDate?.Month == m.Month)
-                          + subscriptions.Count(s => s.CreatedDate?.Year == m.Year && s.CreatedDate?.Month == m.Month)
-                }).ToList(),
-
                 RecentPendingPayments = recentPayments,
                 RiderPackagesTotal = riderPackages.Count,
                 ShopPackagesTotal = shopPackages.Count,
@@ -396,7 +333,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         private async Task<DashboardViewModel> BuildCompanyDashboardAsync()
         {
             var domainUserId = await GetCurrentDomainUserIdAsync();
-            var monthKeys = BuildMonthKeys();
 
             var companyTask = domainUserId.HasValue
                 ? SafeFetch(() => _client.GetCompanyByUserIdAsync(domainUserId.Value))
@@ -435,22 +371,10 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 TripRequestsApproved = myRequests.Count(r => r.Status),
                 AvgTripCost = 0,
 
-                TripsByMonth = monthKeys.Select(m => new DashboardChartPoint
-                {
-                    Label = m.ToString("MMM yyyy"),
-                    Value = myTrips.Count(t => t.DateTime.Year == m.Year && t.DateTime.Month == m.Month)
-                }).ToList(),
-
                 TripRequestStatus = new List<DashboardChartPoint>
                 {
                     new() { Label = "Approved", I18nKey = "dashboard_request_approved", Value = myRequests.Count(r => r.Status) },
                     new() { Label = "Pending", I18nKey = "dashboard_request_pending", Value = myRequests.Count(r => !r.Status) }
-                },
-
-                TripsByType = new List<DashboardChartPoint>
-                {
-                    new() { Label = "Active", I18nKey = "common_active", Value = myTrips.Count(t => t.Status) },
-                    new() { Label = "Inactive", I18nKey = "common_inactive", Value = myTrips.Count(t => !t.Status) }
                 },
 
                 RecentTrips = myTrips
@@ -482,14 +406,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                     })
                     .ToList()
             };
-        }
-
-        private static List<DateTimeOffset> BuildMonthKeys()
-        {
-            var now = DateTimeOffset.UtcNow;
-            return Enumerable.Range(0, 6)
-                .Select(i => now.AddMonths(-5 + i))
-                .ToList();
         }
 
         private static string FormatTrackRoute(TrackDto? track)

@@ -39,11 +39,8 @@ namespace RideAboveClouds.RAC.DashBord.ViewModels
         public double TotalWalletBalance { get; set; }
         public double AvgTripCost { get; set; }
 
-        public List<DashboardChartPoint> TripsByMonth { get; set; } = new();
-        public List<DashboardChartPoint> TripsByType { get; set; } = new();
         public List<DashboardChartPoint> UsersByRole { get; set; } = new();
         public List<DashboardChartPoint> TripRequestStatus { get; set; } = new();
-        public List<DashboardChartPoint> SubscriptionsByMonth { get; set; } = new();
 
         public List<DashboardRecentTrip> RecentTrips { get; set; } = new();
         public List<DashboardRecentRequest> RecentTripRequests { get; set; } = new();
