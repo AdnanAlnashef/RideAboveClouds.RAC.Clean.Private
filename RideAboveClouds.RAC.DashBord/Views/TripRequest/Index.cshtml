@@ -59,7 +59,7 @@
                     <th style="width:60px;" data-i18n="trip_request_col_id">ID</th>
                     <th data-i18n="trip_request_col_status">Status</th>
                     <th data-i18n="trip_request_col_trip">Trip</th>
-                    <th data-i18n="trip_request_col_admin">Processed By</th>
+                    <th data-i18n="trip_request_col_supervisor">Supervisor</th>
                     <th data-i18n="trip_request_col_reason">Reason</th>
                     <th style="width:80px;" data-i18n="common_details">Details</th>
                 </tr>
@@ -72,7 +72,7 @@
                         data-id="@request.Id"
                         data-status="@(request.Status ? "approved" : "rejected")"
                         data-trip="@request.Trip?.TripType"
-                        data-admin="@request.Admin?.FirstName"
+                        data-supervisor="@(request.Trip?.User != null ? (request.Trip.User.FirstName + " " + request.Trip.User.LastName + " " + request.Trip.User.UserName) : "")"
                         data-reason="@request.ReasonForReject">
 
                         <td>#@request.Id</td>
@@ -97,9 +97,9 @@
                             }
                         </td>
                         <td>
-                            @if (request.Admin != null)
+                            @if (request.Trip?.User != null)
                             {
-                                <span>@request.Admin.FirstName @request.Admin.LastName</span>
+                                <span>@request.Trip.User.FirstName @request.Trip.User.LastName</span>
                             }
                             else
                             {
@@ -152,7 +152,7 @@
                 row.dataset.id || "",
                 row.dataset.status || "",
                 row.dataset.trip || "",
-                row.dataset.admin || "",
+                row.dataset.supervisor || "",
                 row.dataset.reason || ""
             ];
 

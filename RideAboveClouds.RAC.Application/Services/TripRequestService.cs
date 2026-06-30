@@ -1,4 +1,5 @@
 using AutoMapper;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
@@ -17,15 +18,18 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly ITripRepository _tripRepository;
         private readonly INotificationService _notificationService;
         private readonly IMapper _mapper;
+        private readonly IUserServiceIdentity _userServiceIdentity;
 
         public TripRequestService(ITripRequestRepository tripRequestRepository, IUserRepository userRepository, 
-            ITripRepository tripRepository, INotificationService notificationService, IMapper mapper)
+            ITripRepository tripRepository, INotificationService notificationService, IMapper mapper,
+            IUserServiceIdentity userServiceIdentity)
         {
             _tripRequestRepository = tripRequestRepository;
             _userRepository = userRepository;
             _tripRepository = tripRepository;
             _notificationService = notificationService;
             _mapper = mapper;
+            _userServiceIdentity = userServiceIdentity;
         }
 
         public async Task<int> AddTripRequestAsync(CreateTripRequestDto tripRequestDto)
@@ -110,7 +114,23 @@ namespace RideAboveClouds.RAC.Application.Services
         {
             var requests = await _tripRequestRepository.GetAllTripRequestsWithDetailsAsync();
 
-            return _mapper.Map<List<TripRequestDto>>(requests);
+            var requestsDto = _mapper.Map<List<TripRequestDto>>(requests);
+
+            foreach (var req in requestsDto)
+            {
+                var id = req.Trip.User.Id;
+                var exp = req.Trip.User.ExperianceYears;
+                var id2 = req.Trip.User.Id;
+                var exp2 = req.Trip.User.ExperianceYears;
+                req.Trip.User = await _userServiceIdentity.GetUserByIdAsync(req.Trip.User.ApplicationUserId);
+                req.Admin = await _userServiceIdentity.GetUserByIdAsync(req.Admin.ApplicationUserId);
+                req.Trip.User.Id = id;
+                req.Trip.User.ExperianceYears = exp;
+                req.Admin.Id = id2;
+                req.Admin.ExperianceYears = exp2;
+            }
+
+            return requestsDto;
         }
 
         public async Task<TripRequestDto> GetTripRequestByIdAsync(int id)
@@ -120,7 +140,20 @@ namespace RideAboveClouds.RAC.Application.Services
             if (request is null)
                 throw new NotFoundException("Trip request not found.", id);
 
-            return _mapper.Map<TripRequestDto>(request);
+            var requestDto = _mapper.Map<TripRequestDto>(request);
+
+            var userId = request.Trip.User.Id;
+            var exp = request.Trip.User.ExperianceYears;
+            var userId2 = request.Trip.User.Id;
+            var exp2 = request.Trip.User.ExperianceYears;
+            requestDto.Trip.User = await _userServiceIdentity.GetUserByIdAsync(request.Trip.User.ApplicationUserId);
+            requestDto.Admin = await _userServiceIdentity.GetUserByIdAsync(requestDto.Admin.ApplicationUserId);
+            requestDto.Trip.User.Id = userId;
+            requestDto.Trip.User.ExperianceYears = exp;
+            requestDto.Admin.Id = userId2;
+            requestDto.Admin.ExperianceYears = exp2;
+
+            return requestDto;
         }
 
         public async Task ChangeStatusForTripRequestAsync(int tripRequestId, bool status)

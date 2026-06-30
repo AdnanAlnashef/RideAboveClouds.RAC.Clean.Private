@@ -240,15 +240,15 @@
 
             if (typeof L === "undefined") return;
 
-            var track = @(Model.Trip?.Track != null ? 
-                "new Object(" + System.Text.Json.JsonSerializer.Serialize(new {
+            var track = @Html.Raw(Model.Trip?.Track != null ? 
+                System.Text.Json.JsonSerializer.Serialize(new {
                     startLat = Model.Trip.Track.StartingAreaLatitude,
                     startLng = Model.Trip.Track.StartingAreaLongitude,
                     endLat = Model.Trip.Track.EndingAreaLatitude,
                     endLng = Model.Trip.Track.EndingAreaLongitude,
                     distance = Model.Trip.Track.TotalDistance,
                     time = Model.Trip.Track.ExpectedTime
-                }) + ")" : "null");
+                }) : "null");
 
             if (!track) {
                 document.getElementById("mapStatus").textContent = "No track data available";
@@ -261,7 +261,10 @@
             var start = { lat: track.startLat, lng: track.startLng };
             var end = { lat: track.endLat, lng: track.endLng };
 
-            var map = L.map('map');
+            var map = L.map('map').fitBounds([
+                [start.lat, start.lng],
+                [end.lat, end.lng]
+            ]);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap'
             }).addTo(map);
