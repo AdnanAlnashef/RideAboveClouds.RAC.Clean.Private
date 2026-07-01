@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -17,7 +17,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _shopePackageService = shopePackageService;
         }
 
-        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
+        //[Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint,Company,Supervisor,Rider")]
         [HttpGet]
         [ProducesResponseType(typeof(List<ShopePackageDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<ShopePackageDto>>> GetAll()
