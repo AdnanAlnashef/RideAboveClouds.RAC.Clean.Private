@@ -883,5 +883,13 @@ window.RAC_I18N_EN = {
     "area_create_btn": "Create Area",
     "label_name": "Name",
     "label_governorate": "Governorate",
-    "common_select_governorate": "-- Select Governorate --"
+    "common_select_governorate": "-- Select Governorate --",
+    "trip_request_action_approve": "Approve",
+    "trip_request_action_approved": "Approved",
+    "trip_request_action_reject": "Reject",
+    "trip_request_action_rejected": "Rejected",
+    "trip_request_reject_title": "Reject Trip Request",
+    "trip_request_reject_reason_label": "Rejection Reason",
+    "trip_request_reject_reason_placeholder": "Enter the reason for rejection...",
+    "trip_request_reject_submit": "OK"
 };

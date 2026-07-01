@@ -882,5 +882,13 @@ window.RAC_I18N_AR = {
     "area_create_btn": "إنشاء منطقة",
     "label_name": "الاسم",
     "label_governorate": "المحافظة",
-    "common_select_governorate": "-- اختر المحافظة --"
+    "common_select_governorate": "-- اختر المحافظة --",
+    "trip_request_action_approve": "قبول",
+    "trip_request_action_approved": "مقبول",
+    "trip_request_action_reject": "رفض",
+    "trip_request_action_rejected": "مرفوض",
+    "trip_request_reject_title": "رفض طلب الرحلة",
+    "trip_request_reject_reason_label": "سبب الرفض",
+    "trip_request_reject_reason_placeholder": "أدخل سبب الرفض هنا...",
+    "trip_request_reject_submit": "موافق"
 };

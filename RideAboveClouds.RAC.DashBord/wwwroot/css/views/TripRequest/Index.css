@@ -364,3 +364,310 @@
         background: var(--color-border);
         color: white;
     }
+}
+
+/* ══════════════════════════════════════════
+   TRIP REQUEST STATUS BADGES & ACTION CONTROLS
+   ══════════════════════════════════════════ */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.badge-status.icon-only {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.badge-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.status-approved {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    cursor: default;
+}
+
+.status-approve-btn {
+    background: rgba(59, 130, 246, 0.08);
+    color: #3b82f6;
+    border: 1px dashed rgba(59, 130, 246, 0.35);
+    cursor: pointer;
+}
+
+.status-approve-btn:hover {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    transform: translateY(-1px);
+}
+
+.status-approve-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== ACTIONS FLEX ===== */
+.actions-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+}
+
+.details-btn {
+    color: var(--accent-rose);
+    border: 1px solid rgba(244,63,94,0.2);
+    background: rgba(244,63,94,0.05);
+}
+
+.details-btn:hover {
+    background: var(--accent-rose);
+    color: white;
+    border-color: var(--accent-rose);
+}
+
+.reject-btn {
+    color: #f43f5e;
+    border: 1px solid rgba(244,63,94,0.2);
+    background: rgba(244,63,94,0.05);
+    cursor: pointer;
+    padding: 0;
+}
+
+.reject-btn:hover:not(:disabled) {
+    background: #f43f5e;
+    color: white;
+    border-color: #f43f5e;
+    box-shadow: 0 4px 12px rgba(244,63,94,0.2);
+}
+
+.reject-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    color: var(--text-muted);
+    border-color: var(--border-color);
+    background: transparent;
+}
+
+/* ===== REJECTION MODAL ===== */
+.reject-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+}
+
+.reject-modal-overlay.active {
+    display: flex;
+}
+
+.reject-modal {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    width: 440px;
+    max-width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.reject-modal-header {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(244,63,94,0.04), transparent);
+}
+
+.reject-modal-header-icon {
+    font-size: 20px;
+}
+
+.reject-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.reject-modal-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+html[dir="rtl"] .reject-modal-close {
+    margin-left: unset;
+    margin-right: auto;
+}
+
+.reject-modal-close:hover {
+    color: var(--text-light);
+}
+
+.reject-modal-body {
+    padding: 22px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.form-textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.form-textarea:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244,63,94,0.15);
+}
+
+.reject-modal-footer {
+    padding: 16px 22px;
+    background: rgba(0, 0, 0, 0.05);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.reject-modal-footer .btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reject-modal-footer .btn-cancel:hover {
+    background: rgba(255,255,255,0.03);
+    color: var(--text-light);
+}
+
+.reject-modal-footer .btn-submit {
+    background: #f43f5e;
+    border: none;
+    color: white;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(244,63,94,0.25);
+}
+
+.reject-modal-footer .btn-submit:hover {
+    background: #e11d48;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(244,63,94,0.4);
+}
+
+.reject-modal-footer .btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ===== LIGHT MODE ENHANCEMENTS ===== */
+html[data-theme="light"] .status-approved {
+    background: #E8F5E9 !important;
+    border-color: #C8E6C9 !important;
+    color: #2E7D32 !important;
+}
+
+html[data-theme="light"] .status-approve-btn {
+    background: #E3F2FD !important;
+    border-color: #BBDEFB !important;
+    color: #1565C0 !important;
+}
+
+html[data-theme="light"] .status-approve-btn:hover {
+    background: #1565C0 !important;
+    color: #FFFFFF !important;
+    border-color: #1565C0 !important;
+}
+
+html[data-theme="light"] .form-textarea {
+    background: #FFFFFF !important;
+    border: 1px solid #DCDFE6 !important;
+    color: #0B0F19 !important;
+}
+
+html[data-theme="light"] .form-textarea:focus {
+    border-color: #f43f5e !important;
+    box-shadow: 0 0 0 3px rgba(244,63,94,0.1) !important;
+}
+
+html[data-theme="light"] .reject-modal-footer .btn-cancel:hover {
+    background: #F3F4F6 !important;
+    color: #1F2937 !important;
+}

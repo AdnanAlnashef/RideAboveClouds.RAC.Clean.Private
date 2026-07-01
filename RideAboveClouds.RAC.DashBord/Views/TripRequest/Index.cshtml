@@ -79,11 +79,25 @@
                         <td>
                             @if (request.Status)
                             {
-                                <span style="color: #10b981;">✔ Approved</span>
+                                <span class="badge-status status-approved icon-only" data-i18n-title="trip_request_action_approved" title="Approved">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
                             }
                             else
                             {
-                                <span style="color: #f43f5e;">✖ Rejected</span>
+                                <a asp-controller="TripRequest" 
+                                   asp-action="ChangeStatus" 
+                                   asp-route-id="@request.Id" 
+                                   asp-route-status="true" 
+                                   class="badge-status status-actionable status-approve-btn icon-only"
+                                   data-i18n-title="trip_request_action_approve"
+                                   title="Approve">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </a>
                             }
                         </td>
                         <td>
@@ -117,19 +131,72 @@
                             }
                         </td>
                         <td style="text-align:center;">
-                            <a asp-controller="TripRequest"
-                               asp-action="ShowDetails"
-                               asp-route-id="@request.Id"
-                               class="icon-btn"
-                               style="color: var(--accent-rose-light);"
-                               title="View Details">
-                                👁
-                            </a>
+                            <div class="actions-flex">
+                                <a asp-controller="TripRequest"
+                                   asp-action="ShowDetails"
+                                   asp-route-id="@request.Id"
+                                   class="icon-btn details-btn"
+                                   title="View Details">
+                                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+                                <button type="button" 
+                                        class="icon-btn reject-btn" 
+                                        data-i18n-title="trip_request_action_reject"
+                                        title="Reject Request"
+                                        onclick="openRejectModal(@request.Id, @request.TripId, @request.AdminId, '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(request.ReasonForReject ?? ""))')">
+                                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         REJECTION MODAL
+         ══════════════════════════════════════════ -->
+    <div class="reject-modal-overlay" id="rejectOverlay" onclick="closeRejectModalOnBackdrop(event)">
+        <div class="reject-modal">
+            <div class="reject-modal-header">
+                <div class="reject-modal-header-icon">⚠️</div>
+                <div>
+                    <h3 data-i18n="trip_request_reject_title">Reject Trip Request</h3>
+                </div>
+                <button class="reject-modal-close" onclick="closeRejectModal()" type="button">✕</button>
+            </div>
+
+            <form asp-controller="TripRequest" asp-action="UpdateRequest" method="post" id="rejectForm">
+                <input type="hidden" name="Id" id="rejectId" />
+                <input type="hidden" name="TripId" id="rejectTripId" />
+                <input type="hidden" name="AdminId" id="rejectAdminId" />
+                <input type="hidden" name="Status" value="false" />
+
+                <div class="reject-modal-body">
+                    <div class="field-group">
+                        <label class="field-label" data-i18n="trip_request_reject_reason_label">Rejection Reason</label>
+                        <textarea name="ReasonForReject" 
+                                  id="rejectReason" 
+                                  class="form-textarea" 
+                                  data-i18n-placeholder="trip_request_reject_reason_placeholder"
+                                  placeholder="Enter the reason for rejection..." 
+                                  required></textarea>
+                    </div>
+                </div>
+
+                <div class="reject-modal-footer">
+                    <button class="btn-cancel" onclick="closeRejectModal()" type="button" data-i18n="common_cancel">Cancel</button>
+                    <button class="btn-submit" type="submit" data-i18n="trip_request_reject_submit">OK</button>
+                </div>
+            </form>
+        </div>
     </div>
 
 </div>
@@ -184,4 +251,30 @@
     }
 
     searchInput.addEventListener("input", filterTable);
+
+    // ── REJECT MODAL FUNCTIONS ──
+    function openRejectModal(id, tripId, adminId, currentReason) {
+        document.getElementById("rejectId").value = id;
+        document.getElementById("rejectTripId").value = tripId;
+        document.getElementById("rejectAdminId").value = adminId;
+        document.getElementById("rejectReason").value = currentReason || "";
+        
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.add("active");
+        
+        setTimeout(() => {
+            document.getElementById("rejectReason").focus();
+        }, 100);
+    }
+
+    function closeRejectModal() {
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.remove("active");
+    }
+
+    function closeRejectModalOnBackdrop(e) {
+        if (e.target.id === "rejectOverlay") {
+            closeRejectModal();
+        }
+    }
 </script>
