@@ -403,6 +403,13 @@
     cursor: default;
 }
 
+.status-rejected {
+    background: rgba(244, 63, 94, 0.12);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    cursor: default;
+}
+
 .status-approve-btn {
     background: rgba(59, 130, 246, 0.08);
     color: #3b82f6;
@@ -642,6 +649,12 @@ html[data-theme="light"] .status-approved {
     background: #E8F5E9 !important;
     border-color: #C8E6C9 !important;
     color: #2E7D32 !important;
+}
+
+html[data-theme="light"] .status-rejected {
+    background: #FFEBEE !important;
+    border-color: #FFCDD2 !important;
+    color: #C62828 !important;
 }
 
 html[data-theme="light"] .status-approve-btn {

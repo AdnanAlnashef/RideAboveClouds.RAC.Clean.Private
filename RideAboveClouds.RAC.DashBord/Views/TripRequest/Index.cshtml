@@ -68,20 +68,33 @@
             <tbody id="tripRequestsTableBody">
                 @foreach (var request in Model)
                 {
+                    var isApproved = request.Status;
+                    var isRejected = !request.Status && !string.IsNullOrEmpty(request.ReasonForReject);
+                    var isPending = !request.Status && string.IsNullOrEmpty(request.ReasonForReject);
+
                     <tr class="trip-request-row"
                         data-id="@request.Id"
-                        data-status="@(request.Status ? "approved" : "rejected")"
+                        data-status="@(isApproved ? "approved" : "rejected")"
                         data-trip="@request.Trip?.TripType"
                         data-supervisor="@(request.Trip?.User != null ? (request.Trip.User.FirstName + " " + request.Trip.User.LastName + " " + request.Trip.User.UserName) : "")"
                         data-reason="@request.ReasonForReject">
 
                         <td>#@request.Id</td>
                         <td>
-                            @if (request.Status)
+                            @if (isApproved)
                             {
                                 <span class="badge-status status-approved icon-only" data-i18n-title="trip_request_action_approved" title="Approved">
                                     <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            }
+                            else if (isRejected)
+                            {
+                                <span class="badge-status status-rejected icon-only" data-i18n-title="trip_request_action_rejected" title="Rejected">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
                                     </svg>
                                 </span>
                             }
@@ -142,16 +155,32 @@
                                         <circle cx="12" cy="12" r="3"></circle>
                                     </svg>
                                 </a>
-                                <button type="button" 
-                                        class="icon-btn reject-btn" 
-                                        data-i18n-title="trip_request_action_reject"
-                                        title="Reject Request"
-                                        onclick="openRejectModal(@request.Id, @request.TripId, @request.AdminId, '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(request.ReasonForReject ?? ""))')">
-                                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                                    </svg>
-                                </button>
+                                @if (isPending)
+                                {
+                                    <button type="button" 
+                                            class="icon-btn reject-btn" 
+                                            data-i18n-title="trip_request_action_reject"
+                                            title="Reject Request"
+                                            onclick="openRejectModal(@request.Id, @request.TripId, @request.AdminId, '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(request.ReasonForReject ?? ""))')">
+                                        <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button" 
+                                            class="icon-btn reject-btn disabled" 
+                                            data-i18n-title="trip_request_action_rejected"
+                                            title="Rejected"
+                                            disabled>
+                                        <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                }
                             </div>
                         </td>
                     </tr>
