@@ -1,0 +1,683 @@
+@model RideAboveClouds.RAC.DashBord.ViewModels.PaymentsViewModel
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+
+    // Calculate metric summaries
+    var totalRiderCount = Model.RiderPackages.Count;
+    var totalRiderRev = Model.RiderPackages.Sum(p => p.Price);
+
+    var totalShopCount = Model.ShopPackages.Count;
+    var totalShopRev = Model.ShopPackages.Sum(p => p.Price);
+
+    var totalTripCount = Model.TripSubscriptions.Count;
+    var totalTripRev = Model.TripSubscriptions.Sum(s => s.Trip?.Cost ?? 0);
+
+    var grandTotalCount = totalRiderCount + totalShopCount + totalTripCount;
+    var grandTotalRev = totalRiderRev + totalShopRev + totalTripRev;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/Payments/Index.css" asp-append-version="true" />
+}
+
+<div class="payments-dashboard">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header-row">
+        <div>
+            <h2 class="page-title"><i class="fas fa-credit-card"></i> <span data-i18n="payments_dashboard_title">Payments Hub</span></h2>
+            <p class="page-subtitle" data-i18n="payments_dashboard_subtitle">View and audit all transaction logs across riders, shops, and trips</p>
+        </div>
+        <div class="grand-revenue-badge">
+            <span class="lbl" data-i18n="payments_grand_revenue">Total Revenue</span>
+            <strong class="val">$@grandTotalRev.ToString("N0")</strong>
+        </div>
+    </div>
+
+    <!-- METRICS SUMMARY BAR -->
+    <div class="metrics-grid">
+        <!-- Card 1: Rider Packages -->
+        <div class="metric-card bg-rider">
+            <div class="metric-icon-wrap">
+                <i class="fas fa-motorcycle"></i>
+            </div>
+            <div class="metric-info">
+                <span class="metric-label" data-i18n="payments_rider_packages">Rider Packages</span>
+                <h3 class="metric-value">$@totalRiderRev.ToString("N0")</h3>
+                <p class="metric-sub">@totalRiderCount transactions</p>
+            </div>
+        </div>
+
+        <!-- Card 2: Shop Packages -->
+        <div class="metric-card bg-shop">
+            <div class="metric-icon-wrap">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="metric-info">
+                <span class="metric-label" data-i18n="payments_shop_packages">Shop Packages</span>
+                <h3 class="metric-value">$@totalShopRev.ToString("N0")</h3>
+                <p class="metric-sub">@totalShopCount transactions</p>
+            </div>
+        </div>
+
+        <!-- Card 3: Trip Subscriptions -->
+        <div class="metric-card bg-trip">
+            <div class="metric-icon-wrap">
+                <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <div class="metric-info">
+                <span class="metric-label" data-i18n="payments_trip_subscriptions">Trip Subscriptions</span>
+                <h3 class="metric-value">$@totalTripRev.ToString("N0")</h3>
+                <p class="metric-sub">@totalTripCount transactions</p>
+            </div>
+        </div>
+
+        <!-- Card 4: Total Volume -->
+        <div class="metric-card bg-total">
+            <div class="metric-icon-wrap">
+                <i class="fas fa-receipt"></i>
+            </div>
+            <div class="metric-info">
+                <span class="metric-label" data-i18n="payments_total_transactions">Total Transactions</span>
+                <h3 class="metric-value">@grandTotalCount</h3>
+                <p class="metric-sub">Across all streams</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROLS & FILTER BAR -->
+    <div class="filter-controls-card">
+        <div class="search-box-wrap">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="paymentsSearchInput" placeholder="Search by name, email, plan or status..." autocomplete="off" />
+        </div>
+        
+        <div class="guid-box-wrap">
+            <i class="fas fa-key key-icon"></i>
+            <input type="text" id="guidSearchInput" placeholder="Filter by Confirmation Code (GUID)..." autocomplete="off" />
+        </div>
+
+        <div class="status-select-wrap">
+            <select id="statusFilterSelect">
+                <option value="all" data-i18n="payments_filter_all_status">All Statuses</option>
+                <option value="active" data-i18n="common_active">Active</option>
+                <option value="inactive" data-i18n="common_inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="results-indicator">
+            <span id="filteredResultsCount">@grandTotalCount</span> results
+        </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <div class="tabs-navigation">
+        <button class="tab-nav-btn active" data-tab="rider-tab">
+            <i class="fas fa-motorcycle"></i> <span data-i18n="payments_tab_rider">Rider Packages</span>
+        </button>
+        <button class="tab-nav-btn" data-tab="shop-tab">
+            <i class="fas fa-store"></i> <span data-i18n="payments_tab_shop">Shop Packages</span>
+        </button>
+        <button class="tab-nav-btn" data-tab="trip-tab">
+            <i class="fas fa-map-marked-alt"></i> <span data-i18n="payments_tab_trip">Trip Subscriptions</span>
+        </button>
+    </div>
+
+    <!-- TAB CONTENTS -->
+    <div class="tabs-container">
+
+        <!-- TAB 1: RIDER PACKAGES -->
+        <div class="tab-content active" id="rider-tab">
+            <div class="table-card-wrapper">
+                <table class="payments-table" id="riderTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="logo" style="width: 70px;">Avatar</th>
+                            <th class="sortable" data-sort="name">Rider Name</th>
+                            <th class="sortable" data-sort="email">Rider Email</th>
+                            <th class="sortable" data-sort="plan">Plan Details</th>
+                            <th class="sortable" data-sort="guid" style="max-width: 220px;">Confirmation Code</th>
+                            <th class="sortable" data-sort="status" style="width: 100px;">Status</th>
+                            <th class="sortable" data-sort="price" style="width: 110px;">Price</th>
+                            <th style="width: 80px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pkg in Model.RiderPackages)
+                        {
+                            var guid = pkg.RiderPackagePlan?.ConfirmationCode.ToString()?.ToLower() ?? "";
+                            var fullName = $"{pkg.Rider?.FirstName} {pkg.Rider?.LastName}".Trim();
+                            <tr class="payment-row" 
+                                data-guid="@guid"
+                                data-name="@fullName"
+                                data-email="@pkg.Rider?.Email"
+                                data-plan="@pkg.RiderPackagePlan?.Name"
+                                data-status="@pkg.Status.ToString().ToLower()"
+                                data-price="@pkg.Price"
+                                data-created="@pkg.CreatedDate?.ToString("yyyy-MM-dd HH:mm")"
+                                data-duration="@pkg.DurationInDays"
+                                data-photo="@pkg.Rider?.PhotoUrl">
+                                <td>
+                                    <div class="avatar-cell">
+                                        @if (!string.IsNullOrEmpty(pkg.Rider?.PhotoUrl))
+                                        {
+                                            <img src="data:image/png;base64,@pkg.Rider.PhotoUrl" alt="@fullName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="avatar-cell-ph"><i class="fas fa-user"></i></div>
+                                        }
+                                    </div>
+                                </td>
+                                <td><span class="weight-bold">@fullName</span></td>
+                                <td><span class="text-muted">@(pkg.Rider?.Email ?? "—")</span></td>
+                                <td>
+                                    <div class="plan-details-info">
+                                        <span class="p-name">@(pkg.RiderPackagePlan?.Name ?? "—")</span>
+                                        <span class="p-days">@pkg.DurationInDays Days</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(guid))
+                                    {
+                                        <span class="code-badge">@guid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="val-muted">—</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (pkg.Status)
+                                    {
+                                        <span class="status-indicator active"><span class="dot"></span> Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-indicator inactive"><span class="dot"></span> Inactive</span>
+                                    }
+                                </td>
+                                <td><span class="price-val">$@pkg.Price.ToString("N2")</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn-view" onclick="openDetailsModal(this.closest('tr'), 'rider')" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: SHOP PACKAGES -->
+        <div class="tab-content" id="shop-tab">
+            <div class="table-card-wrapper">
+                <table class="payments-table" id="shopTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="logo" style="width: 70px;">Logo</th>
+                            <th class="sortable" data-sort="name">Shop Name</th>
+                            <th class="sortable" data-sort="email">Shop Email</th>
+                            <th class="sortable" data-sort="plan">Plan Details</th>
+                            <th class="sortable" data-sort="guid" style="max-width: 220px;">Confirmation Code</th>
+                            <th class="sortable" data-sort="status" style="width: 100px;">Status</th>
+                            <th class="sortable" data-sort="price" style="width: 110px;">Price</th>
+                            <th style="width: 80px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pkg in Model.ShopPackages)
+                        {
+                            var guid = pkg.ShopePachagePlan?.ConfirmationCode.ToString()?.ToLower() ?? "";
+                            var shopName = pkg.Shope?.Name ?? "—";
+                            <tr class="payment-row"
+                                data-guid="@guid"
+                                data-name="@shopName"
+                                data-email="@pkg.Shope?.Email"
+                                data-plan="@pkg.ShopePachagePlan?.Name"
+                                data-status="@pkg.Status.ToString().ToLower()"
+                                data-price="@pkg.Price"
+                                data-created="@pkg.CreatedDate?.ToString("yyyy-MM-dd HH:mm")"
+                                data-duration="@pkg.DurationInDays"
+                                data-photo="@pkg.Shope?.LogoUrl">
+                                <td>
+                                    <div class="avatar-cell">
+                                        @if (!string.IsNullOrEmpty(pkg.Shope?.LogoUrl))
+                                        {
+                                            <img src="data:image/png;base64,@pkg.Shope.LogoUrl" alt="@shopName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="avatar-cell-ph"><i class="fas fa-store"></i></div>
+                                        }
+                                    </div>
+                                </td>
+                                <td><span class="weight-bold">@shopName</span></td>
+                                <td><span class="text-muted">@(pkg.Shope?.Email ?? "—")</span></td>
+                                <td>
+                                    <div class="plan-details-info">
+                                        <span class="p-name">@(pkg.ShopePachagePlan?.Name ?? "—")</span>
+                                        <span class="p-days">@pkg.DurationInDays Days</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(guid))
+                                    {
+                                        <span class="code-badge">@guid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="val-muted">—</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (pkg.Status)
+                                    {
+                                        <span class="status-indicator active"><span class="dot"></span> Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-indicator inactive"><span class="dot"></span> Inactive</span>
+                                    }
+                                </td>
+                                <td><span class="price-val">$@pkg.Price.ToString("N2")</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn-view" onclick="openDetailsModal(this.closest('tr'), 'shop')" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: TRIP SUBSCRIPTIONS -->
+        <div class="tab-content" id="trip-tab">
+            <div class="table-card-wrapper">
+                <table class="payments-table" id="tripTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="logo" style="width: 70px;">Avatar</th>
+                            <th class="sortable" data-sort="name">Subscriber Name</th>
+                            <th class="sortable" data-sort="email">Subscriber Email</th>
+                            <th class="sortable" data-sort="trip-type">Trip Details</th>
+                            <th class="sortable" data-sort="guid" style="max-width: 220px;">Confirmation Code</th>
+                            <th class="sortable" data-sort="status" style="width: 100px;">Status</th>
+                            <th class="sortable" data-sort="price" style="width: 110px;">Cost</th>
+                            <th style="width: 80px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sub in Model.TripSubscriptions)
+                        {
+                            var guid = sub.Trip?.ConfirmationCode.ToString()?.ToLower() ?? "";
+                            var subscriberName = (sub.Subscriber?.DisplayName ?? $"{sub.Subscriber?.FirstName} {sub.Subscriber?.LastName}").Trim();
+                            var tripCost = sub.Trip?.Cost ?? 0;
+                            var tripDate = sub.Trip?.DateTime.ToString("yyyy-MM-dd HH:mm") ?? "—";
+                            <tr class="payment-row"
+                                data-guid="@guid"
+                                data-name="@subscriberName"
+                                data-email="@sub.Subscriber?.Email"
+                                data-plan="Trip Subscription"
+                                data-status="@sub.Status.ToString().ToLower()"
+                                data-price="@tripCost"
+                                data-created="@sub.CreatedDate?.ToString("yyyy-MM-dd HH:mm")"
+                                data-tripdate="@tripDate"
+                                data-triptype="@(sub.Trip?.TripType ?? "General")"
+                                data-originator="@(sub.Trip?.User?.DisplayName ?? "—")"
+                                data-photo="@sub.Subscriber?.PhotoUrl">
+                                <td>
+                                    <div class="avatar-cell">
+                                        @if (!string.IsNullOrEmpty(sub.Subscriber?.PhotoUrl))
+                                        {
+                                            <img src="data:image/png;base64,@sub.Subscriber.PhotoUrl" alt="@subscriberName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="avatar-cell-ph"><i class="fas fa-user"></i></div>
+                                        }
+                                    </div>
+                                </td>
+                                <td><span class="weight-bold">@subscriberName</span></td>
+                                <td><span class="text-muted">@(sub.Subscriber?.Email ?? "—")</span></td>
+                                <td>
+                                    <div class="plan-details-info">
+                                        <span class="p-name">@(sub.Trip?.TripType ?? "Trip Plan")</span>
+                                        <span class="p-days">@tripDate</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(guid))
+                                    {
+                                        <span class="code-badge">@guid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="val-muted">—</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (sub.Status)
+                                    {
+                                        <span class="status-indicator active"><span class="dot"></span> Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-indicator inactive"><span class="dot"></span> Unpaid</span>
+                                    }
+                                </td>
+                                <td><span class="price-val">$@tripCost.ToString("N2")</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn-view" onclick="openDetailsModal(this.closest('tr'), 'trip')" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ═══════════════ DETAILED VIEW OVERLAY MODAL ═══════════════ -->
+<div id="paymentDetailModal" class="modal-backdrop">
+    <div class="modal-content-card">
+        <!-- Header -->
+        <div class="modal-card-header">
+            <div class="modal-user-summary">
+                <div class="modal-avatar" id="mAvatarContainer">
+                    <img id="mAvatarImg" src="" alt="Payer avatar" style="display:none;" />
+                    <div id="mAvatarFallback" class="avatar-cell-ph"><i class="fas fa-user"></i></div>
+                </div>
+                <div>
+                    <h3 id="mName">—</h3>
+                    <span id="mEmail">—</span>
+                </div>
+            </div>
+            <button class="modal-close-btn" onclick="closeDetailsModal()">✕</button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-card-body">
+            <div class="details-grid-2col">
+                <div class="detail-item">
+                    <span class="lbl" data-i18n="payments_detail_type">Payment Type</span>
+                    <strong id="mPaymentType" class="val">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="lbl">Confirmation Code</span>
+                    <strong id="mGuid" class="val mono-badge">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="lbl" data-i18n="payments_detail_plan">Plan / Trip Title</span>
+                    <strong id="mPlanName" class="val">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="lbl">Status</span>
+                    <strong id="mStatus" class="val">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="lbl">Date Logged</span>
+                    <strong id="mDate" class="val">—</strong>
+                </div>
+
+                <div class="detail-item" id="durationContainer">
+                    <span class="lbl">Duration</span>
+                    <strong id="mDuration" class="val">—</strong>
+                </div>
+
+                <!-- Trip-Specific details wrapper -->
+                <div class="detail-item" id="tripDateContainer" style="display:none;">
+                    <span class="lbl">Trip Scheduled</span>
+                    <strong id="mTripDate" class="val">—</strong>
+                </div>
+                <div class="detail-item" id="tripOriginatorContainer" style="display:none;">
+                    <span class="lbl">Trip Creator</span>
+                    <strong id="mTripOriginator" class="val">—</strong>
+                </div>
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <div class="modal-cost-summary">
+                <span class="cost-lbl" data-i18n="payments_amount_paid">Amount Processed</span>
+                <h2 id="mPrice" class="cost-val">$0.00</h2>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-card-footer">
+            <button class="btn-modal-close" onclick="closeDetailsModal()" data-i18n="common_close">Close Details</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // TAB SYSTEM
+            const tabButtons = document.querySelectorAll(".tab-nav-btn");
+            const tabContents = document.querySelectorAll(".tab-content");
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const targetTabId = btn.getAttribute("data-tab");
+
+                    tabButtons.forEach(b => b.classList.remove("active"));
+                    tabContents.forEach(c => c.classList.remove("active"));
+
+                    btn.classList.add("active");
+                    document.getElementById(targetTabId).classList.add("active");
+
+                    // Rerun filters on tab switch
+                    runFilter();
+                });
+            });
+
+            // LIVE SEARCH & FILTERING
+            const textSearch = document.getElementById("paymentsSearchInput");
+            const guidSearch = document.getElementById("guidSearchInput");
+            const statusSelect = document.getElementById("statusFilterSelect");
+            const resultsIndicator = document.getElementById("filteredResultsCount");
+
+            function runFilter() {
+                const activeTab = document.querySelector(".tab-content.active");
+                const rows = activeTab.querySelectorAll(".payment-row");
+                const queryText = textSearch.value.toLowerCase().trim();
+                const queryGuid = guidSearch.value.toLowerCase().trim();
+                const statusFilter = statusSelect.value;
+
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const name = row.getAttribute("data-name").toLowerCase();
+                    const email = row.getAttribute("data-email").toLowerCase();
+                    const plan = row.getAttribute("data-plan").toLowerCase();
+                    const guid = row.getAttribute("data-guid").toLowerCase();
+                    const status = row.getAttribute("data-status"); // "true" / "false"
+
+                    // Text Filter match
+                    const matchesText = !queryText || 
+                        name.includes(queryText) || 
+                        email.includes(queryText) || 
+                        plan.includes(queryText);
+
+                    // GUID Filter match
+                    const matchesGuid = !queryGuid || guid.includes(queryGuid);
+
+                    // Status Filter match
+                    let matchesStatus = true;
+                    if (statusFilter === "active") {
+                        matchesStatus = (status === "true");
+                    } else if (statusFilter === "inactive") {
+                        matchesStatus = (status === "false");
+                    }
+
+                    // Apply Visibility
+                    if (matchesText && matchesGuid && matchesStatus) {
+                        row.style.display = "";
+                        visibleCount++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+
+                resultsIndicator.textContent = visibleCount;
+            }
+
+            textSearch.addEventListener("input", runFilter);
+            guidSearch.addEventListener("input", runFilter);
+            statusSelect.addEventListener("change", runFilter);
+
+            // INITIAL LAUNCH FILTER RUN
+            runFilter();
+
+            // TABLE SORTING SYSTEM
+            const sortableHeaders = document.querySelectorAll("th.sortable");
+            let sortDirections = {};
+
+            sortableHeaders.forEach(header => {
+                header.addEventListener("click", () => {
+                    const table = header.closest("table");
+                    const tbody = table.querySelector("tbody");
+                    const rowsArray = Array.from(tbody.querySelectorAll("tr"));
+                    const colIndex = Array.from(header.parentNode.children).indexOf(header);
+                    const sortKey = header.getAttribute("data-sort");
+
+                    // Toggle direction
+                    const currentDir = sortDirections[sortKey] || "asc";
+                    const newDir = currentDir === "asc" ? "desc" : "asc";
+                    sortDirections[sortKey] = newDir;
+
+                    // Update UI sort arrows
+                    table.querySelectorAll("th.sortable").forEach(th => th.classList.remove("asc", "desc"));
+                    header.classList.add(newDir);
+
+                    // Sort rows
+                    rowsArray.sort((rowA, rowB) => {
+                        let valA = getCellValue(rowA, colIndex, sortKey);
+                        let valB = getCellValue(rowB, colIndex, sortKey);
+
+                        if (sortKey === "price") {
+                            return newDir === "asc" ? valA - valB : valB - valA;
+                        }
+
+                        valA = valA.toString().toLowerCase();
+                        valB = valB.toString().toLowerCase();
+
+                        return newDir === "asc" 
+                            ? valA.localeCompare(valB) 
+                            : valB.localeCompare(valA);
+                    });
+
+                    // Re-append sorted rows
+                    rowsArray.forEach(row => tbody.appendChild(row));
+                });
+            });
+
+            function getCellValue(row, index, key) {
+                if (key === "price") {
+                    return parseFloat(row.getAttribute("data-price") || 0);
+                }
+                const cell = row.children[index];
+                return cell ? cell.textContent.trim() : "";
+            }
+        });
+
+        // MODAL MANAGEMENT
+        function openDetailsModal(row, type) {
+            const d = row.dataset;
+            
+            // Avatar
+            const imgEl = document.getElementById("mAvatarImg");
+            const fallbackEl = document.getElementById("mAvatarFallback");
+            if (d.photo && d.photo.trim() !== "") {
+                imgEl.src = "data:image/png;base64," + d.photo;
+                imgEl.style.display = "block";
+                fallbackEl.style.display = "none";
+            } else {
+                imgEl.style.display = "none";
+                fallbackEl.style.display = "flex";
+                // customize icon by type
+                fallbackEl.innerHTML = type === "shop" 
+                    ? '<i class="fas fa-store"></i>' 
+                    : '<i class="fas fa-user"></i>';
+            }
+
+            // Text info
+            document.getElementById("mName").textContent = d.name || "—";
+            document.getElementById("mEmail").textContent = d.email || "—";
+            document.getElementById("mGuid").textContent = d.guid || "—";
+            document.getElementById("mPlanName").textContent = d.plan || "—";
+            document.getElementById("mDate").textContent = d.created || "—";
+            
+            // Status label
+            const statusEl = document.getElementById("mStatus");
+            const isActive = d.status === "true";
+            if (isActive) {
+                statusEl.innerHTML = type === "trip"
+                    ? '<span class="status-indicator active"><span class="dot"></span> Paid</span>'
+                    : '<span class="status-indicator active"><span class="dot"></span> Active</span>';
+            } else {
+                statusEl.innerHTML = type === "trip"
+                    ? '<span class="status-indicator inactive"><span class="dot"></span> Unpaid</span>'
+                    : '<span class="status-indicator inactive"><span class="dot"></span> Inactive</span>';
+            }
+
+            // Cost
+            document.getElementById("mPrice").textContent = "$" + parseFloat(d.price || 0).toFixed(2);
+
+            // Type-Specific display
+            const paymentTypeEl = document.getElementById("mPaymentType");
+            const durationCont = document.getElementById("durationContainer");
+            const tripDateCont = document.getElementById("tripDateContainer");
+            const tripOrigCont = document.getElementById("tripOriginatorContainer");
+
+            if (type === "rider") {
+                paymentTypeEl.innerHTML = '<span class="mono-badge" style="color:#4A8CFF; background:rgba(74,140,255,0.08);">🏍 Rider Subscription</span>';
+                durationCont.style.display = "block";
+                document.getElementById("mDuration").textContent = (d.duration || "—") + " Days";
+                tripDateCont.style.display = "none";
+                tripOrigCont.style.display = "none";
+            } else if (type === "shop") {
+                paymentTypeEl.innerHTML = '<span class="mono-badge" style="color:#10C472; background:rgba(16,196,114,0.08);">🏢 Shop Subscription</span>';
+                durationCont.style.display = "block";
+                document.getElementById("mDuration").textContent = (d.duration || "—") + " Days";
+                tripDateCont.style.display = "none";
+                tripOrigCont.style.display = "none";
+            } else if (type === "trip") {
+                paymentTypeEl.innerHTML = '<span class="mono-badge" style="color:#a78bfa; background:rgba(167,139,250,0.08);">✈ Trip Fee</span>';
+                durationCont.style.display = "none";
+                tripDateCont.style.display = "block";
+                document.getElementById("mTripDate").textContent = d.tripdate || "—";
+                tripOrigCont.style.display = "block";
+                document.getElementById("mTripOriginator").textContent = d.originator || "—";
+            }
+
+            // Show backdrop
+            document.getElementById("paymentDetailModal").classList.add("open");
+        }
+
+        function closeDetailsModal() {
+            document.getElementById("paymentDetailModal").classList.remove("open");
+        }
+
+        // Close on outside click
+        document.getElementById("paymentDetailModal").addEventListener("click", function (e) {
+            if (e.target === this) closeDetailsModal();
+        });
+    </script>
+}
