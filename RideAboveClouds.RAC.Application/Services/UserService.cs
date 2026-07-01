@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -169,7 +169,7 @@ namespace RideAboveClouds.RAC.Application.Services
         {
             var users = await _userRepository.GetAllAsync();
 
-            var applicationUsers = await _userServiceIdentity.GetUsersAsync();
+            var applicationUsers = await _userServiceIdentity.GetUsersAsync("Rider");
 
             var subscriptionTrips =
                 await _subscriptionTripRepository.GetAllSubscriptionTripsWithDetailesAsync();

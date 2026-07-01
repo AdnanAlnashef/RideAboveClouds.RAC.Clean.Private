@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
@@ -151,6 +151,20 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             await _client.UserDELETEAsync(id);
 
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> RiderRankings()
+        {
+            try
+            {
+                var topRiders = await _client.GetFirst100UsersAsync();
+                return View(topRiders);
+            }
+            catch (Exception)
+            {
+                return View(new List<UserForMobileApplicationDto>());
+            }
         }
     }
 }

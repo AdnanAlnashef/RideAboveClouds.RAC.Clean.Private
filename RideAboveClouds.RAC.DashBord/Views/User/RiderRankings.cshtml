@@ -1,0 +1,411 @@
+@using RideAboveClouds.RAC.DashBord.Services.Base
+@model ICollection<UserForMobileApplicationDto>
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var ridersList = Model.ToList();
+    var first = ridersList.Count > 0 ? ridersList[0] : null;
+    var second = ridersList.Count > 1 ? ridersList[1] : null;
+    var third = ridersList.Count > 2 ? ridersList[2] : null;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/User/RiderRankings.css" asp-append-version="true" />
+}
+
+<div class="rankings-container">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header-rank">
+        <div class="header-titles">
+            <h2 data-i18n="rankings_title">Rider Rankings</h2>
+            <p class="subtitle" data-i18n="rankings_subtitle">Leaderboard of the top 100 active riders</p>
+        </div>
+        <div class="trophy-badge">
+            <i class="fas fa-trophy gold-trophy-icon"></i>
+        </div>
+    </div>
+
+    <!-- PODIUM SECTION (TOP 3) -->
+    @if (ridersList.Count > 0)
+    {
+        <div class="podium-section">
+            <div class="podium-wrapper">
+
+                <!-- 2nd PLACE (SILVER) -->
+                @if (second != null)
+                {
+                    <div class="podium-spot spot-silver">
+                        <div class="rider-avatar-container">
+                            @if (!string.IsNullOrEmpty(second.PhotoUrl))
+                            {
+                                <img src="data:image/png;base64,@second.PhotoUrl" alt="@second.FirstName" class="podium-avatar" />
+                            }
+                            else
+                            {
+                                <div class="podium-avatar-placeholder">@(second.FirstName.Substring(0, 1) + second.LastName.Substring(0, 1))</div>
+                            }
+                            <span class="rank-badge badge-silver">2</span>
+                        </div>
+                        <div class="rider-details">
+                            <span class="rider-name">@second.FirstName @second.LastName</span>
+                            <span class="rider-stat">@second.TotalKM.ToString("N1") KM</span>
+                        </div>
+                        <div class="podium-pedestal pedestal-silver">
+                            <div class="rank-number" data-i18n="rankings_podium_silver">2nd Place</div>
+                            <button class="view-podium-profile-btn" onclick="openProfileModal(this)"
+                                    data-id="@second.Id"
+                                    data-name="@second.FirstName @second.LastName"
+                                    data-display="@second.DisplayName"
+                                    data-phone="@second.PhoneNumber"
+                                    data-km="@second.TotalKM.ToString("N1")"
+                                    data-trips="@second.TripNumber"
+                                    data-exp="@second.ExperianceYears"
+                                    data-gov="@(second.Governorate?.Name ?? "N/A")"
+                                    data-active="@second.IsActive.ToString().ToLower()"
+                                    data-photo="@second.PhotoUrl">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                <!-- 1st PLACE (GOLD) -->
+                @if (first != null)
+                {
+                    <div class="podium-spot spot-gold">
+                        <div class="crown-icon-container">
+                            <i class="fas fa-crown gold-crown"></i>
+                        </div>
+                        <div class="rider-avatar-container">
+                            @if (!string.IsNullOrEmpty(first.PhotoUrl))
+                            {
+                                <img src="data:image/png;base64,@first.PhotoUrl" alt="@first.FirstName" class="podium-avatar" />
+                            }
+                            else
+                            {
+                                <div class="podium-avatar-placeholder">@(first.FirstName.Substring(0, 1) + first.LastName.Substring(0, 1))</div>
+                            }
+                            <span class="rank-badge badge-gold">1</span>
+                        </div>
+                        <div class="rider-details">
+                            <span class="rider-name">@first.FirstName @first.LastName</span>
+                            <span class="rider-stat">@first.TotalKM.ToString("N1") KM</span>
+                        </div>
+                        <div class="podium-pedestal pedestal-gold">
+                            <div class="rank-number" data-i18n="rankings_podium_gold">1st Place</div>
+                            <button class="view-podium-profile-btn" onclick="openProfileModal(this)"
+                                    data-id="@first.Id"
+                                    data-name="@first.FirstName @first.LastName"
+                                    data-display="@first.DisplayName"
+                                    data-phone="@first.PhoneNumber"
+                                    data-km="@first.TotalKM.ToString("N1")"
+                                    data-trips="@first.TripNumber"
+                                    data-exp="@first.ExperianceYears"
+                                    data-gov="@(first.Governorate?.Name ?? "N/A")"
+                                    data-active="@first.IsActive.ToString().ToLower()"
+                                    data-photo="@first.PhotoUrl">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                <!-- 3rd PLACE (BRONZE) -->
+                @if (third != null)
+                {
+                    <div class="podium-spot spot-bronze">
+                        <div class="rider-avatar-container">
+                            @if (!string.IsNullOrEmpty(third.PhotoUrl))
+                            {
+                                <img src="data:image/png;base64,@third.PhotoUrl" alt="@third.FirstName" class="podium-avatar" />
+                            }
+                            else
+                            {
+                                <div class="podium-avatar-placeholder">@(third.FirstName.Substring(0, 1) + third.LastName.Substring(0, 1))</div>
+                            }
+                            <span class="rank-badge badge-bronze">3</span>
+                        </div>
+                        <div class="rider-details">
+                            <span class="rider-name">@third.FirstName @third.LastName</span>
+                            <span class="rider-stat">@third.TotalKM.ToString("N1") KM</span>
+                        </div>
+                        <div class="podium-pedestal pedestal-bronze">
+                            <div class="rank-number" data-i18n="rankings_podium_bronze">3rd Place</div>
+                            <button class="view-podium-profile-btn" onclick="openProfileModal(this)"
+                                    data-id="@third.Id"
+                                    data-name="@third.FirstName @third.LastName"
+                                    data-display="@third.DisplayName"
+                                    data-phone="@third.PhoneNumber"
+                                    data-km="@third.TotalKM.ToString("N1")"
+                                    data-trips="@third.TripNumber"
+                                    data-exp="@third.ExperianceYears"
+                                    data-gov="@(third.Governorate?.Name ?? "N/A")"
+                                    data-active="@third.IsActive.ToString().ToLower()"
+                                    data-photo="@third.PhotoUrl">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state-rankings">
+            <i class="fas fa-users-slash empty-icon"></i>
+            <h3 data-i18n="common_no_results">No Results Found</h3>
+            <p data-i18n="notifications_empty_subtitle">No rankings available at the moment.</p>
+        </div>
+    }
+
+    <!-- VERTICAL LEADERBOARD LIST (RANKS 4 TO 100) -->
+    @if (ridersList.Count > 3)
+    {
+        <div class="leaderboard-card">
+            <div class="table-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th class="col-rank">#</th>
+                            <th class="col-photo" data-i18n="common_photo">Photo</th>
+                            <th class="col-name" data-i18n="common_name">Name</th>
+                            <th class="col-gov" data-i18n="rider_profile_governorate">Governorate</th>
+                            <th class="col-distance" data-i18n="rider_profile_distance">Total Distance</th>
+                            <th class="col-trips" data-i18n="rider_profile_trips">Total Trips</th>
+                            <th class="col-action" data-i18n="common_actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 3; i < ridersList.Count; i++)
+                        {
+                            var rider = ridersList[i];
+                            var rankNumber = i + 1;
+                            <tr class="leaderboard-row">
+                                <td class="col-rank">
+                                    <span class="rank-list-badge">@rankNumber</span>
+                                </td>
+                                <td class="col-photo">
+                                    @if (!string.IsNullOrEmpty(rider.PhotoUrl))
+                                    {
+                                        <img src="data:image/png;base64,@rider.PhotoUrl" alt="@rider.FirstName" class="list-avatar" />
+                                    }
+                                    else
+                                    {
+                                        <div class="list-avatar-placeholder">@(rider.FirstName.Substring(0, 1) + rider.LastName.Substring(0, 1))</div>
+                                    }
+                                </td>
+                                <td class="col-name">
+                                    <div class="name-info">
+                                        <span class="full-name">@rider.FirstName @rider.LastName</span>
+                                        <span class="display-name">@@@rider.DisplayName</span>
+                                    </div>
+                                </td>
+                                <td class="col-gov">
+                                    <span class="gov-badge">@(rider.Governorate?.Name ?? "N/A")</span>
+                                </td>
+                                <td class="col-distance">
+                                    <strong class="distance-text">@rider.TotalKM.ToString("N1")</strong> <small>KM</small>
+                                </td>
+                                <td class="col-trips">
+                                    <span class="trips-count">@rider.TripNumber</span>
+                                </td>
+                                <td class="col-action">
+                                    <button class="btn-view-profile-table" onclick="openProfileModal(this)"
+                                            data-id="@rider.Id"
+                                            data-name="@rider.FirstName @rider.LastName"
+                                            data-display="@rider.DisplayName"
+                                            data-phone="@rider.PhoneNumber"
+                                            data-km="@rider.TotalKM.ToString("N1")"
+                                            data-trips="@rider.TripNumber"
+                                            data-exp="@rider.ExperianceYears"
+                                            data-gov="@(rider.Governorate?.Name ?? "N/A")"
+                                            data-active="@rider.IsActive.ToString().ToLower()"
+                                            data-photo="@rider.PhotoUrl">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+</div>
+
+<!-- USER PROFILE OVERLAY MODAL -->
+<div class="modal-overlay" id="profileModal" onclick="closeProfileModalOnBackdrop(event)">
+    <div class="profile-card-modal">
+        <!-- Close Button -->
+        <button class="modal-close-btn" onclick="closeProfileModal()">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <!-- Profile Card Header (Vibrant Banner) -->
+        <div class="modal-profile-header">
+            <div class="profile-avatar-wrapper">
+                <img id="modalAvatar" src="" alt="Profile Image" class="modal-avatar" />
+                <div id="modalAvatarPlaceholder" class="modal-avatar-placeholder"></div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="modal-profile-body">
+            <h3 id="modalName" class="profile-title">Full Name</h3>
+            <p id="modalDisplay" class="profile-handle">@@username</p>
+
+            <div class="profile-badges-row">
+                <span id="modalActiveBadge" class="status-badge">Active</span>
+                <span class="role-badge" data-i18n="user_role_rider">Rider</span>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="profile-stats-grid">
+                <!-- Stat Card: Trips -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper color-trips">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-values">
+                        <span class="stat-label" data-i18n="rider_profile_trips">Total Trips</span>
+                        <strong id="modalTrips" class="stat-number">0</strong>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Distance -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper color-distance">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="stat-values">
+                        <span class="stat-label" data-i18n="rider_profile_distance">Total Distance</span>
+                        <strong class="stat-number"><span id="modalDistance">0</span> <small class="km-label">KM</small></strong>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Governorate -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper color-gov">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stat-values">
+                        <span class="stat-label" data-i18n="rider_profile_governorate">Governorate</span>
+                        <strong id="modalGov" class="stat-number">N/A</strong>
+                    </div>
+                </div>
+
+                <!-- Stat Card: Experience -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper color-exp">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-values">
+                        <span class="stat-label" data-i18n="rider_profile_exp">Experience</span>
+                        <strong class="stat-number"><span id="modalExp">0</span> <small class="exp-years-label" data-i18n="rider_profile_years">Years</small></strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact info -->
+            <div class="profile-contact-section">
+                <div class="contact-item">
+                    <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
+                    <div class="contact-details">
+                        <span class="contact-label" data-i18n="rider_profile_phone">Phone Number</span>
+                        <strong id="modalPhone" class="contact-value">+000 000000</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-profile-footer">
+            <button class="btn btn-close" onclick="closeProfileModal()" data-i18n="common_close">Close</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openProfileModal(btnElement) {
+            const name = btnElement.getAttribute('data-name');
+            const display = btnElement.getAttribute('data-display');
+            const phone = btnElement.getAttribute('data-phone');
+            const km = btnElement.getAttribute('data-km');
+            const trips = btnElement.getAttribute('data-trips');
+            const exp = btnElement.getAttribute('data-exp');
+            const gov = btnElement.getAttribute('data-gov');
+            const active = btnElement.getAttribute('data-active') === 'true';
+            const photo = btnElement.getAttribute('data-photo');
+
+            // Populate text/numbers
+            document.getElementById('modalName').textContent = name;
+            document.getElementById('modalDisplay').textContent = '@@' + display;
+            document.getElementById('modalPhone').textContent = phone || 'N/A';
+            document.getElementById('modalDistance').textContent = km;
+            document.getElementById('modalTrips').textContent = trips;
+            document.getElementById('modalExp').textContent = exp;
+            document.getElementById('modalGov').textContent = gov;
+
+            // Handle Active Status Badge
+            const activeBadge = document.getElementById('modalActiveBadge');
+            if (active) {
+                activeBadge.textContent = 'Active';
+                activeBadge.className = 'status-badge status-active';
+                activeBadge.setAttribute('data-i18n', 'common_active');
+            } else {
+                activeBadge.textContent = 'Inactive';
+                activeBadge.className = 'status-badge status-inactive';
+                activeBadge.setAttribute('data-i18n', 'common_inactive');
+            }
+
+            // Handle Avatar (Base64 or Initials)
+            const imgEl = document.getElementById('modalAvatar');
+            const placeholderEl = document.getElementById('modalAvatarPlaceholder');
+
+            if (photo && photo.trim() !== '') {
+                imgEl.src = 'data:image/png;base64,' + photo;
+                imgEl.style.display = 'block';
+                placeholderEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                placeholderEl.style.display = 'flex';
+                // Get initials
+                const names = name.split(' ');
+                const initials = (names[0] ? names[0].charAt(0) : '') + (names[1] ? names[1].charAt(0) : '');
+                placeholderEl.textContent = initials.toUpperCase();
+            }
+
+            // Run client translation trigger if available
+            if (window.RAC_I18N && typeof window.RAC_I18N.updateTexts === 'function') {
+                window.RAC_I18N.updateTexts();
+            } else {
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    // we don't have a direct translate call, but updateTexts reads elements with data-i18n
+                });
+            }
+
+            // Show Modal with Fade-In
+            const modal = document.getElementById('profileModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Lock background scrolling
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        function closeProfileModalOnBackdrop(event) {
+            if (event.target === document.getElementById('profileModal')) {
+                closeProfileModal();
+            }
+        }
+    </script>
+}
