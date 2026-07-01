@@ -79,6 +79,7 @@ window.RAC_I18N_EN = {
     "layout_nav_dashboard": "Dashboard",
     "layout_nav_users": "Users",
     "layout_nav_payment_point": "Payment Point",
+    "layout_nav_sponsoring_company": "Sponsoring Companies",
     "layout_nav_shop_plans": "Shop Plans",
     "layout_nav_rider_plans": "Rider Plans",
     "layout_nav_governorate": "Governorate",

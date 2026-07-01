@@ -79,6 +79,7 @@ window.RAC_I18N_AR = {
     "layout_nav_dashboard": "لوحة التحكم",
     "layout_nav_users": "المستخدمين",
     "layout_nav_payment_point": "نقاط الدفع",
+    "layout_nav_sponsoring_company": "الشركات الراعية",
     "layout_nav_shop_plans": "خطط المتاجر",
     "layout_nav_rider_plans": "خطط الراكب",
     "layout_nav_governorate": "المحافظات",

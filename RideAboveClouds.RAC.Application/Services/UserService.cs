@@ -155,12 +155,15 @@ namespace RideAboveClouds.RAC.Application.Services
         {
             var userDomain = await _userRepository.GetUserByApplicationUserIdAsync(applicationUserId);
 
-            var userDto = _mapper.Map<UserDto>(userDomain);
+            var userDto = await _userServiceIdentity.GetUserByIdAsync(applicationUserId);
 
-            userDto = await _userServiceIdentity.GetUserByIdAsync(userDomain.ApplicationUserId);
-            userDto.Id = userDomain.Id;
-            userDto.ExperianceYears = userDomain.ExperianceYears;
-            userDto.ApplicationUserId = userDomain.ApplicationUserId;
+            if (userDomain != null)
+            {
+                userDto.Id = userDomain.Id;
+                userDto.ExperianceYears = userDomain.ExperianceYears;
+            }
+
+            userDto.ApplicationUserId = applicationUserId;
 
             return userDto;
         }

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
@@ -12,9 +12,25 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             _client = client;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? id = null)
         {
-            var companies = await _client.SponsoringCompanyAllAsync();
+            ICollection<SponsoringCompanyDto> companies = await _client.SponsoringCompanyAllAsync();
+
+            if (!string.IsNullOrWhiteSpace(id))
+            {
+                try
+                {
+                    var admin = await _client.GetByApplicationUserIdAsync(id);
+                    companies = companies
+                        .Where(c => c.CompanyActor != null && c.CompanyActor.GovernorateId == admin.GovernorateId)
+                        .ToList();
+                }
+                catch (Exception)
+                {
+                    companies = new List<SponsoringCompanyDto>();
+                }
+            }
+
             return View(companies);
         }
 

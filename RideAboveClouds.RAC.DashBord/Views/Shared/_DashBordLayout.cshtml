@@ -83,6 +83,28 @@
                         <span data-i18n="layout_nav_payment_point">Payment Point</span>
                     </a>
                 }
+                @if (TokenHelper.GetRole() == "SuperAdmin")
+                {
+                    <a asp-controller="SponsoringCompany" asp-action="Index" data-id="sponsoringcompanies">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" />
+                            <path d="M7 22V14h10v8" />
+                            <path d="M9 8h2v2H9V8zm4 0h2v2h-2V8zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z" />
+                        </svg>
+                        <span data-i18n="layout_nav_sponsoring_company">Sponsoring Companies</span>
+                    </a>
+                }
+                @if (TokenHelper.GetRole() == "Administrator")
+                {
+                    <a asp-controller="SponsoringCompany" asp-action="Index" asp-route-id="@TokenHelper.GetUserId()" data-id="sponsoringcompanies">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" />
+                            <path d="M7 22V14h10v8" />
+                            <path d="M9 8h2v2H9V8zm4 0h2v2h-2V8zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z" />
+                        </svg>
+                        <span data-i18n="layout_nav_sponsoring_company">Sponsoring Companies</span>
+                    </a>
+                }
                 @if(TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator")
                 {
                     <a asp-controller="ShopePackagePlan" asp-action="Index" data-id="plans">
