@@ -1,0 +1,451 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <partial name="_RacHead" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/views/Auth/Register.css" asp-append-version="true" />
+</head>
+<body class="rac-auth-page">
+
+    <!-- Background Grid & Glows -->
+    <div class="bg-layer">
+        <div class="bg-grid"></div>
+        <div class="bg-glow-1"></div>
+    </div>
+
+    <div class="register-card">
+        <!-- Lang & Theme Toggles -->
+        <div class="rac-toggles-container">
+            <partial name="_ThemeToggle" view-data='new ViewDataDictionary(ViewData) { { "ThemeBtnClass", "rac-theme-toggle-btn" } }' />
+            <partial name="_LangToggle" />
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-mark">
+                <partial name="_RacBikeIcon" />
+            </div>
+            <div class="title-block">
+                <div class="brand-name rac-brand" lang="en" dir="ltr" data-i18n="app_brand_name">Ride Above Clouds</div>
+                <div class="brand-sub" data-i18n="auth_register_title">Create New Account</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Errors and Messages -->
+        <partial name="_RacSessionAlert" />
+        <partial name="_RacInfoAlert" />
+
+        <!-- Step 1: Select Role -->
+        <div class="role-section-title" data-i18n="auth_select_role">Select Your Role</div>
+        
+        <div class="role-grid">
+            <!-- Rider -->
+            <div class="role-card" data-role="rider">
+                <div class="role-icon"><i class="fas fa-user"></i></div>
+                <div class="role-name" data-i18n="role_rider_title">Passenger</div>
+                <div class="role-desc" data-i18n="role_rider_desc">Book trips, track rides, and travel above the clouds with ease.</div>
+            </div>
+            <!-- Payment Point -->
+            <div class="role-card" data-role="payment">
+                <div class="role-icon"><i class="fas fa-credit-card"></i></div>
+                <div class="role-name" data-i18n="role_payment_title">Payment Point</div>
+                <div class="role-desc" data-i18n="role_payment_desc">Manage payments, top up passenger wallets, and earn commission.</div>
+            </div>
+            <!-- Sponsoring Company -->
+            <div class="role-card" data-role="company">
+                <div class="role-icon"><i class="fas fa-building"></i></div>
+                <div class="role-name" data-i18n="role_company_title">Sponsoring Company</div>
+                <div class="role-desc" data-i18n="role_company_desc">Sponsor employee trips, manage company budget, and view analytics.</div>
+            </div>
+            <!-- Supervisor -->
+            <div class="role-card" data-role="supervisor">
+                <div class="role-icon"><i class="fas fa-user-shield"></i></div>
+                <div class="role-name" data-i18n="role_supervisor_title">Supervisor</div>
+                <div class="role-desc" data-i18n="role_supervisor_desc">Monitor and manage regional trips, drivers, and payment points.</div>
+            </div>
+        </div>
+
+        <!-- Forms Container -->
+        
+        <!-- RIDER FORM -->
+        <div class="form-container" id="form-rider">
+            <form method="post" asp-controller="Auth" asp-action="RegisterRider" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_first_name">First Name</label>
+                        <input class="form-control-input" type="text" name="FirstName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_last_name">Last Name</label>
+                        <input class="form-control-input" type="text" name="LastName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_display_name">Display Name</label>
+                        <input class="form-control-input" type="text" name="DisplayName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_username">Username</label>
+                        <input class="form-control-input" type="text" name="UserName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_email">Email</label>
+                        <input class="form-control-input" type="email" name="Email" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_password">Password</label>
+                        <input class="form-control-input" type="password" name="Password" required minlength="8" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_national_id">National ID</label>
+                        <input class="form-control-input" type="text" name="NationalId" required minlength="11" maxlength="11" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_phone_number">Phone Number</label>
+                        <input class="form-control-input" type="text" name="PhoneNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_governorate">Governorate</label>
+                        <select name="GovernorateId" class="form-control-input" required>
+                            <option value="" data-i18n="auth_select_gov">Select Governorate</option>
+                            @if (ViewBag.Governorates != null)
+                            {
+                                foreach (var gov in ViewBag.Governorates)
+                                {
+                                    <option value="@gov.Id">@gov.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_experience_years">Experience Years</label>
+                        <input class="form-control-input" type="number" name="ExperianceYears" value="0" min="0" required />
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label" data-i18n="common_photo">Photo</label>
+                        <div class="file-upload-wrapper">
+                            <label class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span data-i18n="common_choose_file">Choose Photo</span>
+                                <input type="file" name="PhotoFile" accept="image/*" style="display:none;" />
+                            </label>
+                            <span class="file-name-preview"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="auth_register_btn">Register Account</button>
+            </form>
+        </div>
+
+        <!-- PAYMENT POINT FORM -->
+        <div class="form-container" id="form-payment">
+            <form method="post" asp-controller="Auth" asp-action="RegisterPaymentPoint" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_first_name">First Name</label>
+                        <input class="form-control-input" type="text" name="FirstName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_last_name">Last Name</label>
+                        <input class="form-control-input" type="text" name="LastName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_display_name">Display Name</label>
+                        <input class="form-control-input" type="text" name="DisplayName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_username">Username</label>
+                        <input class="form-control-input" type="text" name="UserName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_email">Email</label>
+                        <input class="form-control-input" type="email" name="Email" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_password">Password</label>
+                        <input class="form-control-input" type="password" name="Password" required minlength="8" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_national_id">National ID</label>
+                        <input class="form-control-input" type="text" name="NationalId" required minlength="11" maxlength="11" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_phone_number">Phone Number</label>
+                        <input class="form-control-input" type="text" name="PhoneNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_governorate">Governorate</label>
+                        <select name="GovernorateId" class="form-control-input" required>
+                            <option value="" data-i18n="auth_select_gov">Select Governorate</option>
+                            @if (ViewBag.Governorates != null)
+                            {
+                                foreach (var gov in ViewBag.Governorates)
+                                {
+                                    <option value="@gov.Id">@gov.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_experience_years">Experience Years</label>
+                        <input class="form-control-input" type="number" name="ExperianceYears" value="0" min="0" required />
+                    </div>
+                    
+                    <!-- Payment Point Specific Fields -->
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_cash_point_name">Cash Point Name</label>
+                        <input class="form-control-input" type="text" name="CashPointName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_address">Address</label>
+                        <input class="form-control-input" type="text" name="Address" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_latitude">Latitude</label>
+                        <input class="form-control-input" type="number" step="any" name="Latitude" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_longitude">Longitude</label>
+                        <input class="form-control-input" type="number" step="any" name="Longitude" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_wallet_balance">Wallet Balance</label>
+                        <input class="form-control-input" type="number" step="any" name="WalletBalance" value="0" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_commission_rate">Commission Rate</label>
+                        <input class="form-control-input" type="number" step="any" name="CommissionRate" value="0.05" readonly />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label" data-i18n="common_photo">Photo</label>
+                        <div class="file-upload-wrapper">
+                            <label class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span data-i18n="common_choose_file">Choose Photo</span>
+                                <input type="file" name="PhotoFile" accept="image/*" style="display:none;" />
+                            </label>
+                            <span class="file-name-preview"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="auth_register_btn">Register Account</button>
+            </form>
+        </div>
+
+        <!-- SPONSORING COMPANY FORM -->
+        <div class="form-container" id="form-company">
+            <form method="post" asp-controller="Auth" asp-action="RegisterCompany" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_first_name">First Name</label>
+                        <input class="form-control-input" type="text" name="FirstName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_last_name">Last Name</label>
+                        <input class="form-control-input" type="text" name="LastName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_display_name">Display Name</label>
+                        <input class="form-control-input" type="text" name="DisplayName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_username">Username</label>
+                        <input class="form-control-input" type="text" name="UserName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_email">Email</label>
+                        <input class="form-control-input" type="email" name="Email" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_password">Password</label>
+                        <input class="form-control-input" type="password" name="Password" required minlength="8" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_national_id">National ID</label>
+                        <input class="form-control-input" type="text" name="NationalId" required minlength="11" maxlength="11" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_phone_number">Phone Number</label>
+                        <input class="form-control-input" type="text" name="PhoneNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_governorate">Governorate</label>
+                        <select name="GovernorateId" class="form-control-input" required>
+                            <option value="" data-i18n="auth_select_gov">Select Governorate</option>
+                            @if (ViewBag.Governorates != null)
+                            {
+                                foreach (var gov in ViewBag.Governorates)
+                                {
+                                    <option value="@gov.Id">@gov.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_experience_years">Experience Years</label>
+                        <input class="form-control-input" type="number" name="ExperianceYears" value="0" min="0" required />
+                    </div>
+
+                    <!-- Company Specific Fields -->
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_company_name">Company Name</label>
+                        <input class="form-control-input" type="text" name="CompanyName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_official_email">Official Email</label>
+                        <input class="form-control-input" type="email" name="EmailOfficial" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_official_number">Official Phone Number</label>
+                        <input class="form-control-input" type="text" name="OfficialNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_tax_number">Tax Number</label>
+                        <input class="form-control-input" type="text" name="TaxNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_commercial_reg">Commercial Registration Number</label>
+                        <input class="form-control-input" type="text" name="CommercialRegistrationNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_address">Address</label>
+                        <input class="form-control-input" type="text" name="Address" required />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label" data-i18n="common_photo">Photo</label>
+                        <div class="file-upload-wrapper">
+                            <label class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span data-i18n="common_choose_file">Choose Photo</span>
+                                <input type="file" name="PhotoFile" accept="image/*" style="display:none;" />
+                            </label>
+                            <span class="file-name-preview"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="auth_register_btn">Register Account</button>
+            </form>
+        </div>
+
+        <!-- SUPERVISOR FORM -->
+        <div class="form-container" id="form-supervisor">
+            <form method="post" asp-controller="Auth" asp-action="RegisterSupervisor" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_first_name">First Name</label>
+                        <input class="form-control-input" type="text" name="FirstName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_last_name">Last Name</label>
+                        <input class="form-control-input" type="text" name="LastName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_display_name">Display Name</label>
+                        <input class="form-control-input" type="text" name="DisplayName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_username">Username</label>
+                        <input class="form-control-input" type="text" name="UserName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_email">Email</label>
+                        <input class="form-control-input" type="email" name="Email" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_password">Password</label>
+                        <input class="form-control-input" type="password" name="Password" required minlength="8" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_national_id">National ID</label>
+                        <input class="form-control-input" type="text" name="NationalId" required minlength="11" maxlength="11" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_phone_number">Phone Number</label>
+                        <input class="form-control-input" type="text" name="PhoneNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_governorate">Governorate</label>
+                        <select name="GovernorateId" class="form-control-input" required>
+                            <option value="" data-i18n="auth_select_gov">Select Governorate</option>
+                            @if (ViewBag.Governorates != null)
+                            {
+                                foreach (var gov in ViewBag.Governorates)
+                                {
+                                    <option value="@gov.Id">@gov.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="label_experience_years">Experience Years</label>
+                        <input class="form-control-input" type="number" name="ExperianceYears" value="0" min="0" required />
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label" data-i18n="common_photo">Photo</label>
+                        <div class="file-upload-wrapper">
+                            <label class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span data-i18n="common_choose_file">Choose Photo</span>
+                                <input type="file" name="PhotoFile" accept="image/*" style="display:none;" />
+                            </label>
+                            <span class="file-name-preview"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="auth_register_btn">Register Account</button>
+            </form>
+        </div>
+
+    </div>
+
+    <partial name="_I18nPartial" />
+    <script src="~/js/layout-theme.js" asp-append-version="true"></script>
+    
+    <script>
+        // Tab switching logic for cards
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Toggle active card CSS
+                document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+
+                // Get role identifier
+                const role = card.getAttribute('data-role');
+
+                // Toggle active form container CSS
+                document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
+                const targetForm = document.getElementById(`form-${role}`);
+                if (targetForm) {
+                    targetForm.classList.add('active');
+                }
+            });
+        });
+
+        // Track file inputs select preview filename
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const fileName = e.target.files[0]?.name || '';
+                const preview = e.target.closest('.file-upload-wrapper').querySelector('.file-name-preview');
+                if (preview) {
+                    preview.textContent = fileName;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

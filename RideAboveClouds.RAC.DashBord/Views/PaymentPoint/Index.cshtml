@@ -10,11 +10,90 @@
     <link rel="stylesheet" href="~/css/views/PaymentPoint/Index.css" asp-append-version="true" />
 }
 
+<!-- ───── SVG ICON SPRITES ───── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- card / payment point -->
+    <symbol id="ico-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+        <line x1="1" y1="10" x2="23" y2="10" />
+    </symbol>
+    <!-- store / point -->
+    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 20a1 1 0 0 0 1-1V8.5a1 1 0 0 0-.3-.7l-4-4a1 1 0 0 0-.7-.3H8a1 1 0 0 0-.7.3l-4 4a1 1 0 0 0-.3.7V19a1 1 0 0 0 1 1h16z" />
+        <path d="M3 8h18" />
+        <path d="M16 12a4 4 0 0 1-8 0" />
+    </symbol>
+    <!-- check circle -->
+    <symbol id="ico-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+    </symbol>
+    <!-- wallet -->
+    <symbol id="ico-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" />
+        <path d="M4 6v12a2 2 0 0 0 2 2h14v-4" />
+        <path d="M18 12a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4v-6H18z" />
+    </symbol>
+    <!-- trending up / chart -->
+    <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+        <polyline points="17 6 23 6 23 12" />
+    </symbol>
+    <!-- search -->
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </symbol>
+    <!-- eye / details -->
+    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <!-- toggle-on -->
+    <symbol id="ico-toggle-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <polyline points="9 12 11 14 15 10" />
+    </symbol>
+    <!-- toggle-off -->
+    <symbol id="ico-toggle-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <line x1="9" y1="9" x2="15" y2="15" />
+        <line x1="15" y1="9" x2="9" y2="15" />
+    </symbol>
+    <!-- edit / pencil -->
+    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </symbol>
+    <!-- trash -->
+    <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    </symbol>
+    <!-- warning triangle -->
+    <symbol id="ico-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+    </symbol>
+    <!-- dollar sign -->
+    <symbol id="ico-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="1" x2="12" y2="23" />
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </symbol>
+</svg>
+
 <div class="page">
 
     <div class="page-header">
         <div class="page-title">
-            <h2>💳 <span data-i18n="payment_point_index_title">Payment Points</span></h2>
+            <h2>
+                <svg width="22" height="22" style="color:var(--color-primary); margin-right: 8px; vertical-align: middle; stroke: currentColor; fill: none;"><use href="#ico-card" /></svg>
+                <span data-i18n="payment_point_index_title" style="vertical-align: middle;">Payment Points</span>
+            </h2>
             <span style="color: var(--text-muted); font-size: 13px;" data-i18n="payment_point_index_subtitle">Manage cash points & commissions</span>
         </div>
         <a class="btn" asp-controller="PaymentPoint" asp-action="AddPaymentPoint" data-i18n="payment_point_add">
@@ -25,22 +104,30 @@
     <!-- Stats Cards -->
     <div class="stats">
         <div class="card">
-            <span class="card-icon">🏪</span>
+            <span class="card-icon" style="color: #3b82f6; display: flex; align-items: center; height: 28px; margin-bottom: 10px;">
+                <svg width="24" height="24" style="stroke: currentColor; fill: none;"><use href="#ico-store" /></svg>
+            </span>
             <h3>@Model.Count()</h3>
             <span data-i18n="payment_point_total_points">Total Points</span>
         </div>
         <div class="card">
-            <span class="card-icon">✅</span>
+            <span class="card-icon" style="color: #22c55e; display: flex; align-items: center; height: 28px; margin-bottom: 10px;">
+                <svg width="24" height="24" style="stroke: currentColor; fill: none;"><use href="#ico-active" /></svg>
+            </span>
             <h3>@Model.Count(p => p.IsActivePoint)</h3>
             <span data-i18n="payment_point_active_points">Active Points</span>
         </div>
         <div class="card">
-            <span class="card-icon">💰</span>
+            <span class="card-icon" style="color: #10b981; display: flex; align-items: center; height: 28px; margin-bottom: 10px;">
+                <svg width="24" height="24" style="stroke: currentColor; fill: none;"><use href="#ico-wallet" /></svg>
+            </span>
             <h3>@Model.Sum(p => p.WalletBalance).ToString("N0")</h3>
             <span data-i18n="payment_point_total_wallet">Total Wallet Balance</span>
         </div>
         <div class="card">
-            <span class="card-icon">📈</span>
+            <span class="card-icon" style="color: #8b5cf6; display: flex; align-items: center; height: 28px; margin-bottom: 10px;">
+                <svg width="24" height="24" style="stroke: currentColor; fill: none;"><use href="#ico-chart" /></svg>
+            </span>
             <h3>@Model.Sum(p => p.TotalCommissionEarned).ToString("N0")</h3>
             <span data-i18n="payment_point_total_commissions">Total Commissions</span>
         </div>
@@ -48,7 +135,9 @@
 
     <!-- Search Bar -->
     <div class="search-wrapper">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" style="display: flex; align-items: center;">
+            <svg width="15" height="15" style="stroke: currentColor; fill: none;"><use href="#ico-search" /></svg>
+        </span>
         <input type="text"
                id="searchInput"
                class="search-input"
@@ -105,13 +194,15 @@
 
                         <td>
                             <span class="balance-pill">
-                                💵 @point.WalletBalance.ToString("N2")
+                                <svg width="12" height="12" style="stroke: currentColor; fill: none; vertical-align: middle;"><use href="#ico-dollar" /></svg>
+                                <span style="vertical-align: middle;">@point.WalletBalance.ToString("N2")</span>
                             </span>
                         </td>
 
                         <td>
                             <span class="commission-pill">
-                                📈 @point.TotalCommissionEarned.ToString("N2")
+                                <svg width="12" height="12" style="stroke: currentColor; fill: none; vertical-align: middle;"><use href="#ico-chart" /></svg>
+                                <span style="vertical-align: middle;">@point.TotalCommissionEarned.ToString("N2")</span>
                             </span>
                         </td>
 
@@ -141,7 +232,7 @@
                                    asp-route-id="@point.Id"
                                    class="icon-btn details-icon"
                                    title="View Details">
-                                    🔍
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none;"><use href="#ico-eye" /></svg>
                                 </a>
 
                                 <!-- Toggle Active -->
@@ -151,8 +242,8 @@
                                    asp-route-isActive="@(point.IsActivePoint ? false : true)"
                                    class="icon-btn @(point.IsActivePoint ? "active-icon" : "inactive-icon")"
                                    title="@(point.IsActivePoint ? "Deactivate" : "Activate")"
-                                   onclick="event.preventDefault(); openModal(this.href, '@(point.IsActivePoint ? "Deactivate" : "Activate") this payment point?', '⚡');">
-                                    @(point.IsActivePoint ? "✔" : "✖")
+                                   onclick="event.preventDefault(); openModal(this.href, '@(point.IsActivePoint ? "Deactivate" : "Activate") this payment point?', 'warning');">
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none;"><use href="#ico-toggle-@(point.IsActivePoint ? "on" : "off")" /></svg>
                                 </a>
 
                                 <!-- Edit -->
@@ -161,7 +252,7 @@
                                    asp-route-id="@point.Id"
                                    class="icon-btn edit-icon"
                                    title="Edit">
-                                    ✏️
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none;"><use href="#ico-edit" /></svg>
                                 </a>
 
                                 <!-- Delete -->
@@ -170,8 +261,8 @@
                                    asp-route-id="@point.Id"
                                    class="icon-btn delete-icon"
                                    title="Delete"
-                                   onclick="event.preventDefault(); openModal(this.href, 'Delete &quot;@point.ChashPointName&quot;? This action cannot be undone.', '🗑');">
-                                    🗑
+                                   onclick="event.preventDefault(); openModal(this.href, 'Delete &quot;@point.ChashPointName&quot;? This action cannot be undone.', 'danger');">
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none;"><use href="#ico-trash" /></svg>
                                 </a>
 
                             </div>
@@ -189,7 +280,9 @@
 <!-- MODAL -->
 <div id="confirmModal" class="modal-overlay">
     <div class="modal-box">
-        <div class="modal-icon" id="modalIcon">⚠️</div>
+        <div class="modal-icon-wrap warning" id="modalIconWrap">
+            <svg width="26" height="26" id="modalIcon" style="stroke: currentColor; fill: none; color:#f59e0b;"><use href="#ico-warn" /></svg>
+        </div>
         <div class="modal-title">Confirm Action</div>
         <div class="modal-text" id="modalMessage">Are you sure?</div>
         <div class="modal-actions">
@@ -240,7 +333,7 @@
             const noRow = document.createElement("tr");
             noRow.id = "noResultsRow";
             noRow.className = "no-results-row";
-            noRow.innerHTML = '<td colspan="9">🔍 No results found for "<strong>' + value + '</strong>"</td>';
+            noRow.innerHTML = '<td colspan="9"><svg width="15" height="15" style="stroke: currentColor; fill: none; vertical-align: middle; margin-right: 6px;"><use href="#ico-search" /></svg> <span style="vertical-align: middle;">No results found for "<strong>' + value + '</strong>"</span></td>';
             tbody.appendChild(noRow);
         }
 
@@ -257,10 +350,27 @@
     // ===== MODAL =====
     let targetUrl = "";
 
-    function openModal(url, message, icon) {
+    function openModal(url, message, type) {
         targetUrl = url;
         document.getElementById("modalMessage").innerText = message;
-        document.getElementById("modalIcon").innerText = icon || "⚠️";
+
+        const wrap = document.getElementById("modalIconWrap");
+        const icon = document.getElementById("modalIcon");
+        const btn  = document.getElementById("modalConfirmBtn");
+        const use  = icon.querySelector("use");
+
+        if (type === "danger") {
+            wrap.className = "modal-icon-wrap danger";
+            icon.style.color = "#ef4444";
+            use.setAttribute("href", "#ico-trash");
+            btn.className = "modal-btn modal-confirm-danger";
+        } else {
+            wrap.className = "modal-icon-wrap warning";
+            icon.style.color = "#f59e0b";
+            use.setAttribute("href", "#ico-warn");
+            btn.className = "modal-btn modal-confirm-warning";
+        }
+
         document.getElementById("confirmModal").style.display = "flex";
     }
 

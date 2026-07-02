@@ -63,12 +63,13 @@ namespace RideAboveClouds.RAC.Identity.Services
                 PhoneNumber = registrationRequset.PhoneNumber
             };
 
-            if (registrationRequset.PhotoFile is not null)
+            if (registrationRequset.PhotoFile is not null && registrationRequset.PhotoFile.Length > 0)
             {
-                using var ms = new MemoryStream();
-                await registrationRequset.PhotoFile.CopyToAsync(ms);
-                byte[] imageBytes = ms.ToArray();
-                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+                user.PhotoUrl = Convert.ToBase64String(registrationRequset.PhotoFile);
+            }
+            else if (!string.IsNullOrEmpty(registrationRequset.PhotoUrl))
+            {
+                user.PhotoUrl = registrationRequset.PhotoUrl;
             }
 
             user.IsActive = registrationRequset.RegistrationType == RegistrationType.Rider ? true : false;
@@ -113,12 +114,13 @@ namespace RideAboveClouds.RAC.Identity.Services
                 PhoneNumber = companyRegistrationRequest.PhoneNumber
             };
 
-            if (companyRegistrationRequest.PhotoFile is not null)
+            if (companyRegistrationRequest.PhotoFile is not null && companyRegistrationRequest.PhotoFile.Length > 0)
             {
-                using var ms = new MemoryStream();
-                await companyRegistrationRequest.PhotoFile.CopyToAsync(ms);
-                byte[] imageBytes = ms.ToArray();
-                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+                user.PhotoUrl = Convert.ToBase64String(companyRegistrationRequest.PhotoFile);
+            }
+            else if (!string.IsNullOrEmpty(companyRegistrationRequest.PhotoUrl))
+            {
+                user.PhotoUrl = companyRegistrationRequest.PhotoUrl;
             }
 
             var result = await _userManager.CreateAsync(user, companyRegistrationRequest.Password);
@@ -154,12 +156,13 @@ namespace RideAboveClouds.RAC.Identity.Services
                 PhoneNumber = paymentRegistrationRequest.PhoneNumber
             };
 
-            if (paymentRegistrationRequest.PhotoFile is not null)
+            if (paymentRegistrationRequest.PhotoFile is not null && paymentRegistrationRequest.PhotoFile.Length > 0)
             {
-                using var ms = new MemoryStream();
-                await paymentRegistrationRequest.PhotoFile.CopyToAsync(ms);
-                byte[] imageBytes = ms.ToArray();
-                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+                user.PhotoUrl = Convert.ToBase64String(paymentRegistrationRequest.PhotoFile);
+            }
+            else if (!string.IsNullOrEmpty(paymentRegistrationRequest.PhotoUrl))
+            {
+                user.PhotoUrl = paymentRegistrationRequest.PhotoUrl;
             }
 
             var result = await _userManager.CreateAsync(user, paymentRegistrationRequest.Password);

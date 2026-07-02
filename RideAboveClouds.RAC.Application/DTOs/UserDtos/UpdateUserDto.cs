@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Http;
 
 namespace RideAboveClouds.RAC.Application.DTOs.UserDtos
@@ -15,7 +15,7 @@ namespace RideAboveClouds.RAC.Application.DTOs.UserDtos
         public string? Password { get; set; }
         public int GovernorateId { get; set; }
         public string? PhotoUrl { get; set; }
-        public IFormFile? PhotoFile { get; set; }
+        public byte[]? PhotoFile { get; set; }
         public string PhoneNumber { get; set; }
         public int ExperianceYears { get; set; }
     }

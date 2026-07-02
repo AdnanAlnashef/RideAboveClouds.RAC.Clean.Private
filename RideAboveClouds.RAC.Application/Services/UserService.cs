@@ -125,12 +125,9 @@ namespace RideAboveClouds.RAC.Application.Services
             if (usr is null)
                 throw new NotFoundException("This user not exists.", user.Id);
 
-            if (user.PhotoFile is not null)
+            if (user.PhotoFile is not null && user.PhotoFile.Length > 0)
             {
-                using var ms = new MemoryStream();
-                await user.PhotoFile.CopyToAsync(ms);
-                byte[] imageBytes = ms.ToArray();
-                user.PhotoUrl = Convert.ToBase64String(imageBytes);
+                user.PhotoUrl = Convert.ToBase64String(user.PhotoFile);
             }
 
             await _userServiceIdentity.UpdateUserAsync(user, usr.ApplicationUserId);

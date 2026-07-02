@@ -1,19 +1,21 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Models.Auth;
 using RideAboveClouds.RAC.DashBord.Services.Auth;
-
+using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
     public class AuthController : Controller
     {
         private readonly IAuthService _authService;
+        private readonly IClient _client;
 
-        public AuthController(IAuthService authService)
+        public AuthController(IAuthService authService, IClient client)
         {
             _authService = authService;
+            _client = client;
         }
 
         public IActionResult Index()
@@ -28,7 +30,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login(AuthRequest authRequest)
+        public async Task<IActionResult> Login(Models.Auth.AuthRequest authRequest)
         {
             var response = await _authService.LoginAsync(authRequest);
 
@@ -54,6 +56,83 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             Response.Cookies.Delete("AccessToken");
 
             return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Register()
+        {
+            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RegisterRider(RegistrationRequset request, IFormFile? PhotoFile)
+        {
+            request.RegistrationType = RegistrationType.Rider;
+            if (PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                request.PhotoUrl = Convert.ToBase64String(imageBytes);
+                request.PhotoFile = imageBytes;
+            }
+
+            await _client.RegisterAsync(request);
+            HttpContext.Session.SetString("InfoMessageKey", "auth_rider_msg");
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RegisterSupervisor(RegistrationRequset request, IFormFile? PhotoFile)
+        {
+            request.RegistrationType = RegistrationType.Supervisor;
+            if (PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                request.PhotoUrl = Convert.ToBase64String(imageBytes);
+                request.PhotoFile = imageBytes;
+            }
+
+            await _client.RegisterAsync(request);
+            HttpContext.Session.SetString("InfoMessageKey", "auth_non_rider_msg");
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RegisterCompany(CompanyRegistrationRequest request, IFormFile? PhotoFile)
+        {
+            if (PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                request.PhotoUrl = Convert.ToBase64String(imageBytes);
+                request.PhotoFile = imageBytes;
+            }
+
+            await _client.CompanyAsync(request);
+            HttpContext.Session.SetString("InfoMessageKey", "auth_non_rider_msg");
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RegisterPaymentPoint(PaymentPointRegistrationRequest request, IFormFile? PhotoFile)
+        {
+            if (PhotoFile is not null)
+            {
+                using var ms = new MemoryStream();
+                await PhotoFile.CopyToAsync(ms);
+                byte[] imageBytes = ms.ToArray();
+                request.PhotoUrl = Convert.ToBase64String(imageBytes);
+                request.PhotoFile = imageBytes;
+            }
+
+            await _client.PaymentpointAsync(request);
+            HttpContext.Session.SetString("InfoMessageKey", "auth_non_rider_msg");
+            return RedirectToAction(nameof(Login));
         }
 
         private static string GetRoleFromToken(string token)

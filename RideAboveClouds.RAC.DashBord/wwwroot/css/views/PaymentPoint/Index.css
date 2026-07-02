@@ -412,10 +412,25 @@
         }
     }
 
-    .modal-icon {
-        font-size: 36px;
-        margin-bottom: 12px;
+    .modal-icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
     }
+
+        .modal-icon-wrap.danger {
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(220, 38, 38, 0.25);
+        }
+
+        .modal-icon-wrap.warning {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
 
     .modal-title {
         color: var(--text-light);
@@ -448,14 +463,24 @@
         transition: all 0.2s;
     }
 
-    .modal-confirm {
-        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    .modal-confirm-danger {
+        background: linear-gradient(135deg, var(--color-danger), #f87171);
         color: white;
     }
 
-        .modal-confirm:hover {
+        .modal-confirm-danger:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.4);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+        }
+
+    .modal-confirm-warning {
+        background: linear-gradient(135deg, var(--color-warning), var(--color-warning));
+        color: white;
+    }
+
+        .modal-confirm-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
         }
 
     .modal-cancel {

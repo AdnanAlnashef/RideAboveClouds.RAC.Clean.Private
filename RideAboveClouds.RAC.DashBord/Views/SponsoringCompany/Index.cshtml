@@ -191,7 +191,7 @@
                                 <div class="actor-avatar">
                                     @if (!string.IsNullOrWhiteSpace(company.CompanyActor?.PhotoUrl))
                                     {
-                                        <img src="@company.CompanyActor.PhotoUrl" alt="@actorName" />
+                                        <img src="data:image/png;base64,@company.CompanyActor.PhotoUrl" alt="@actorName" />
                                     }
                                     else
                                     {

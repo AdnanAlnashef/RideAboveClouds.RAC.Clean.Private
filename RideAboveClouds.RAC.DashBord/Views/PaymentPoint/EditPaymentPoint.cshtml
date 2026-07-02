@@ -11,6 +11,157 @@
     <link rel="stylesheet" href="~/css/views/PaymentPoint/EditPaymentPoint.css" asp-append-version="true" />
 }
 
+<!-- ───── SVG ICON SPRITES ───── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- map -->
+    <symbol id="ico-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+        <line x1="9" y1="3" x2="9" y2="18" />
+        <line x1="15" y1="6" x2="15" y2="21" />
+    </symbol>
+    <!-- pin -->
+    <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <!-- check -->
+    <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+    </symbol>
+    <!-- card -->
+    <symbol id="ico-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+        <line x1="1" y1="10" x2="23" y2="10" />
+    </symbol>
+    <!-- user -->
+    <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+    </symbol>
+    <!-- tag -->
+    <symbol id="ico-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+        <line x1="7" y1="7" x2="7.01" y2="7" />
+    </symbol>
+    <!-- id -->
+    <symbol id="ico-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="9" cy="10" r="2" />
+        <line x1="15" y1="8" x2="19" y2="8" />
+        <line x1="15" y1="12" x2="19" y2="12" />
+        <line x1="7" y1="16" x2="17" y2="16" />
+    </symbol>
+    <!-- phone -->
+    <symbol id="ico-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </symbol>
+    <!-- calendar -->
+    <symbol id="ico-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+    </symbol>
+    <!-- lock -->
+    <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </symbol>
+    <!-- mail -->
+    <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+    </symbol>
+    <!-- at-sign -->
+    <symbol id="ico-at-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
+    </symbol>
+    <!-- key -->
+    <symbol id="ico-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+    </symbol>
+    <!-- eye -->
+    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <!-- eye-off -->
+    <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+    </symbol>
+    <!-- store -->
+    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 20a1 1 0 0 0 1-1V8.5a1 1 0 0 0-.3-.7l-4-4a1 1 0 0 0-.7-.3H8a1 1 0 0 0-.7.3l-4 4a1 1 0 0 0-.3.7V19a1 1 0 0 0 1 1h16z" />
+        <path d="M3 8h18" />
+        <path d="M16 12a4 4 0 0 1-8 0" />
+    </symbol>
+    <!-- location -->
+    <symbol id="ico-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <!-- bolt -->
+    <symbol id="ico-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </symbol>
+    <!-- wallet -->
+    <symbol id="ico-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" />
+        <path d="M4 6v12a2 2 0 0 0 2 2h14v-4" />
+        <path d="M18 12a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4v-6H18z" />
+    </symbol>
+    <!-- percent -->
+    <symbol id="ico-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="5" x2="5" y2="19" />
+        <circle cx="6.5" cy="6.5" r="2.5" />
+        <circle cx="17.5" cy="17.5" r="2.5" />
+    </symbol>
+    <!-- dollar -->
+    <symbol id="ico-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="1" x2="12" y2="23" />
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </symbol>
+    <!-- chart -->
+    <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+        <polyline points="17 6 23 6 23 12" />
+    </symbol>
+    <!-- image -->
+    <symbol id="ico-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+    </symbol>
+    <!-- camera -->
+    <symbol id="ico-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="13" r="4" />
+    </symbol>
+    <!-- upload -->
+    <symbol id="ico-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+    </symbol>
+    <!-- x -->
+    <symbol id="ico-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+    </symbol>
+    <!-- plus -->
+    <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+    </symbol>
+    <!-- edit -->
+    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </symbol>
+</svg>
+
 <!-- ══════════════════════════════════════════
      MAP MODAL
 ══════════════════════════════════════════ -->
@@ -18,7 +169,9 @@
     <div class="map-modal">
 
         <div class="map-modal-header">
-            <div class="map-modal-header-icon">🗺️</div>
+            <div class="map-modal-header-icon" style="display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-map" /></svg>
+            </div>
             <div>
                 <h3>تحديث الموقع على الخريطة</h3>
                 <p>انقر على الخريطة لتغيير موقع نقطة الدفع أو اسحب الدبوس</p>
@@ -27,8 +180,10 @@
         </div>
 
         <div class="map-modal-info-bar">
-            <span>📌</span>
-            <span>الموقع الحالي محدد على الخريطة — انقر لتغييره أو اسحب الدبوس</span>
+            <span style="display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-right: 4px;">
+                <svg width="14" height="14" style="stroke: currentColor; fill: none;"><use href="#ico-pin" /></svg>
+            </span>
+            <span style="vertical-align: middle;">الموقع الحالي محدد على الخريطة — انقر لتغييره أو اسحب الدبوس</span>
         </div>
 
         <div id="map-leaflet"></div>
@@ -39,7 +194,8 @@
                 <div><span>خط العرض: </span><strong id="previewLat">—</strong></div>
             </div>
             <button class="map-confirm-btn" id="confirmMapBtn" onclick="confirmLocation()" type="button" disabled>
-                ✔ تأكيد الموقع
+                <svg width="14" height="14" style="stroke: currentColor; fill: none; vertical-align: middle; margin-right: 4px;"><use href="#ico-check" /></svg>
+                <span style="vertical-align: middle;">تأكيد الموقع</span>
             </button>
         </div>
 
@@ -65,7 +221,10 @@
                 <h2 data-i18n="payment_point_edit_title">Edit Payment Point</h2>
                 <span>Updating — @Model.FirstName @Model.LastName &nbsp;·&nbsp; @Model.ChashPointName</span>
             </div>
-            <div class="hero-badge">✏️ &nbsp;EDIT MODE</div>
+            <div class="hero-badge" style="display: flex; align-items: center; gap: 4px;">
+                <svg width="12" height="12" style="stroke: currentColor; fill: none;"><use href="#ico-edit" /></svg>
+                <span>EDIT MODE</span>
+            </div>
         </div>
 
         <!-- ── Form Body ── -->
@@ -88,38 +247,70 @@
                 <!-- ═══ SECTION 1 : Personal Info ═══ -->
                 <div class="section-block">
                     <div class="section-head">
-                        <div class="section-icon">👤</div>
+                        <div class="section-icon" style="display: flex; align-items: center; justify-content: center;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-user" /></svg>
+                        </div>
                         <span class="section-title">Personal Information</span>
                         <div class="section-line"></div>
                     </div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label asp-for="FirstName"><span class="lbl-icon">Ⓕ</span> First Name</label>
+                            <label asp-for="FirstName">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-user" /></svg>
+                                </span> 
+                                First Name
+                            </label>
                             <input asp-for="FirstName" class="form-control" placeholder="e.g. Ahmed" />
                             <span asp-validation-for="FirstName" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="LastName"><span class="lbl-icon">Ⓛ</span> Last Name</label>
+                            <label asp-for="LastName">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-user" /></svg>
+                                </span> 
+                                Last Name
+                            </label>
                             <input asp-for="LastName" class="form-control" placeholder="e.g. Hassan" />
                             <span asp-validation-for="LastName" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="DisplayName"><span class="lbl-icon">🏷</span> Display Name</label>
+                            <label asp-for="DisplayName">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-tag" /></svg>
+                                </span> 
+                                Display Name
+                            </label>
                             <input asp-for="DisplayName" class="form-control" placeholder="Shown publicly" />
                             <span asp-validation-for="DisplayName" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="NationalId"><span class="lbl-icon">🪪</span> National ID</label>
+                            <label asp-for="NationalId">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-id" /></svg>
+                                </span> 
+                                National ID
+                            </label>
                             <input asp-for="NationalId" class="form-control" placeholder="14-digit ID" />
                             <span asp-validation-for="NationalId" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="PhoneNumber"><span class="lbl-icon">📞</span> Phone Number</label>
+                            <label asp-for="PhoneNumber">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-phone" /></svg>
+                                </span> 
+                                Phone Number
+                            </label>
                             <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="+20 1XX XXX XXXX" />
                             <span asp-validation-for="PhoneNumber" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="ExperianceYears"><span class="lbl-icon">📆</span> Experience Years</label>
+                            <label asp-for="ExperianceYears">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-calendar" /></svg>
+                                </span> 
+                                Experience Years
+                            </label>
                             <input asp-for="ExperianceYears" type="number" min="0" class="form-control" placeholder="0" />
                             <span asp-validation-for="ExperianceYears" class="field-validation-error"></span>
                         </div>
@@ -129,27 +320,46 @@
                 <!-- ═══ SECTION 2 : Account Credentials ═══ -->
                 <div class="section-block">
                     <div class="section-head">
-                        <div class="section-icon">🔐</div>
+                        <div class="section-icon" style="display: flex; align-items: center; justify-content: center;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-lock" /></svg>
+                        </div>
                         <span class="section-title">Account Credentials</span>
                         <div class="section-line"></div>
                     </div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label asp-for="Email"><span class="lbl-icon">✉</span> Email Address</label>
+                            <label asp-for="Email">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-mail" /></svg>
+                                </span> 
+                                Email Address
+                            </label>
                             <input asp-for="Email" type="email" class="form-control" placeholder="user@example.com" />
                             <span asp-validation-for="Email" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="UserName"><span class="lbl-icon">@@</span> Username</label>
+                            <label asp-for="UserName">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-at-sign" /></svg>
+                                </span> 
+                                Username
+                            </label>
                             <input asp-for="UserName" class="form-control" placeholder="unique_username" />
                             <span asp-validation-for="UserName" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="Password"><span class="lbl-icon">🔑</span> New Password</label>
+                            <label asp-for="Password">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-key" /></svg>
+                                </span> 
+                                New Password
+                            </label>
                             <div class="password-wrapper">
                                 <input asp-for="Password" type="password" id="passwordField"
                                        class="form-control" placeholder="Leave blank to keep current" />
-                                <button type="button" class="password-toggle" onclick="togglePassword()" id="eyeBtn">👁</button>
+                                <button type="button" class="password-toggle" onclick="togglePassword()" id="eyeBtn" style="display: flex; align-items: center; justify-content: center;">
+                                    <svg width="16" height="16" style="stroke: currentColor; fill: none;"><use href="#ico-eye" /></svg>
+                                </button>
                             </div>
                             <span asp-validation-for="Password" class="field-validation-error"></span>
                         </div>
@@ -159,20 +369,32 @@
                 <!-- ═══ SECTION 3 : Point Details ═══ -->
                 <div class="section-block">
                     <div class="section-head">
-                        <div class="section-icon">🏪</div>
+                        <div class="section-icon" style="display: flex; align-items: center; justify-content: center;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-store" /></svg>
+                        </div>
                         <span class="section-title">Point Details</span>
                         <div class="section-line"></div>
                     </div>
                     <div class="form-grid">
 
                         <div class="form-group col-span-2">
-                            <label asp-for="ChashPointName"><span class="lbl-icon">🏷</span> Cash Point Name</label>
+                            <label asp-for="ChashPointName">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-tag" /></svg>
+                                </span> 
+                                Cash Point Name
+                            </label>
                             <input asp-for="ChashPointName" class="form-control" placeholder="e.g. Cairo Central Hub" />
                             <span asp-validation-for="ChashPointName" class="field-validation-error"></span>
                         </div>
 
                         <div class="form-group">
-                            <label asp-for="GovernorateId"><span class="lbl-icon">🗺</span> Governorate</label>
+                            <label asp-for="GovernorateId">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-map" /></svg>
+                                </span> 
+                                Governorate
+                            </label>
                             <div class="select-wrapper">
                                 <select asp-for="GovernorateId" class="form-control">
                                     @foreach (var gov in ViewBag.Governorates)
@@ -192,7 +414,12 @@
                         </div>
 
                         <div class="form-group col-span-2">
-                            <label asp-for="Address"><span class="lbl-icon">📍</span> Address</label>
+                            <label asp-for="Address">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-location" /></svg>
+                                </span> 
+                                Address
+                            </label>
                             <input asp-for="Address" class="form-control" placeholder="Full address..." />
                             <span asp-validation-for="Address" class="field-validation-error"></span>
                         </div>
@@ -200,7 +427,10 @@
                         <!-- ── Map Picker — يحمل القيم الموجودة من الـ Model ── -->
                         <div class="form-group col-span-3">
                             <label>
-                                <span class="lbl-icon">📌</span> Location Coordinates
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-pin" /></svg>
+                                </span> 
+                                Location Coordinates
                             </label>
                             <div class="map-picker-row">
 
@@ -232,8 +462,9 @@
                                 <button type="button"
                                         class="map-open-btn"
                                         onclick="openMapModal()"
-                                        title="تحديث الموقع من الخريطة">
-                                    🗺️
+                                        title="تحديث الموقع من الخريطة"
+                                        style="display: flex; align-items: center; justify-content: center;">
+                                    <svg width="16" height="16" style="stroke: currentColor; fill: none; color: white;"><use href="#ico-map" /></svg>
                                     <span class="map-btn-tooltip">تحديث من الخريطة</span>
                                 </button>
 
@@ -241,14 +472,16 @@
 
                             <!-- شريط عرض الإحداثيات الحالية -->
                             <div class="coord-display @(Model.Latitude != 0 || Model.Longitude != 0 ? "has-value" : "")"
-                                 id="coordDisplay">
+                                 id="coordDisplay" style="display: flex; align-items: center;">
                                 @if (Model.Latitude != 0 || Model.Longitude != 0)
                                 {
-                                    <text>✔ الموقع المحدد — خط العرض: @Model.Latitude &nbsp;&nbsp; خط الطول: @Model.Longitude</text>
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none; margin-right: 6px; flex-shrink: 0; color: #22c55e;"><use href="#ico-check" /></svg>
+                                    <span>الموقع المحدد — خط العرض: @Model.Latitude &nbsp;&nbsp; خط الطول: @Model.Longitude</span>
                                 }
                                 else
                                 {
-                                    <text>📌 لم يتم تحديد موقع بعد — انقر على أيقونة الخريطة</text>
+                                    <svg width="14" height="14" style="stroke: currentColor; fill: none; margin-right: 6px; flex-shrink: 0; color: var(--text-muted);"><use href="#ico-pin" /></svg>
+                                    <span>لم يتم تحديد موقع بعد — انقر على أيقونة الخريطة</span>
                                 }
                             </div>
                         </div>
@@ -259,13 +492,20 @@
                 <!-- ═══ SECTION 4 : Financial ═══ -->
                 <div class="section-block">
                     <div class="section-head">
-                        <div class="section-icon">💰</div>
+                        <div class="section-icon" style="display: flex; align-items: center; justify-content: center;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-wallet" /></svg>
+                        </div>
                         <span class="section-title">Financial Settings</span>
                         <div class="section-line"></div>
                     </div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label asp-for="CommissionRate"><span class="lbl-icon">%</span> Commission Rate</label>
+                            <label asp-for="CommissionRate">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-percent" /></svg>
+                                </span> 
+                                Commission Rate
+                            </label>
                             <input asp-for="CommissionRate" type="number" step="0.01" min="0" max="1"
                                    class="form-control" placeholder="e.g. 0.05 = 5%"
                                    oninput="updateCommissionPreview(this.value)" />
@@ -273,12 +513,22 @@
                             <span class="field-tip" id="commissionPreview">⊕ Enter a value between 0 and 1</span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="WalletBalance"><span class="lbl-icon">💵</span> Wallet Balance</label>
+                            <label asp-for="WalletBalance">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-dollar" /></svg>
+                                </span> 
+                                Wallet Balance
+                            </label>
                             <input asp-for="WalletBalance" type="number" step="0.01" min="0" class="form-control" placeholder="0.00" />
                             <span asp-validation-for="WalletBalance" class="field-validation-error"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="TotalCommissionEarned"><span class="lbl-icon">📈</span> Total Commission Earned</label>
+                            <label asp-for="TotalCommissionEarned">
+                                <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                                    <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-chart" /></svg>
+                                </span> 
+                                Total Commission Earned
+                            </label>
                             <input asp-for="TotalCommissionEarned" type="number" step="0.01" min="0" class="form-control" placeholder="0.00" />
                             <span asp-validation-for="TotalCommissionEarned" class="field-validation-error"></span>
                         </div>
@@ -288,13 +538,17 @@
                 <!-- ═══ SECTION 5 : Photo ═══ -->
                 <div class="section-block">
                     <div class="section-head">
-                        <div class="section-icon">🖼</div>
+                        <div class="section-icon" style="display: flex; align-items: center; justify-content: center;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: var(--color-primary);"><use href="#ico-image" /></svg>
+                        </div>
                         <span class="section-title">Profile Photo</span>
                         <div class="section-line"></div>
                     </div>
                     <div class="photo-upload-area">
                         <div class="photo-preview" onclick="document.getElementById('photoInput').click()" id="photoPreviewBox">
-                            <span id="photoEmoji" style="@(Model.PhotoUrl is null ? "display:block" : "display:none")">📷</span>
+                            <span id="photoEmoji" style="@(Model.PhotoUrl is null ? "display:flex; align-items: center; justify-content: center;" : "display:none")">
+                                <svg width="24" height="24" style="stroke: currentColor; fill: none; color: var(--text-muted);"><use href="#ico-camera" /></svg>
+                            </span>
                             <img id="photoImg"
                                  src="@(Model.PhotoUrl is null ? "" : $"data:image/png;base64,{Model.PhotoUrl}")"
                                  alt="Preview"
@@ -304,7 +558,8 @@
                             <p>@(Model.PhotoUrl is null ? "Upload Profile Photo" : "Change Profile Photo")</p>
                             <span>PNG, JPG or WEBP — max 2MB (optional)</span><br />
                             <button type="button" class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">
-                                ⤴ Choose File
+                                <svg width="12" height="12" style="stroke: currentColor; fill: none; vertical-align: middle; margin-right: 4px;"><use href="#ico-upload" /></svg>
+                                <span style="vertical-align: middle;">Choose File</span>
                             </button>
                         </div>
                         <input asp-for="PhotoFile" type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)" />
@@ -316,10 +571,15 @@
                     <div class="actions-left">
                         <span class="required-badge">★ Required fields</span>
                     </div>
-                    <a asp-controller="PaymentPoint" asp-action="Index" class="btn btn-cancel">✕ Cancel</a>
+                    <a asp-controller="PaymentPoint" asp-action="Index" class="btn btn-cancel">
+                        <svg width="11" height="11" style="stroke: currentColor; fill: none; vertical-align: middle; margin-right: 4px;"><use href="#ico-x" /></svg>
+                        <span style="vertical-align: middle;">Cancel</span>
+                    </a>
                     <button type="submit" class="btn btn-save">
-                        <span class="btn-icon">💾</span>
-                        Save Changes
+                        <span class="btn-icon" style="display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-right: 4px;">
+                            <svg width="14" height="14" style="stroke: currentColor; fill: none; color: white;"><use href="#ico-check" /></svg>
+                        </span>
+                        <span style="vertical-align: middle;">Save Changes</span>
                     </button>
                 </div>
 
@@ -335,8 +595,14 @@
         function togglePassword() {
             const f = document.getElementById('passwordField');
             const b = document.getElementById('eyeBtn');
-            f.type === 'password' ? (f.type = 'text', b.textContent = '🙈')
-                                  : (f.type = 'password', b.textContent = '👁');
+            if (f.type === 'password') { 
+                f.type = 'text';     
+                b.innerHTML = '<svg width="16" height="16" style="stroke: currentColor; fill: none;"><use href="#ico-eye-off" /></svg>'; 
+            }
+            else { 
+                f.type = 'password'; 
+                b.innerHTML = '<svg width="16" height="16" style="stroke: currentColor; fill: none;"><use href="#ico-eye" /></svg>'; 
+            }
         }
 
         function updateCommissionPreview(val) {
