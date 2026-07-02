@@ -80,21 +80,19 @@ namespace RideAboveClouds.RAC.Application.Services
             if (trip is null)
                 throw new NotFoundException("Trip not found.", tripRequestDto.TripId);
 
-            var wasApproved = existing.Status;
-            var isApprovedNow = tripRequestDto.Status;
-
-            if (tripRequestDto.Status == true)
-                await _tripRepository.ChangeStatusForTripAsync(tripRequestDto.TripId, true);
+            var oldStatus = existing.Status;
+            var newStatus = tripRequestDto.Status;
 
             _mapper.Map(tripRequestDto, existing);
 
             await _tripRequestRepository.UpdateAsync(existing);
 
-            if (!wasApproved && isApprovedNow)
+            if (oldStatus != newStatus)
             {
-                await SendTripStatusNotifications(existing.Id, true);
+                await _tripRepository.ChangeStatusForTripAsync(existing.TripId, newStatus);
+                await SendTripStatusNotifications(existing.Id, newStatus);
             }
-            else if (existing.Status == false && !string.IsNullOrEmpty(existing.ReasonForReject))
+            else if (newStatus == false && !string.IsNullOrEmpty(existing.ReasonForReject))
             {
                 await SendTripStatusNotifications(existing.Id, false);
             }
@@ -176,16 +174,14 @@ namespace RideAboveClouds.RAC.Application.Services
             if (request is null)
                 throw new NotFoundException("This request not found.", tripRequestId);
 
-            var wasStatusChanged = request.Status != status;
+            var oldStatus = request.Status;
             request.Status = status;
-
-            if (status == true)
-                await _tripRepository.ChangeStatusForTripAsync(request.TripId, true);
 
             await _tripRequestRepository.UpdateAsync(request);
 
-            if (wasStatusChanged)
+            if (oldStatus != status)
             {
+                await _tripRepository.ChangeStatusForTripAsync(request.TripId, status);
                 await SendTripStatusNotifications(tripRequestId, status);
             }
         }

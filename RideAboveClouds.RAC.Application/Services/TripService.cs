@@ -110,17 +110,39 @@ namespace RideAboveClouds.RAC.Identity.Services
             if (admin is null || adminDomain is null)
                 throw new NotFoundException("This admin was not found.", userDto.GovernorateId);
 
-            var request = new CreateTripRequestDto
-            {
-                AdminId = adminDomain.Id,
-                TripId = tripId
-            };
-
-            await _tripRequestService.AddTripRequestAsync(request);
-
             var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
 
-            if (roles.Contains("Company"))
+            if (roles.Contains("Supervisor"))
+            {
+                var request = new CreateTripRequestDto
+                {
+                    AdminId = adminDomain.Id,
+                    TripId = tripId
+                };
+
+                await _tripRequestService.AddTripRequestAsync(request);
+
+                var adminsInGov = (await _userService.GetUsersAsync("Administrator"))
+                    .Where(a => a.GovernorateId == userDto.GovernorateId)
+                    .ToList();
+
+                string text = $"Administrator {creatorName} has submitted a new paid trip request.";
+
+                foreach (var adminDto in adminsInGov)
+                {
+                    var adminDomainUser = await _userRepository.GetUserByApplicationUserIdAsync(adminDto.ApplicationUserId);
+                    if (adminDomainUser != null)
+                    {
+                        await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                        {
+                            Text = text,
+                            NotificationType = NotificationType.NewTripRequest,
+                            UserId = adminDomainUser.Id
+                        });
+                    }
+                }
+            }
+            else if (roles.Contains("Company"))
             {
                 var companyEntity = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(user.Id);
                 if (companyEntity == null)
@@ -144,34 +166,6 @@ namespace RideAboveClouds.RAC.Identity.Services
                     NotificationType = NotificationType.NewTripRequest,
                     UserId = adminDomain.Id
                 });
-            }
-
-            var adminsInGov = (await _userService.GetUsersAsync("Administrator"))
-                .Where(a => a.GovernorateId == userDto.GovernorateId)
-                .ToList();
-
-            string text = "";
-            if (roles.Contains("Supervisor"))
-            {
-                text = $"Administrator {creatorName} has submitted a new paid trip request.";
-            }
-            else if (roles.Contains("Company"))
-            {
-                text = $"Sponsor company {creatorName} has submitted a new free trip request.";
-            }
-
-            foreach (var adminDto in adminsInGov)
-            {
-                var adminDomainUser = await _userRepository.GetUserByApplicationUserIdAsync(adminDto.ApplicationUserId);
-                if (adminDomainUser != null)
-                {
-                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
-                    {
-                        Text = text,
-                        NotificationType = NotificationType.NewTripRequest,
-                        UserId = adminDomainUser.Id
-                    });
-                }
             }
 
             return tripId;

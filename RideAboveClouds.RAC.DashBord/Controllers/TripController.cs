@@ -156,7 +156,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             ViewBag.IsCompany = _tokenHelper.GetRole() == "Company";
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
-            await _client.TripPOSTAsync(trip);
+            await _client.TripPOSTAsync(null, trip);
             return RedirectToAction("Index");
         }
 
