@@ -44,7 +44,7 @@
         <div class="hero-logo-col">
             @if (!string.IsNullOrEmpty(Model.Subscriber?.PhotoUrl))
             {
-                <img src="data:image/png;base64,@Model.Subscriber.PhotoUrl"
+                <img src="@PhotoHelper.ToDataUri(Model.Subscriber.PhotoUrl)"
                      alt="Photo" class="hero-avatar" />
             }
             else

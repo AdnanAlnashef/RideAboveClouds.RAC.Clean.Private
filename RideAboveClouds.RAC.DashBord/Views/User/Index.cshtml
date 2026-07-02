@@ -110,7 +110,7 @@
                         <td style="width:36px; padding: 4px 6px;">
                             @if (!string.IsNullOrEmpty(user.PhotoUrl))
                             {
-                                <img src="data:image/png;base64,@user.PhotoUrl"
+                                <img src="@PhotoHelper.ToDataUri(user.PhotoUrl)"
                                      alt="Profile Photo"
                                      style="
                                                          width:28px;

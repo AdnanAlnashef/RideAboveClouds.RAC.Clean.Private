@@ -39,7 +39,7 @@
                         <div class="rider-avatar-container">
                             @if (!string.IsNullOrEmpty(second.PhotoUrl))
                             {
-                                <img src="data:image/png;base64,@second.PhotoUrl" alt="@second.FirstName" class="podium-avatar" />
+                                <img src="@PhotoHelper.ToDataUri(second.PhotoUrl)" alt="@second.FirstName" class="podium-avatar" />
                             }
                             else
                             {
@@ -63,7 +63,7 @@
                                     data-exp="@second.ExperianceYears"
                                     data-gov="@(second.Governorate?.Name ?? "N/A")"
                                     data-active="@second.IsActive.ToString().ToLower()"
-                                    data-photo="@second.PhotoUrl">
+                                    data-photo="@PhotoHelper.ToDataUri(second.PhotoUrl)">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -80,7 +80,7 @@
                         <div class="rider-avatar-container">
                             @if (!string.IsNullOrEmpty(first.PhotoUrl))
                             {
-                                <img src="data:image/png;base64,@first.PhotoUrl" alt="@first.FirstName" class="podium-avatar" />
+                                <img src="@PhotoHelper.ToDataUri(first.PhotoUrl)" alt="@first.FirstName" class="podium-avatar" />
                             }
                             else
                             {
@@ -104,7 +104,7 @@
                                     data-exp="@first.ExperianceYears"
                                     data-gov="@(first.Governorate?.Name ?? "N/A")"
                                     data-active="@first.IsActive.ToString().ToLower()"
-                                    data-photo="@first.PhotoUrl">
+                                    data-photo="@PhotoHelper.ToDataUri(first.PhotoUrl)">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -118,7 +118,7 @@
                         <div class="rider-avatar-container">
                             @if (!string.IsNullOrEmpty(third.PhotoUrl))
                             {
-                                <img src="data:image/png;base64,@third.PhotoUrl" alt="@third.FirstName" class="podium-avatar" />
+                                <img src="@PhotoHelper.ToDataUri(third.PhotoUrl)" alt="@third.FirstName" class="podium-avatar" />
                             }
                             else
                             {
@@ -142,7 +142,7 @@
                                     data-exp="@third.ExperianceYears"
                                     data-gov="@(third.Governorate?.Name ?? "N/A")"
                                     data-active="@third.IsActive.ToString().ToLower()"
-                                    data-photo="@third.PhotoUrl">
+                                    data-photo="@PhotoHelper.ToDataUri(third.PhotoUrl)">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -190,7 +190,7 @@
                                 <td class="col-photo">
                                     @if (!string.IsNullOrEmpty(rider.PhotoUrl))
                                     {
-                                        <img src="data:image/png;base64,@rider.PhotoUrl" alt="@rider.FirstName" class="list-avatar" />
+                                        <img src="@PhotoHelper.ToDataUri(rider.PhotoUrl)" alt="@rider.FirstName" class="list-avatar" />
                                     }
                                     else
                                     {
@@ -223,7 +223,7 @@
                                             data-exp="@rider.ExperianceYears"
                                             data-gov="@(rider.Governorate?.Name ?? "N/A")"
                                             data-active="@rider.IsActive.ToString().ToLower()"
-                                            data-photo="@rider.PhotoUrl">
+                                            data-photo="@PhotoHelper.ToDataUri(rider.PhotoUrl)">
                                         <i class="fas fa-eye"></i>
                                     </button>
                                 </td>
@@ -368,7 +368,11 @@
             const placeholderEl = document.getElementById('modalAvatarPlaceholder');
 
             if (photo && photo.trim() !== '') {
-                imgEl.src = 'data:image/png;base64,' + photo;
+                if (photo.startsWith('data:') || photo.startsWith('http://') || photo.startsWith('https://')) {
+                    imgEl.src = photo;
+                } else {
+                    imgEl.src = 'data:image/png;base64,' + photo;
+                }
                 imgEl.style.display = 'block';
                 placeholderEl.style.display = 'none';
             } else {
