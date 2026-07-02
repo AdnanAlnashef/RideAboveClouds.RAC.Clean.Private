@@ -130,6 +130,19 @@ namespace RideAboveClouds.RAC.Application.Services
                 req.Admin.ExperianceYears = exp2;
             }
 
+            var currentUserId = _userServiceIdentity.UserId;
+            if (!string.IsNullOrEmpty(currentUserId))
+            {
+                var currentUserRoles = await _userServiceIdentity.GetRolesForUserAsync(currentUserId);
+                if (currentUserRoles.Contains("Supervisor") || currentUserRoles.Contains("Administrator"))
+                {
+                    var currentUser = await _userServiceIdentity.GetUserByIdAsync(currentUserId);
+                    var currentGovId = currentUser.GovernorateId;
+
+                    requestsDto = requestsDto.Where(req => req.Trip?.User?.GovernorateId == currentGovId).ToList();
+                }
+            }
+
             return requestsDto;
         }
 
