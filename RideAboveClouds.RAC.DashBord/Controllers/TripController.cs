@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
@@ -69,14 +69,34 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> AddTrip()
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            ViewBag.IsSupervisor = isSupervisor;
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
-            return View();
+
+            var trip = new CreateTripDto();
+            if (isSupervisor)
+            {
+                var user = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                trip.OrginatorId = user.Id;
+                trip.Status = false;
+            }
+
+            return View(trip);
         }
 
         [HttpPost]
         public async Task<IActionResult> AddTrip(CreateTripDto trip)
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            if (isSupervisor)
+            {
+                var user = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                trip.OrginatorId = user.Id;
+                trip.Status = false;
+            }
+
+            ViewBag.IsSupervisor = isSupervisor;
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             await _client.TripPOSTAsync(trip);
