@@ -391,7 +391,7 @@ window.RAC_I18N_AR = {
     "area_clear_filter": "مسح",
     "trip_index_title": "إدارة الرحلات",
     "trip_index_subtitle": "إدارة جميع الرحلات في النظام",
-    "trip_add": "+ إضافة رحلة",
+    "trip_add": "إضافة رحلة",
     "trip_search_placeholder": "البحث برمز التأكيد، النوع، المستخدم، المسار…",
     "trip_total_trips": "إجمالي الرحلات",
     "trip_acceptable": "الرحلات المقبولة",

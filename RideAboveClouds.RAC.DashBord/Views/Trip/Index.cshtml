@@ -20,9 +20,9 @@
 
         <a class="btn"
            asp-controller="Trip"
-           asp-action="AddTrip"
-           data-i18n="trip_add">
-            + Add Trip
+           asp-action="AddTrip">
+            <i class="fa-solid fa-plus" style="margin-inline-end: 8px;"></i>
+            <span data-i18n="trip_add">Add Trip</span>
         </a>
     </div>
 
@@ -67,8 +67,13 @@
                          top: 50%; 
                          transform: translateY(-50%); 
                          color: var(--text-muted); 
-                         font-size: 18px;
-                         pointer-events: none;">🔍</span>
+                         font-size: 15px;
+                         pointer-events: none;
+                         display: flex;
+                         align-items: center;
+                         justify-content: center;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
         </div>
     </div>
 
@@ -124,9 +129,7 @@
                                    asp-route-status="@(trip.Status ? false : true)"
                                    class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon")"
                                    onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_status'));">
-
-                                    @(trip.Status ? "✔" : "✖")
-
+                                    <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
                                 </a>
                             </td>
 
@@ -135,7 +138,7 @@
                                    asp-action="EditTrip"
                                    asp-route-id="@trip.Id"
                                    class="icon-btn edit-icon">
-                                    ✏
+                                    <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
                             </td>
 
@@ -145,7 +148,7 @@
                                    asp-route-id="@trip.Id"
                                    class="icon-btn delete-icon"
                                    onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_delete'));">
-                                    🗑
+                                    <i class="fa-solid fa-trash-can"></i>
                                 </a>
                             </td>
 

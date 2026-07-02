@@ -21,7 +21,7 @@
         </div>
 
         <div class="form-header">
-            <div class="form-header-icon">✏️</div>
+            <div class="form-header-icon"><i class="fa-solid fa-pen-to-square"></i></div>
             <div>
                 <h2 data-i18n="trip_edit_title">Edit Trip</h2>
                 <span data-i18n="trip_edit_subtitle_save">Modify the trip details below and save your changes</span>
@@ -43,13 +43,14 @@
 
                 <!-- ── TRIP DETAILS ── -->
                 <div class="section-label">
-                    <span data-i18n="trip_create_section_ride">📋 Trip Details</span>
+                    <i class="fa-solid fa-list-check" style="margin-inline-end: 8px;"></i>
+                    <span data-i18n="trip_create_section_ride">Trip Details</span>
                 </div>
 
                 <!-- RANGE RIDERS -->
                 <div class="form-group">
                     <label asp-for="RangeRiders">
-                        <span class="lbl-icon">👥</span> <span data-i18n="label_range_riders">Range Riders</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-users"></i></span> <span data-i18n="label_range_riders">Range Riders</span>
                     </label>
                     <input asp-for="RangeRiders"
                            type="number"
@@ -63,7 +64,7 @@
                 <!-- COST -->
                 <div class="form-group">
                     <label asp-for="Cost">
-                        <span class="lbl-icon">💲</span> <span data-i18n="label_cost">Cost ($)</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-dollar-sign"></i></span> <span data-i18n="label_cost">Cost ($)</span>
                     </label>
                     <input asp-for="Cost"
                            type="number"
@@ -78,7 +79,7 @@
                 <!-- DATE & TIME -->
                 <div class="form-group">
                     <label asp-for="DateTime">
-                        <span class="lbl-icon">📅</span> <span data-i18n="label_datetime">Date &amp; Time</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-calendar-days"></i></span> <span data-i18n="label_datetime">Date &amp; Time</span>
                     </label>
                     <input asp-for="DateTime"
                            type="datetime-local"
@@ -89,7 +90,7 @@
                 <!-- STATUS -->
                 <div class="toggle-group">
                     <label>
-                        <span class="lbl-icon">⚡</span> <span data-i18n="trip_create_ride_status">Trip Status</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-bolt"></i></span> <span data-i18n="trip_create_ride_status">Trip Status</span>
                     </label>
                     <div class="toggle-wrapper">
                         <label class="switch">
@@ -103,13 +104,14 @@
 
                 <!-- ── ASSIGNMENTS ── -->
                 <div class="section-label">
-                    <span data-i18n="trip_create_section_assignments">🔗 Assignments</span>
+                    <i class="fa-solid fa-link" style="margin-inline-end: 8px;"></i>
+                    <span data-i18n="trip_create_section_assignments">Assignments</span>
                 </div>
 
                 <!-- ORIGINATOR ID -->
                 <div class="form-group">
                     <label asp-for="OriginatorId">
-                        <span class="lbl-icon">👤</span> <span data-i18n="label_originator">Originator</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-user"></i></span> <span data-i18n="label_originator">Originator</span>
                     </label>
                     <div class="select-wrapper has-value" id="originatorWrapper">
                         <select asp-for="OriginatorId"
@@ -136,7 +138,7 @@
                 <!-- TRACK ID -->
                 <div class="form-group">
                     <label asp-for="TrackId">
-                        <span class="lbl-icon">🗺️</span> <span data-i18n="label_track">Track</span>
+                        <span class="lbl-icon"><i class="fa-solid fa-map-location-dot"></i></span> <span data-i18n="label_track">Track</span>
                     </label>
                     <div class="select-wrapper has-value" id="trackWrapper">
                         <select asp-for="TrackId"
@@ -166,13 +168,14 @@
             <div class="actions">
                 <a asp-controller="Trip"
                    asp-action="Index"
-                   class="btn btn-cancel"
-                   data-i18n="common_cancel">
-                    ✕ Cancel
+                   class="btn btn-cancel">
+                    <i class="fa-solid fa-xmark" style="margin-inline-end: 6px;"></i>
+                    <span data-i18n="common_cancel">Cancel</span>
                 </a>
 
-                <button type="submit" class="btn btn-save" data-i18n="common_save_changes">
-                    💾 Save Changes
+                <button type="submit" class="btn btn-save">
+                    <i class="fa-solid fa-floppy-disk" style="margin-inline-end: 6px;"></i>
+                    <span data-i18n="common_save_changes">Save Changes</span>
                 </button>
             </div>
 

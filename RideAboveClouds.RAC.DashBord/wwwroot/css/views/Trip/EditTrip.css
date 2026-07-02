@@ -105,6 +105,7 @@
         justify-content: center;
         font-size: 20px;
         flex-shrink: 0;
+        color: var(--accent-amber);
     }
 
     .form-header h2 {
@@ -555,7 +556,6 @@
             grid-template-columns: 1fr;
         }
     }
-}
 
 /* ════════════════════════════════════════
    LIGHT THEME OVERRIDES (Sleek & Premium)
