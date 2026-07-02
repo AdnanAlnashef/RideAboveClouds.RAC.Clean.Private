@@ -160,17 +160,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             return RedirectToAction("Index");
         }
 
-        [HttpGet]
-        public async Task<IActionResult> AccepteTrip(int id, bool status)
-        {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
-            if (isSupervisor)
-            {
-                return Unauthorized();
-            }
 
-            await _client.ChangeTripStatusAsync(id, status);
-            return RedirectToAction("Index");
-        }
     }
 }

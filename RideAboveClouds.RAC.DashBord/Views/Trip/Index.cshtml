@@ -123,25 +123,10 @@
                             <td>@trip.TrackId</td>
 
                             <td>
-                                @if (ViewBag.IsSupervisor == true)
-                                {
-                                    <span class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon") disabled-icon"
-                                          style="opacity: 0.4; pointer-events: none; cursor: not-allowed;"
-                                          title="Supervisors cannot accept or reject trips">
-                                        <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
-                                    </span>
-                                }
-                                else
-                                {
-                                    <a asp-controller="Trip"
-                                       asp-action="AccepteTrip"
-                                       asp-route-id="@trip.Id"
-                                       asp-route-status="@(trip.Status ? false : true)"
-                                       class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon")"
-                                       onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_status'));">
-                                        <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
-                                    </a>
-                                }
+                                <span class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon") disabled-icon"
+                                      style="pointer-events: none; cursor: default;">
+                                    <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
+                                </span>
                             </td>
 
                             @{
