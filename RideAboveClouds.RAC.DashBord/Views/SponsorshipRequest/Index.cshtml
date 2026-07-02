@@ -1,0 +1,357 @@
+@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.SponsorshipRequestDto>
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/SponsorshipRequest/Index.css" asp-append-version="true" />
+}
+
+<div class="page">
+
+    <div class="page-header">
+        <div>
+            <h2 data-i18n="sponsorship_request_index_title">Sponsorship Requests Management</h2>
+            <span style="color: var(--text-muted)" data-i18n="sponsorship_request_index_subtitle">Manage sponsorship requests</span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <h3>@Model.Count()</h3>
+            <span data-i18n="sponsorship_request_total">Total Requests</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(r => r.Status)</h3>
+            <span data-i18n="sponsorship_request_approved">Approved</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(r => !r.Status && !string.IsNullOrEmpty(r.ReasonForReject))</h3>
+            <span data-i18n="sponsorship_request_rejected">Rejected</span>
+        </div>
+    </div>
+
+    <!-- ===== SEARCH & FILTER BAR ===== -->
+    <div class="search-filter-bar">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text"
+                   id="searchInput"
+                   class="search-input"
+                   data-i18n-placeholder="sponsorship_request_search_placeholder"
+                   placeholder="Search by ID, sponsorship level, company…"
+                   autocomplete="off" />
+        </div>
+
+        <div class="search-results-badge" id="resultsBadge">
+            <span id="visibleCount">@Model.Count()</span> <span data-i18n="common_results">results</span>
+        </div>
+    </div>
+    <!-- ===== END SEARCH & FILTER BAR ===== -->
+
+    <div class="table-container">
+        <table id="sponsorshipRequestsTable">
+            <thead>
+                <tr>
+                    <th style="width:60px;" data-i18n="sponsorship_request_col_id">ID</th>
+                    <th data-i18n="sponsorship_request_col_status">Status</th>
+                    <th data-i18n="sponsorship_request_col_level">Level</th>
+                    <th data-i18n="sponsorship_request_col_cost">Cost</th>
+                    <th data-i18n="sponsorship_request_col_company">Sponsoring Company</th>
+                    <th data-i18n="sponsorship_request_col_trip">Trip</th>
+                    <th data-i18n="sponsorship_request_col_reason">Reason</th>
+                    <th style="width:80px;" data-i18n="common_details">Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="sponsorshipRequestsTableBody">
+                @foreach (var request in Model)
+                {
+                    var isApproved = request.Status;
+                    var isRejected = !request.Status && !string.IsNullOrEmpty(request.ReasonForReject);
+                    var isPending = !request.Status && string.IsNullOrEmpty(request.ReasonForReject);
+                    var levelKey = "sponsorship_request_level_" + request.SponsorshipLevel.ToString().ToLower();
+
+                    <tr class="sponsorship-request-row"
+                        data-id="@request.Id"
+                        data-status="@(isApproved ? "approved" : "rejected")"
+                        data-level="@request.SponsorshipLevel"
+                        data-company="@(request.SponsoringCompany?.CompanyName)"
+                        data-cost="@request.Cost"
+                        data-reason="@request.ReasonForReject">
+
+                        <td>#@request.Id</td>
+                        <td>
+                            @if (isApproved)
+                            {
+                                <span class="badge-status status-approved icon-only" data-i18n-title="sponsorship_request_action_approved" title="Approved">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            }
+                            else if (isRejected)
+                            {
+                                <span class="badge-status status-rejected icon-only" data-i18n-title="sponsorship_request_action_rejected" title="Rejected">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </span>
+                            }
+                            else
+                            {
+                                @if (TokenHelper.GetRole() == "Company")
+                                {
+                                    <span class="badge-status status-actionable status-approve-btn icon-only"
+                                          style="opacity: 0.5; cursor: not-allowed; pointer-events: none;"
+                                          data-i18n-title="sponsorship_request_action_approve"
+                                          title="Approve">
+                                        <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <a asp-controller="SponsorshipRequest" 
+                                       asp-action="ChangeStatus" 
+                                       asp-route-id="@request.Id" 
+                                       asp-route-status="true" 
+                                       class="badge-status status-actionable status-approve-btn icon-only"
+                                       data-i18n-title="sponsorship_request_action_approve"
+                                       title="Approve">
+                                        <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </a>
+                                }
+                            }
+                        </td>
+                        <td>
+                            <span data-i18n="@levelKey">@request.SponsorshipLevel</span>
+                        </td>
+                        <td>
+                            <span>@request.Cost.ToString("0.00")</span>
+                        </td>
+                        <td>
+                            @if (request.SponsoringCompany != null)
+                            {
+                                <span>@request.SponsoringCompany.CompanyName</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (request.Trip != null)
+                            {
+                                <span>#@request.Trip.Id</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(request.ReasonForReject))
+                            {
+                                <span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block;">@request.ReasonForReject</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td style="text-align:center;">
+                            <div class="actions-flex">
+                                <a asp-controller="SponsorshipRequest"
+                                   asp-action="ShowDetails"
+                                   asp-route-id="@request.Id"
+                                   class="icon-btn details-btn"
+                                   title="View Details">
+                                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+                                @if (isPending)
+                                {
+                                    @if (TokenHelper.GetRole() == "Company")
+                                    {
+                                        <button type="button" 
+                                                class="icon-btn reject-btn disabled" 
+                                                data-i18n-title="sponsorship_request_action_reject"
+                                                title="Reject Request"
+                                                disabled>
+                                            <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" 
+                                                class="icon-btn reject-btn" 
+                                                data-i18n-title="sponsorship_request_action_reject"
+                                                title="Reject Request"
+                                                onclick="openRejectModal(@request.Id, @request.TripId, @request.AdminId, @request.SponsoringCompanyId, '@request.SponsorshipLevel', @request.Cost, '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(request.ReasonForReject ?? ""))')">
+                                            <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </button>
+                                    }
+                                }
+                                else
+                                {
+                                    <button type="button" 
+                                            class="icon-btn reject-btn disabled" 
+                                            data-i18n-title="sponsorship_request_action_rejected"
+                                            title="Rejected"
+                                            disabled>
+                                        <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         REJECTION MODAL
+         ══════════════════════════════════════════ -->
+    <div class="reject-modal-overlay" id="rejectOverlay" onclick="closeRejectModalOnBackdrop(event)">
+        <div class="reject-modal">
+            <div class="reject-modal-header">
+                <div class="reject-modal-header-icon">⚠️</div>
+                <div>
+                    <h3 data-i18n="sponsorship_request_reject_title">Reject Sponsorship Request</h3>
+                </div>
+                <button class="reject-modal-close" onclick="closeRejectModal()" type="button">✕</button>
+            </div>
+
+            <form asp-controller="SponsorshipRequest" asp-action="UpdateRequest" method="post" id="rejectForm">
+                <input type="hidden" name="Id" id="rejectId" />
+                <input type="hidden" name="TripId" id="rejectTripId" />
+                <input type="hidden" name="AdminId" id="rejectAdminId" />
+                <input type="hidden" name="SponsoringCompanyId" id="rejectSponsoringCompanyId" />
+                <input type="hidden" name="SponsorshipLevel" id="rejectSponsorshipLevel" />
+                <input type="hidden" name="Cost" id="rejectCost" />
+                <input type="hidden" name="Status" value="false" />
+
+                <div class="reject-modal-body">
+                    <div class="field-group">
+                        <label class="field-label" data-i18n="sponsorship_request_reject_reason_label">Rejection Reason</label>
+                        <textarea name="ReasonForReject" 
+                                  id="rejectReason" 
+                                  class="form-textarea" 
+                                  data-i18n-placeholder="sponsorship_request_reject_reason_placeholder"
+                                  placeholder="Enter the reason for rejection..." 
+                                  required></textarea>
+                    </div>
+                </div>
+
+                <div class="reject-modal-footer">
+                    <button class="btn-cancel" onclick="closeRejectModal()" type="button" data-i18n="common_cancel">Cancel</button>
+                    <button class="btn-submit" type="submit" data-i18n="sponsorship_request_reject_submit">OK</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const visibleCount = document.getElementById("visibleCount");
+    const tbody = document.getElementById("sponsorshipRequestsTableBody");
+
+    let noResultsRow = null;
+
+    function filterTable() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        const rows = tbody.querySelectorAll("tr.sponsorship-request-row");
+        let count = 0;
+
+        rows.forEach(function (row) {
+            const fields = [
+                row.dataset.id || "",
+                row.dataset.status || "",
+                row.dataset.level || "",
+                row.dataset.company || "",
+                row.dataset.cost || "",
+                row.dataset.reason || ""
+            ];
+
+            const matchesSearch = query === "" || fields.some(function (f) {
+                return f.toLowerCase().includes(query);
+            });
+
+            if (matchesSearch) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        visibleCount.textContent = count;
+
+        if (noResultsRow) {
+            noResultsRow.remove();
+            noResultsRow = null;
+        }
+
+        if (count === 0) {
+            noResultsRow = document.createElement("tr");
+            noResultsRow.classList.add("no-results-row");
+            noResultsRow.innerHTML = '<td colspan="8">' + RacI18n.t('sponsorship_request_no_results') + '</td>';
+            tbody.appendChild(noResultsRow);
+        }
+    }
+
+    searchInput.addEventListener("input", filterTable);
+
+    // ── REJECT MODAL FUNCTIONS ──
+    function openRejectModal(id, tripId, adminId, sponsoringCompanyId, sponsorshipLevel, cost, currentReason) {
+        document.getElementById("rejectId").value = id;
+        document.getElementById("rejectTripId").value = tripId;
+        document.getElementById("rejectAdminId").value = adminId;
+        document.getElementById("rejectSponsoringCompanyId").value = sponsoringCompanyId;
+        document.getElementById("rejectSponsorshipLevel").value = sponsorshipLevel;
+        document.getElementById("rejectCost").value = cost;
+        document.getElementById("rejectReason").value = currentReason || "";
+        
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.add("active");
+        
+        setTimeout(() => {
+            document.getElementById("rejectReason").focus();
+        }, 100);
+    }
+
+    function closeRejectModal() {
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.remove("active");
+    }
+
+    function closeRejectModalOnBackdrop(e) {
+        if (e.target.id === "rejectOverlay") {
+            closeRejectModal();
+        }
+    }
+</script>

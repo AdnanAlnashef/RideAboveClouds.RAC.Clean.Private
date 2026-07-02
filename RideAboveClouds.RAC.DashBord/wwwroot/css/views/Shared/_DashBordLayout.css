@@ -183,8 +183,27 @@
         /* Nav */
         .sb-nav {
             flex: 1;
-            overflow: hidden;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border2) transparent;
             padding: 2px 0;
+        }
+
+        .sb-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sb-nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sb-nav::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 10px;
+        }
+
+        .sb-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
 
             .sb-nav a {

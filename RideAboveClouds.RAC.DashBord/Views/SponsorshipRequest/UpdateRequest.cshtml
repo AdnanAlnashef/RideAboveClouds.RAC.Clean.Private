@@ -1,0 +1,100 @@
+@model RideAboveClouds.RAC.DashBord.Services.Base.UpdateSponsorshipRequestDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/SponsorshipRequest/UpdateRequest.css" asp-append-version="true" />
+}
+
+<div class="page">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a asp-controller="SponsorshipRequest" asp-action="Index" data-i18n="layout_nav_sponsorship_requests">Sponsorship Requests</a>
+        <span class="sep">›</span>
+        <span class="current">Update Request #@Model.Id</span>
+    </div>
+
+    <div class="page-header">
+        <div>
+            <div class="page-title">Update Sponsorship Request</div>
+            <div class="page-subtitle">Modify the request status and rejection reason</div>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-panel-header">
+            <div class="form-panel-title">Request Status Information</div>
+            <div class="form-panel-sub">Modify the sponsorship request details below</div>
+        </div>
+
+        <form asp-action="UpdateRequest" method="post">
+            <div class="form-body">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="TripId" />
+                <input type="hidden" asp-for="AdminId" />
+                <input type="hidden" asp-for="SponsoringCompanyId" />
+                <input type="hidden" asp-for="SponsorshipLevel" />
+                <input type="hidden" asp-for="Cost" />
+
+                <!-- Status Toggle -->
+                <div class="form-group">
+                    <label class="form-label" data-i18n="sponsorship_request_col_status">Request Status</label>
+                    <div class="toggle-wrapper">
+                        <div class="toggle-switch @(Model.Status ? "active" : "")"
+                             id="statusToggle"
+                             onclick="toggleStatus()">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" id="statusLabel">
+                            @(Model.Status ? "✔ Approved" : "✖ Rejected")
+                        </span>
+                        <input type="hidden" asp-for="Status" id="statusInput" />
+                    </div>
+                </div>
+
+                <!-- Reason for Rejection -->
+                <div class="form-group">
+                    <label class="form-label" data-i18n="sponsorship_request_col_reason">Rejection Reason</label>
+                    <textarea asp-for="ReasonForReject"
+                              class="form-textarea"
+                              data-i18n-placeholder="sponsorship_request_reject_reason_placeholder"
+                              placeholder="Enter reason for rejection (optional if approved)..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="submit" class="btn btn-primary">
+                    <span data-i18n="common_save">Save Changes</span>
+                </button>
+                <a asp-controller="SponsorshipRequest" asp-action="Index" class="btn btn-secondary">
+                    <span data-i18n="common_cancel">Cancel</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function toggleStatus() {
+        const toggle = document.getElementById("statusToggle");
+        const input = document.getElementById("statusInput");
+        const label = document.getElementById("statusLabel");
+
+        const newStatus = !input.value || input.value === "false";
+        input.value = newStatus;
+
+        if (newStatus) {
+            toggle.classList.add("active");
+            label.innerHTML = '<span style="color: #10b981;">✔ Approved</span>';
+        } else {
+            toggle.classList.remove("active");
+            label.innerHTML = '<span style="color: #f43f5e;">✖ Rejected</span>';
+        }
+    }
+</script>

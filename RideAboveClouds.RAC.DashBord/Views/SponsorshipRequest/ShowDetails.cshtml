@@ -1,0 +1,374 @@
+@model RideAboveClouds.RAC.DashBord.Services.Base.SponsorshipRequestDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/SponsorshipRequest/ShowDetails.css" asp-append-version="true" />
+}
+
+<div class="page">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a asp-controller="SponsorshipRequest" asp-action="Index" data-i18n="layout_nav_sponsorship_requests">Sponsorship Requests</a>
+        <span class="sep">›</span>
+        <span class="current">Request #@Model.Id</span>
+    </div>
+
+    <div class="page-header">
+        <div>
+            <div class="page-title" data-i18n="sponsorship_request_details_title">Sponsorship Request Details</div>
+            <div class="page-subtitle" data-i18n="sponsorship_request_details_subtitle">View complete information about this sponsorship request</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="status-badge @(Model.Status ? "approved" : "rejected")">
+                @(Model.Status ? "✔ Approved" : "✖ Rejected")
+            </span>
+            <div class="request-id-badge">✦ REQ #@Model.Id</div>
+        </div>
+    </div>
+
+    <div class="details-layout">
+
+        <!-- LEFT: MAP -->
+        <div class="map-panel">
+
+            <div class="map-panel-header">
+                <div class="map-panel-title"><span data-i18n="track_map_title">🗺 Route Map</span></div>
+                <span class="map-status loading" id="mapStatus" data-i18n="track_map_loading">Loading bike route...</span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="metrics-bar">
+                <div class="metric-item loading" id="distanceMetric">
+                    <span class="metric-label" data-i18n="track_col_distance">Distance</span>
+                    <span class="metric-value">
+                        <span id="distanceVal">@Model.Trip?.Track?.TotalDistance.ToString("0.00")</span>
+                        <span class="metric-unit" style="font-size:13px" data-i18n="unit_km">km</span>
+                    </span>
+                    <div class="route-badge" id="routeBadge">
+                        <div class="route-badge-dot"></div>
+                        <span data-i18n="bike_route_badge">Bike Route</span>
+                    </div>
+                </div>
+                <div class="metric-item loading" id="timeMetric">
+                    <span class="metric-label" data-i18n="est_time_bike_label">Est. Time (bike)</span>
+                    <span class="metric-value">
+                        <span id="timeVal">@Model.Trip?.Track?.ExpectedTime.ToString("0")</span>
+                        <span class="metric-unit" style="font-size:13px" data-i18n="unit_min">min</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="map-hint">
+                <div class="hint-dot"></div>
+                <span data-i18n="track_view_map_hint">Route follows real cycling paths via OpenStreetMap data.</span>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: INFO -->
+        <div class="info-panel">
+
+            <div class="info-panel-header">
+                <div class="info-panel-title" data-i18n="trip_request_info_title">Request Information</div>
+                <div class="info-panel-sub" data-i18n="trip_request_info_sub">Complete request details</div>
+            </div>
+
+            <div class="info-body">
+
+                <!-- Request Status -->
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="sponsorship_request_col_status">Request Status</span>
+                    <div class="detail-value">
+                        @if (Model.Status)
+                        {
+                            <span style="color: #10b981;">✔</span>
+                            <span data-i18n="sponsorship_request_approved">Approved</span>
+                        }
+                        else
+                        {
+                            <span style="color: #f43f5e;">✖</span>
+                            <span data-i18n="sponsorship_request_rejected">Rejected</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Rejection Reason (if applicable) -->
+                @if (!Model.Status && !string.IsNullOrEmpty(Model.ReasonForReject))
+                {
+                    <div class="rejection-box">
+                        <div class="rejection-title" data-i18n="sponsorship_request_col_reason">Rejection Reason</div>
+                        <div class="rejection-text">@Model.ReasonForReject</div>
+                    </div>
+                }
+
+                <!-- Sponsorship Level & Cost -->
+                <div class="nested-section">
+                    <div class="nested-title" data-i18n="sponsorship_request_col_level">Sponsorship Offer</div>
+                    <div class="nested-grid">
+                        <div class="nested-item">
+                            <span class="nested-label" data-i18n="sponsorship_request_col_level">Level</span>
+                            <span class="nested-value" data-i18n="sponsorship_request_level_@Model.SponsorshipLevel.ToString().ToLower()">@Model.SponsorshipLevel</span>
+                        </div>
+                        <div class="nested-item">
+                            <span class="nested-label" data-i18n="sponsorship_request_col_cost">Cost</span>
+                            <span class="nested-value">@Model.Cost.ToString("0.00")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sponsoring Company details -->
+                @if (Model.SponsoringCompany != null)
+                {
+                    <div class="nested-section">
+                        <div class="nested-title" data-i18n="sponsorship_request_company_details">Sponsoring Company Details</div>
+                        <div class="nested-grid">
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="sponsorship_request_col_company">Company Name</span>
+                                <span class="nested-value">@Model.SponsoringCompany.CompanyName</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_email">Official Email</span>
+                                <span class="nested-value">@Model.SponsoringCompany.EmailOfficial</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_phone_number">Official Number</span>
+                                <span class="nested-value">@Model.SponsoringCompany.OfficialNumber</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="shope_label_store_code">Tax Number</span>
+                                <span class="nested-value">@Model.SponsoringCompany.TaxNumber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Representative details -->
+                    @if (Model.SponsoringCompany.CompanyActor != null)
+                    {
+                        <div class="nested-section">
+                            <div class="nested-title" data-i18n="sponsorship_request_company_representative">Company Representative</div>
+                            <div class="nested-grid">
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_first_name">Name</span>
+                                    <span class="nested-value">@Model.SponsoringCompany.CompanyActor.FirstName @Model.SponsoringCompany.CompanyActor.LastName</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_email">Email</span>
+                                    <span class="nested-value">@Model.SponsoringCompany.CompanyActor.Email</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_phone_number">Phone</span>
+                                    <span class="nested-value">@Model.SponsoringCompany.CompanyActor.PhoneNumber</span>
+                                </div>
+                                <div class="nested-item">
+                                    <span class="nested-label" data-i18n="label_governorate">Governorate</span>
+                                    <span class="nested-value">@Model.SponsoringCompany.CompanyActor.Governorate?.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+                <!-- Admin Information -->
+                @if (Model.Admin != null)
+                {
+                    <div class="nested-section">
+                        <div class="nested-title" data-i18n="sponsorship_request_processed_by">Processed By (Admin)</div>
+                        <div class="nested-grid">
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_first_name">First Name</span>
+                                <span class="nested-value">@Model.Admin.FirstName</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_last_name">Last Name</span>
+                                <span class="nested-value">@Model.Admin.LastName</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_email">Email</span>
+                                <span class="nested-value">@Model.Admin.Email</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_username">Username</span>
+                                <span class="nested-value">@Model.Admin.UserName</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Trip Details -->
+                @if (Model.Trip != null)
+                {
+                    <div class="nested-section">
+                        <div class="nested-title" data-i18n="trip_request_trip_details">Trip Details</div>
+                        <div class="nested-grid">
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_trip_id">Trip ID</span>
+                                <span class="nested-value">#@Model.Trip.Id</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_trip_type">Trip Type</span>
+                                <span class="nested-value">@Model.Trip.TripType</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_cost">Cost</span>
+                                <span class="nested-value">@Model.Trip.Cost.ToString("0.00")</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="trip_col_riders">Riders</span>
+                                <span class="nested-value">@Model.Trip.RangeRiders</span>
+                            </div>
+                            <div class="nested-item">
+                                <span class="nested-label" data-i18n="label_datetime">Date & Time</span>
+                                <span class="nested-value">@Model.Trip.DateTime.ToString("yyyy-MM-dd HH:mm")</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="info-footer">
+                <a asp-controller="SponsorshipRequest" asp-action="Index" class="btn-back">
+                    ← <span data-i18n="sponsorship_request_back">Back to Sponsorship Requests</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (typeof L === "undefined") return;
+
+            var track = @Html.Raw(Model.Trip?.Track != null ? 
+                System.Text.Json.JsonSerializer.Serialize(new {
+                    startLat = Model.Trip.Track.StartingAreaLatitude,
+                    startLng = Model.Trip.Track.StartingAreaLongitude,
+                    endLat = Model.Trip.Track.EndingAreaLatitude,
+                    endLng = Model.Trip.Track.EndingAreaLongitude,
+                    distance = Model.Trip.Track.TotalDistance,
+                    time = Model.Trip.Track.ExpectedTime
+                }) : "null");
+
+            if (!track) {
+                document.getElementById("mapStatus").textContent = "No track data available";
+                document.getElementById("mapStatus").className = "map-status error";
+                document.getElementById("distanceMetric").classList.remove("loading");
+                document.getElementById("timeMetric").classList.remove("loading");
+                return;
+            }
+
+            var start = { lat: track.startLat, lng: track.startLng };
+            var end = { lat: track.endLat, lng: track.endLng };
+
+            var map = L.map('map').fitBounds([
+                [start.lat, start.lng],
+                [end.lat, end.lng]
+            ]);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            setTimeout(function () { map.invalidateSize(); }, 300);
+
+            var statusEl = document.getElementById("mapStatus");
+            var routeBadge = document.getElementById("routeBadge");
+            var distanceMetric = document.getElementById("distanceMetric");
+            var timeMetric = document.getElementById("timeMetric");
+            var distanceVal = document.getElementById("distanceVal");
+            var timeVal = document.getElementById("timeVal");
+
+            // Custom icons
+            var startIcon = L.divIcon({
+                html: '<div style="width:14px;height:14px;background:#f43f5e;border:2px solid white;border-radius:50%;box-shadow:0 0 10px rgba(244,63,94,0.8);"></div>',
+                iconSize: [14,14], iconAnchor: [7,7], className: ''
+            });
+            var endIcon = L.divIcon({
+                html: '<div style="width:14px;height:14px;background:#10b981;border:2px solid white;border-radius:50%;box-shadow:0 0 10px rgba(16,185,129,0.8);"></div>',
+                iconSize: [14,14], iconAnchor: [7,7], className: ''
+            });
+
+            // Place markers
+            L.marker([start.lat, start.lng], { icon: startIcon })
+                .addTo(map)
+                .bindPopup('<b style="color:#f43f5e">Start Point</b>');
+
+            L.marker([end.lat, end.lng], { icon: endIcon })
+                .addTo(map)
+                .bindPopup('<b style="color:#10b981">End Point</b>');
+
+            // Fetch real bike route via OSRM
+            var url = "https://router.project-osrm.org/route/v1/bike/"
+                + start.lng + "," + start.lat + ";"
+                + end.lng + "," + end.lat
+                + "?overview=full&geometries=geojson&steps=false";
+
+            fetch(url)
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+
+                    if (!data.routes || data.routes.length === 0) {
+                        statusEl.textContent = "No route found";
+                        statusEl.className = "map-status error";
+                        distanceMetric.classList.remove("loading");
+                        timeMetric.classList.remove("loading");
+                        return;
+                    }
+
+                    var route = data.routes[0];
+                    var distKm = route.distance / 1000;
+                    var timeMin = route.duration / 60;
+
+                    // Draw route
+                    var routeLayer = L.geoJSON(route.geometry, {
+                        style: {
+                            color: '#f43f5e',
+                            weight: 4,
+                            opacity: 0.85,
+                            lineCap: 'round',
+                            lineJoin: 'round'
+                        }
+                    }).addTo(map);
+
+                    map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
+
+                    // Update metrics with real route data
+                    distanceVal.innerText = distKm.toFixed(2);
+                    timeVal.innerText = Math.round(timeMin);
+
+                    distanceMetric.classList.remove("loading");
+                    timeMetric.classList.remove("loading");
+                    routeBadge.classList.add("visible");
+
+                    statusEl.textContent = "Bike route loaded";
+                    statusEl.className = "map-status done";
+                })
+                .catch(function () {
+                    // Fallback: straight dashed line
+                    var fallback = L.polyline([
+                        [start.lat, start.lng],
+                        [end.lat, end.lng]
+                    ], { color: '#f43f5e', weight: 3, opacity: 0.6, dashArray: '8, 6' }).addTo(map);
+
+                    map.fitBounds(fallback.getBounds(), { padding: [40, 40] });
+
+                    distanceMetric.classList.remove("loading");
+                    timeMetric.classList.remove("loading");
+
+                    statusEl.textContent = "Routing unavailable";
+                    statusEl.className = "map-status error";
+                });
+
+        });
+    </script>
+}
