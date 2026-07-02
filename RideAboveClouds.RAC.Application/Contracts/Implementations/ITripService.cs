@@ -1,10 +1,11 @@
-﻿using RideAboveClouds.RAC.Application.DTOs.TripDtos;
+using RideAboveClouds.RAC.Application.DTOs.TripDtos;
+using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
     public interface ITripService
     {
-        Task<int> AddTripAsync(CreateTripDto dto);
+        Task<int> AddTripAsync(CreateTripDto dto, SponsorshipLevel? sponsorshipLevel = null);
         Task UpdateTripAsync(UpdateTripDto dto);
         Task DeleteTripAsync(int id);
         Task<List<TripDto>> GetAllTripsAsync();

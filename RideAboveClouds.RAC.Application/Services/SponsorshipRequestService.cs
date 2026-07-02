@@ -2,10 +2,12 @@ using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
 using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.SponsorshipRequestValidation;
 using RideAboveClouds.RAC.Domain;
+using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Services
 {
@@ -17,10 +19,12 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
         private readonly IUserServiceIdentity _userServiceIdentity;
+        private readonly INotificationService _notificationService;
 
         public SponsorshipRequestService(ISponsorshipRequestRepository sponsorshipRequestRepository,
             ISponsoringCompanyRepository sponsoringCompanyRepository, ITripRepository tripRepository,
-            IUserRepository userRepository, IMapper mapper, IUserServiceIdentity userServiceIdentity)
+            IUserRepository userRepository, IMapper mapper, IUserServiceIdentity userServiceIdentity,
+            INotificationService notificationService)
         {
             _sponsorshipRequestRepository = sponsorshipRequestRepository;
             _sponsoringCompanyRepository = sponsoringCompanyRepository;
@@ -28,6 +32,7 @@ namespace RideAboveClouds.RAC.Application.Services
             _userRepository = userRepository;
             _mapper = mapper;
             _userServiceIdentity = userServiceIdentity;
+            _notificationService = notificationService;
         }
 
         public async Task<int> AddSponsorshipRequestAsync(CreateSponsorshipRequestDto sponsorshipRequestDto)
@@ -64,7 +69,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed", validationResult);
 
-            var existing = await _sponsorshipRequestRepository.GetByIdAsync(sponsorshipRequestDto.Id);
+            var existing = await _sponsorshipRequestRepository.GetSponsorshipRequestWithDetailsByIdAsync(sponsorshipRequestDto.Id);
             if (existing is null)
                 throw new NotFoundException("Sponsorship request not found.", sponsorshipRequestDto.Id);
 
@@ -80,15 +85,35 @@ namespace RideAboveClouds.RAC.Application.Services
             if (admin is null)
                 throw new NotFoundException("Admin user not found.", sponsorshipRequestDto.AdminId);
 
+            var oldStatus = existing.Status;
+            var newStatus = sponsorshipRequestDto.Status;
+
             _mapper.Map(sponsorshipRequestDto, existing);
 
             await _sponsorshipRequestRepository.UpdateAsync(existing);
+
+            if (oldStatus != newStatus)
+            {
+                await _tripRepository.ChangeStatusForTripAsync(existing.TripId, newStatus);
+
+                var statusText = newStatus ? "approved" : "rejected";
+                var notificationType = newStatus ? NotificationType.TripAccepted : NotificationType.TripRejected;
+
+                if (existing.SponsoringCompany?.CompanyActor != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Your sponsorship request for trip ID {existing.TripId} has been {statusText}.",
+                        NotificationType = notificationType,
+                        UserId = existing.SponsoringCompany.CompanyActor.Id
+                    });
+                }
+            }
         }
 
         public async Task DeleteSponsorshipRequestAsync(int id)
         {
             var existing = await _sponsorshipRequestRepository.GetByIdAsync(id);
-
             if (existing is null)
                 throw new NotFoundException("Sponsorship request not found.", id);
 
@@ -185,14 +210,32 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task ChangeStatusForSponsorshipRequestAsync(int id, bool status)
         {
-            var request = await _sponsorshipRequestRepository.GetByIdAsync(id);
-
+            var request = await _sponsorshipRequestRepository.GetSponsorshipRequestWithDetailsByIdAsync(id);
             if (request is null)
                 throw new NotFoundException("Sponsorship request not found.", id);
 
+            var oldStatus = request.Status;
             request.Status = status;
 
             await _sponsorshipRequestRepository.UpdateAsync(request);
+
+            if (oldStatus != status)
+            {
+                await _tripRepository.ChangeStatusForTripAsync(request.TripId, status);
+
+                var statusText = status ? "approved" : "rejected";
+                var notificationType = status ? NotificationType.TripAccepted : NotificationType.TripRejected;
+
+                if (request.SponsoringCompany?.CompanyActor != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Your sponsorship request for trip ID {request.TripId} has been {statusText}.",
+                        NotificationType = notificationType,
+                        UserId = request.SponsoringCompany.CompanyActorId
+                    });
+                }
+            }
         }
     }
 }

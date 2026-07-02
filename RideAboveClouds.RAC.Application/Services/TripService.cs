@@ -20,10 +20,14 @@ namespace RideAboveClouds.RAC.Identity.Services
         private readonly ITripRequestService _tripRequestService;
         private readonly INotificationService _notificationService;
         private readonly IMapper _mapper;
+        private readonly ISponsorshipRequestRepository _sponsorshipRequestRepository;
+        private readonly ISponsoringCompanyRepository _sponsoringCompanyRepository;
+        private readonly ITrackRepository _trackRepository;
 
         public TripService(ITripRepository tripRepository, IMapper mapper, IUserRepository userRepository
-            ,IUserServiceIdentity userServiceIdentity, ITripRequestService tripRequestService,
-            INotificationService notificationService)
+            , IUserServiceIdentity userServiceIdentity, ITripRequestService tripRequestService,
+            INotificationService notificationService, ISponsorshipRequestRepository sponsorshipRequestRepository,
+            ISponsoringCompanyRepository sponsoringCompanyRepository, ITrackRepository trackRepository)
         {
             _tripRepository = tripRepository;
             _mapper = mapper;
@@ -31,9 +35,12 @@ namespace RideAboveClouds.RAC.Identity.Services
             _userService = userServiceIdentity;
             _tripRequestService = tripRequestService;
             _notificationService = notificationService;
+            _sponsorshipRequestRepository = sponsorshipRequestRepository;
+            _sponsoringCompanyRepository = sponsoringCompanyRepository;
+            _trackRepository = trackRepository;
         }
 
-        public async Task<int> AddTripAsync(CreateTripDto dto)
+        public async Task<int> AddTripAsync(CreateTripDto dto, SponsorshipLevel? sponsorshipLevel = null)
         {
             var user = await _userRepository.GetByIdAsync(dto.OrginatorId);
 
@@ -52,9 +59,35 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var roles = await _userService.GetRolesForUserAsync(applicationUser.ApplicationUserId);
 
+            if (roles.Contains("Company") && sponsorshipLevel == null)
+                throw new BadRequestException("Sponsorship level is required for company trips.");
+
             var trip = _mapper.Map<Trip>(dto);
 
             trip.ConfirmationCode = Guid.NewGuid();
+
+            double sponsorshipCost = 0;
+            if (roles.Contains("Company"))
+            {
+                var track = await _trackRepository.GetByIdAsync(dto.TrackId);
+                if (track == null)
+                    throw new NotFoundException("Track not found.", dto.TrackId);
+
+                double multiplier = 0;
+                switch (sponsorshipLevel.Value)
+                {
+                    case SponsorshipLevel.Silver:
+                        multiplier = 1.0;
+                        break;
+                    case SponsorshipLevel.Gold:
+                        multiplier = 2.0;
+                        break;
+                    case SponsorshipLevel.Diamond:
+                        multiplier = 3.0;
+                        break;
+                }
+                sponsorshipCost = multiplier * track.TotalDistance * dto.RangeRiders;
+            }
 
             if (roles.Contains("Supervisor"))
             {
@@ -74,7 +107,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
             var adminDomain = await _userRepository.GetUserByApplicationUserIdAsync(admin.ApplicationUserId);
 
-            if (admin is null)
+            if (admin is null || adminDomain is null)
                 throw new NotFoundException("This admin was not found.", userDto.GovernorateId);
 
             var request = new CreateTripRequestDto
@@ -85,11 +118,38 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             await _tripRequestService.AddTripRequestAsync(request);
 
+            var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
+
+            if (roles.Contains("Company"))
+            {
+                var companyEntity = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(user.Id);
+                if (companyEntity == null)
+                    throw new NotFoundException("Sponsoring company details not found for user.", user.Id);
+
+                var sponsorshipRequest = new SponsorshipRequest
+                {
+                    SponsorshipLevel = sponsorshipLevel.Value,
+                    Cost = sponsorshipCost,
+                    Status = false,
+                    SponsoringCompanyId = companyEntity.Id,
+                    TripId = tripId,
+                    AdminId = adminDomain.Id
+                };
+
+                await _sponsorshipRequestRepository.CreateAsync(sponsorshipRequest);
+
+                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                {
+                    Text = $"Sponsor company {creatorName} has submitted a new sponsorship request.",
+                    NotificationType = NotificationType.NewTripRequest,
+                    UserId = adminDomain.Id
+                });
+            }
+
             var adminsInGov = (await _userService.GetUsersAsync("Administrator"))
                 .Where(a => a.GovernorateId == userDto.GovernorateId)
                 .ToList();
 
-            var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
             string text = "";
             if (roles.Contains("Supervisor"))
             {

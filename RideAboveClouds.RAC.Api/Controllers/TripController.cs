@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.TripDtos;
 using Swashbuckle.AspNetCore.Annotations;
+using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -54,9 +55,9 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Post([FromBody] CreateTripDto trip)
+        public async Task<IActionResult> Post([FromBody] CreateTripDto trip, [FromQuery] SponsorshipLevel? sponsorshipLevel = null)
         {
-            int id = await _tripService.AddTripAsync(trip);
+            int id = await _tripService.AddTripAsync(trip, sponsorshipLevel);
             return CreatedAtAction(nameof(Get), new { id }, trip);
         }
 
