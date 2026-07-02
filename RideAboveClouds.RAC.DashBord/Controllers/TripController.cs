@@ -20,9 +20,29 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var trips = await _client.TripAllAsync();
             var users = await _client.UserAllAsync();
 
+            var role = _tokenHelper.GetRole();
+            var isSupervisor = role == "Supervisor";
+            ViewBag.IsSupervisor = isSupervisor;
+
+            UserDto currentUser = null;
+            if (isSupervisor || role == "Administrator")
+            {
+                currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                if (isSupervisor)
+                {
+                    ViewBag.CurrentUserId = currentUser.Id;
+                }
+            }
+
             foreach (var trip in trips)
             {
                 trip.User = users.FirstOrDefault(u => u.Id == trip.OrginatorId);
+            }
+
+            // Filter trips by Governorate if role is Supervisor or Administrator
+            if (currentUser != null)
+            {
+                trips = trips.Where(t => t.User != null && t.User.GovernorateId == currentUser.GovernorateId).ToList();
             }
 
             return View(trips);
@@ -31,6 +51,17 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> DeleteTrip(int id)
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            if (isSupervisor)
+            {
+                var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                var trip = await _client.TripGETAsync(id);
+                if (trip.OrginatorId != currentUser.Id || trip.Status)
+                {
+                    return Unauthorized();
+                }
+            }
+
             await _client.TripDELETEAsync(id);
             return RedirectToAction("Index");
         }
@@ -38,9 +69,20 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> EditTrip(int id)
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var trip = await _client.TripGETAsync(id);
+
+            if (isSupervisor)
+            {
+                var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                if (trip.OrginatorId != currentUser.Id || trip.Status)
+                {
+                    return Unauthorized();
+                }
+            }
+
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
-            var trip = await _client.TripGETAsync(id);
             var tripUpd = new UpdateTripDto
             {
                 Id = trip.Id,
@@ -60,6 +102,19 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> EditTrip(UpdateTripDto trip)
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            if (isSupervisor)
+            {
+                var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                var existingTrip = await _client.TripGETAsync(trip.Id);
+                if (existingTrip.OrginatorId != currentUser.Id || existingTrip.Status)
+                {
+                    return Unauthorized();
+                }
+                trip.OriginatorId = currentUser.Id;
+                trip.Status = false;
+            }
+
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             await _client.TripPUTAsync(trip);
@@ -106,6 +161,12 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> AccepteTrip(int id, bool status)
         {
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            if (isSupervisor)
+            {
+                return Unauthorized();
+            }
+
             await _client.ChangeTripStatusAsync(id, status);
             return RedirectToAction("Index");
         }

@@ -123,33 +123,74 @@
                             <td>@trip.TrackId</td>
 
                             <td>
-                                <a asp-controller="Trip"
-                                   asp-action="AccepteTrip"
-                                   asp-route-id="@trip.Id"
-                                   asp-route-status="@(trip.Status ? false : true)"
-                                   class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon")"
-                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_status'));">
-                                    <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
-                                </a>
+                                @if (ViewBag.IsSupervisor == true)
+                                {
+                                    <span class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon") disabled-icon"
+                                          style="opacity: 0.4; pointer-events: none; cursor: not-allowed;"
+                                          title="Supervisors cannot accept or reject trips">
+                                        <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Trip"
+                                       asp-action="AccepteTrip"
+                                       asp-route-id="@trip.Id"
+                                       asp-route-status="@(trip.Status ? false : true)"
+                                       class="icon-btn @(trip.Status ? "active-icon" : "inactive-icon")"
+                                       onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_status'));">
+                                        <i class="fa-solid @(trip.Status ? "fa-circle-check" : "fa-circle-xmark")"></i>
+                                    </a>
+                                }
+                            </td>
+
+                            @{
+                                bool canEditDelete = true;
+                                if (ViewBag.IsSupervisor == true)
+                                {
+                                    canEditDelete = (trip.OrginatorId == ViewBag.CurrentUserId) && (trip.Status == false);
+                                }
+                            }
+
+                            <td>
+                                @if (canEditDelete)
+                                {
+                                    <a asp-controller="Trip"
+                                       asp-action="EditTrip"
+                                       asp-route-id="@trip.Id"
+                                       class="icon-btn edit-icon">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="icon-btn edit-icon disabled-icon"
+                                          style="opacity: 0.4; pointer-events: none; cursor: not-allowed;"
+                                          title="Only owner can edit and only before approval">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </span>
+                                }
                             </td>
 
                             <td>
-                                <a asp-controller="Trip"
-                                   asp-action="EditTrip"
-                                   asp-route-id="@trip.Id"
-                                   class="icon-btn edit-icon">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </a>
-                            </td>
-
-                            <td>
-                                <a asp-controller="Trip"
-                                   asp-action="DeleteTrip"
-                                   asp-route-id="@trip.Id"
-                                   class="icon-btn delete-icon"
-                                   onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_delete'));">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </a>
+                                @if (canEditDelete)
+                                {
+                                    <a asp-controller="Trip"
+                                       asp-action="DeleteTrip"
+                                       asp-route-id="@trip.Id"
+                                       class="icon-btn delete-icon"
+                                       onclick="event.preventDefault(); openModal(this.href, RacI18n.t('trip_confirm_delete'));">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="icon-btn delete-icon disabled-icon"
+                                          style="opacity: 0.4; pointer-events: none; cursor: not-allowed;"
+                                          title="Only owner can delete and only before approval">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </span>
+                                }
                             </td>
 
                         </tr>
