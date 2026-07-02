@@ -101,7 +101,7 @@
                             }
                             else
                             {
-                                @if (TokenHelper.GetRole() == "Supervisor")
+                                @if (TokenHelper.GetRole() == "Supervisor" || TokenHelper.GetRole() == "Company")
                                 {
                                     <span class="badge-status status-actionable status-approve-btn icon-only"
                                           style="opacity: 0.5; cursor: not-allowed; pointer-events: none;"
@@ -172,7 +172,7 @@
                                 </a>
                                 @if (isPending)
                                 {
-                                    @if (TokenHelper.GetRole() == "Supervisor")
+                                    @if (TokenHelper.GetRole() == "Supervisor" || TokenHelper.GetRole() == "Company")
                                     {
                                         <button type="button" 
                                                 class="icon-btn reject-btn disabled" 

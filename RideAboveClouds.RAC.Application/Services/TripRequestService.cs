@@ -134,7 +134,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (!string.IsNullOrEmpty(currentUserId))
             {
                 var currentUserRoles = await _userServiceIdentity.GetRolesForUserAsync(currentUserId);
-                if (currentUserRoles.Contains("Supervisor") || currentUserRoles.Contains("Administrator"))
+                if (currentUserRoles.Contains("Supervisor") || currentUserRoles.Contains("Administrator") || currentUserRoles.Contains("Company"))
                 {
                     var currentUser = await _userServiceIdentity.GetUserByIdAsync(currentUserId);
                     var currentGovId = currentUser.GovernorateId;

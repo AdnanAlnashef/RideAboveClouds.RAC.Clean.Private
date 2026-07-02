@@ -21,7 +21,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             var users = await _client.UserAllAsync();
 
             var role = _tokenHelper.GetRole();
-            var isSupervisor = role == "Supervisor";
+            var isSupervisor = role == "Supervisor" || role == "Company";
             ViewBag.IsSupervisor = isSupervisor;
 
             UserDto currentUser = null;
@@ -51,7 +51,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> DeleteTrip(int id)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             if (isSupervisor)
             {
                 var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
@@ -69,7 +69,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> EditTrip(int id)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             var trip = await _client.TripGETAsync(id);
 
             if (isSupervisor)
@@ -102,7 +102,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> EditTrip(UpdateTripDto trip)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             if (isSupervisor)
             {
                 var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
@@ -124,8 +124,9 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> AddTrip()
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             ViewBag.IsSupervisor = isSupervisor;
+            ViewBag.IsCompany = _tokenHelper.GetRole() == "Company";
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
 
@@ -143,7 +144,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> AddTrip(CreateTripDto trip)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             if (isSupervisor)
             {
                 var user = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
@@ -152,6 +153,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
             }
 
             ViewBag.IsSupervisor = isSupervisor;
+            ViewBag.IsCompany = _tokenHelper.GetRole() == "Company";
             ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
             ViewBag.Tracks = await _client.TrackAllAsync();
             await _client.TripPOSTAsync(trip);
@@ -161,7 +163,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> AccepteTrip(int id, bool status)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor";
+            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
             if (isSupervisor)
             {
                 return Unauthorized();

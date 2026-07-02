@@ -137,7 +137,7 @@
                     </a>
                 }
                 @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator" ||
-                    TokenHelper.GetRole() == "Supervisor")
+                    TokenHelper.GetRole() == "Supervisor" || TokenHelper.GetRole() == "Company")
                 {
                     <a asp-controller="Trip" asp-action="Index" data-id="trip">
                         <!-- Travel / Journey Icon -->
