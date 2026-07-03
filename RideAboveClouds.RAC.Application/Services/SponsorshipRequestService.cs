@@ -86,26 +86,32 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new NotFoundException("Admin user not found.", sponsorshipRequestDto.AdminId);
 
             var oldStatus = existing.Status;
+            var oldReason = existing.ReasonForReject;
+
             var newStatus = sponsorshipRequestDto.Status;
+            var newReason = sponsorshipRequestDto.ReasonForReject;
 
             _mapper.Map(sponsorshipRequestDto, existing);
 
             await _sponsorshipRequestRepository.UpdateAsync(existing);
 
-            if (oldStatus != newStatus)
+            bool statusChanged = oldStatus != newStatus;
+            bool rejectStateChanged = !newStatus && string.IsNullOrEmpty(oldReason) && !string.IsNullOrEmpty(newReason);
+
+            if (statusChanged || rejectStateChanged)
             {
                 await _tripRepository.ChangeStatusForTripAsync(existing.TripId, newStatus);
 
                 var statusText = newStatus ? "approved" : "rejected";
                 var notificationType = newStatus ? NotificationType.TripAccepted : NotificationType.TripRejected;
 
-                if (existing.SponsoringCompany?.CompanyActor != null)
+                if (existing.SponsoringCompany != null)
                 {
                     await _notificationService.AddNotificationAsync(new CreateNotificationDto
                     {
                         Text = $"Your sponsorship request for trip ID {existing.TripId} has been {statusText}.",
                         NotificationType = notificationType,
-                        UserId = existing.SponsoringCompany.CompanyActor.Id
+                        UserId = existing.SponsoringCompany.CompanyActorId
                     });
                 }
             }
@@ -232,14 +238,17 @@ namespace RideAboveClouds.RAC.Application.Services
 
             await _sponsorshipRequestRepository.UpdateAsync(request);
 
-            if (oldStatus != status)
+            bool statusChanged = oldStatus != status;
+            bool isRejectionFromPending = !status && !oldStatus;
+
+            if (statusChanged || isRejectionFromPending)
             {
                 await _tripRepository.ChangeStatusForTripAsync(request.TripId, status);
 
                 var statusText = status ? "approved" : "rejected";
                 var notificationType = status ? NotificationType.TripAccepted : NotificationType.TripRejected;
 
-                if (request.SponsoringCompany?.CompanyActor != null)
+                if (request.SponsoringCompany != null)
                 {
                     await _notificationService.AddNotificationAsync(new CreateNotificationDto
                     {

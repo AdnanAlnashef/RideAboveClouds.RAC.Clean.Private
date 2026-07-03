@@ -16,6 +16,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.SponsorshipRequests
                 .Include(x => x.SponsoringCompany).ThenInclude(c => c.CompanyActor)
                 .Include(x => x.Trip).ThenInclude(t => t.User)
+                .Include(x => x.Trip).ThenInclude(t => t.Track).ThenInclude(tr => tr.StartingPoint)
+                .Include(x => x.Trip).ThenInclude(t => t.Track).ThenInclude(tr => tr.EndingPoint)
                 .Include(x => x.Admin)
                 .ToListAsync();
         }
@@ -25,6 +27,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.SponsorshipRequests
                 .Include(x => x.SponsoringCompany).ThenInclude(c => c.CompanyActor)
                 .Include(x => x.Trip).ThenInclude(t => t.User)
+                .Include(x => x.Trip).ThenInclude(t => t.Track).ThenInclude(tr => tr.StartingPoint)
+                .Include(x => x.Trip).ThenInclude(t => t.Track).ThenInclude(tr => tr.EndingPoint)
                 .Include(x => x.Admin)
                 .FirstOrDefaultAsync(x => x.Id == id);
         }

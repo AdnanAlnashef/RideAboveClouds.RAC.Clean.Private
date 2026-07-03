@@ -125,7 +125,7 @@
                             <select asp-for="OrginatorId"
                                     class="form-control"
                                     id="originatorSelect"
-                                    onchange="handleSelectChange('originatorWrapper','originatorSelect','originatorBadge')">
+                                    onchange="handleSelectChange('originatorWrapper','originatorSelect','originatorBadge'); updateSponsorshipVisibility();">
                                     @foreach(var user in ViewBag.Users)
                                         {
                                     <option value="@user.Id">@user.UserName</option>
@@ -144,6 +144,64 @@
                     </div>
                 }
 
+                <!-- SPONSORSHIP LEVEL (Conditional) -->
+                @if (ViewBag.IsCompany == true || ViewBag.IsAdmin == true)
+                {
+                    <div class="form-group" id="sponsorshipGroup" style="display: @(ViewBag.IsCompany == true ? "flex" : "none"); grid-column: 1 / -1;">
+                        <label style="margin-bottom: 12px;">
+                            <span class="lbl-icon"><i class="fa-solid fa-award"></i></span>
+                            <span data-i18n="trip_label_sponsorship_level">Sponsorship Level</span> <span class="required-star" style="color: var(--danger); font-weight: bold; margin-inline-start: 4px;">*</span>
+                        </label>
+                        <input type="hidden" name="sponsorshipLevel" id="sponsorshipLevelInput" value="" />
+                        <div class="sponsorship-cards">
+                            <div class="sponsorship-card silver" data-level="Silver" onclick="selectSponsorshipLevel('Silver')">
+                                <div class="card-icon"><i class="fa-solid fa-medal"></i></div>
+                                <div class="card-title" data-i18n="sponsorship_level_silver">Silver</div>
+                                <div class="card-desc" data-i18n="sponsorship_desc_silver">Silver Sponsorship</div>
+                                <ul class="features-list">
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_silver_1">Company logo on participant T-shirts</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_silver_2">Logo inclusion in social media posts</span></li>
+                                </ul>
+                            </div>
+                            <div class="sponsorship-card gold" data-level="Gold" onclick="selectSponsorshipLevel('Gold')">
+                                <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                                <div class="card-title" data-i18n="sponsorship_level_gold">Gold</div>
+                                <div class="card-desc" data-i18n="sponsorship_desc_gold">Gold Sponsorship</div>
+                                <ul class="features-list">
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_gold_1">All Silver tier benefits included</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_gold_2">Exclusive in-app promotional banners</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_gold_3">Branded resting/cheering checkpoint</span></li>
+                                </ul>
+                            </div>
+                            <div class="sponsorship-card diamond" data-level="Diamond" onclick="selectSponsorshipLevel('Diamond')">
+                                <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+                                <div class="card-title" data-i18n="sponsorship_level_diamond">Diamond</div>
+                                <div class="card-desc" data-i18n="sponsorship_desc_diamond">Diamond Sponsorship</div>
+                                <ul class="features-list">
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_diamond_1">All Gold tier benefits included</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_diamond_2">Logo on winner medals and trophies</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_diamond_3">Primary banner at Start/Finish lines</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span data-i18n="sponsorship_features_diamond_4">Interactive logo on live tracking map</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="field-validation-error" id="sponsorshipLevelError" style="display: none; color: var(--danger); font-size: 12px; margin-top: 8px; font-weight: 500;"></span>
+
+                        <div class="estimated-cost-box" id="estimatedCostBox" style="display: none;">
+                            <div class="cost-title">
+                                <i class="fa-solid fa-calculator" style="margin-inline-end: 6px; color: var(--accent-rose);"></i>
+                                <span data-i18n="estimated_sponsorship_cost">Estimated Sponsorship Cost</span>
+                            </div>
+                            <div class="cost-value">
+                                <span id="costAmount">0</span> <span class="currency">$</span>
+                            </div>
+                            <div class="cost-equation">
+                                <span data-i18n="sponsorship_calc_formula">Formula: Level Multiplier × Track Distance × Riders</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
                 <!-- TRACK ID -->
                 <div class="form-group">
                     <label asp-for="TrackId">
@@ -153,10 +211,10 @@
                         <select asp-for="TrackId"
                                 class="form-control"
                                 id="trackSelect"
-                                onchange="handleSelectChange('trackWrapper','trackSelect','trackBadge')">
+                                onchange="handleSelectChange('trackWrapper','trackSelect','trackBadge'); calculateEstimatedCost();">
                             @foreach (var track in ViewBag.Tracks)
                             {
-                                <option value="@track.Id">@track.Id</option>
+                                <option value="@track.Id" data-distance="@track.TotalDistance">@track.Id</option>
                             }
                         </select>
                         <div class="select-arrow">
@@ -220,5 +278,124 @@
             checkbox.addEventListener('change', sync);
             sync();
         })();
+
+        // ── Sponsorship level selection dynamic logic ──
+        const companyUserIds = @Html.Raw(Json.Serialize(ViewBag.CompanyUserIds ?? new List<int>()));
+        const isCompanyUser = @(ViewBag.IsCompany == true ? "true" : "false");
+
+        function updateSponsorshipVisibility() {
+            const sponsorshipGroup = document.getElementById('sponsorshipGroup');
+            if (!sponsorshipGroup) return;
+
+            let shouldShow = false;
+            if (isCompanyUser) {
+                shouldShow = true;
+            } else {
+                const originatorSelect = document.getElementById('originatorSelect');
+                if (originatorSelect) {
+                    const selectedVal = parseInt(originatorSelect.value);
+                    if (companyUserIds.includes(selectedVal)) {
+                        shouldShow = true;
+                    }
+                }
+            }
+
+            if (shouldShow) {
+                sponsorshipGroup.style.display = 'flex';
+                calculateEstimatedCost();
+            } else {
+                sponsorshipGroup.style.display = 'none';
+                document.getElementById('sponsorshipLevelInput').value = '';
+                document.querySelectorAll('.sponsorship-card').forEach(c => c.classList.remove('active'));
+                const errSpan = document.getElementById('sponsorshipLevelError');
+                if (errSpan) {
+                    errSpan.style.display = 'none';
+                    errSpan.textContent = '';
+                }
+                const estimatedCostBox = document.getElementById('estimatedCostBox');
+                if (estimatedCostBox) {
+                    estimatedCostBox.style.display = 'none';
+                }
+            }
+        }
+
+        function selectSponsorshipLevel(level) {
+            document.getElementById('sponsorshipLevelInput').value = level;
+            document.querySelectorAll('.sponsorship-card').forEach(c => {
+                if (c.getAttribute('data-level') === level) {
+                    c.classList.add('active');
+                } else {
+                    c.classList.remove('active');
+                }
+            });
+            const errSpan = document.getElementById('sponsorshipLevelError');
+            if (errSpan) {
+                errSpan.style.display = 'none';
+                errSpan.textContent = '';
+            }
+            calculateEstimatedCost();
+        }
+
+        function calculateEstimatedCost() {
+            const ridersInput = document.querySelector('input[name="RangeRiders"]');
+            const trackSelect = document.getElementById('trackSelect');
+            const sponsorshipLevelInput = document.getElementById('sponsorshipLevelInput');
+            const costAmountSpan = document.getElementById('costAmount');
+            const estimatedCostBox = document.getElementById('estimatedCostBox');
+
+            if (!ridersInput || !trackSelect || !sponsorshipLevelInput || !costAmountSpan || !estimatedCostBox) return;
+
+            const riders = parseInt(ridersInput.value) || 0;
+            const selectedOption = trackSelect.options[trackSelect.selectedIndex];
+            const distance = selectedOption ? parseFloat(selectedOption.getAttribute('data-distance')) || 0 : 0;
+            const level = sponsorshipLevelInput.value;
+
+            if (riders <= 0 || distance <= 0 || !level) {
+                estimatedCostBox.style.display = 'none';
+                return;
+            }
+
+            let multiplier = 0;
+            if (level === 'Silver') multiplier = 1.0;
+            else if (level === 'Gold') multiplier = 2.0;
+            else if (level === 'Diamond') multiplier = 3.0;
+
+            const rawCost = multiplier * distance * riders;
+            const finalCost = Math.ceil(rawCost);
+
+            costAmountSpan.textContent = finalCost;
+            estimatedCostBox.style.display = 'flex';
+        }
+
+        // Initialize visibility and bind events on load
+        document.addEventListener("DOMContentLoaded", function () {
+            updateSponsorshipVisibility();
+
+            const ridersInput = document.querySelector('input[name="RangeRiders"]');
+            if (ridersInput) {
+                ridersInput.addEventListener('input', calculateEstimatedCost);
+            }
+
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function (event) {
+                    const sponsorshipGroup = document.getElementById('sponsorshipGroup');
+                    const input = document.getElementById('sponsorshipLevelInput');
+                    const errSpan = document.getElementById('sponsorshipLevelError');
+                    
+                    if (sponsorshipGroup && sponsorshipGroup.style.display !== 'none') {
+                        if (!input.value) {
+                            event.preventDefault();
+                            if (errSpan) {
+                                const isAr = document.documentElement.lang === 'ar' || window.location.href.includes('/ar');
+                                errSpan.textContent = isAr ? 'ليفل الرعاية مطلوب للرحلات الراعية.' : 'Sponsorship level is required for company trips.';
+                                errSpan.style.display = 'block';
+                            }
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
     </script>
 }

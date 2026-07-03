@@ -453,3 +453,262 @@ html[data-theme="light"] .btn-cancel:hover {
     color: #EF4444 !important;
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1) !important;
 }
+
+/* ════════════════════════════════════════
+   SPONSORSHIP LEVEL SELECTION CARDS
+   ════════════════════════════════════════ */
+.sponsorship-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+    grid-column: 1 / -1;
+}
+
+.sponsorship-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 20px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.sponsorship-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.sponsorship-card:hover::before {
+    opacity: 1;
+}
+
+.sponsorship-card .card-icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.sponsorship-card:hover .card-icon {
+    transform: translateY(-4px) scale(1.1);
+}
+
+.sponsorship-card .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-light);
+}
+
+.sponsorship-card .card-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Silver Card Styling */
+.sponsorship-card.silver:hover {
+    border-color: #cbd5e1;
+    background: rgba(203, 213, 225, 0.05);
+}
+.sponsorship-card.silver.active {
+    border-color: #cbd5e1;
+    border-style: solid;
+    background: rgba(203, 213, 225, 0.12);
+    box-shadow: 0 0 15px rgba(203, 213, 225, 0.25);
+}
+.sponsorship-card.silver .card-icon {
+    color: #94a3b8;
+}
+
+/* Gold Card Styling */
+.sponsorship-card.gold:hover {
+    border-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.05);
+}
+.sponsorship-card.gold.active {
+    border-color: #fbbf24;
+    border-style: solid;
+    background: rgba(251, 191, 36, 0.12);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.25);
+}
+.sponsorship-card.gold .card-icon {
+    color: #f59e0b;
+}
+
+/* Diamond Card Styling */
+.sponsorship-card.diamond:hover {
+    border-color: #22d3ee;
+    background: rgba(34, 211, 238, 0.05);
+}
+.sponsorship-card.diamond.active {
+    border-color: #22d3ee;
+    border-style: solid;
+    background: rgba(34, 211, 238, 0.12);
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.25);
+}
+.sponsorship-card.diamond .card-icon {
+    color: #06b6d4;
+}
+
+/* Light Theme Overrides */
+html[data-theme="light"] .sponsorship-card {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+html[data-theme="light"] .sponsorship-card:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+html[data-theme="light"] .sponsorship-card .card-title {
+    color: #1f2937;
+}
+html[data-theme="light"] .sponsorship-card .card-desc {
+    color: #6b7280;
+}
+html[data-theme="light"] .sponsorship-card.silver.active {
+    background: rgba(203, 213, 225, 0.2);
+    box-shadow: 0 0 10px rgba(203, 213, 225, 0.15);
+}
+html[data-theme="light"] .sponsorship-card.gold.active {
+    background: rgba(251, 191, 36, 0.15);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.15);
+}
+html[data-theme="light"] .sponsorship-card.diamond.active {
+    background: rgba(34, 211, 238, 0.15);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.15);
+}
+
+@media (max-width: 600px) {
+    .sponsorship-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ════════════════════════════════════════
+   ESTIMATED SPONSORSHIP COST DISPLAY
+   ════════════════════════════════════════ */
+.estimated-cost-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    animation: slideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.estimated-cost-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #94a3b8, #f59e0b, #06b6d4);
+}
+
+.estimated-cost-box .cost-title {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.estimated-cost-box .cost-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-light);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.estimated-cost-box .cost-value .currency {
+    font-size: 18px;
+    color: var(--accent-rose);
+    font-weight: 600;
+}
+
+.estimated-cost-box .cost-equation {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+/* Light mode support */
+html[data-theme="light"] .estimated-cost-box {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+html[data-theme="light"] .estimated-cost-box .cost-value {
+    color: #1f2937;
+}
+
+/* ════════════════════════════════════════
+   SPONSORSHIP CARD FEATURES LIST
+   ════════════════════════════════════════ */
+.sponsorship-card .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+    text-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sponsorship-card .features-list li {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.35;
+}
+
+.sponsorship-card .features-list li i {
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+/* Accent colors for icons based on tier */
+.sponsorship-card.silver .features-list li i { color: #94a3b8; }
+.sponsorship-card.gold .features-list li i { color: #f59e0b; }
+.sponsorship-card.diamond .features-list li i { color: #06b6d4; }
+
+/* Light Theme support */
+html[data-theme="light"] .sponsorship-card .features-list {
+    border-top-color: rgba(0, 0, 0, 0.05);
+}
+html[data-theme="light"] .sponsorship-card .features-list li {
+    color: #4b5563;
+}

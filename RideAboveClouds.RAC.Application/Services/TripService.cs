@@ -51,15 +51,16 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var applicationUser = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
-            var tripValidator = new CreateTripDtoValidator();
+            var roles = await _userService.GetRolesForUserAsync(applicationUser.ApplicationUserId);
+            var isCompany = roles.Contains("Company");
+
+            var tripValidator = new CreateTripDtoValidator(isCompany);
             var validationResult = await tripValidator.ValidateAsync(dto);
 
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Validation failed", validationResult);
 
-            var roles = await _userService.GetRolesForUserAsync(applicationUser.ApplicationUserId);
-
-            if (roles.Contains("Company") && sponsorshipLevel == null)
+            if (isCompany && sponsorshipLevel == null)
                 throw new BadRequestException("Sponsorship level is required for company trips.");
 
             var trip = _mapper.Map<Trip>(dto);
@@ -86,7 +87,7 @@ namespace RideAboveClouds.RAC.Identity.Services
                         multiplier = 3.0;
                         break;
                 }
-                sponsorshipCost = multiplier * track.TotalDistance * dto.RangeRiders;
+                sponsorshipCost = Math.Ceiling(multiplier * track.TotalDistance * dto.RangeRiders);
             }
 
             if (roles.Contains("Supervisor"))
