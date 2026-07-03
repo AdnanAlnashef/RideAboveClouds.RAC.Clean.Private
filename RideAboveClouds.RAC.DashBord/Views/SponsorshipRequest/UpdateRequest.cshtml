@@ -57,6 +57,22 @@
                     </div>
                 </div>
 
+                <!-- Payment Status Toggle -->
+                <div class="form-group">
+                    <label class="form-label" data-i18n="sponsorship_request_col_payment_status">Payment Status</label>
+                    <div class="toggle-wrapper">
+                        <div class="toggle-switch @(Model.PaymentStatus ? "active" : "")"
+                             id="paymentToggle"
+                             onclick="togglePayment()">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" id="paymentLabel">
+                            @(Model.PaymentStatus ? "✔ Paid" : "✖ Unpaid")
+                        </span>
+                        <input type="hidden" asp-for="PaymentStatus" id="paymentInput" />
+                    </div>
+                </div>
+
                 <!-- Reason for Rejection -->
                 <div class="form-group">
                     <label class="form-label" data-i18n="sponsorship_request_col_reason">Rejection Reason</label>
@@ -86,7 +102,7 @@
         const input = document.getElementById("statusInput");
         const label = document.getElementById("statusLabel");
 
-        const newStatus = !input.value || input.value === "false";
+        const newStatus = !input.value || input.value === "false" || input.value.toLowerCase() === "false";
         input.value = newStatus;
 
         if (newStatus) {
@@ -95,6 +111,23 @@
         } else {
             toggle.classList.remove("active");
             label.innerHTML = '<span style="color: #f43f5e;">✖ Rejected</span>';
+        }
+    }
+
+    function togglePayment() {
+        const toggle = document.getElementById("paymentToggle");
+        const input = document.getElementById("paymentInput");
+        const label = document.getElementById("paymentLabel");
+
+        const newStatus = !input.value || input.value === "false" || input.value.toLowerCase() === "false";
+        input.value = newStatus;
+
+        if (newStatus) {
+            toggle.classList.add("active");
+            label.innerHTML = '<span style="color: #10b981;">✔ Paid</span>';
+        } else {
+            toggle.classList.remove("active");
+            label.innerHTML = '<span style="color: #f43f5e;">✖ Unpaid</span>';
         }
     }
 </script>

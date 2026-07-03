@@ -72,5 +72,16 @@ namespace RideAboveClouds.RAC.Api.Controllers
             await _sponsorshipRequestService.ChangeStatusForSponsorshipRequestAsync(id, status);
             return NoContent();
         }
+
+        [HttpPatch("{id}/payment-status")]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesDefaultResponseType]
+        public async Task<IActionResult> ChangePaymentStatus([FromRoute] int id, [FromBody] bool paymentStatus)
+        {
+            await _sponsorshipRequestService.ChangePaymentStatusForSponsorshipRequestAsync(id, paymentStatus);
+            return NoContent();
+        }
     }
 }

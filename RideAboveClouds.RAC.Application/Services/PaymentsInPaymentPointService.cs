@@ -6,6 +6,7 @@ using RideAboveClouds.RAC.Application.DTOs.PaymentsInPaymentPointDtos;
 using RideAboveClouds.RAC.Application.DTOs.ProccesPaymentDtos;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
+using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.PaymentsInPaymentPointValidation;
@@ -24,12 +25,13 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IProccesPaymentService _proccesPaymentService;
         private readonly IUserRepository _userRepository;
         private readonly IUserServiceIdentity _userServiceIdentity;
+        private readonly ISponsorshipRequestRepository _sponsorshipRequestRepository;
 
         public PaymentsInPaymentPointService(IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository, 
             IRiderPackageRepository riderPackageRepository, IShopePackageRepository shopePackageRepository,
             IUserServiceIdentity userServiceIdentity, IUserRepository userRepository, 
             IPaymentPointRepository paymentPointRepository, IProccesPaymentService proccesPaymentService,
-            IShopeRepository shopeRepository)
+            IShopeRepository shopeRepository, ISponsorshipRequestRepository sponsorshipRequestRepository)
         {
             _mapper = mapper;
             _subscriptionTripRepository = subscriptionTripRepository;
@@ -40,6 +42,31 @@ namespace RideAboveClouds.RAC.Application.Services
             _paymentPointRepository = paymentPointRepository;
             _proccesPaymentService = proccesPaymentService;
             _shopeRepository = shopeRepository;
+            _sponsorshipRequestRepository = sponsorshipRequestRepository;
+        }
+
+        public async Task<List<SponsorshipRequestDto>> GetAllSponsorshipRequestsAsync()
+        {
+            var sponsorshipRequests = await _sponsorshipRequestRepository.GetAllSponsorshipRequestsWithDetailsAsync();
+            sponsorshipRequests = sponsorshipRequests.Where(x => x.Status == true && x.PaymentStatus == false).ToList();
+
+            var sponsorshipRequestsDto = _mapper.Map<List<SponsorshipRequestDto>>(sponsorshipRequests);
+
+            foreach(var sp in sponsorshipRequestsDto)
+            {
+                var orgId = sp.Trip.User.Id;
+                var orgExp = sp.Trip.User.ExperianceYears;
+                var adminId = sp.Admin.Id;
+                var adminExp = sp.Admin.ExperianceYears;
+                sp.Admin = await _userServiceIdentity.GetUserByIdAsync(sp.Admin.ApplicationUserId);
+                sp.Trip.User = await _userServiceIdentity.GetUserByIdAsync(sp.Trip.User.ApplicationUserId);
+                sp.Admin.Id = adminId;
+                sp.Admin.ExperianceYears = adminExp;
+                sp.Trip.User.Id = orgId;
+                sp.Trip.User.ExperianceYears = orgExp;
+            }
+
+            return sponsorshipRequestsDto;
         }
 
         public async Task<List<RiderPackageDto>> GetAllSubscribersWithRiderPackagePlanAsync()
@@ -52,7 +79,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
             foreach (var pkg in riderPackagesDto)
             {
+                var id = pkg.Rider.Id;
+                var exp = pkg.Rider.ExperianceYears;
                 pkg.Rider = await _userServiceIdentity.GetUserByIdAsync(pkg.Rider.ApplicationUserId);
+                pkg.Rider.Id = id;
+                pkg.Rider.ExperianceYears = exp;
             }
 
             return riderPackagesDto;
@@ -79,7 +110,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
             foreach (var sub in subscriptionTripsDto)
             {
+                var id = sub.Subscriber.Id;
+                var exp = sub.Subscriber.ExperianceYears;
                 sub.Subscriber = await _userServiceIdentity.GetUserByIdAsync(sub.Subscriber.ApplicationUserId);
+                sub.Subscriber.Id = id;
+                sub.Subscriber.ExperianceYears = exp;
             }
 
             return subscriptionTripsDto;
@@ -175,6 +210,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
             await _shopePackageRepository.UpdateAsync(shopePackage);
             await _paymentPointRepository.UpdateAsync(paymentPoint);
+        }
+
+        public async Task PaymentForSponsorshipRequestAsync(CreatePaymentsInPaymentPointDto createPayments)
+        {
+
         }
 
         public async Task PaymentForSubscriberTripAsync(CreatePaymentsInPaymentPointDto createPayments)

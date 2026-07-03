@@ -59,6 +59,7 @@
                 <tr>
                     <th style="width:60px;" data-i18n="sponsorship_request_col_id">ID</th>
                     <th data-i18n="sponsorship_request_col_status">Status</th>
+                    <th data-i18n="sponsorship_request_col_payment_status">Payment Status</th>
                     <th data-i18n="sponsorship_request_col_level">Level</th>
                     <th data-i18n="sponsorship_request_col_cost">Cost</th>
                     <th data-i18n="sponsorship_request_col_company">Sponsoring Company</th>
@@ -130,6 +131,16 @@
                                         </svg>
                                     </a>
                                 }
+                            }
+                        </td>
+                        <td>
+                            @if (request.PaymentStatus)
+                            {
+                                <span class="badge-status status-approved" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);" data-i18n="sponsorship_request_payment_paid">Paid</span>
+                            }
+                            else
+                            {
+                                <span class="badge-status status-rejected" style="background-color: rgba(244, 63, 94, 0.1); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.2);" data-i18n="sponsorship_request_payment_unpaid">Unpaid</span>
                             }
                         </td>
                         <td>

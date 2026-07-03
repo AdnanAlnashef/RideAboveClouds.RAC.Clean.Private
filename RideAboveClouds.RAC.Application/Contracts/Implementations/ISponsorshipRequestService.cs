@@ -10,5 +10,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task<List<SponsorshipRequestDto>> GetAllSponsorshipRequestsAsync();
         Task<SponsorshipRequestDto> GetSponsorshipRequestByIdAsync(int id);
         Task ChangeStatusForSponsorshipRequestAsync(int id, bool status);
+        Task ChangePaymentStatusForSponsorshipRequestAsync(int id, bool paymentStatus);
     }
 }

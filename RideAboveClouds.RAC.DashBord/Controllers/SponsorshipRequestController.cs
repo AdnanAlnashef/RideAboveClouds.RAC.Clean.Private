@@ -62,7 +62,8 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 SponsoringCompanyId = request.SponsoringCompanyId,
                 SponsorshipLevel = request.SponsorshipLevel,
                 Cost = request.Cost,
-                Status = false,
+                Status = request.Status,
+                PaymentStatus = request.PaymentStatus,
                 ReasonForReject = request.ReasonForReject
             });
         }

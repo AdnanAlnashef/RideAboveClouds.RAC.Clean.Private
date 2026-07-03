@@ -1217,6 +1217,9 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("PaymentStatus")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ReasonForReject")
                         .HasColumnType("nvarchar(max)");
 

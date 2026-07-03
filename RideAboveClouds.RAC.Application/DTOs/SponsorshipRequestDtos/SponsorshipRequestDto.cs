@@ -11,6 +11,7 @@ namespace RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos
         public SponsorshipLevel SponsorshipLevel { get; set; }
         public double Cost { get; set; }
         public bool Status { get; set; }
+        public bool PaymentStatus { get; set; }
         public string? ReasonForReject { get; set; }
         public int SponsoringCompanyId { get; set; }
         public SponsoringCompanyDto SponsoringCompany { get; set; }

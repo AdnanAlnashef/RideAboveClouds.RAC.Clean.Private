@@ -87,9 +87,11 @@ namespace RideAboveClouds.RAC.Application.Services
 
             var oldStatus = existing.Status;
             var oldReason = existing.ReasonForReject;
+            var oldPaymentStatus = existing.PaymentStatus;
 
             var newStatus = sponsorshipRequestDto.Status;
             var newReason = sponsorshipRequestDto.ReasonForReject;
+            var newPaymentStatus = sponsorshipRequestDto.PaymentStatus;
 
             _mapper.Map(sponsorshipRequestDto, existing);
 
@@ -100,8 +102,6 @@ namespace RideAboveClouds.RAC.Application.Services
 
             if (statusChanged || rejectStateChanged)
             {
-                await _tripRepository.ChangeStatusForTripAsync(existing.TripId, newStatus);
-
                 var statusText = newStatus ? "approved" : "rejected";
                 var notificationType = newStatus ? NotificationType.TripAccepted : NotificationType.TripRejected;
 
@@ -112,6 +112,31 @@ namespace RideAboveClouds.RAC.Application.Services
                         Text = $"Your sponsorship request for trip ID {existing.TripId} has been {statusText}.",
                         NotificationType = notificationType,
                         UserId = existing.SponsoringCompany.CompanyActorId
+                    });
+                }
+            }
+
+            if (!oldPaymentStatus && newPaymentStatus)
+            {
+                await _tripRepository.ChangeStatusForTripAsync(existing.TripId, true);
+
+                if (existing.SponsoringCompany != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Payment for sponsorship request of trip ID {existing.TripId} has been completed successfully. The trip is now active.",
+                        NotificationType = NotificationType.TripAccepted,
+                        UserId = existing.SponsoringCompany.CompanyActorId
+                    });
+                }
+
+                if (existing.Trip != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Your trip ID {existing.TripId} is now active because the sponsoring company has completed the payment.",
+                        NotificationType = NotificationType.TripAccepted,
+                        UserId = existing.Trip.OrginatorId
                     });
                 }
             }
@@ -243,8 +268,6 @@ namespace RideAboveClouds.RAC.Application.Services
 
             if (statusChanged || isRejectionFromPending)
             {
-                await _tripRepository.ChangeStatusForTripAsync(request.TripId, status);
-
                 var statusText = status ? "approved" : "rejected";
                 var notificationType = status ? NotificationType.TripAccepted : NotificationType.TripRejected;
 
@@ -255,6 +278,43 @@ namespace RideAboveClouds.RAC.Application.Services
                         Text = $"Your sponsorship request for trip ID {request.TripId} has been {statusText}.",
                         NotificationType = notificationType,
                         UserId = request.SponsoringCompany.CompanyActorId
+                    });
+                }
+            }
+        }
+
+        public async Task ChangePaymentStatusForSponsorshipRequestAsync(int id, bool paymentStatus)
+        {
+            var request = await _sponsorshipRequestRepository.GetSponsorshipRequestWithDetailsByIdAsync(id);
+            if (request is null)
+                throw new NotFoundException("Sponsorship request not found.", id);
+
+            var oldPaymentStatus = request.PaymentStatus;
+            request.PaymentStatus = paymentStatus;
+
+            await _sponsorshipRequestRepository.UpdateAsync(request);
+
+            if (!oldPaymentStatus && paymentStatus)
+            {
+                await _tripRepository.ChangeStatusForTripAsync(request.TripId, true);
+
+                if (request.SponsoringCompany != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Payment for sponsorship request of trip ID {request.TripId} has been completed successfully. The trip is now active.",
+                        NotificationType = NotificationType.TripAccepted,
+                        UserId = request.SponsoringCompany.CompanyActorId
+                    });
+                }
+
+                if (request.Trip != null)
+                {
+                    await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                    {
+                        Text = $"Your trip ID {request.TripId} is now active because the sponsoring company has completed the payment.",
+                        NotificationType = NotificationType.TripAccepted,
+                        UserId = request.Trip.OrginatorId
                     });
                 }
             }
