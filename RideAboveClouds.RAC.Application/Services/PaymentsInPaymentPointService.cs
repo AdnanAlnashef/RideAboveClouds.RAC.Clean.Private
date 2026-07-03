@@ -1,4 +1,6 @@
-﻿using AutoMapper;
+﻿using System;
+using AutoMapper;
+using Microsoft.AspNetCore.Components;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -10,6 +12,7 @@ using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.PaymentsInPaymentPointValidation;
+using RideAboveClouds.RAC.Domain;
 using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Services
@@ -26,12 +29,15 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IUserRepository _userRepository;
         private readonly IUserServiceIdentity _userServiceIdentity;
         private readonly ISponsorshipRequestRepository _sponsorshipRequestRepository;
+        private readonly ISponsoringCompanyRepository _sponsoringCompanyRepository;
+        private readonly ITripRepository _tripRepository;
 
         public PaymentsInPaymentPointService(IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository, 
             IRiderPackageRepository riderPackageRepository, IShopePackageRepository shopePackageRepository,
             IUserServiceIdentity userServiceIdentity, IUserRepository userRepository, 
             IPaymentPointRepository paymentPointRepository, IProccesPaymentService proccesPaymentService,
-            IShopeRepository shopeRepository, ISponsorshipRequestRepository sponsorshipRequestRepository)
+            IShopeRepository shopeRepository, ISponsorshipRequestRepository sponsorshipRequestRepository,
+            ISponsoringCompanyRepository sponsoringCompanyRepository, ITripRepository tripRepository)
         {
             _mapper = mapper;
             _subscriptionTripRepository = subscriptionTripRepository;
@@ -43,6 +49,8 @@ namespace RideAboveClouds.RAC.Application.Services
             _proccesPaymentService = proccesPaymentService;
             _shopeRepository = shopeRepository;
             _sponsorshipRequestRepository = sponsorshipRequestRepository;
+            _sponsoringCompanyRepository = sponsoringCompanyRepository;
+            _tripRepository = tripRepository;
         }
 
         public async Task<List<SponsorshipRequestDto>> GetAllSponsorshipRequestsAsync()
@@ -214,7 +222,55 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task PaymentForSponsorshipRequestAsync(CreatePaymentsInPaymentPointDto createPayments)
         {
+            var paymentValidator = new CreatePaymentsInpaymentPointDtoValidator();
+            var validationResult = await paymentValidator.ValidateAsync(createPayments);
 
+            if (validationResult.Errors.Any())
+                throw new BadRequestException("Validation failed.", validationResult);
+
+            var paymentPoint = await _paymentPointRepository.GetByIdAsync(createPayments.PaymentPointId);
+
+            if (paymentPoint is null)
+                throw new NotFoundException("Payment point not found.", createPayments.PaymentPointId);
+
+            var user = await _userRepository.GetByIdAsync(createPayments.UserId);
+
+            if (user is null)
+                throw new NotFoundException("This user was not found.", createPayments.UserId);
+
+            var sponsorshipRequest = await _sponsorshipRequestRepository.GetSponsorshipRequestByConfirmationCodeAsync(
+                createPayments.UserId, createPayments.ConfirmationCode);
+
+            if (sponsorshipRequest is null)
+                throw new NotFoundException("This sponsorshipRequest was not found.", createPayments.ConfirmationCode);
+
+            var trip = await _tripRepository.GetByIdAsync(sponsorshipRequest.TripId);
+
+            if (trip is null)
+                throw new NotFoundException("This trip was not found.", sponsorshipRequest.TripId);
+
+            var proccesPayment = new CreateProccesPaymentDto
+            {
+                PaidValue = sponsorshipRequest.Cost,
+                UserId = user.Id,
+                CashPointConfirmationCode = createPayments.ConfirmationCode,
+                PaymentPointId = paymentPoint.Id,
+                PaymentMethod = PaymentMethod.Cash,
+                PaymentType = PaymentType.ForSponsorshipTrip,
+                RefrencesId = sponsorshipRequest.Id
+            };
+
+            await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
+
+
+            paymentPoint.WalletBalance += sponsorshipRequest.Cost;
+            paymentPoint.TotalCommissionEarned += sponsorshipRequest.Cost * paymentPoint.CommissionRate;
+            sponsorshipRequest.PaymentStatus = true;
+            trip.Status = true;
+
+            await _paymentPointRepository.UpdateAsync(paymentPoint);
+            await _sponsorshipRequestRepository.UpdateAsync(sponsorshipRequest);
+            await _tripRepository.UpdateAsync(trip);
         }
 
         public async Task PaymentForSubscriberTripAsync(CreatePaymentsInPaymentPointDto createPayments)

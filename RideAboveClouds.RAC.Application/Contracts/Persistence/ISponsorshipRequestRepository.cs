@@ -6,5 +6,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Persistence
     {
         Task<List<SponsorshipRequest>> GetAllSponsorshipRequestsWithDetailsAsync();
         Task<SponsorshipRequest> GetSponsorshipRequestWithDetailsByIdAsync(int id);
+        Task<SponsorshipRequest> GetSponsorshipRequestByConfirmationCodeAsync(int userId, Guid code);
     }
 }
