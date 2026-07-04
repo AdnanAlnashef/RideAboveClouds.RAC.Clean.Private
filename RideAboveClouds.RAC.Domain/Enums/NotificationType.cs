@@ -1,4 +1,3 @@
-
 namespace RideAboveClouds.RAC.Domain.Enums
 {
     public enum NotificationType
@@ -9,6 +8,7 @@ namespace RideAboveClouds.RAC.Domain.Enums
         NewTrip,
         FreeTrip,
         CreateAccount,
-        NewTripRequest
+        NewTripRequest,
+        PaymentSuccess
     }
 }

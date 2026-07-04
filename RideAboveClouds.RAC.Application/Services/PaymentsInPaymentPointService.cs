@@ -2,14 +2,15 @@
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
+using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
 using RideAboveClouds.RAC.Application.DTOs.PaymentsInPaymentPointDtos;
-using RideAboveClouds.RAC.Application.DTOs.ProccesPaymentDtos;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
 using RideAboveClouds.RAC.Application.Exceptions;
 using RideAboveClouds.RAC.Application.Validations.PaymentsInPaymentPointValidation;
+using RideAboveClouds.RAC.Domain;
 using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Services
@@ -26,12 +27,18 @@ namespace RideAboveClouds.RAC.Application.Services
         private readonly IUserRepository _userRepository;
         private readonly IUserServiceIdentity _userServiceIdentity;
         private readonly ISponsorshipRequestRepository _sponsorshipRequestRepository;
+        private readonly ISponsoringCompanyRepository _sponsoringCompanyRepository;
+        private readonly ITripRepository _tripRepository;
+        private readonly IProccesPaymentRepository _proccesPaymentRepository;
+        private readonly INotificationService _notificationService;
 
         public PaymentsInPaymentPointService(IMapper mapper, ISubscriptionTripRepository subscriptionTripRepository, 
             IRiderPackageRepository riderPackageRepository, IShopePackageRepository shopePackageRepository,
             IUserServiceIdentity userServiceIdentity, IUserRepository userRepository, 
             IPaymentPointRepository paymentPointRepository, IProccesPaymentService proccesPaymentService,
-            IShopeRepository shopeRepository, ISponsorshipRequestRepository sponsorshipRequestRepository)
+            IShopeRepository shopeRepository, ISponsorshipRequestRepository sponsorshipRequestRepository,
+            ISponsoringCompanyRepository sponsoringCompanyRepository, ITripRepository tripRepository,
+            IProccesPaymentRepository proccesPaymentRepository, INotificationService notificationService)
         {
             _mapper = mapper;
             _subscriptionTripRepository = subscriptionTripRepository;
@@ -43,6 +50,47 @@ namespace RideAboveClouds.RAC.Application.Services
             _proccesPaymentService = proccesPaymentService;
             _shopeRepository = shopeRepository;
             _sponsorshipRequestRepository = sponsorshipRequestRepository;
+            _sponsoringCompanyRepository = sponsoringCompanyRepository;
+            _tripRepository = tripRepository;
+            _proccesPaymentRepository = proccesPaymentRepository;
+            _notificationService = notificationService;
+        }
+
+        public async Task ProcessPaymentAsync(int userId, int paymentPointId, double paidValue, 
+            PaymentType paymentType, PaymentMethod paymentMethod, Guid code, int refrencesId)
+        {
+            var user = await _userRepository.GetByIdAsync(userId);
+
+            if (user is null)
+                throw new NotFoundException("User not found.", userId);
+
+            var paymentPoint = await _paymentPointRepository.GetByIdAsync(paymentPointId);
+
+            if (paymentPoint is null)
+                throw new NotFoundException("Payment point not found.", paymentPointId);
+
+            var payment = new ProccesPayment
+            {
+                UserId = userId,
+                PaymentPointId = paymentPointId,
+                PaidValue = paidValue,
+                PaymentType = paymentType,
+                PaymentMethod = paymentMethod,
+                Status = true,
+                RefrencesId = refrencesId,
+                CashPointConfirmationCode = code
+            };
+
+            await _proccesPaymentRepository.CreateAsync(payment);
+
+            var notificationText = $"A payment of {paidValue} was received successfully on {DateTime.Now:dd/MM/yyyy HH:mm}.";
+
+            await _notificationService.AddNotificationAsync(new CreateNotificationDto
+            {
+                Text = notificationText,
+                NotificationType = NotificationType.PaymentSuccess,
+                UserId = userId
+            });
         }
 
         public async Task<List<SponsorshipRequestDto>> GetAllSponsorshipRequestsAsync()
@@ -144,18 +192,8 @@ namespace RideAboveClouds.RAC.Application.Services
             if (riderPakcage is null)
                 throw new NotFoundException("This Rider Package Plan Not Found.", createPayments.ConfirmationCode);
 
-            var proccesPayment = new CreateProccesPaymentDto
-            {
-                PaidValue = riderPakcage.RiderPackagePlan.Price,
-                UserId = rider.Id,
-                CashPointConfirmationCode = createPayments.ConfirmationCode,
-                PaymentPointId = paymentPoint.Id,
-                PaymentMethod = PaymentMethod.Cash,
-                PaymentType = PaymentType.ForRiderPackage,
-                RefrencesId = riderPakcage.Id
-            };
-
-            await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
+            await ProcessPaymentAsync(createPayments.UserId, createPayments.PaymentPointId, riderPakcage.RiderPackagePlan.Price,
+                PaymentType.ForRiderPackage, PaymentMethod.Cash, createPayments.ConfirmationCode, riderPakcage.Id);
 
             riderPakcage.Status = true;
             riderPakcage.CreatedDate = DateTime.Now;
@@ -190,18 +228,8 @@ namespace RideAboveClouds.RAC.Application.Services
             if (shopePackage is null)
                 throw new NotFoundException("This Shope Package Plan Not Found.", createPayments.ConfirmationCode);
 
-            var proccesPayment = new CreateProccesPaymentDto
-            {
-                PaidValue = shopePackage.ShopePachagePlan.Price,
-                ShopeId = shope.Id,
-                CashPointConfirmationCode = createPayments.ConfirmationCode,
-                PaymentPointId = paymentPoint.Id,
-                PaymentMethod = PaymentMethod.Cash,
-                PaymentType = PaymentType.ForShopePackage,
-                RefrencesId = shopePackage.Id
-            };
-
-            await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
+            await ProcessPaymentAsync(createPayments.UserId, createPayments.PaymentPointId, shopePackage.ShopePachagePlan.Price,
+                PaymentType.ForShopePackage, PaymentMethod.Cash, createPayments.ConfirmationCode, shopePackage.Id);
 
             shopePackage.Status = true;
             shopePackage.CreatedDate = DateTime.Now;
@@ -214,7 +242,44 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task PaymentForSponsorshipRequestAsync(CreatePaymentsInPaymentPointDto createPayments)
         {
+            var paymentValidator = new CreatePaymentsInpaymentPointDtoValidator();
+            var validationResult = await paymentValidator.ValidateAsync(createPayments);
 
+            if (validationResult.Errors.Any())
+                throw new BadRequestException("Validation failed.", validationResult);
+
+            var paymentPoint = await _paymentPointRepository.GetByIdAsync(createPayments.PaymentPointId);
+
+            if (paymentPoint is null)
+                throw new NotFoundException("Payment point not found.", createPayments.PaymentPointId);
+
+            var user = await _userRepository.GetByIdAsync(createPayments.UserId);
+
+            if (user is null)
+                throw new NotFoundException("This user was not found.", createPayments.UserId);
+
+            var sponsorshipRequest = await _sponsorshipRequestRepository.GetSponsorshipRequestByConfirmationCodeAsync(
+                createPayments.UserId, createPayments.ConfirmationCode);
+
+            if (sponsorshipRequest is null)
+                throw new NotFoundException("This sponsorshipRequest was not found.", createPayments.ConfirmationCode);
+
+            var trip = await _tripRepository.GetByIdAsync(sponsorshipRequest.TripId);
+
+            if (trip is null)
+                throw new NotFoundException("This trip was not found.", sponsorshipRequest.TripId);
+
+            await ProcessPaymentAsync(createPayments.UserId, createPayments.PaymentPointId, sponsorshipRequest.Cost,
+                PaymentType.ForSponsorshipTrip, PaymentMethod.Cash, createPayments.ConfirmationCode, sponsorshipRequest.Id);
+
+            paymentPoint.WalletBalance += sponsorshipRequest.Cost;
+            paymentPoint.TotalCommissionEarned += sponsorshipRequest.Cost * paymentPoint.CommissionRate;
+            sponsorshipRequest.PaymentStatus = true;
+            trip.Status = true;
+
+            await _paymentPointRepository.UpdateAsync(paymentPoint);
+            await _sponsorshipRequestRepository.UpdateAsync(sponsorshipRequest);
+            await _tripRepository.UpdateAsync(trip);
         }
 
         public async Task PaymentForSubscriberTripAsync(CreatePaymentsInPaymentPointDto createPayments)
@@ -241,18 +306,8 @@ namespace RideAboveClouds.RAC.Application.Services
             if (subscriptionTrip is null)
                 throw new NotFoundException("This Subscription Trip Not Found.", createPayments.ConfirmationCode);
 
-            var proccesPayment = new CreateProccesPaymentDto
-            {
-                PaidValue = subscriptionTrip.Trip.Cost,
-                UserId = user.Id,
-                CashPointConfirmationCode = createPayments.ConfirmationCode,
-                PaymentPointId = paymentPoint.Id,
-                PaymentMethod = PaymentMethod.Cash,
-                PaymentType = PaymentType.ForSubscription,
-                RefrencesId = subscriptionTrip.Id
-            };
-
-            await _proccesPaymentService.AddProccesPaymentAsync(proccesPayment);
+            await ProcessPaymentAsync(createPayments.UserId, createPayments.PaymentPointId, subscriptionTrip.Trip.Cost,
+                PaymentType.ForSubscription, PaymentMethod.Cash, createPayments.ConfirmationCode, subscriptionTrip.Id);
 
             subscriptionTrip.Status = true;
             paymentPoint.WalletBalance += subscriptionTrip.Trip.Cost;

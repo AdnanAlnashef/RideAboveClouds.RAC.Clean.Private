@@ -3,6 +3,7 @@ using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
+using RideAboveClouds.RAC.Domain.Enums;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
@@ -16,5 +17,7 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task PaymentForRdierPackageAsync(CreatePaymentsInPaymentPointDto createPayments);
         Task PaymentForSubscriberTripAsync(CreatePaymentsInPaymentPointDto createPayments);
         Task PaymentForSponsorshipRequestAsync(CreatePaymentsInPaymentPointDto createPayments);
+        Task ProcessPaymentAsync(int userId, int paymentPointId, double paidValue,
+           PaymentType paymentType, PaymentMethod paymentMethod, Guid code, int refrencesId);
     }
 }

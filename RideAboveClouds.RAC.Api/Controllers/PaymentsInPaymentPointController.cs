@@ -5,6 +5,7 @@ using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.PaymentsInPaymentPointDtos;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
+using RideAboveClouds.RAC.Application.DTOs.SponsorshipRequestDtos;
 using RideAboveClouds.RAC.Application.DTOs.SubscriptionTripDtos;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -29,6 +30,16 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<ActionResult<List<SubscriptionTripDto>>> GetAllSubscriptionsTrip()
         {
             var subscriptionsTrip = await _paymentsInPaymentPointService.GetAllSubscribersWithTripAsync();
+            return Ok(subscriptionsTrip);
+        }
+
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint,Supervisor")]
+        [HttpGet("sponsorship-trip")]
+        [SwaggerOperation(OperationId = "GetAllSponsorshipRequest")]
+        [ProducesResponseType(typeof(List<SponsorshipRequestDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<SponsorshipRequestDto>>> GetAllSponsorshipTrip()
+        {
+            var subscriptionsTrip = await _paymentsInPaymentPointService.GetAllSponsorshipRequestsAsync();
             return Ok(subscriptionsTrip);
         }
 
@@ -61,6 +72,18 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<IActionResult> SubscriptionWithTrip([FromBody] CreatePaymentsInPaymentPointDto createPayments)
         {
             await _paymentsInPaymentPointService.PaymentForSubscriberTripAsync(createPayments);
+            return Ok();
+        }
+
+        [Authorize(Roles = "PaymentPoint")]
+        [HttpPost("sponsorship-trip")]
+        [SwaggerOperation(OperationId = "PaymentForSponsorshipTrip")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> PaymentForSponsorshipTrip([FromBody] CreatePaymentsInPaymentPointDto createPayments)
+        {
+            await _paymentsInPaymentPointService.PaymentForSponsorshipRequestAsync(createPayments);
             return Ok();
         }
 
