@@ -34,6 +34,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<ISupervisorMissionService, SupervisorMissionService>();
             services.AddScoped<INotificationService, NotificationService>();
             services.AddScoped<ISponsorshipRequestService, SponsorshipRequestService>();
+            services.AddScoped<IBanRiderRequestService, BanRiderRequestService>();
 
             services.AddSwaggerGen(options =>
             {
