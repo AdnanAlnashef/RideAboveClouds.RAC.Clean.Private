@@ -39,6 +39,7 @@ namespace RideAboveClouds.RAC.Persistence
             services.AddScoped<ISupervisorMissionRepository, SupervisorMissionRepository>();
             services.AddScoped<ISponsorshipRequestRepository, SponsorshipRequestRepository>();
             services.AddScoped<IBanRiderRequestRepository, BanRiderRequestRepository>();
+            services.AddScoped<IReportRepository, ReportRepository>();
 
             return services;
         }
