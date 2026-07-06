@@ -1,0 +1,283 @@
+@model RideAboveClouds.RAC.DashBord.Services.Base.SponsorshipRequestDto
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var isPaid = Model.PaymentStatus;
+    var dateTimeFormatted = Model.Trip?.DateTime.ToString("dd MMM yyyy, hh:mm tt") ?? "—";
+    var companyName = Model.SponsoringCompany?.CompanyName ?? "Unknown Company";
+    var initials = companyName.Length > 0 ? companyName[0].ToString().ToUpper() : "C";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/PaymentsSponsorshipTrip/ShowDetails.css" asp-append-version="true" />
+}
+
+<div class="dp">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="dp-bread">
+        <a asp-controller="PaymentsSponsorshipTrip" asp-action="Index" data-i18n="layout_nav_payments_sponsorship_trip">Sponsorships</a>
+        <span>›</span>
+        <span class="cur" data-i18n="sponsorship_request_details_title">Sponsorship Details</span>
+        <span class="id-chip">#@Model.Id</span>
+    </div>
+
+    <!-- ══ HERO ROW ══ -->
+    <div class="hero-row">
+
+        <!-- Logo -->
+        <div class="hero-logo-col">
+            <div class="hero-logo-placeholder">@initials</div>
+        </div>
+
+        <!-- Main info -->
+        <div class="hero-main-col">
+            <div class="hero-shop-name">@companyName</div>
+            <div class="hero-shop-email">🏢 @(Model.SponsoringCompany?.EmailOfficial ?? "—")</div>
+            <div class="hero-tags">
+                @if (isPaid)
+                {
+                    <span class="badge badge-active" data-i18n="payments_sponsorship_paid"><span class="badge-dot"></span>Paid</span>
+                }
+                else
+                {
+                    <span class="badge badge-inactive" data-i18n="payments_sponsorship_unpaid"><span class="badge-dot"></span>Unpaid</span>
+                }
+                <span class="badge badge-blue"><span data-i18n="sponsorship_request_col_level">Level</span>: @Model.SponsorshipLevel</span>
+                <span class="badge badge-amber"><span data-i18n="sponsorship_request_col_cost">Cost</span>: $@Model.Cost.ToString("N2")</span>
+            </div>
+        </div>
+
+        <!-- Stat: Cost -->
+        <div class="hero-stat-col">
+            <div class="hsc-label" data-i18n="sponsorship_request_col_cost">Sponsorship Cost</div>
+            <div class="hsc-value hsc-amber">$@Model.Cost.ToString("N2")</div>
+            <div class="hsc-sub" data-i18n="sponsorship_request_processed_by">Paid to RAC</div>
+        </div>
+
+        <!-- Stat: Trip ID -->
+        <div class="hero-stat-col">
+            <div class="hsc-label" data-i18n="sponsorship_request_col_trip">Target Trip</div>
+            <div class="hsc-value hsc-blue">#@Model.TripId</div>
+            <div class="hsc-sub" data-i18n="sponsorship_request_details_subtitle">sponsorship destination</div>
+        </div>
+
+    </div>
+
+    <!-- ══ MAIN 4-COLUMN ROW ══ -->
+    <div class="main-row">
+
+        <!-- 1. Sponsoring Company Info -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-blue">🏢</div>
+                <div>
+                    <div class="sc-title" data-i18n="sponsorship_request_company_details">Sponsor Info</div>
+                    <div class="sc-subtitle" data-i18n="sponsorship_request_company_representative">Official company details</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl" data-i18n="profile_company_id_label">Company ID</span>
+                    <span class="fv mono">@Model.SponsoringCompanyId</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_company_name">Name</span>
+                    <span class="fv">@companyName</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_official_email">Official Email</span>
+                    <span class="fv muted">@(Model.SponsoringCompany?.EmailOfficial ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_official_number">Official Number</span>
+                    <span class="fv">@(Model.SponsoringCompany?.OfficialNumber ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_tax_number">Tax Number</span>
+                    <span class="fv mono">@(Model.SponsoringCompany?.TaxNumber ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_commercial_reg">CR Number</span>
+                    <span class="fv mono" style="font-size:11px;">@(Model.SponsoringCompany?.CommercialRegistrationNumber ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_address">Address</span>
+                    <span class="fv" style="font-size:11px; text-align:right;">@(Model.SponsoringCompany?.Address ?? "—")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Sponsorship Request Info -->
+        <div class="sc">
+            <div class="plan-top-bar"></div>
+            <div class="sc-head">
+                <div class="sc-icon si-amber">👑</div>
+                <div>
+                    <div class="sc-title" data-i18n="payments_sponsorship_details_title">Sponsorship Details</div>
+                    <div class="sc-subtitle" data-i18n="payments_sponsorship_details_subtitle">Agreement and approvals</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl" data-i18n="sponsorship_request_col_id">Request ID</span>
+                    <span class="fv mono">@Model.Id</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="sponsorship_request_col_level">Sponsor Level</span>
+                    <span class="fv">@Model.SponsorshipLevel</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="sponsorship_request_col_cost">Cost</span>
+                    <span class="fv amber">$@Model.Cost.ToString("N2")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="sponsorship_request_col_status">Approve Status</span>
+                    <span class="fv">
+                        @if (Model.Status)
+                        {
+                            <span class="badge badge-active" data-i18n="trip_request_action_approved"><span class="badge-dot"></span>Approved</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive" data-i18n="dashboard_request_pending"><span class="badge-dot"></span>Pending</span>
+                        }
+                    </span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="sponsorship_request_col_payment_status">Payment Status</span>
+                    <span class="fv">
+                        @if (isPaid)
+                        {
+                            <span class="badge badge-active" data-i18n="payments_sponsorship_paid"><span class="badge-dot"></span>Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive" data-i18n="payments_sponsorship_unpaid"><span class="badge-dot"></span>Unpaid</span>
+                        }
+                    </span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.ReasonForReject))
+                {
+                    <div class="guid-block" style="border-color:var(--danger);">
+                        <div class="guid-block-label" style="color:var(--danger);" data-i18n="sponsorship_request_col_reason">Reject Reason</div>
+                        <div class="guid-block-val">@Model.ReasonForReject</div>
+                    </div>
+                }
+                @if (Model.Admin != null)
+                {
+                    <div class="fr" style="margin-top:8px;">
+                        <span class="fl" data-i18n="sponsorship_request_processed_by">Approved By</span>
+                        <span class="fv">@(Model.Admin.DisplayName ?? Model.Admin.FirstName)</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- 3. Target Trip Details -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-rose">🗺️</div>
+                <div>
+                    <div class="sc-title" data-i18n="sponsorship_request_col_trip">Trip Information</div>
+                    <div class="sc-subtitle" data-i18n="label_trip_number">Associated trip details</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl" data-i18n="label_trip_number">Trip ID</span>
+                    <span class="fv mono">@Model.TripId</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_originator">Organizer</span>
+                    <span class="fv">@(Model.Trip?.User?.DisplayName ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_cost">Trip Cost</span>
+                    <span class="fv amber">@(Model.Trip != null ? "$" + Model.Trip.Cost.ToString("N2") : "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_range_riders">Rider Capacity</span>
+                    <span class="fv">@(Model.Trip?.RangeRiders ?? 0) Riders</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="payments_col_trip_type">Trip Type</span>
+                    <span class="fv">@(Model.Trip?.TripType ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_datetime">Trip Date</span>
+                    <span class="fv muted" style="font-size:11px;">@dateTimeFormatted</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_status">Trip Active</span>
+                    <span class="fv">
+                        @if (Model.Trip != null && Model.Trip.Status)
+                        {
+                            <span class="badge badge-active" data-i18n="common_active"><span class="badge-dot"></span>Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-inactive" data-i18n="common_inactive"><span class="badge-dot"></span>Inactive</span>
+                        }
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Track Details -->
+        <div class="sc">
+            <div class="sc-head">
+                <div class="sc-icon si-green">📍</div>
+                <div>
+                    <div class="sc-title" data-i18n="label_track">Track Details</div>
+                    <div class="sc-subtitle" data-i18n="map_pick_location">Coordinates & Distance</div>
+                </div>
+            </div>
+            <div class="sc-body">
+                <div class="fr">
+                    <span class="fl" data-i18n="label_track">Track ID</span>
+                    <span class="fv mono">@(Model.Trip?.Track?.Id.ToString() ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_starting_point">Start Point</span>
+                    <span class="fv">@(Model.Trip?.Track?.StartingPoint?.Name ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="label_ending_point">End Point</span>
+                    <span class="fv">@(Model.Trip?.Track?.EndingPoint?.Name ?? "—")</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="rider_profile_distance">Distance</span>
+                    <span class="fv">@(Model.Trip?.Track?.TotalDistance.ToString("N2") ?? "—") KM</span>
+                </div>
+                <div class="fr">
+                    <span class="fl" data-i18n="dashboard_kpi_avg_trip">Expected Time</span>
+                    <span class="fv">@(Model.Trip?.Track?.ExpectedTime.ToString("N1") ?? "—") Hours</span>
+                </div>
+
+                <div class="coords-row" style="margin-top:6px;">
+                    <div class="coord-pill">
+                        <div class="cp-label" data-i18n="label_latitude">Start Lat</div>
+                        <div class="cp-val">@(Model.Trip?.Track?.StartingAreaLatitude.ToString("F4") ?? "—")</div>
+                    </div>
+                    <div class="coord-pill">
+                        <div class="cp-label" data-i18n="label_latitude">End Lat</div>
+                        <div class="cp-val">@(Model.Trip?.Track?.EndingAreaLatitude.ToString("F4") ?? "—")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Back Button ── -->
+    <div class="back-row">
+        <a asp-controller="PaymentsSponsorshipTrip" asp-action="Index" class="back-btn" data-i18n="sponsorship_request_back">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Back to Sponsorships List
+        </a>
+    </div>
+
+</div>
