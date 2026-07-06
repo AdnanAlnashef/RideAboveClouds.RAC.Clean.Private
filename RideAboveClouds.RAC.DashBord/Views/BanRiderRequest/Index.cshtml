@@ -1,0 +1,368 @@
+@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.BanRiderRequestDto>
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var role = ViewBag.Role as string;
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/BanRiderRequest/Index.css" asp-append-version="true" />
+}
+
+<div class="page">
+
+    <div class="page-header">
+        <div>
+            <h2 data-i18n="ban_rider_request_index_title">Ban Rider Requests Management</h2>
+            <span style="color: var(--text-muted)" data-i18n="ban_rider_request_index_subtitle">Manage rider ban requests</span>
+        </div>
+        @if (role == "Supervisor")
+        {
+            <div class="page-actions">
+                <a asp-action="RidersToBan" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 1.2rem; height: 1.2rem; margin-inline-end: 0.5rem;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <span data-i18n="ban_rider_request_create_btn">Create Ban Request</span>
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <h3>@Model.Count()</h3>
+            <span data-i18n="ban_rider_request_total">Total Requests</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(r => r.Status)</h3>
+            <span data-i18n="ban_rider_request_approved">Banned (Approved)</span>
+        </div>
+        <div class="card">
+            <h3>@Model.Count(r => !r.Status && !string.IsNullOrEmpty(r.ReasonForReject))</h3>
+            <span data-i18n="ban_rider_request_rejected">Rejected</span>
+        </div>
+    </div>
+
+    <!-- ===== SEARCH & FILTER BAR ===== -->
+    <div class="search-filter-bar">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text"
+                   id="searchInput"
+                   class="search-input"
+                   data-i18n-placeholder="ban_rider_request_search_placeholder"
+                   placeholder="Search by ID, reason, rider…"
+                   autocomplete="off" />
+        </div>
+
+        <div class="search-results-badge" id="resultsBadge">
+            <span id="visibleCount">@Model.Count()</span> <span data-i18n="common_results">results</span>
+        </div>
+    </div>
+    <!-- ===== END SEARCH & FILTER BAR ===== -->
+
+    <div class="table-container">
+        <table id="banRiderRequestsTable">
+            <thead>
+                <tr>
+                    <th style="width:60px;" data-i18n="ban_rider_request_col_id">ID</th>
+                    <th data-i18n="ban_rider_request_col_status">Status</th>
+                    <th data-i18n="ban_rider_request_col_rider">Rider</th>
+                    <th data-i18n="ban_rider_request_col_supervisor">Supervisor</th>
+                    <th data-i18n="ban_rider_request_col_admin">Admin</th>
+                    <th data-i18n="ban_rider_request_col_reason">Ban Reason</th>
+                    <th data-i18n="ban_rider_request_col_reject_reason">Reject Reason</th>
+                    <th style="width:80px;" data-i18n="common_actions">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="banRiderRequestsTableBody">
+                @foreach (var request in Model)
+                {
+                    var isApproved = request.Status;
+                    var isRejected = !request.Status && !string.IsNullOrEmpty(request.ReasonForReject);
+                    var isPending = !request.Status && string.IsNullOrEmpty(request.ReasonForReject);
+
+                    <tr class="ban-rider-request-row"
+                        data-id="@request.Id"
+                        data-status="@(isApproved ? "approved" : (isRejected ? "rejected" : "pending"))"
+                        data-rider="@(request.Rider?.FirstName + " " + request.Rider?.LastName)"
+                        data-reason="@request.Reason">
+
+                        <td>#@request.Id</td>
+                        <td>
+                            @if (isApproved)
+                            {
+                                <span class="badge-status status-approved icon-only" data-i18n-title="ban_rider_request_action_approved" title="Approved (Banned)">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            }
+                            else if (isRejected)
+                            {
+                                <span class="badge-status status-rejected icon-only" data-i18n-title="ban_rider_request_action_rejected" title="Rejected">
+                                    <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </span>
+                            }
+                            else
+                            {
+                                @if (role == "Supervisor")
+                                {
+                                    <span class="badge-status status-actionable status-approve-btn icon-only"
+                                          style="opacity: 0.5; cursor: not-allowed; pointer-events: none;"
+                                          title="Pending">
+                                        <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <a asp-controller="BanRiderRequest" 
+                                       asp-action="ChangeStatus" 
+                                       asp-route-id="@request.Id" 
+                                       asp-route-status="true" 
+                                       class="badge-status status-actionable status-approve-btn icon-only"
+                                       data-i18n-title="ban_rider_request_action_approve"
+                                       title="Approve Ban">
+                                        <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </a>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (request.Rider != null)
+                            {
+                                <span>@request.Rider.FirstName @request.Rider.LastName</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (request.Supervisor != null)
+                            {
+                                <span>@request.Supervisor.FirstName @request.Supervisor.LastName</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (request.Admin != null)
+                            {
+                                <span>@request.Admin.FirstName @request.Admin.LastName</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(request.Reason))
+                            {
+                                <span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block;">@request.Reason</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(request.ReasonForReject))
+                            {
+                                <span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block;">@request.ReasonForReject</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted);">—</span>
+                            }
+                        </td>
+                        <td style="text-align:center;">
+                            <div class="actions-flex">
+                                @if (isPending)
+                                {
+                                    @if (role == "Supervisor")
+                                    {
+                                        <button type="button" 
+                                                class="icon-btn reject-btn disabled" 
+                                                data-i18n-title="ban_rider_request_action_reject"
+                                                title="Reject Request"
+                                                disabled>
+                                            <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" 
+                                                class="icon-btn reject-btn" 
+                                                data-i18n-title="ban_rider_request_action_reject"
+                                                title="Reject Request"
+                                                onclick="openRejectModal(@request.Id, '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(request.Reason ?? ""))', @request.RiderId, @request.SupervisorId, @request.AdminId)">
+                                            <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </button>
+                                    }
+                                }
+                                else
+                                {
+                                    <button type="button" 
+                                            class="icon-btn reject-btn disabled" 
+                                            data-i18n-title="ban_rider_request_action_rejected"
+                                            title="Rejected"
+                                            disabled>
+                                        <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         REJECTION MODAL
+         ══════════════════════════════════════════ -->
+    <div class="reject-modal-overlay" id="rejectOverlay" onclick="closeRejectModalOnBackdrop(event)">
+        <div class="reject-modal">
+            <div class="reject-modal-header">
+                <div class="reject-modal-header-icon">⚠️</div>
+                <div>
+                    <h3 data-i18n="ban_rider_request_reject_title">Reject Ban Request</h3>
+                </div>
+                <button class="reject-modal-close" onclick="closeRejectModal()" type="button">✕</button>
+            </div>
+
+            <form asp-controller="BanRiderRequest" asp-action="UpdateRequest" method="post" id="rejectForm">
+                <input type="hidden" name="Id" id="rejectId" />
+                <input type="hidden" name="Reason" id="rejectBanReason" />
+                <input type="hidden" name="RiderId" id="rejectRiderId" />
+                <input type="hidden" name="SupervisorId" id="rejectSupervisorId" />
+                <input type="hidden" name="AdminId" id="rejectAdminId" />
+                <input type="hidden" name="Status" value="false" />
+
+                <div class="reject-modal-body">
+                    <div class="field-group">
+                        <label class="field-label" data-i18n="ban_rider_request_reject_reason_label">Rejection Reason</label>
+                        <textarea name="ReasonForReject" 
+                                  id="rejectReason" 
+                                  class="form-textarea" 
+                                  data-i18n-placeholder="ban_rider_request_reject_reason_placeholder"
+                                  placeholder="Enter the reason for rejection..." 
+                                  required></textarea>
+                    </div>
+                </div>
+
+                <div class="reject-modal-footer">
+                    <button class="btn-cancel" onclick="closeRejectModal()" type="button" data-i18n="common_cancel">Cancel</button>
+                    <button class="btn-submit" type="submit" data-i18n="ban_rider_request_reject_submit">OK</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const visibleCount = document.getElementById("visibleCount");
+    const tbody = document.getElementById("banRiderRequestsTableBody");
+
+    let noResultsRow = null;
+
+    function filterTable() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        const rows = tbody.querySelectorAll("tr.ban-rider-request-row");
+        let count = 0;
+
+        rows.forEach(function (row) {
+            const fields = [
+                row.dataset.id || "",
+                row.dataset.status || "",
+                row.dataset.rider || "",
+                row.dataset.reason || ""
+            ];
+
+            const matchesSearch = query === "" || fields.some(function (f) {
+                return f.toLowerCase().includes(query);
+            });
+
+            if (matchesSearch) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        visibleCount.textContent = count;
+
+        if (noResultsRow) {
+            noResultsRow.remove();
+            noResultsRow = null;
+        }
+
+        if (count === 0) {
+            noResultsRow = document.createElement("tr");
+            noResultsRow.classList.add("no-results-row");
+            noResultsRow.innerHTML = '<td colspan="8">' + RacI18n.t('ban_rider_request_no_results') + '</td>';
+            tbody.appendChild(noResultsRow);
+        }
+    }
+
+    searchInput.addEventListener("input", filterTable);
+
+    // ── REJECT MODAL FUNCTIONS ──
+    function openRejectModal(id, reason, riderId, supervisorId, adminId) {
+        document.getElementById("rejectId").value = id;
+        document.getElementById("rejectBanReason").value = reason;
+        document.getElementById("rejectRiderId").value = riderId;
+        document.getElementById("rejectSupervisorId").value = supervisorId;
+        document.getElementById("rejectAdminId").value = adminId;
+        document.getElementById("rejectReason").value = "";
+        
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.add("active");
+        
+        setTimeout(() => {
+            document.getElementById("rejectReason").focus();
+        }, 100);
+    }
+
+    function closeRejectModal() {
+        const overlay = document.getElementById("rejectOverlay");
+        overlay.classList.remove("active");
+    }
+
+    function closeRejectModalOnBackdrop(e) {
+        if (e.target.id === "rejectOverlay") {
+            closeRejectModal();
+        }
+    }
+</script>

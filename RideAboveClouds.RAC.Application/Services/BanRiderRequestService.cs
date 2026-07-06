@@ -42,7 +42,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (reporter == null)
                 throw new NotFoundException("Supervisor not found", requestDto.SupervisorId);
 
-            var admins = await _userService.GetAllUsersByGovernorateAdminAsync(reporter.ApplicationUserId, "Admin");
+            var admins = await _userService.GetAllUsersByGovernorateAdminAsync(reporter.ApplicationUserId, "Administrator");
             
             var adminId = admins.FirstOrDefault()?.Id;
             if (adminId == null || adminId == 0)
@@ -75,7 +75,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<List<BanRiderRequestDto>> GetAllBanRequestsAsync()
         {
-            var requests = await _banRiderRequestRepository.GetAllAsync();
+            var requests = await _banRiderRequestRepository.GetAllWithDetailsAsync();
             var requestsDto = _mapper.Map<List<BanRiderRequestDto>>(requests);
 
             foreach (var req in requestsDto)
@@ -90,7 +90,7 @@ namespace RideAboveClouds.RAC.Application.Services
 
         public async Task<BanRiderRequestDto> GetBanRequestByIdAsync(int id)
         {
-            var request = await _banRiderRequestRepository.GetByIdAsync(id);
+            var request = await _banRiderRequestRepository.GetByIdWithDetailsAsync(id);
             if (request == null)
                 throw new NotFoundException("BanRiderRequest not found", id);
 

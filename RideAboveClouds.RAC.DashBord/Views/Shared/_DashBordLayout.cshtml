@@ -170,6 +170,16 @@
                             <span data-i18n="layout_nav_trip_requests">Trip Requests</span>
                         </a>
                     }
+                    @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator" || TokenHelper.GetRole() == "Supervisor")
+                    {
+                        <a asp-controller="BanRiderRequest" asp-action="Index" data-id="ban-rider-requests">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                            </svg>
+                            <span data-i18n="layout_nav_ban_rider_requests">Ban Rider Requests</span>
+                        </a>
+                    }
                     @if (TokenHelper.GetRole() == "SuperAdmin" || TokenHelper.GetRole() == "Administrator" || TokenHelper.GetRole() == "Company")
                     {
                         <a asp-controller="SponsorshipRequest" asp-action="Index" data-id="sponsorship-requests">
