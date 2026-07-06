@@ -226,6 +226,8 @@ window.RAC_I18N_AR = {
     "auth_footer": "جلسة آمنة · نظام راكز",
     "auth_rider_mobile_app": "لديك تطبيق موبايل مخصص للراكبين. يرجى استخدامه لتسجيل الدخول.",
     "home_title": "Ride Above Clouds",
+    "home_title_part1": "RIDE ABOVE",
+    "home_title_part2": "CLOUDS",
     "home_subtitle": "راكز — ولد للركوب",
     "home_est": "تأسست 2024",
     "home_stat_riders": "الركاب",

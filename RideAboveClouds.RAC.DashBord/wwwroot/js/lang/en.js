@@ -226,6 +226,8 @@ window.RAC_I18N_EN = {
     "auth_footer": "SECURE SESSION · RAC SYSTEM",
     "auth_rider_mobile_app": "You have a dedicated mobile app for riders. Please use it to sign in.",
     "home_title": "Ride Above Clouds",
+    "home_title_part1": "RIDE ABOVE",
+    "home_title_part2": "CLOUDS",
     "home_subtitle": "RAC — BORN TO RIDE",
     "home_est": "EST. 2024",
     "home_stat_riders": "Riders",
