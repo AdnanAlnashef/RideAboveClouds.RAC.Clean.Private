@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
@@ -264,7 +264,7 @@ namespace RideAboveClouds.RAC.Application.Services
             if (sponsorshipRequest is null)
                 throw new NotFoundException("This sponsorshipRequest was not found.", createPayments.ConfirmationCode);
 
-            var trip = await _tripRepository.GetByIdAsync(sponsorshipRequest.TripId);
+            var trip = sponsorshipRequest.Trip;
 
             if (trip is null)
                 throw new NotFoundException("This trip was not found.", sponsorshipRequest.TripId);

@@ -49,10 +49,9 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var userDto = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
-            var applicationUser = await _userService.GetUserByIdAsync(user.ApplicationUserId);
+            var companyEntity = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(user.Id);
 
-            var roles = await _userService.GetRolesForUserAsync(applicationUser.ApplicationUserId);
-            var isCompany = roles.Contains("Company");
+            var isCompany = companyEntity != null;
 
             var tripValidator = new CreateTripDtoValidator(isCompany);
             var validationResult = await tripValidator.ValidateAsync(dto);
@@ -68,7 +67,7 @@ namespace RideAboveClouds.RAC.Identity.Services
             trip.ConfirmationCode = Guid.NewGuid();
 
             double sponsorshipCost = 0;
-            if (roles.Contains("Company"))
+            if (isCompany)
             {
                 var track = await _trackRepository.GetByIdAsync(dto.TrackId);
                 if (track == null)
@@ -90,16 +89,15 @@ namespace RideAboveClouds.RAC.Identity.Services
                 sponsorshipCost = Math.Ceiling(multiplier * track.TotalDistance * dto.RangeRiders);
             }
 
-            if (roles.Contains("Supervisor"))
-            {
-                trip.TripType = TripType.Paid;
-            }
-            else if (roles.Contains("Company"))
+            if (isCompany)
             {
                 trip.TripType = TripType.Free;
                 trip.Cost = 0;
             }
-            else throw new BadRequestException("Create Trip failed.");
+            else
+            {
+                trip.TripType = TripType.Paid;
+            }
 
             trip.Status = false;
 
@@ -113,7 +111,28 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var creatorName = userDto.DisplayName ?? $"{userDto.FirstName} {userDto.LastName}";
 
-            if (roles.Contains("Supervisor"))
+            if (isCompany)
+            {
+                var sponsorshipRequest = new SponsorshipRequest
+                {
+                    SponsorshipLevel = sponsorshipLevel.Value,
+                    Cost = sponsorshipCost,
+                    Status = false,
+                    SponsoringCompanyId = companyEntity.Id,
+                    TripId = tripId,
+                    AdminId = adminDomain.Id
+                };
+
+                await _sponsorshipRequestRepository.CreateAsync(sponsorshipRequest);
+
+                await _notificationService.AddNotificationAsync(new CreateNotificationDto
+                {
+                    Text = $"Sponsor company {creatorName} has submitted a new sponsorship request.",
+                    NotificationType = NotificationType.NewTripRequest,
+                    UserId = adminDomain.Id
+                });
+            }
+            else
             {
                 var request = new CreateTripRequestDto
                 {
@@ -142,31 +161,6 @@ namespace RideAboveClouds.RAC.Identity.Services
                         });
                     }
                 }
-            }
-            else if (roles.Contains("Company"))
-            {
-                var companyEntity = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(user.Id);
-                if (companyEntity == null)
-                    throw new NotFoundException("Sponsoring company details not found for user.", user.Id);
-
-                var sponsorshipRequest = new SponsorshipRequest
-                {
-                    SponsorshipLevel = sponsorshipLevel.Value,
-                    Cost = sponsorshipCost,
-                    Status = false,
-                    SponsoringCompanyId = companyEntity.Id,
-                    TripId = tripId,
-                    AdminId = adminDomain.Id
-                };
-
-                await _sponsorshipRequestRepository.CreateAsync(sponsorshipRequest);
-
-                await _notificationService.AddNotificationAsync(new CreateNotificationDto
-                {
-                    Text = $"Sponsor company {creatorName} has submitted a new sponsorship request.",
-                    NotificationType = NotificationType.NewTripRequest,
-                    UserId = adminDomain.Id
-                });
             }
 
             return tripId;

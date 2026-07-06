@@ -1,0 +1,390 @@
+@model ICollection<RideAboveClouds.RAC.DashBord.Services.Base.SponsorshipRequestDto>
+@inject RideAboveClouds.RAC.DashBord.Helpers.TokenHelper TokenHelper;
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/PaymentsSponsorshipTrip/Index.css" asp-append-version="true" />
+}
+
+<div class="page">
+
+    <!-- ── Page Header ── -->
+    <div class="page-header">
+        <div>
+            <h2>🚀 <span data-i18n="payments_sponsorship_index_title">Trip Sponsorship Payments</span></h2>
+            <p data-i18n="payments_sponsorship_index_subtitle">Browse and approve payments for sponsoring companies</p>
+        </div>
+    </div>
+
+    <!-- ── Stats ── -->
+    <div class="stats">
+        <div class="stat-card s-indigo">
+            <h3>@Model.Count()</h3>
+            <span data-i18n="payments_sponsorship_stat_total">Total Sponsorships</span>
+        </div>
+        <div class="stat-card s-green">
+            <h3>@Model.Count(p => p.PaymentStatus)</h3>
+            <span data-i18n="payments_sponsorship_stat_paid">Paid</span>
+        </div>
+        <div class="stat-card s-red">
+            <h3>@Model.Count(p => !p.PaymentStatus)</h3>
+            <span data-i18n="payments_sponsorship_stat_unpaid">Unpaid</span>
+        </div>
+        <div class="stat-card s-amber">
+            <h3>$@Model.Sum(p => p.Cost).ToString("N0")</h3>
+            <span data-i18n="payments_sponsorship_stat_total_cost">Total Cost</span>
+        </div>
+    </div>
+
+    <!-- ── Filter bar ── -->
+    <div class="filter-bar">
+        <label for="codeInput">
+            <span>🔑</span> <span data-i18n="payments_sponsorship_filter_guid">Confirmation Code (GUID)</span>
+        </label>
+        <input type="text"
+               id="codeInput"
+               class="filter-input"
+               placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+               autocomplete="off" spellcheck="false" />
+        <button class="filter-clear" id="codeClear" title="Clear">✕</button>
+        <div class="results-badge">
+            <span id="visibleCount">@Model.Count()</span> <span data-i18n="common_results">results</span>
+        </div>
+    </div>
+
+    <!-- ── Table ── -->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:40px;" data-i18n="payments_sponsorship_col_logo">Logo</th>
+                    <th data-i18n="payments_sponsorship_col_company_name">Company Name</th>
+                    <th data-i18n="payments_sponsorship_col_organizer">Trip Organizer</th>
+                    <th data-i18n="payments_sponsorship_col_trip_type">Trip Type</th>
+                    <th style="max-width:220px;" data-i18n="payments_sponsorship_col_code">Confirmation Code</th>
+                    <th style="width:100px;" data-i18n="payments_sponsorship_col_level">Level</th>
+                    <th style="width:80px;" data-i18n="payments_sponsorship_col_cost">Cost</th>
+                    <th style="width:90px;" data-i18n="payments_sponsorship_col_payment">Payment Status</th>
+                    <th style="width:70px; text-align:center;" data-i18n="common_actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="sponsTableBody">
+                @foreach (var pkg in Model)
+                {
+                    var code = pkg.Trip?.ConfirmationCode.ToString()?.ToLower() ?? "";
+                    var companyName = pkg.SponsoringCompany?.CompanyName ?? "Unknown Company";
+                    var companyEmail = pkg.SponsoringCompany?.EmailOfficial ?? "";
+                    var organizerName = pkg.Trip?.User?.DisplayName ?? ((pkg.Trip?.User?.FirstName ?? "") + " " + (pkg.Trip?.User?.LastName ?? "")).Trim();
+                    var initials = companyName.Length > 0 ? companyName[0].ToString().ToUpper() : "C";
+
+                    <tr class="spons-row"
+                        data-code="@code"
+                        data-id="@pkg.Id"
+                        data-companyname="@companyName"
+                        data-companyemail="@companyEmail"
+                        data-organizer="@organizerName"
+                        data-triptype="@pkg.Trip?.TripType"
+                        data-level="@pkg.SponsorshipLevel"
+                        data-cost="@pkg.Cost"
+                        data-paymentstatus="@pkg.PaymentStatus.ToString().ToLower()"
+                        data-organizerid="@pkg.Trip?.User?.Id">
+
+                        <!-- Logo -->
+                        <td style="padding:6px 12px;">
+                            <div class="avatar-ph">@initials</div>
+                        </td>
+
+                        <!-- Company Name -->
+                        <td>@companyName</td>
+
+                        <!-- Organizer Name -->
+                        <td>@organizerName</td>
+
+                        <!-- Trip Type -->
+                        <td>
+                            @if (!string.IsNullOrEmpty(pkg.Trip?.TripType))
+                            {
+                                <span class="badge b-level">@pkg.Trip.TripType</span>
+                            }
+                            else
+                            {
+                                <span style="color:var(--text-muted);">—</span>
+                            }
+                        </td>
+
+                        <!-- Confirmation Code -->
+                        <td style="max-width:220px;">
+                            <span class="guid-chip">@(pkg.Trip?.ConfirmationCode)</span>
+                        </td>
+
+                        <!-- Level -->
+                        <td>
+                            <span class="badge b-level">@pkg.SponsorshipLevel</span>
+                        </td>
+
+                        <!-- Cost -->
+                        <td style="color:var(--amber); font-weight:600;">
+                            $@pkg.Cost.ToString("N2")
+                        </td>
+
+                        <!-- Payment Status -->
+                        <td>
+                            @if (pkg.PaymentStatus)
+                            {
+                                <span class="badge b-active" data-i18n="payments_sponsorship_paid">● Paid</span>
+                            }
+                            else
+                            {
+                                <span class="badge b-inactive" data-i18n="payments_sponsorship_unpaid">● Unpaid</span>
+                            }
+                        </td>
+
+                        <!-- Actions -->
+                        <td style="text-align:center;">
+                            <a asp-controller="PaymentsSponsorshipTrip"
+                               asp-action="ShowDetails"
+                               asp-route-id="@pkg.Id"
+                               class="icon-btn view-btn"
+                               title="View Details">
+                                👁
+                            </a>
+                            @if (!pkg.PaymentStatus)
+                            {
+                                <a class="icon-btn pay-btn"
+                                   title="Process Payment"
+                                   data-paymentpointid="@TokenHelper.GetUserId()"
+                                   data-userid="@pkg.Trip?.User?.Id"
+                                   data-code="@pkg.Trip?.ConfirmationCode"
+                                   onclick="openPay(this.closest('tr'), this)">
+                                    💳
+                                </a>
+                            }
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ═══════════════ DETAIL MODAL ═══════════════ -->
+<div id="detailModal" class="modal-overlay">
+    <div class="detail-box">
+        <div class="detail-header">
+            <div>
+                <h3 id="dCompanyName">—</h3>
+                <span id="dCompanyEmail">—</span>
+            </div>
+            <button class="detail-close" onclick="closeDetail()">✕</button>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-field">
+                <label data-i18n="sponsorship_request_col_id">Sponsorship ID</label>
+                <p id="dId">—</p>
+            </div>
+            <div class="detail-field">
+                <label data-i18n="payments_sponsorship_col_level">Sponsorship Level</label>
+                <p id="dLevel">—</p>
+            </div>
+            <div class="detail-field">
+                <label data-i18n="payments_sponsorship_col_cost">Cost</label>
+                <p id="dCost">—</p>
+            </div>
+            <div class="detail-field">
+                <label data-i18n="payments_sponsorship_col_organizer">Organizer</label>
+                <p id="dOrganizer">—</p>
+            </div>
+            <div class="detail-field">
+                <label data-i18n="payments_sponsorship_col_trip_type">Trip Type</label>
+                <p id="dTripType">—</p>
+            </div>
+            <div class="detail-field">
+                <label data-i18n="payments_sponsorship_col_payment">Payment Status</label>
+                <p id="dPaymentStatus">—</p>
+            </div>
+            <div class="detail-field full">
+                <label data-i18n="label_confirmation_code">Confirmation Code</label>
+                <p id="dCode" style="font-family:'Courier New',monospace; font-size:12px; color:var(--text-muted);">—</p>
+            </div>
+        </div>
+
+        <div class="detail-footer">
+            <button class="close-btn" onclick="closeDetail()" data-i18n="common_close">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ PAY MODAL ═══════════════ -->
+<div id="payModal" class="modal-overlay">
+    <div class="pay-box">
+        <div class="pay-header">
+            <div class="pay-icon-circle">💳</div>
+            <div>
+                <h3 data-i18n="payments_pay_confirm_title">Confirm Sponsorship Payment</h3>
+                <p data-i18n="payments_pay_confirm_msg">Review the details before proceeding</p>
+            </div>
+        </div>
+
+        <div class="pay-body" style="padding:20px;">
+            <div class="pay-summary">
+                <div class="pay-row">
+                    <span class="lbl" data-i18n="label_company_name">Sponsor</span>
+                    <span class="val" id="pCompanyName">—</span>
+                </div>
+                <div class="pay-row">
+                    <span class="lbl" data-i18n="payments_sponsorship_col_organizer">Trip Organizer</span>
+                    <span class="val" id="pOrganizer">—</span>
+                </div>
+                <div class="pay-row">
+                    <span class="lbl" data-i18n="payments_sponsorship_col_level">Level</span>
+                    <span class="val" id="pLevel">—</span>
+                </div>
+                <div class="pay-row" style="border-top:1px solid var(--border); padding-top:10px; margin-top:4px;"></div>
+                <div class="pay-row total">
+                    <span class="lbl" data-i18n="payments_sponsorship_col_cost">Total Amount</span>
+                    <span class="val" id="pCost">—</span>
+                </div>
+            </div>
+
+            <p style="color:var(--text-muted); font-size:11px; text-align:center; margin:0;" data-i18n="payments_pay_confirm_msg">
+                By confirming, you authorize the payment for this sponsorship request.
+            </p>
+        </div>
+
+        <div class="pay-footer">
+            <button class="pay-cancel-btn" onclick="closePay()" data-i18n="common_cancel">Cancel</button>
+            <button class="pay-confirm-btn" id="payConfirmBtn" data-i18n="payments_pay_confirm_btn">
+                ✓ &nbsp;Confirm Payment
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ═══════ FILTER BY GUID ═══════ */
+    const codeInput    = document.getElementById("codeInput");
+    const codeClear    = document.getElementById("codeClear");
+    const visibleCount = document.getElementById("visibleCount");
+    const tbody        = document.getElementById("sponsTableBody");
+    let   noResultsRow = null;
+
+    codeInput.addEventListener("input", function () {
+        const q = this.value.trim().toLowerCase();
+        codeClear.style.display = q ? "block" : "none";
+        filterByCode(q);
+    });
+
+    codeClear.addEventListener("click", function () {
+        codeInput.value = "";
+        codeClear.style.display = "none";
+        filterByCode("");
+        codeInput.focus();
+    });
+
+    function filterByCode(q) {
+        const rows = tbody.querySelectorAll("tr.spons-row");
+        let count = 0;
+
+        rows.forEach(function (row) {
+            const matches = q === "" || (row.dataset.code || "").includes(q);
+            row.style.display = matches ? "" : "none";
+            if (matches) count++;
+        });
+
+        visibleCount.textContent = count;
+
+        if (noResultsRow) { noResultsRow.remove(); noResultsRow = null; }
+        if (count === 0) {
+            noResultsRow = document.createElement("tr");
+            noResultsRow.classList.add("no-results-row");
+            noResultsRow.innerHTML = '<td colspan="9" data-i18n="sponsorship_request_no_results">No sponsorships match this confirmation code.</td>';
+            tbody.appendChild(noResultsRow);
+            if (window.RAC_I18N_CURRENT) {
+                // If translation mechanism is loaded, re-apply it to the dynamic row
+                const textKey = noResultsRow.querySelector('[data-i18n]').getAttribute('data-i18n');
+                if (window.RAC_I18N_CURRENT[textKey]) {
+                    noResultsRow.querySelector('[data-i18n]').textContent = window.RAC_I18N_CURRENT[textKey];
+                }
+            }
+        }
+    }
+
+    /* ═══════ DETAIL MODAL ═══════ */
+    function openDetail(row) {
+        const d = row.dataset;
+
+        document.getElementById("dCompanyName").textContent   = d.companyname || "—";
+        document.getElementById("dCompanyEmail").textContent  = d.companyemail || "—";
+        document.getElementById("dId").textContent            = d.id || "—";
+        document.getElementById("dLevel").textContent         = d.level || "—";
+        document.getElementById("dCost").textContent          = "$" + parseFloat(d.cost || 0).toFixed(2);
+        document.getElementById("dOrganizer").textContent     = d.organizer || "—";
+        document.getElementById("dTripType").textContent      = d.triptype || "—";
+        document.getElementById("dPaymentStatus").innerHTML   = d.paymentstatus === "true"
+            ? '<span style="color:var(--success);" data-i18n="payments_sponsorship_paid">● Paid</span>'
+            : '<span style="color:var(--danger);" data-i18n="payments_sponsorship_unpaid">● Unpaid</span>';
+        document.getElementById("dCode").textContent          = d.code || "—";
+
+        // Translate the badge text dynamically if the translator language is Arabic
+        if (window.RAC_I18N_CURRENT) {
+            const badgeEl = document.getElementById("dPaymentStatus").querySelector('[data-i18n]');
+            if (badgeEl) {
+                const textKey = badgeEl.getAttribute('data-i18n');
+                if (window.RAC_I18N_CURRENT[textKey]) {
+                    badgeEl.textContent = window.RAC_I18N_CURRENT[textKey];
+                }
+            }
+        }
+
+        document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeDetail() {
+        document.getElementById("detailModal").style.display = "none";
+    }
+
+    /* ═══════ PAY MODAL ═══════ */
+    let payUrl = null;
+
+    function openPay(row, btn) {
+        const d = row.dataset;
+        const paymentPointId = btn.dataset.paymentpointid;
+        const userId = btn.dataset.userid;
+        const code = btn.dataset.code;
+
+        payUrl = `/PaymentsSponsorshipTrip/Payment?paymentPointId=${encodeURIComponent(paymentPointId)}&userId=${encodeURIComponent(userId)}&code=${encodeURIComponent(code)}`;
+
+        document.getElementById("pCompanyName").textContent = d.companyname || "—";
+        document.getElementById("pOrganizer").textContent   = d.organizer || "—";
+        document.getElementById("pLevel").textContent       = d.level || "—";
+        document.getElementById("pCost").textContent        = "$" + parseFloat(d.cost || 0).toFixed(2);
+
+        document.getElementById("payModal").style.display = "flex";
+    }
+
+    function closePay() {
+        document.getElementById("payModal").style.display = "none";
+        payUrl = null;
+    }
+
+    document.getElementById("payConfirmBtn").addEventListener("click", function () {
+        if (payUrl) {
+            window.location.href = payUrl;
+        }
+    });
+
+    /* ═══════ CLOSE ON OVERLAY CLICK ═══════ */
+    document.getElementById("detailModal").addEventListener("click", function (e) {
+        if (e.target === this) closeDetail();
+    });
+    document.getElementById("payModal").addEventListener("click", function (e) {
+        if (e.target === this) closePay();
+    });
+</script>
