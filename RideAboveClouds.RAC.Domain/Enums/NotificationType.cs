@@ -9,6 +9,7 @@ namespace RideAboveClouds.RAC.Domain.Enums
         FreeTrip,
         CreateAccount,
         NewTripRequest,
-        PaymentSuccess
+        PaymentSuccess,
+        ReportDecision
     }
 }
