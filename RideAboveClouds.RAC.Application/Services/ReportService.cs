@@ -1,4 +1,5 @@
 using AutoMapper;
+using RideAboveClouds.RAC.Application.Contracts.Identity;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.ReportDtos;
@@ -11,11 +12,14 @@ namespace RideAboveClouds.RAC.Application.Services
     public class ReportService : IReportService
     {
         private readonly IReportRepository _reportRepository;
+        private readonly IUserServiceIdentity _userServiceIdentity;
         private readonly IMapper _mapper;
 
-        public ReportService(IReportRepository reportRepository, IMapper mapper)
+        public ReportService(IReportRepository reportRepository, IMapper mapper,
+            IUserServiceIdentity userServiceIdentity)
         {
             _reportRepository = reportRepository;
+            _userServiceIdentity = userServiceIdentity;
             _mapper = mapper;
         }
 
@@ -48,6 +52,16 @@ namespace RideAboveClouds.RAC.Application.Services
             var reports = await _reportRepository.GetAllReportsWithDetailsAsync();
             var reportsDto = _mapper.Map<List<ReportDto>>(reports);
 
+            foreach(var report in reportsDto)
+            {
+                var reportedExp = report.Reported.ExperianceYears;
+                var reportingExp = report.Reporting.ExperianceYears;
+                report.Reported = await _userServiceIdentity.GetUserByIdAsync(report.Reported.ApplicationUserId);
+                report.Reporting = await _userServiceIdentity.GetUserByIdAsync(report.Reporting.ApplicationUserId);
+                report.Reported.ExperianceYears = reportedExp;
+                report.Reporting.ExperianceYears = reportingExp;
+            }
+
             return reportsDto;
         }
 
@@ -59,6 +73,13 @@ namespace RideAboveClouds.RAC.Application.Services
                 throw new NotFoundException("This report not found.", id);
 
             var reportDto = _mapper.Map<ReportDto>(report);
+
+            var reportedExp = reportDto.Reported.ExperianceYears;
+            var reportingExp = reportDto.Reporting.ExperianceYears;
+            reportDto.Reported = await _userServiceIdentity.GetUserByIdAsync(reportDto.Reported.ApplicationUserId);
+            reportDto.Reporting = await _userServiceIdentity.GetUserByIdAsync(reportDto.Reporting.ApplicationUserId);
+            reportDto.Reported.ExperianceYears = reportedExp;
+            reportDto.Reporting.ExperianceYears = reportingExp;
 
             return reportDto;
         }

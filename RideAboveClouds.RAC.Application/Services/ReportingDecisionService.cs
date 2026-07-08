@@ -37,6 +37,13 @@ namespace RideAboveClouds.RAC.Application.Services
             var reportingDecision = _mapper.Map<ReportingDecision>(reportingDecisionDto);
             var id = await _reportingDecisionRepository.CreateAsync(reportingDecision);
 
+            var report = await _reportRepository.GetByIdAsync(reportingDecisionDto.ReportId);
+            if (report != null)
+            {
+                report.Status = true;
+                await _reportRepository.UpdateAsync(report);
+            }
+
             await SendNotificationsAsync(reportingDecisionDto.ReportId, reportingDecisionDto.Decision);
 
             return id;
