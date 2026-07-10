@@ -28,6 +28,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [Authorize]
+        [HttpGet("all-active")]
+        [SwaggerOperation(OperationId = "GetAllActiveRiderPackagePlansAsync")]
+        [ProducesResponseType(typeof(List<RiderPackagePlanDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<RiderPackagePlanDto>>> GetAllActive()
+        {
+            return Ok(await _riderPackagePlanService.GetAllActiveRiderPackagePlansAsync());
+        }
+
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(RiderPackagePlanDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<RiderPackagePlanDto>> Get(int id)

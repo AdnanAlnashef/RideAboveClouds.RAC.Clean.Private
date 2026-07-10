@@ -319,6 +319,38 @@
         backdrop-filter: blur(4px);
     }
 
+    .pay-confirm-box {
+        width: min(420px, 92vw);
+        padding: 28px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--card-bg);
+        color: var(--text-light);
+        text-align: center;
+        box-shadow: 0 28px 70px rgba(0,0,0,.6);
+        animation: slideUp .22s ease;
+    }
+
+    .pay-confirm-icon {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 16px;
+        border: 1px solid rgba(99,102,241,.35);
+        border-radius: 16px;
+        background: rgba(99,102,241,.13);
+        font-size: 27px;
+    }
+
+    .pay-confirm-box h3 { margin: 0 0 8px; font-size: 20px; }
+    .pay-confirm-box p { margin: 0 0 24px; color: var(--text-muted); line-height: 1.6; }
+    .pay-confirm-actions { display: flex; gap: 10px; }
+    .pay-confirm-actions button { flex: 1; padding: 11px 16px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .pay-cancel-btn { border: 1px solid var(--border); background: transparent; color: var(--text-light); }
+    .pay-confirm-btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+    .pay-confirm-btn:hover { background: var(--accent-2); }
+
     /* ── Detail modal ── */
     .detail-box {
         background: var(--card-bg);

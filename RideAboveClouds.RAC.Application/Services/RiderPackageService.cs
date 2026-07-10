@@ -68,6 +68,14 @@ namespace RideAboveClouds.RAC.Application.Services
             return packsDto;
         }
 
+        public async Task<List<RiderPackageDto>> GetAllActiveRiderPackagesAsync()
+        {
+            var packages = await _riderPackageRepository
+                .GetAllActiveRiderPackagesWithDetailsAsync();
+
+            return _mapper.Map<List<RiderPackageDto>>(packages);
+        }
+
         public async Task<RiderPackageDto> GetRiderPackageByIdAsync(int riderPackageId)
         {
             var package = await _riderPackageRepository.GetRiderPackageWithDetailsByIdAsync(riderPackageId);

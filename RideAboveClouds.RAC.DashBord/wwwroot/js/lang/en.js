@@ -212,6 +212,8 @@ window.RAC_I18N_EN = {
     "map_update_click_hint": "Click on the map to change the payment point location or drag the pin",
     "map_current_location_hint": "Current location is set on the map — click to change or drag the pin",
     "map_no_location_yet": "No location selected yet — click the map icon",
+    "register_choose_on_map": "Choose on map",
+    "register_location_done": "Done",
     "map_location_selected": "Selected location — Latitude:",
     "map_location_selected_lng": "Longitude:",
     "map_view_on_map": "View on Map",

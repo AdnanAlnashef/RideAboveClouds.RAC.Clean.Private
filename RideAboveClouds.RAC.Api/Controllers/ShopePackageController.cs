@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ShopePackageDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -23,6 +24,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<ActionResult<List<ShopePackageDto>>> GetAll()
         {
             return Ok(await _shopePackageService.GetAllShopePackagesAsync());
+        }
+
+        [HttpGet("active/by-governorate/{governorateId:int}")]
+        [SwaggerOperation(OperationId = "GetActiveShopePackagesByGovernorate")]
+        [ProducesResponseType(typeof(List<ShopePackageDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<ShopePackageDto>>> GetActiveByGovernorate([FromRoute] int governorateId)
+        {
+            return Ok(await _shopePackageService
+                .GetAllActiveShopePackagesByGovernorateAsync(governorateId));
         }
 
         [HttpGet("{id}")]

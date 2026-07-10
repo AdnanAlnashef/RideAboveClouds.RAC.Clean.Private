@@ -12,6 +12,11 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
 
         }
 
+        public async Task<List<RiderPackagePlan>> GetAllActiveRiderPackagePlansAsync()
+        {
+            return await _context.RiderPackagePlans.Where(p => p.IsActive).ToListAsync();
+        }
+
         public async Task<RiderPackagePlan> GetRiderPackagePlanByConfirmationCodeAsync(Guid codeConfirmation)
         {
             var plan = await _context.RiderPackagePlans.FirstOrDefaultAsync(p => p.ConfirmationCode == codeConfirmation);

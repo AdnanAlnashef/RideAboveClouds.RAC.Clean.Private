@@ -132,6 +132,20 @@ namespace RideAboveClouds.RAC.Application.Services
             return paymentPointsDto.Where(x => x.User.GovernorateId == governorateId).ToList();
         }
 
+        public async Task<List<PaymentPointDto>> GetAllActivePaymentPointsByGovernorateAsync(int governorateId)
+        {
+            var paymentPoints = await _paymentPointRepository.GetAllPaymentPointsWithDetailsAsync();
+            var activePaymentPoints = paymentPoints.Where(point => point.IsActivePoint).ToList();
+            var paymentPointsDto = _mapper.Map<List<PaymentPointDto>>(activePaymentPoints);
+
+            foreach (var point in paymentPointsDto)
+                point.User = await _userServiceIdentity.GetUserByIdAsync(point.User.ApplicationUserId);
+
+            return paymentPointsDto
+                .Where(point => point.User.GovernorateId == governorateId)
+                .ToList();
+        }
+
         public async Task<PaymentPointDto> GetPaymentPointByIdAsync(int pointId)
         {
             var point = await _paymentPointRepository.GetPaymentPointWithDetailsByIdAsync(pointId);

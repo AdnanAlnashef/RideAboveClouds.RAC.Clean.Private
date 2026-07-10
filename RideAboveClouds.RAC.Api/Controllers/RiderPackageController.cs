@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackageDtos;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
@@ -24,6 +25,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
         public async Task<ActionResult<List<RiderPackageDto>>> GetAll()
         {
             return Ok(await _riderPackageService.GetAllRiderPackagesAsync());
+        }
+
+        [Authorize(Roles = "Administrator,SuperAdmin")]
+        [HttpGet("active")]
+        [SwaggerOperation(OperationId = "GetActiveRiderPackages")]
+        [ProducesResponseType(typeof(List<RiderPackageDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<RiderPackageDto>>> GetAllActive()
+        {
+            return Ok(await _riderPackageService.GetAllActiveRiderPackagesAsync());
         }
 
         [Authorize(Roles = "Administrator,SuperAdmin,Rider")]

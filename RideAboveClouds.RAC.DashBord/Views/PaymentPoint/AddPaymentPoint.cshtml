@@ -411,29 +411,8 @@
                             </label>
                             <div class="map-picker-row">
 
-                                <div class="map-coord-group">
-                                    <label asp-for="Longitude" style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Longitude</label>
-                                    <input asp-for="Longitude"
-                                           type="number"
-                                           step="any"
-                                           id="longitudeField"
-                                           class="form-control"
-                                           placeholder="e.g. 31.2357"
-                                           readonly />
-                                    <span asp-validation-for="Longitude" class="field-validation-error"></span>
-                                </div>
-
-                                <div class="map-coord-group">
-                                    <label asp-for="Latitude" style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Latitude</label>
-                                    <input asp-for="Latitude"
-                                           type="number"
-                                           step="any"
-                                           id="latitudeField"
-                                           class="form-control"
-                                           placeholder="e.g. 30.0444"
-                                           readonly />
-                                    <span asp-validation-for="Latitude" class="field-validation-error"></span>
-                                </div>
+                                <input asp-for="Longitude" type="hidden" id="longitudeField" />
+                                <input asp-for="Latitude" type="hidden" id="latitudeField" />
 
                                 <!-- Map Open Button -->
                                 <button type="button"
@@ -443,10 +422,13 @@
                                         title="Pick from Map"
                                         style="display: flex; align-items: center; justify-content: center;">
                                     <svg width="16" height="16" style="stroke: currentColor; fill: none; color: white;"><use href="#ico-map" /></svg>
-                                    <span class="map-btn-tooltip" data-i18n="map_pick_from_map">Pick from Map</span>
+                                    <span class="map-open-btn-label" data-i18n="map_pick_from_map">Pick from Map</span>
                                 </button>
 
                             </div>
+
+                            <span asp-validation-for="Longitude" class="field-validation-error"></span>
+                            <span asp-validation-for="Latitude" class="field-validation-error"></span>
 
                             <!-- Live coordinates display -->
                             <div class="coord-display" id="coordDisplay" data-i18n="map_no_location_yet" style="display: flex; align-items: center;">

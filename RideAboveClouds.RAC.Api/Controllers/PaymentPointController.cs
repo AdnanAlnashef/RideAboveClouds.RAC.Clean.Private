@@ -35,6 +35,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetAllPaymentPointsByGovernorateAsync(governorateId));
         }
 
+        [HttpGet("active/by-governorate/{governorateId:int}")]
+        [SwaggerOperation(OperationId = "GetActivePaymentPointsByGovernorate")]
+        [ProducesResponseType(typeof(List<PaymentPointDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<PaymentPointDto>>> GetAllActiveByGovernorate([FromRoute] int governorateId)
+        {
+            return Ok(await _paymentPointService
+                .GetAllActivePaymentPointsByGovernorateAsync(governorateId));
+        }
+
         [Authorize]
         [HttpGet("{id}")]
         [SwaggerOperation(OperationId = "GetPaymentPointById")]

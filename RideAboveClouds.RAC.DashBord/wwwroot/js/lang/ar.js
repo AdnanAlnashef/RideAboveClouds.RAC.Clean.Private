@@ -212,6 +212,8 @@ window.RAC_I18N_AR = {
     "map_update_click_hint": "انقر على الخريطة لتغيير موقع نقطة الدفع أو اسحب الدبوس",
     "map_current_location_hint": "الموقع الحالي محدد على الخريطة — انقر للتغيير أو اسحب الدبوس",
     "map_no_location_yet": "لم يتم تحديد موقع بعد — انقر على أيقونة الخريطة",
+    "register_choose_on_map": "اختر من الخريطة",
+    "register_location_done": "تم",
     "map_location_selected": "الموقع المحدد — خط العرض:",
     "map_location_selected_lng": "خط الطول:",
     "map_view_on_map": "عرض على الخريطة",

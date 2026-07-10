@@ -12,5 +12,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task ChangeIsActivePointAsync(int pointId, bool isActive);
         Task<PaymentPointDto> GetPaymentPointByUserIdAsync(int userId);
         Task<List<PaymentPointDto>> GetAllPaymentPointsByGovernorateAsync(int governorateId);
+        Task<List<PaymentPointDto>> GetAllActivePaymentPointsByGovernorateAsync(int governorateId);
     }
 }

@@ -74,6 +74,14 @@ namespace RideAboveClouds.RAC.Application.Services
             return packagesDto;
         }
 
+        public async Task<List<ShopePackageDto>> GetAllActiveShopePackagesByGovernorateAsync(int governorateId)
+        {
+            var packages = await _shopePackageRepository
+                .GetAllActiveShopePackagesByGovernorateAsync(governorateId);
+
+            return _mapper.Map<List<ShopePackageDto>>(packages);
+        }
+
         public async Task<ShopePackageDto> GetShopePackageByIdAsync(int shopePackageId)
         {
             var package = await _shopePackageRepository.GetShopePackageWithDetailsByIdAsync(shopePackageId);

@@ -16,5 +16,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task ChangeIsActiveRiderPackagePlanAsync(int planId, bool isActive);
         Task<RiderPackagePlanDto> GetRiderPackgePlanByIdAsync(int planId);
         Task<List<RiderPackagePlanDto>> GetAllRiderPackagePlansAsync();
+        Task<List<RiderPackagePlanDto>> GetAllActiveRiderPackagePlansAsync();
     }
 }

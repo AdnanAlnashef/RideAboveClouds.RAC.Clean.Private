@@ -25,6 +25,18 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return plans;
         }
 
+        public async Task<List<ShopePackage>> GetAllActiveShopePackagesByGovernorateAsync(int governorateId)
+        {
+            return await _context.ShopePackages
+                .AsNoTracking()
+                .Include(sp => sp.Shope)
+                    .ThenInclude(shope => shope.Area)
+                        .ThenInclude(area => area.Governorate)
+                .Include(sp => sp.ShopePachagePlan)
+                .Where(sp => sp.Status && sp.Shope.Area.GovernorateId == governorateId)
+                .ToListAsync();
+        }
+
         public async Task<ShopePackage> GetShopePackageByConfirmationCodeAsync(int userId, Guid codeConfirmation)
         {
             var plan = await _context.ShopePackages

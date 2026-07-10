@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Application.DTOs.RiderPackagePlanDtos;
@@ -61,7 +55,16 @@ namespace RideAboveClouds.RAC.Application.Services
             await _riderPackagePlanRepository.DeleteAsync(plan);
         }
 
-        public async  Task<List<RiderPackagePlanDto>> GetAllRiderPackagePlansAsync()
+        public async Task<List<RiderPackagePlanDto>> GetAllActiveRiderPackagePlansAsync()
+        {
+            var plans = await _riderPackagePlanRepository.GetAllActiveRiderPackagePlansAsync();
+
+            var plansDto = _mapper.Map<List<RiderPackagePlanDto>>(plans);
+
+            return plansDto;
+        }
+
+        public async Task<List<RiderPackagePlanDto>> GetAllRiderPackagePlansAsync()
         {
             var plans = await _riderPackagePlanRepository.GetAllAsync();
 

@@ -610,7 +610,7 @@
         border: 1px solid rgba(255,26,66,0.45);
         border-radius: 10px;
         padding: 12px;
-        color: var(--color-primary-dark);
+        color: #ffffff;
         font-size: 10px;
         letter-spacing: 2.5px;
         text-transform: uppercase;
@@ -622,7 +622,7 @@
         .pp-btn-confirm:hover {
             background: rgba(255,26,66,0.22);
             border-color: rgba(255,26,66,0.70);
-            color: #ff8090;
+            color: #ffffff;
         }
 
         .pp-btn-confirm:disabled {

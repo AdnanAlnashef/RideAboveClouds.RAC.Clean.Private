@@ -358,8 +358,7 @@
     /* ── MAP PICKER ── */
     .map-picker-row {
         display: flex;
-        gap: 12px;
-        align-items: flex-end;
+        align-items: center;
     }
 
     .map-coord-group {
@@ -379,9 +378,9 @@
         }
 
     .map-open-btn {
-        width: 46px;
-        height: 46px;
-        flex-shrink: 0;
+        width: 100%;
+        min-height: 54px;
+        gap: 12px;
         background: linear-gradient(135deg, rgba(244,63,94,0.18), rgba(251,113,133,0.08));
         border: 1px solid rgba(244,63,94,0.4);
         border-radius: 10px;
@@ -389,10 +388,38 @@
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        font-size: 20px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
         transition: all 0.25s ease;
         position: relative;
         overflow: hidden;
+    }
+
+    .map-open-btn svg { width: 22px; height: 22px; }
+    .map-open-btn-label { position: relative; z-index: 1; }
+
+    html[dir="rtl"] .form-group > label,
+    html[dir="rtl"] .toggle-group > label {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    html[dir="rtl"] .section-label-icon,
+    html[dir="rtl"] .hero-icon-wrap { order: 2; }
+
+    html[dir="rtl"] .section-label-text,
+    html[dir="rtl"] .hero-text { text-align: right; }
+
+    html[dir="rtl"] .hero-steps,
+    html[dir="rtl"] .map-modal-close { margin-left: 0; margin-right: auto; }
+
+    html[dir="rtl"] .coord-display svg,
+    html[dir="rtl"] .map-confirm-btn svg {
+        order: 2;
+        margin-right: 0 !important;
+        margin-left: 6px;
     }
 
         .map-open-btn:hover {

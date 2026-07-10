@@ -205,6 +205,18 @@
 </div>
 
 <!-- ═══════════════ DETAIL MODAL ═══════════════ -->
+<div id="payModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="pay-confirm-box">
+        <div class="pay-confirm-icon" aria-hidden="true">💳</div>
+        <h3 id="payModalTitle" data-i18n="common_are_you_sure">Are you sure?</h3>
+        <p data-i18n="payment_trip_confirm_message">Confirm that you want to process this passenger's trip payment.</p>
+        <div class="pay-confirm-actions">
+            <button type="button" class="pay-cancel-btn" onclick="closePay()" data-i18n="common_cancel">Cancel</button>
+            <button type="button" class="pay-confirm-btn" id="payConfirmBtn" data-i18n="common_confirm">Confirm</button>
+        </div>
+    </div>
+</div>
+
 <div id="detailModal" class="modal-overlay">
     <div class="detail-box">
 
@@ -347,6 +359,10 @@
         document.getElementById("payModal").style.display = "none";
         payUrl = null;
     }
+
+    document.getElementById("payModal").addEventListener("click", function (e) {
+        if (e.target === this) closePay();
+    });
 
     document.getElementById("payConfirmBtn")
         .addEventListener("click", function () {
