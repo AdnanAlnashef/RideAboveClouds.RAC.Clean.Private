@@ -229,5 +229,11 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             return result;
         }
+
+        public async Task<int> GetUserCountByRoleAsync(string role)
+        {
+            var users = await _userManager.GetUsersInRoleAsync(role);
+            return users.Count;
+        }
     }
 }

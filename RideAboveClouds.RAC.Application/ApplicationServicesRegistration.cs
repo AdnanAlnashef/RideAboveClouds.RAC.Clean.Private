@@ -37,6 +37,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<IBanRiderRequestService, BanRiderRequestService>();
             services.AddScoped<IReportService, ReportService>();
             services.AddScoped<IReportingDecisionService, ReportingDecisionService>();
+            services.AddScoped<IDashboardStatsService, DashboardStatsService>();
 
             services.AddSwaggerGen(options =>
             {

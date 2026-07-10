@@ -113,7 +113,7 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 request.PhotoFile = imageBytes;
             }
 
-            await _client.CompanyAsync(request);
+            await _client.CompanyPOSTAsync(request);
             HttpContext.Session.SetString("InfoMessageKey", "auth_non_rider_msg");
             return RedirectToAction(nameof(Login));
         }

@@ -61,7 +61,7 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<RegistrationResponse> CompanyAsync(CompanyRegistrationRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RegistrationResponse> CompanyPOSTAsync(CompanyRegistrationRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>OK</returns>
@@ -97,6 +97,26 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
         /// <returns>No Content</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         System.Threading.Tasks.Task BanRiderRequestDELETEAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<AdminDashboardStatsDto> AdminAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<SupervisorDashboardStatsDto> SupervisorAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<PaymentPointDashboardStatsDto> PaymentPointAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<CompanyDashboardStatsDto> CompanyGETAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>OK</returns>
@@ -1287,7 +1307,7 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task<RegistrationResponse> CompanyAsync(CompanyRegistrationRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public virtual async System.Threading.Tasks.Task<RegistrationResponse> CompanyPOSTAsync(CompanyRegistrationRequest body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
             var client_ = _httpClient;
             var disposeClient_ = false;
@@ -2004,6 +2024,302 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
                                 throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
                             }
                             throw new ApiException<ProblemDetails>("Error", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
+                        }
+                    }
+                    finally
+                    {
+                        if (disposeResponse_)
+                            response_.Dispose();
+                    }
+                }
+            }
+            finally
+            {
+                if (disposeClient_)
+                    client_.Dispose();
+            }
+        }
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        public virtual async System.Threading.Tasks.Task<AdminDashboardStatsDto> AdminAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            var client_ = _httpClient;
+            var disposeClient_ = false;
+            try
+            {
+                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                {
+                    request_.Method = new System.Net.Http.HttpMethod("GET");
+                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
+
+                    var urlBuilder_ = new System.Text.StringBuilder();
+                
+                    // Operation Path: "api/DashboardStats/admin"
+                    urlBuilder_.Append("api/DashboardStats/admin");
+
+                    PrepareRequest(client_, request_, urlBuilder_);
+
+                    var url_ = urlBuilder_.ToString();
+                    request_.RequestUri = new System.Uri(url_, System.UriKind.RelativeOrAbsolute);
+
+                    PrepareRequest(client_, request_, url_);
+
+                    var response_ = await client_.SendAsync(request_, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                    var disposeResponse_ = true;
+                    try
+                    {
+                        var headers_ = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.IEnumerable<string>>();
+                        foreach (var item_ in response_.Headers)
+                            headers_[item_.Key] = item_.Value;
+                        if (response_.Content != null && response_.Content.Headers != null)
+                        {
+                            foreach (var item_ in response_.Content.Headers)
+                                headers_[item_.Key] = item_.Value;
+                        }
+
+                        ProcessResponse(client_, response_);
+
+                        var status_ = (int)response_.StatusCode;
+                        if (status_ == 200)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<AdminDashboardStatsDto>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            return objectResponse_.Object;
+                        }
+                        else
+                        {
+                            var responseData_ = response_.Content == null ? null : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
+                            throw new ApiException("The HTTP status code of the response was not expected (" + status_ + ").", status_, responseData_, headers_, null);
+                        }
+                    }
+                    finally
+                    {
+                        if (disposeResponse_)
+                            response_.Dispose();
+                    }
+                }
+            }
+            finally
+            {
+                if (disposeClient_)
+                    client_.Dispose();
+            }
+        }
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        public virtual async System.Threading.Tasks.Task<SupervisorDashboardStatsDto> SupervisorAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            if (applicationUserId == null)
+                throw new System.ArgumentNullException("applicationUserId");
+
+            var client_ = _httpClient;
+            var disposeClient_ = false;
+            try
+            {
+                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                {
+                    request_.Method = new System.Net.Http.HttpMethod("GET");
+                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
+
+                    var urlBuilder_ = new System.Text.StringBuilder();
+                
+                    // Operation Path: "api/DashboardStats/supervisor/{applicationUserId}"
+                    urlBuilder_.Append("api/DashboardStats/supervisor/");
+                    urlBuilder_.Append(System.Uri.EscapeDataString(ConvertToString(applicationUserId, System.Globalization.CultureInfo.InvariantCulture)));
+
+                    PrepareRequest(client_, request_, urlBuilder_);
+
+                    var url_ = urlBuilder_.ToString();
+                    request_.RequestUri = new System.Uri(url_, System.UriKind.RelativeOrAbsolute);
+
+                    PrepareRequest(client_, request_, url_);
+
+                    var response_ = await client_.SendAsync(request_, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                    var disposeResponse_ = true;
+                    try
+                    {
+                        var headers_ = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.IEnumerable<string>>();
+                        foreach (var item_ in response_.Headers)
+                            headers_[item_.Key] = item_.Value;
+                        if (response_.Content != null && response_.Content.Headers != null)
+                        {
+                            foreach (var item_ in response_.Content.Headers)
+                                headers_[item_.Key] = item_.Value;
+                        }
+
+                        ProcessResponse(client_, response_);
+
+                        var status_ = (int)response_.StatusCode;
+                        if (status_ == 200)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<SupervisorDashboardStatsDto>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            return objectResponse_.Object;
+                        }
+                        else
+                        {
+                            var responseData_ = response_.Content == null ? null : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
+                            throw new ApiException("The HTTP status code of the response was not expected (" + status_ + ").", status_, responseData_, headers_, null);
+                        }
+                    }
+                    finally
+                    {
+                        if (disposeResponse_)
+                            response_.Dispose();
+                    }
+                }
+            }
+            finally
+            {
+                if (disposeClient_)
+                    client_.Dispose();
+            }
+        }
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        public virtual async System.Threading.Tasks.Task<PaymentPointDashboardStatsDto> PaymentPointAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            if (applicationUserId == null)
+                throw new System.ArgumentNullException("applicationUserId");
+
+            var client_ = _httpClient;
+            var disposeClient_ = false;
+            try
+            {
+                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                {
+                    request_.Method = new System.Net.Http.HttpMethod("GET");
+                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
+
+                    var urlBuilder_ = new System.Text.StringBuilder();
+                
+                    // Operation Path: "api/DashboardStats/payment-point/{applicationUserId}"
+                    urlBuilder_.Append("api/DashboardStats/payment-point/");
+                    urlBuilder_.Append(System.Uri.EscapeDataString(ConvertToString(applicationUserId, System.Globalization.CultureInfo.InvariantCulture)));
+
+                    PrepareRequest(client_, request_, urlBuilder_);
+
+                    var url_ = urlBuilder_.ToString();
+                    request_.RequestUri = new System.Uri(url_, System.UriKind.RelativeOrAbsolute);
+
+                    PrepareRequest(client_, request_, url_);
+
+                    var response_ = await client_.SendAsync(request_, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                    var disposeResponse_ = true;
+                    try
+                    {
+                        var headers_ = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.IEnumerable<string>>();
+                        foreach (var item_ in response_.Headers)
+                            headers_[item_.Key] = item_.Value;
+                        if (response_.Content != null && response_.Content.Headers != null)
+                        {
+                            foreach (var item_ in response_.Content.Headers)
+                                headers_[item_.Key] = item_.Value;
+                        }
+
+                        ProcessResponse(client_, response_);
+
+                        var status_ = (int)response_.StatusCode;
+                        if (status_ == 200)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<PaymentPointDashboardStatsDto>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            return objectResponse_.Object;
+                        }
+                        else
+                        {
+                            var responseData_ = response_.Content == null ? null : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
+                            throw new ApiException("The HTTP status code of the response was not expected (" + status_ + ").", status_, responseData_, headers_, null);
+                        }
+                    }
+                    finally
+                    {
+                        if (disposeResponse_)
+                            response_.Dispose();
+                    }
+                }
+            }
+            finally
+            {
+                if (disposeClient_)
+                    client_.Dispose();
+            }
+        }
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <returns>OK</returns>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        public virtual async System.Threading.Tasks.Task<CompanyDashboardStatsDto> CompanyGETAsync(string applicationUserId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            if (applicationUserId == null)
+                throw new System.ArgumentNullException("applicationUserId");
+
+            var client_ = _httpClient;
+            var disposeClient_ = false;
+            try
+            {
+                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                {
+                    request_.Method = new System.Net.Http.HttpMethod("GET");
+                    request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
+
+                    var urlBuilder_ = new System.Text.StringBuilder();
+                
+                    // Operation Path: "api/DashboardStats/company/{applicationUserId}"
+                    urlBuilder_.Append("api/DashboardStats/company/");
+                    urlBuilder_.Append(System.Uri.EscapeDataString(ConvertToString(applicationUserId, System.Globalization.CultureInfo.InvariantCulture)));
+
+                    PrepareRequest(client_, request_, urlBuilder_);
+
+                    var url_ = urlBuilder_.ToString();
+                    request_.RequestUri = new System.Uri(url_, System.UriKind.RelativeOrAbsolute);
+
+                    PrepareRequest(client_, request_, url_);
+
+                    var response_ = await client_.SendAsync(request_, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                    var disposeResponse_ = true;
+                    try
+                    {
+                        var headers_ = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.IEnumerable<string>>();
+                        foreach (var item_ in response_.Headers)
+                            headers_[item_.Key] = item_.Value;
+                        if (response_.Content != null && response_.Content.Headers != null)
+                        {
+                            foreach (var item_ in response_.Content.Headers)
+                                headers_[item_.Key] = item_.Value;
+                        }
+
+                        ProcessResponse(client_, response_);
+
+                        var status_ = (int)response_.StatusCode;
+                        if (status_ == 200)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<CompanyDashboardStatsDto>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            return objectResponse_.Object;
+                        }
+                        else
+                        {
+                            var responseData_ = response_.Content == null ? null : await ReadAsStringAsync(response_.Content, cancellationToken).ConfigureAwait(false);
+                            throw new ApiException("The HTTP status code of the response was not expected (" + status_ + ").", status_, responseData_, headers_, null);
                         }
                     }
                     finally
@@ -12600,6 +12916,93 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class AdminDashboardStatsDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalRiders")]
+        public int TotalRiders { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalSupervisors")]
+        public int TotalSupervisors { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalAdmins")]
+        public int TotalAdmins { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalCompanies")]
+        public int TotalCompanies { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalPaymentPointUsers")]
+        public int TotalPaymentPointUsers { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalUsers")]
+        public int TotalUsers { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalPaymentPoints")]
+        public int TotalPaymentPoints { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("activePaymentPoints")]
+        public int ActivePaymentPoints { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalTrips")]
+        public int TotalTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("activeTrips")]
+        public int ActiveTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalTracks")]
+        public int TotalTracks { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalTrackDistanceKm")]
+        public double TotalTrackDistanceKm { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalShops")]
+        public int TotalShops { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalGovernorates")]
+        public int TotalGovernorates { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalAreas")]
+        public int TotalAreas { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsTotal")]
+        public int TripRequestsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsApproved")]
+        public int TripRequestsApproved { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsPending")]
+        public int TripRequestsPending { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsTotal")]
+        public int SubscriptionsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsActive")]
+        public int SubscriptionsActive { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("riderPackagesTotal")]
+        public int RiderPackagesTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("shopPackagesTotal")]
+        public int ShopPackagesTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalPaymentsRevenue")]
+        public double TotalPaymentsRevenue { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalWalletBalance")]
+        public double TotalWalletBalance { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("avgTripCost")]
+        public double AvgTripCost { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTrips")]
+        public System.Collections.Generic.ICollection<DashboardRecentTripDto> RecentTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTripRequests")]
+        public System.Collections.Generic.ICollection<DashboardRecentRequestDto> RecentTripRequests { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class AreaDto
     {
 
@@ -12680,6 +13083,48 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
 
         [System.Text.Json.Serialization.JsonPropertyName("admin")]
         public UserDto Admin { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CompanyDashboardStatsDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
+        public string CompanyName { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myTrips")]
+        public int MyTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myFreeTrips")]
+        public int MyFreeTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myActiveTrips")]
+        public int MyActiveTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myPendingRequests")]
+        public int MyPendingRequests { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myApprovedRequests")]
+        public int MyApprovedRequests { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsTotal")]
+        public int TripRequestsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsPending")]
+        public int TripRequestsPending { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsApproved")]
+        public int TripRequestsApproved { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("avgTripCost")]
+        public double AvgTripCost { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTrips")]
+        public System.Collections.Generic.ICollection<DashboardRecentTripDto> RecentTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTripRequests")]
+        public System.Collections.Generic.ICollection<DashboardRecentRequestDto> RecentTripRequests { get; set; }
 
     }
 
@@ -13244,6 +13689,75 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DashboardRecentPaymentDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public int Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
+        public string Title { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subtitle")]
+        public string Subtitle { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("amount")]
+        public double Amount { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("typeI18nKey")]
+        public string TypeI18nKey { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("detailsUrl")]
+        public string DetailsUrl { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DashboardRecentRequestDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public int Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        public bool Status { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripType")]
+        public string TripType { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("adminName")]
+        public string AdminName { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DashboardRecentTripDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public int Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripType")]
+        public string TripType { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("dateTime")]
+        public System.DateTimeOffset DateTime { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        public bool Status { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("rangeRiders")]
+        public int RangeRiders { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("cost")]
+        public double Cost { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("trackRoute")]
+        public string TrackRoute { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class GovernorateDto
     {
 
@@ -13339,6 +13853,48 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
         Electronic = 1,
 
         Package = 2,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class PaymentPointDashboardStatsDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("pointName")]
+        public string PointName { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("pendingShopPackages")]
+        public int PendingShopPackages { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("pendingRiderPackages")]
+        public int PendingRiderPackages { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("pendingSubscriptionTrips")]
+        public int PendingSubscriptionTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myWalletBalance")]
+        public double MyWalletBalance { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myCommissionEarned")]
+        public double MyCommissionEarned { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myPointIsActive")]
+        public bool MyPointIsActive { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("riderPackagesTotal")]
+        public int RiderPackagesTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("shopPackagesTotal")]
+        public int ShopPackagesTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsTotal")]
+        public int SubscriptionsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsActive")]
+        public int SubscriptionsActive { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentPendingPayments")]
+        public System.Collections.Generic.ICollection<DashboardRecentPaymentDto> RecentPendingPayments { get; set; }
 
     }
 
@@ -14022,6 +14578,54 @@ namespace RideAboveClouds.RAC.DashBord.Services.Base
 
         [System.Text.Json.Serialization.JsonPropertyName("createdDate")]
         public System.DateTimeOffset? CreatedDate { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.6.3.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class SupervisorDashboardStatsDto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("myTrips")]
+        public int MyTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myActiveTrips")]
+        public int MyActiveTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myPendingRequests")]
+        public int MyPendingRequests { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("myApprovedRequests")]
+        public int MyApprovedRequests { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("mySubscriptions")]
+        public int MySubscriptions { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalTracks")]
+        public int TotalTracks { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("totalTrackDistanceKm")]
+        public double TotalTrackDistanceKm { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsTotal")]
+        public int TripRequestsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsPending")]
+        public int TripRequestsPending { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("tripRequestsApproved")]
+        public int TripRequestsApproved { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsTotal")]
+        public int SubscriptionsTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("subscriptionsActive")]
+        public int SubscriptionsActive { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTrips")]
+        public System.Collections.Generic.ICollection<DashboardRecentTripDto> RecentTrips { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("recentTripRequests")]
+        public System.Collections.Generic.ICollection<DashboardRecentRequestDto> RecentTripRequests { get; set; }
 
     }
 
