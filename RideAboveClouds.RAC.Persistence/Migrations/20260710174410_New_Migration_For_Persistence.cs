@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace RideAboveClouds.RAC.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class AddInitialMigration : Migration
+    public partial class New_Migration_For_Persistence : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -28,31 +28,6 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Governorates", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "PaymentPoints",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ChashPointName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Longitude = table.Column<double>(type: "float", nullable: false),
-                    Latitude = table.Column<double>(type: "float", nullable: false),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    WalletBalance = table.Column<double>(type: "float", nullable: false),
-                    TotalCommissionEarned = table.Column<double>(type: "float", nullable: false),
-                    CommissionRate = table.Column<double>(type: "float", nullable: false),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PaymentPoints", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -206,6 +181,38 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "PaymentPoints",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ChashPointName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Longitude = table.Column<double>(type: "float", nullable: false),
+                    Latitude = table.Column<double>(type: "float", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    WalletBalance = table.Column<double>(type: "float", nullable: false),
+                    TotalCommissionEarned = table.Column<double>(type: "float", nullable: false),
+                    CommissionRate = table.Column<double>(type: "float", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsActivePoint = table.Column<bool>(type: "bit", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PaymentPoints", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PaymentPoints_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Penalties",
                 columns: table => new
                 {
@@ -224,43 +231,6 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     table.PrimaryKey("PK_Penalties", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Penalties_Users_UserId",
-                        column: x => x.UserId,
-                        principalTable: "Users",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "ProccesPayments",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    PaidValue = table.Column<double>(type: "float", nullable: false),
-                    PaymentMethod = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<bool>(type: "bit", nullable: false),
-                    PaymentType = table.Column<int>(type: "int", nullable: false),
-                    UserId = table.Column<int>(type: "int", nullable: false),
-                    RefrencesId = table.Column<int>(type: "int", nullable: false),
-                    PaymentPointId = table.Column<int>(type: "int", nullable: true),
-                    CashPointConfirmationCode = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    BankTransactionId = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ProccesPayments", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_ProccesPayments_PaymentPoints_PaymentPointId",
-                        column: x => x.PaymentPointId,
-                        principalTable: "PaymentPoints",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_ProccesPayments_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -343,6 +313,7 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     CompanyName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     EmailOfficial = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    OfficialNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     TaxNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CommercialRegistrationNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CompanyActorId = table.Column<int>(type: "int", nullable: false),
@@ -372,6 +343,8 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     Longitude = table.Column<double>(type: "float", nullable: false),
                     Latitude = table.Column<double>(type: "float", nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Code = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LinksSocialMedia = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     LogoUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ShopePhoto = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -398,8 +371,10 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Longitude = table.Column<double>(type: "float", nullable: false),
-                    Latitude = table.Column<double>(type: "float", nullable: false),
+                    StartingAreaLongitude = table.Column<double>(type: "float", nullable: false),
+                    StartingAreaLatitude = table.Column<double>(type: "float", nullable: false),
+                    EndingAreaLongitude = table.Column<double>(type: "float", nullable: false),
+                    EndingAreaLatitude = table.Column<double>(type: "float", nullable: false),
                     TotalDistance = table.Column<double>(type: "float", nullable: false),
                     ExpectedTime = table.Column<double>(type: "float", nullable: false),
                     StartingPointId = table.Column<int>(type: "int", nullable: false),
@@ -452,6 +427,50 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     table.ForeignKey(
                         name: "FK_ReportingDecisions_Users_AdminId",
                         column: x => x.AdminId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProccesPayments",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PaidValue = table.Column<double>(type: "float", nullable: false),
+                    PaymentMethod = table.Column<int>(type: "int", nullable: false),
+                    Status = table.Column<bool>(type: "bit", nullable: false),
+                    PaymentType = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: true),
+                    RefrencesId = table.Column<int>(type: "int", nullable: false),
+                    ShopeId = table.Column<int>(type: "int", nullable: true),
+                    PaymentPointId = table.Column<int>(type: "int", nullable: true),
+                    CashPointConfirmationCode = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    BankTransactionId = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProccesPayments", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ProccesPayments_PaymentPoints_PaymentPointId",
+                        column: x => x.PaymentPointId,
+                        principalTable: "PaymentPoints",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_ProccesPayments_Shopes_ShopeId",
+                        column: x => x.ShopeId,
+                        principalTable: "Shopes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_ProccesPayments_Users_UserId",
+                        column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -535,6 +554,7 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     SponsorshipLevel = table.Column<int>(type: "int", nullable: false),
                     Cost = table.Column<double>(type: "float", nullable: false),
                     Status = table.Column<bool>(type: "bit", nullable: false),
+                    PaymentStatus = table.Column<bool>(type: "bit", nullable: false),
                     ReasonForReject = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     SponsoringCompanyId = table.Column<int>(type: "int", nullable: false),
                     TripId = table.Column<int>(type: "int", nullable: false),
@@ -574,7 +594,6 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Status = table.Column<bool>(type: "bit", nullable: false),
-                    PaymentMethod = table.Column<int>(type: "int", nullable: false),
                     SubscriberId = table.Column<int>(type: "int", nullable: false),
                     TripId = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -730,8 +749,132 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 values: new object[,]
                 {
                     { 1, "be95b123-31f7-4311-ae7d-5ebd2199651c", null, null, 0, null, null },
-                    { 2, "74a0a61f-0efc-4fb8-8d56-13a63b01cd2c", null, null, 0, null, null },
-                    { 3, "bf5a6e63-bed7-46fb-9445-6d1131ee5066", null, null, 0, null, null }
+                    { 2, "a0000000-0000-0000-0000-000000000001", null, null, 0, null, null },
+                    { 3, "a0000000-0000-0000-0000-000000000002", null, null, 0, null, null },
+                    { 4, "a0000000-0000-0000-0000-000000000003", null, null, 0, null, null },
+                    { 5, "a0000000-0000-0000-0000-000000000004", null, null, 0, null, null },
+                    { 6, "a0000000-0000-0000-0000-000000000005", null, null, 0, null, null },
+                    { 7, "a0000000-0000-0000-0000-000000000006", null, null, 0, null, null },
+                    { 8, "a0000000-0000-0000-0000-000000000007", null, null, 0, null, null },
+                    { 9, "a0000000-0000-0000-0000-000000000008", null, null, 0, null, null },
+                    { 10, "a0000000-0000-0000-0000-000000000009", null, null, 0, null, null },
+                    { 11, "a0000000-0000-0000-0000-000000000010", null, null, 0, null, null },
+                    { 12, "a0000000-0000-0000-0000-000000000011", null, null, 0, null, null },
+                    { 13, "a0000000-0000-0000-0000-000000000012", null, null, 0, null, null },
+                    { 14, "a0000000-0000-0000-0000-000000000013", null, null, 0, null, null },
+                    { 15, "a0000000-0000-0000-0000-000000000014", null, null, 0, null, null },
+                    { 16, "b0000000-0000-0000-0000-000000000101", null, null, 0, null, null },
+                    { 17, "b0000000-0000-0000-0000-000000000102", null, null, 0, null, null },
+                    { 18, "b0000000-0000-0000-0000-000000000103", null, null, 0, null, null },
+                    { 19, "b0000000-0000-0000-0000-000000000201", null, null, 0, null, null },
+                    { 20, "b0000000-0000-0000-0000-000000000202", null, null, 0, null, null },
+                    { 21, "b0000000-0000-0000-0000-000000000203", null, null, 0, null, null },
+                    { 22, "b0000000-0000-0000-0000-000000000301", null, null, 0, null, null },
+                    { 23, "b0000000-0000-0000-0000-000000000302", null, null, 0, null, null },
+                    { 24, "b0000000-0000-0000-0000-000000000303", null, null, 0, null, null },
+                    { 25, "b0000000-0000-0000-0000-000000000401", null, null, 0, null, null },
+                    { 26, "b0000000-0000-0000-0000-000000000402", null, null, 0, null, null },
+                    { 27, "b0000000-0000-0000-0000-000000000403", null, null, 0, null, null },
+                    { 28, "b0000000-0000-0000-0000-000000000501", null, null, 0, null, null },
+                    { 29, "b0000000-0000-0000-0000-000000000502", null, null, 0, null, null },
+                    { 30, "b0000000-0000-0000-0000-000000000503", null, null, 0, null, null },
+                    { 31, "b0000000-0000-0000-0000-000000000601", null, null, 0, null, null },
+                    { 32, "b0000000-0000-0000-0000-000000000602", null, null, 0, null, null },
+                    { 33, "b0000000-0000-0000-0000-000000000603", null, null, 0, null, null },
+                    { 34, "b0000000-0000-0000-0000-000000000701", null, null, 0, null, null },
+                    { 35, "b0000000-0000-0000-0000-000000000702", null, null, 0, null, null },
+                    { 36, "b0000000-0000-0000-0000-000000000703", null, null, 0, null, null },
+                    { 37, "b0000000-0000-0000-0000-000000000801", null, null, 0, null, null },
+                    { 38, "b0000000-0000-0000-0000-000000000802", null, null, 0, null, null },
+                    { 39, "b0000000-0000-0000-0000-000000000803", null, null, 0, null, null },
+                    { 40, "b0000000-0000-0000-0000-000000000901", null, null, 0, null, null },
+                    { 41, "b0000000-0000-0000-0000-000000000902", null, null, 0, null, null },
+                    { 42, "b0000000-0000-0000-0000-000000000903", null, null, 0, null, null },
+                    { 43, "b0000000-0000-0000-0000-000000001001", null, null, 0, null, null },
+                    { 44, "b0000000-0000-0000-0000-000000001002", null, null, 0, null, null },
+                    { 45, "b0000000-0000-0000-0000-000000001003", null, null, 0, null, null },
+                    { 46, "b0000000-0000-0000-0000-000000001101", null, null, 0, null, null },
+                    { 47, "b0000000-0000-0000-0000-000000001102", null, null, 0, null, null },
+                    { 48, "b0000000-0000-0000-0000-000000001103", null, null, 0, null, null },
+                    { 49, "b0000000-0000-0000-0000-000000001201", null, null, 0, null, null },
+                    { 50, "b0000000-0000-0000-0000-000000001202", null, null, 0, null, null },
+                    { 51, "b0000000-0000-0000-0000-000000001203", null, null, 0, null, null },
+                    { 52, "b0000000-0000-0000-0000-000000001301", null, null, 0, null, null },
+                    { 53, "b0000000-0000-0000-0000-000000001302", null, null, 0, null, null },
+                    { 54, "b0000000-0000-0000-0000-000000001303", null, null, 0, null, null },
+                    { 55, "b0000000-0000-0000-0000-000000001401", null, null, 0, null, null },
+                    { 56, "b0000000-0000-0000-0000-000000001402", null, null, 0, null, null },
+                    { 57, "b0000000-0000-0000-0000-000000001403", null, null, 0, null, null },
+                    { 58, "c0000000-0000-0000-0000-000000000101", null, null, 0, null, null },
+                    { 59, "c0000000-0000-0000-0000-000000000102", null, null, 0, null, null },
+                    { 60, "c0000000-0000-0000-0000-000000000103", null, null, 0, null, null },
+                    { 61, "c0000000-0000-0000-0000-000000000104", null, null, 0, null, null },
+                    { 62, "c0000000-0000-0000-0000-000000000105", null, null, 0, null, null },
+                    { 63, "c0000000-0000-0000-0000-000000000201", null, null, 0, null, null },
+                    { 64, "c0000000-0000-0000-0000-000000000202", null, null, 0, null, null },
+                    { 65, "c0000000-0000-0000-0000-000000000203", null, null, 0, null, null },
+                    { 66, "c0000000-0000-0000-0000-000000000204", null, null, 0, null, null },
+                    { 67, "c0000000-0000-0000-0000-000000000205", null, null, 0, null, null },
+                    { 68, "c0000000-0000-0000-0000-000000000301", null, null, 0, null, null },
+                    { 69, "c0000000-0000-0000-0000-000000000302", null, null, 0, null, null },
+                    { 70, "c0000000-0000-0000-0000-000000000303", null, null, 0, null, null },
+                    { 71, "c0000000-0000-0000-0000-000000000304", null, null, 0, null, null },
+                    { 72, "c0000000-0000-0000-0000-000000000305", null, null, 0, null, null },
+                    { 73, "c0000000-0000-0000-0000-000000000401", null, null, 0, null, null },
+                    { 74, "c0000000-0000-0000-0000-000000000402", null, null, 0, null, null },
+                    { 75, "c0000000-0000-0000-0000-000000000403", null, null, 0, null, null },
+                    { 76, "c0000000-0000-0000-0000-000000000404", null, null, 0, null, null },
+                    { 77, "c0000000-0000-0000-0000-000000000405", null, null, 0, null, null },
+                    { 78, "c0000000-0000-0000-0000-000000000501", null, null, 0, null, null },
+                    { 79, "c0000000-0000-0000-0000-000000000502", null, null, 0, null, null },
+                    { 80, "c0000000-0000-0000-0000-000000000503", null, null, 0, null, null },
+                    { 81, "c0000000-0000-0000-0000-000000000504", null, null, 0, null, null },
+                    { 82, "c0000000-0000-0000-0000-000000000505", null, null, 0, null, null },
+                    { 83, "c0000000-0000-0000-0000-000000000601", null, null, 0, null, null },
+                    { 84, "c0000000-0000-0000-0000-000000000602", null, null, 0, null, null },
+                    { 85, "c0000000-0000-0000-0000-000000000603", null, null, 0, null, null },
+                    { 86, "c0000000-0000-0000-0000-000000000604", null, null, 0, null, null },
+                    { 87, "c0000000-0000-0000-0000-000000000605", null, null, 0, null, null },
+                    { 88, "c0000000-0000-0000-0000-000000000701", null, null, 0, null, null },
+                    { 89, "c0000000-0000-0000-0000-000000000702", null, null, 0, null, null },
+                    { 90, "c0000000-0000-0000-0000-000000000703", null, null, 0, null, null },
+                    { 91, "c0000000-0000-0000-0000-000000000704", null, null, 0, null, null },
+                    { 92, "c0000000-0000-0000-0000-000000000705", null, null, 0, null, null },
+                    { 93, "c0000000-0000-0000-0000-000000000801", null, null, 0, null, null },
+                    { 94, "c0000000-0000-0000-0000-000000000802", null, null, 0, null, null },
+                    { 95, "c0000000-0000-0000-0000-000000000803", null, null, 0, null, null },
+                    { 96, "c0000000-0000-0000-0000-000000000804", null, null, 0, null, null },
+                    { 97, "c0000000-0000-0000-0000-000000000805", null, null, 0, null, null },
+                    { 98, "c0000000-0000-0000-0000-000000000901", null, null, 0, null, null },
+                    { 99, "c0000000-0000-0000-0000-000000000902", null, null, 0, null, null },
+                    { 100, "c0000000-0000-0000-0000-000000000903", null, null, 0, null, null },
+                    { 101, "c0000000-0000-0000-0000-000000000904", null, null, 0, null, null },
+                    { 102, "c0000000-0000-0000-0000-000000000905", null, null, 0, null, null },
+                    { 103, "c0000000-0000-0000-0000-000000001001", null, null, 0, null, null },
+                    { 104, "c0000000-0000-0000-0000-000000001002", null, null, 0, null, null },
+                    { 105, "c0000000-0000-0000-0000-000000001003", null, null, 0, null, null },
+                    { 106, "c0000000-0000-0000-0000-000000001004", null, null, 0, null, null },
+                    { 107, "c0000000-0000-0000-0000-000000001005", null, null, 0, null, null },
+                    { 108, "c0000000-0000-0000-0000-000000001101", null, null, 0, null, null },
+                    { 109, "c0000000-0000-0000-0000-000000001102", null, null, 0, null, null },
+                    { 110, "c0000000-0000-0000-0000-000000001103", null, null, 0, null, null },
+                    { 111, "c0000000-0000-0000-0000-000000001104", null, null, 0, null, null },
+                    { 112, "c0000000-0000-0000-0000-000000001105", null, null, 0, null, null },
+                    { 113, "c0000000-0000-0000-0000-000000001201", null, null, 0, null, null },
+                    { 114, "c0000000-0000-0000-0000-000000001202", null, null, 0, null, null },
+                    { 115, "c0000000-0000-0000-0000-000000001203", null, null, 0, null, null },
+                    { 116, "c0000000-0000-0000-0000-000000001204", null, null, 0, null, null },
+                    { 117, "c0000000-0000-0000-0000-000000001205", null, null, 0, null, null },
+                    { 118, "c0000000-0000-0000-0000-000000001301", null, null, 0, null, null },
+                    { 119, "c0000000-0000-0000-0000-000000001302", null, null, 0, null, null },
+                    { 120, "c0000000-0000-0000-0000-000000001303", null, null, 0, null, null },
+                    { 121, "c0000000-0000-0000-0000-000000001304", null, null, 0, null, null },
+                    { 122, "c0000000-0000-0000-0000-000000001305", null, null, 0, null, null },
+                    { 123, "c0000000-0000-0000-0000-000000001401", null, null, 0, null, null },
+                    { 124, "c0000000-0000-0000-0000-000000001402", null, null, 0, null, null },
+                    { 125, "c0000000-0000-0000-0000-000000001403", null, null, 0, null, null },
+                    { 126, "c0000000-0000-0000-0000-000000001404", null, null, 0, null, null },
+                    { 127, "c0000000-0000-0000-0000-000000001405", null, null, 0, null, null }
                 });
 
             migrationBuilder.InsertData(
@@ -836,6 +979,11 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PaymentPoints_UserId",
+                table: "PaymentPoints",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Penalties_UserId",
                 table: "Penalties",
                 column: "UserId");
@@ -844,6 +992,11 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                 name: "IX_ProccesPayments_PaymentPointId",
                 table: "ProccesPayments",
                 column: "PaymentPointId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProccesPayments_ShopeId",
+                table: "ProccesPayments",
+                column: "ShopeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProccesPayments_UserId",

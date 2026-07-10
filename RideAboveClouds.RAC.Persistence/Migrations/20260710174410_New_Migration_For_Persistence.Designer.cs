@@ -12,8 +12,8 @@ using RideAboveClouds.RAC.Persistence.DatabaseContext;
 namespace RideAboveClouds.RAC.Persistence.Migrations
 {
     [DbContext(typeof(RACDatabaseContext))]
-    [Migration("20260601100804_RemovePaymentMethodFromSubscriptionTrip")]
-    partial class RemovePaymentMethodFromSubscriptionTrip
+    [Migration("20260710174410_New_Migration_For_Persistence")]
+    partial class New_Migration_For_Persistence
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -800,15 +800,20 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<int>("RefrencesId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ShopeId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PaymentPointId");
+
+                    b.HasIndex("ShopeId");
 
                     b.HasIndex("UserId");
 
@@ -1215,6 +1220,9 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("PaymentStatus")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ReasonForReject")
                         .HasColumnType("nvarchar(max)");
 
@@ -1557,13 +1565,757 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                         new
                         {
                             Id = 2,
-                            ApplicationUserId = "74a0a61f-0efc-4fb8-8d56-13a63b01cd2c",
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000001",
                             ExperianceYears = 0
                         },
                         new
                         {
                             Id = 3,
-                            ApplicationUserId = "bf5a6e63-bed7-46fb-9445-6d1131ee5066",
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000002",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000003",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000004",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000005",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000006",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000007",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000008",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000009",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000010",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000011",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000012",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000013",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ApplicationUserId = "a0000000-0000-0000-0000-000000000014",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000101",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000102",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000103",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000201",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000202",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000203",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000301",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000302",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000303",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000401",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000402",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000403",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000501",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 29,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000502",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000503",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000601",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000602",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000603",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000701",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000702",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000703",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000801",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000802",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 39,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000803",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 40,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000901",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 41,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000902",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 42,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000000903",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 43,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001001",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 44,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001002",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 45,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001003",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 46,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001101",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 47,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001102",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 48,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001103",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 49,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001201",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 50,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001202",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 51,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001203",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 52,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001301",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 53,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001302",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 54,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001303",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 55,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001401",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 56,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001402",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 57,
+                            ApplicationUserId = "b0000000-0000-0000-0000-000000001403",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 58,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000101",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 59,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000102",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 60,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000103",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 61,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000104",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 62,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000105",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 63,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000201",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 64,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000202",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 65,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000203",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 66,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000204",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 67,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000205",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 68,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000301",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 69,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000302",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 70,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000303",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 71,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000304",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 72,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000305",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 73,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000401",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 74,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000402",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 75,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000403",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 76,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000404",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 77,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000405",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 78,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000501",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 79,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000502",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 80,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000503",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 81,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000504",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 82,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000505",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 83,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000601",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 84,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000602",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 85,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000603",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 86,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000604",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 87,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000605",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 88,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000701",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 89,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000702",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 90,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000703",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 91,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000704",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 92,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000705",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 93,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000801",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 94,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000802",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 95,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000803",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 96,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000804",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 97,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000805",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 98,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000901",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 99,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000902",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 100,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000903",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 101,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000904",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 102,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000000905",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 103,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001001",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 104,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001002",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 105,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001003",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 106,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001004",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 107,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001005",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 108,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001101",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 109,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001102",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 110,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001103",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 111,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001104",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 112,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001105",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 113,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001201",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 114,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001202",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 115,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001203",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 116,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001204",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 117,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001205",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 118,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001301",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 119,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001302",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 120,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001303",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 121,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001304",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 122,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001305",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 123,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001401",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 124,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001402",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 125,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001403",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 126,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001404",
+                            ExperianceYears = 0
+                        },
+                        new
+                        {
+                            Id = 127,
+                            ApplicationUserId = "c0000000-0000-0000-0000-000000001405",
                             ExperianceYears = 0
                         });
                 });
@@ -1646,13 +2398,19 @@ namespace RideAboveClouds.RAC.Persistence.Migrations
                         .HasForeignKey("PaymentPointId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("RideAboveClouds.RAC.Domain.Shope", "Shope")
+                        .WithMany()
+                        .HasForeignKey("ShopeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("RideAboveClouds.RAC.Domain.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("PaymentPoint");
+
+                    b.Navigation("Shope");
 
                     b.Navigation("User");
                 });
