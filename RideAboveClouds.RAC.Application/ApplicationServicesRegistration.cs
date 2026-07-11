@@ -38,6 +38,7 @@ namespace RideAboveClouds.RAC.Application
             services.AddScoped<IReportService, ReportService>();
             services.AddScoped<IReportingDecisionService, ReportingDecisionService>();
             services.AddScoped<IDashboardStatsService, DashboardStatsService>();
+            services.AddScoped<IPenaltyService, PenaltyService>();
 
             services.AddSwaggerGen(options =>
             {

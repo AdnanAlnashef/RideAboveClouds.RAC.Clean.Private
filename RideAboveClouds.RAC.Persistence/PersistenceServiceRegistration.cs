@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Persistence;
 using RideAboveClouds.RAC.Persistence.DatabaseContext;
 using RideAboveClouds.RAC.Persistence.Repositories;
@@ -41,6 +42,7 @@ namespace RideAboveClouds.RAC.Persistence
             services.AddScoped<IBanRiderRequestRepository, BanRiderRequestRepository>();
             services.AddScoped<IReportRepository, ReportRepository>();
             services.AddScoped<IReportingDecisionRepository, ReportingDecisionRepository>();
+            services.AddScoped<IPenaltyRepository, PenaltyRepository>();
 
             return services;
         }
