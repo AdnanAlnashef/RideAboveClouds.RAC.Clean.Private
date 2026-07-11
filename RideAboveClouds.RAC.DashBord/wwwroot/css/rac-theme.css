@@ -12,7 +12,7 @@
     --color-primary-dark: #6BA3FF;
     --color-primary-tint: #1C2A4A;
     --color-success: #10C472;
-    --color-warning: var(--color-warning);
+    --color-warning: #F59E0B;
     --color-danger: #F87171;
     --color-text-1: #E6EDF3;
     --color-text-2: #8B949E;
@@ -51,7 +51,7 @@ html[data-theme="light"] {
     --color-primary-dark: #1740AA;
     --color-primary-tint: #E8EEFF;
     --color-success: #0EA564;
-    --color-warning: var(--color-warning);
+    --color-warning: #D97706;
     --color-danger: #DC2626;
     --color-text-1: #0B0F19;
     --color-text-2: #2D3748;

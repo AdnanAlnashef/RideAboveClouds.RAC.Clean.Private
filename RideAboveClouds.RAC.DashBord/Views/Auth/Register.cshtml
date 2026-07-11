@@ -423,8 +423,6 @@
             </form>
         </div>
 
-    </div>
-
     <div class="location-picker-overlay" id="locationPickerOverlay" hidden>
         <section class="location-picker-dialog" id="locationPickerDialog" role="dialog" aria-modal="true" aria-labelledby="locationPickerTitle">
             <header class="location-picker-header">
@@ -457,6 +455,7 @@
             </footer>
         </section>
     </div>
+</div>
 
     <partial name="_I18nPartial" />
     <script src="~/js/layout-theme.js" asp-append-version="true"></script>
@@ -509,9 +508,9 @@
 
             const markerIcon = L.divIcon({
                 className: 'registration-map-marker',
-                html: '<span><i class="fas fa-location-dot"></i></span>',
-                iconSize: [42, 48],
-                iconAnchor: [21, 45]
+                html: '<svg viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 0C13.2 0 6 7.2 6 16c0 12 16 32 16 32s16-20 16-32c0-8.8-7.2-16-16-16zm0 22c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z" fill="#ef4444"/><circle cx="22" cy="16" r="5" fill="#fff"/></svg>',
+                iconSize: [44, 48],
+                iconAnchor: [22, 48]
             });
 
             function updatePreview(lat, lng) {
@@ -536,8 +535,8 @@
             function openPicker() {
                 overlay.hidden = false;
                 document.body.classList.add('location-picker-open');
-                requestAnimationFrame(() => {
-                    overlay.classList.add('is-open');
+                requestAnimationFrame(() => overlay.classList.add('is-open'));
+                setTimeout(() => {
                     if (!map) {
                         const savedLat = parseFloat(latitudeInput.value);
                         const savedLng = parseFloat(longitudeInput.value);
@@ -554,13 +553,9 @@
                         map.on('click', event => placeMarker(event.latlng));
                         if (hasSavedLocation) placeMarker(L.latLng(savedLat, savedLng));
                     }
-                    map.invalidateSize({ animate: false });
-                    // Recalculate once the modal's opening transition has completed.
-                    // Leaflet otherwise keeps the dimensions of the hidden container,
-                    // which can leave unloaded tile-sized gaps in the map.
-                    setTimeout(() => map.invalidateSize({ animate: false }), 240);
+                    map.invalidateSize();
                     closeButton.focus();
-                });
+                }, 150);
             }
 
             function closePicker() {
