@@ -30,17 +30,17 @@ namespace RideAboveClouds.RAC.Api.Controllers
         [HttpGet("all-free")]
         [SwaggerOperation(OperationId = "GetAllFreeTrips")]
         [ProducesResponseType(typeof(List<TripDto>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<TripDto>>> GetAllFreeTrips()
+        public async Task<ActionResult<List<TripDto>>> GetAllFreeTrips([FromQuery] int? governorateId = null)
         {
-            return Ok(await _tripService.GetAllFreeAcceptedTripsAsync());
+            return Ok(await _tripService.GetAllFreeAcceptedTripsAsync(governorateId));
         }
 
         [HttpGet("all-paid")]
         [SwaggerOperation(OperationId = "GetAllPaidTrips")]
         [ProducesResponseType(typeof(List<TripDto>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<TripDto>>> GetAllPaidTrips()
+        public async Task<ActionResult<List<TripDto>>> GetAllPaidTrips([FromQuery] int? governorateId = null)
         {
-            return Ok(await _tripService.GetAllPaidAcceptedTripsAsync());
+            return Ok(await _tripService.GetAllPaidAcceptedTripsAsync(governorateId));
         }
 
         [HttpGet("{id}")]

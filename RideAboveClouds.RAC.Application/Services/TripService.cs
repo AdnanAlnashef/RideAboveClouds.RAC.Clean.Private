@@ -251,11 +251,14 @@ namespace RideAboveClouds.RAC.Identity.Services
             await _tripRepository.UpdateAsync(trip);
         }
 
-        public async Task<List<TripDto>> GetAllFreeAcceptedTripsAsync()
+        public async Task<List<TripDto>> GetAllFreeAcceptedTripsAsync(int? governorateId = null)
         {
             var trips = await _tripRepository.GetAllFreeAcceptedTripsAsync();
 
             var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            if (governorateId is not null)
+                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
 
             foreach (var trip in tripsDto)
                 trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
@@ -263,11 +266,14 @@ namespace RideAboveClouds.RAC.Identity.Services
             return tripsDto;
         }
 
-        public async Task<List<TripDto>> GetAllPaidAcceptedTripsAsync()
+        public async Task<List<TripDto>> GetAllPaidAcceptedTripsAsync(int? governorateId = null)
         {
             var trips = await _tripRepository.GetAllPaidAcceptedTripsAsync();
 
             var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            if (governorateId is not null)
+                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
 
             foreach (var trip in tripsDto)
                 trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
