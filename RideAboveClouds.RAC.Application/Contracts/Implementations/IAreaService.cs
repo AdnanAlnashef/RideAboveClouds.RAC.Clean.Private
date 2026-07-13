@@ -1,5 +1,4 @@
 ﻿using RideAboveClouds.RAC.Application.DTOs.AreaDtos;
-using RideAboveClouds.RAC.Application.DTOs.GovernorateDots;
 
 namespace RideAboveClouds.RAC.Application.Contracts.Implementations
 {
