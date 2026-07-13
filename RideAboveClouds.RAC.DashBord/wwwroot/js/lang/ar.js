@@ -1077,5 +1077,21 @@ window.RAC_I18N_AR = {
     "report_decision_label": "القرار",
     "report_decision_placeholder": "أدخل تفاصيل القرار هنا...",
     "report_decision_submit": "حفظ القرار",
-    "layout_nav_reports": "إدارة الإبلاغات"
+    "layout_nav_reports": "إدارة الإبلاغات",
+    "layout_nav_trip_reviews": "تقييمات الرحلات",
+    "trip_review_index_title": "تقييمات الرحلات",
+    "trip_review_index_subtitle": "آراء وتقييمات الركاب لجميع الرحلات",
+    "trip_review_stat_total": "إجمالي التقييمات",
+    "trip_review_stat_avg": "متوسط التقييم",
+    "trip_review_stat_5star": "تقييمات 5 نجوم",
+    "trip_review_stat_1star": "تقييمات نجمة واحدة",
+    "trip_review_distribution": "توزيع التقييمات",
+    "trip_review_search_placeholder": "ابحث بالراكب، نوع الرحلة، التعليق…",
+    "trip_review_filter_all": "الكل",
+    "trip_review_no_comment": "لا يوجد تعليق مكتوب.",
+    "trip_review_trip_id": "الرحلة",
+    "trip_review_no_match": "لا توجد تقييمات مطابقة لبحثك",
+    "trip_review_no_match_hint": "جرّب كلمة بحث مختلفة أو مستوى نجوم آخر.",
+    "trip_review_empty_title": "لا توجد تقييمات بعد",
+    "trip_review_empty_hint": "ستظهر هنا تقييمات الرحلات التي يرسلها الركاب."
 };

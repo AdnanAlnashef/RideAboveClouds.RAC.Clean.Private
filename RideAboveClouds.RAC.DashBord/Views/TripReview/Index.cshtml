@@ -1,0 +1,294 @@
+@using RideAboveClouds.RAC.DashBord.Helpers
+@using RideAboveClouds.RAC.DashBord.Services.Base
+@model ICollection<TripReviewDto>
+
+@{
+    Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+
+    var totalReviews = (int)(ViewBag.TotalReviews ?? 0);
+    var averageRating = (double)(ViewBag.AverageRating ?? 0d);
+    var fiveStarCount = (int)(ViewBag.FiveStarCount ?? 0);
+    var oneStarCount = (int)(ViewBag.OneStarCount ?? 0);
+
+    var ratingBuckets = new[] { 5, 4, 3, 2, 1 }
+        .Select(s => new { Stars = s, Count = Model.Count(r => r.StarsNumber == s) })
+        .ToList();
+    var maxBucket = ratingBuckets.Max(b => b.Count);
+}
+
+<partial name="_RacSessionAlert" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/views/TripReview/Index.css" asp-append-version="true" />
+}
+
+<div class="trv-page">
+
+    <!-- ════════ HEADER ════════ -->
+    <header class="trv-header">
+        <div class="trv-header-titles">
+            <h2 data-i18n="trip_review_index_title">Trip Reviews</h2>
+            <p class="trv-subtitle" data-i18n="trip_review_index_subtitle">Rider feedback &amp; ratings across all trips</p>
+        </div>
+        <div class="trv-header-emblem">
+            <i class="fa-solid fa-star"></i>
+        </div>
+    </header>
+
+    <!-- ════════ STATS ════════ -->
+    <section class="trv-stats">
+        <div class="trv-stat-card trv-stat-primary">
+            <div class="trv-stat-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="trv-stat-body">
+                <span class="trv-stat-value">@totalReviews</span>
+                <span class="trv-stat-label" data-i18n="trip_review_stat_total">Total Reviews</span>
+            </div>
+        </div>
+
+        <div class="trv-stat-card trv-stat-accent">
+            <div class="trv-stat-icon">
+                <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <div class="trv-stat-body">
+                <span class="trv-stat-value">
+                    @averageRating.ToString("0.00")
+                    <span class="trv-stat-suffix">/ 5</span>
+                </span>
+                <span class="trv-stat-label" data-i18n="trip_review_stat_avg">Average Rating</span>
+            </div>
+        </div>
+
+        <div class="trv-stat-card trv-stat-success">
+            <div class="trv-stat-icon">
+                <i class="fa-solid fa-thumbs-up"></i>
+            </div>
+            <div class="trv-stat-body">
+                <span class="trv-stat-value">@fiveStarCount</span>
+                <span class="trv-stat-label" data-i18n="trip_review_stat_5star">5-Star Reviews</span>
+            </div>
+        </div>
+
+        <div class="trv-stat-card trv-stat-danger">
+            <div class="trv-stat-icon">
+                <i class="fa-solid fa-thumbs-down"></i>
+            </div>
+            <div class="trv-stat-body">
+                <span class="trv-stat-value">@oneStarCount</span>
+                <span class="trv-stat-label" data-i18n="trip_review_stat_1star">1-Star Reviews</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ RATING DISTRIBUTION ════════ -->
+    <section class="trv-distribution">
+        <div class="trv-distribution-title">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span data-i18n="trip_review_distribution">Rating Distribution</span>
+        </div>
+        <div class="trv-distribution-bars">
+            @foreach (var bucket in ratingBuckets)
+            {
+                var pct = maxBucket > 0 ? (int)Math.Round((double)bucket.Count / maxBucket * 100) : 0;
+                <div class="trv-distribution-row">
+                    <span class="trv-distribution-stars">
+                        @bucket.Stars <i class="fa-solid fa-star"></i>
+                    </span>
+                    <div class="trv-distribution-track">
+                        <div class="trv-distribution-fill" style="width: @(pct)%"></div>
+                    </div>
+                    <span class="trv-distribution-count">@bucket.Count</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- ════════ FILTERS ════════ -->
+    <section class="trv-filters">
+        <div class="trv-search">
+            <i class="fa-solid fa-magnifying-glass trv-search-icon"></i>
+            <input type="text"
+                   id="trvSearchInput"
+                   class="trv-search-input"
+                   autocomplete="off"
+                   data-i18n-placeholder="trip_review_search_placeholder"
+                   placeholder="Search by rider, trip type, comment…" />
+        </div>
+
+        <div class="trv-star-filter" role="group" aria-label="Star filter">
+            <button type="button" class="trv-star-chip is-active" data-stars="0" data-i18n="trip_review_filter_all">All</button>
+            <button type="button" class="trv-star-chip" data-stars="5">5 <i class="fa-solid fa-star"></i></button>
+            <button type="button" class="trv-star-chip" data-stars="4">4 <i class="fa-solid fa-star"></i></button>
+            <button type="button" class="trv-star-chip" data-stars="3">3 <i class="fa-solid fa-star"></i></button>
+            <button type="button" class="trv-star-chip" data-stars="2">2 <i class="fa-solid fa-star"></i></button>
+            <button type="button" class="trv-star-chip" data-stars="1">1 <i class="fa-solid fa-star"></i></button>
+        </div>
+
+        <div class="trv-results-badge">
+            <span id="trvVisibleCount">@totalReviews</span>&nbsp;<span data-i18n="common_results">results</span>
+        </div>
+    </section>
+
+    <!-- ════════ REVIEWS GRID ════════ -->
+    @if (Model != null && Model.Any())
+    {
+        <section class="trv-grid" id="trvGrid">
+            @foreach (var review in Model.OrderByDescending(r => r.StarsNumber).ThenByDescending(r => r.Id))
+            {
+                var photo = PhotoHelper.ToDataUri(review.Subscriber?.PhotoUrl);
+                var initials = PhotoHelper.GetInitials(review.Subscriber?.FirstName, review.Subscriber?.LastName, review.Subscriber?.DisplayName);
+                var subscriberName = $"{review.Subscriber?.FirstName} {review.Subscriber?.LastName}".Trim();
+                if (string.IsNullOrWhiteSpace(subscriberName)) { subscriberName = review.Subscriber?.DisplayName ?? "—"; }
+                var governorateName = review.Trip?.User?.Governorate?.Name ?? "—";
+                var originatorName = $"{review.Trip?.User?.FirstName} {review.Trip?.User?.LastName}".Trim();
+                if (string.IsNullOrWhiteSpace(originatorName)) { originatorName = review.Trip?.User?.DisplayName ?? "—"; }
+                var tripDate = review.Trip?.DateTime != null ? review.Trip.DateTime.ToString("yyyy-MM-dd") : "—";
+
+                <article class="trv-card"
+                         data-stars="@review.StarsNumber"
+                         data-search="@($"{subscriberName} {originatorName} {review.Comment} {review.Trip?.TripType} {governorateName}")">
+
+                    <div class="trv-card-top">
+                        <div class="trv-card-avatar">
+                            @if (!string.IsNullOrEmpty(photo))
+                            {
+                                <img src="@photo" alt="@subscriberName" />
+                            }
+                            else
+                            {
+                                <span class="trv-card-avatar-placeholder">@initials</span>
+                            }
+                        </div>
+
+                        <div class="trv-card-meta">
+                            <div class="trv-card-name">@subscriberName</div>
+                            <div class="trv-card-sub">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>@governorateName</span>
+                            </div>
+                        </div>
+
+                        <div class="trv-card-rating">
+                            <div class="trv-stars" data-rating="@review.StarsNumber">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= review.StarsNumber)
+                                    {
+                                        <i class="fa-solid fa-star trv-star-filled"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-regular fa-star trv-star-empty"></i>
+                                    }
+                                }
+                            </div>
+                            <span class="trv-rating-number">@review.StarsNumber<span>/5</span></span>
+                        </div>
+                    </div>
+
+                    <div class="trv-card-comment">
+                        @if (!string.IsNullOrWhiteSpace(review.Comment))
+                        {
+                            <i class="fa-solid fa-quote-left trv-quote-icon"></i>
+                            <p>@review.Comment</p>
+                        }
+                        else
+                        {
+                            <p class="trv-no-comment" data-i18n="trip_review_no_comment">No written comment provided.</p>
+                        }
+                    </div>
+
+                    <div class="trv-card-footer">
+                        <div class="trv-trip-info">
+                            <span class="trv-trip-badge">
+                                <i class="fa-solid fa-route"></i>
+                                <span data-i18n="trip_review_trip_id">Trip</span>&nbsp;#@review.TripId
+                            </span>
+                            <span class="trv-trip-type">@review.Trip?.TripType</span>
+                        </div>
+                        <div class="trv-organizer">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span>@originatorName</span>
+                        </div>
+                    </div>
+                </article>
+            }
+        </section>
+
+        <div class="trv-empty-state" id="trvEmptyState" style="display: none;">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+            <h3 data-i18n="trip_review_no_match">No reviews match your filters</h3>
+            <p data-i18n="trip_review_no_match_hint">Try a different search term or star level.</p>
+        </div>
+    }
+    else
+    {
+        <div class="trv-empty-state">
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <h3 data-i18n="trip_review_empty_title">No Reviews Yet</h3>
+            <p data-i18n="trip_review_empty_hint">Trip ratings submitted by riders will appear here.</p>
+        </div>
+    }
+
+</div>
+
+<script>
+    (function () {
+        const searchInput = document.getElementById('trvSearchInput');
+        const visibleCount = document.getElementById('trvVisibleCount');
+        const grid = document.getElementById('trvGrid');
+        const emptyState = document.getElementById('trvEmptyState');
+        const chips = document.querySelectorAll('.trv-star-chip');
+
+        let currentStars = 0;
+        let currentQuery = '';
+
+        function applyFilters() {
+            if (!grid) return;
+
+            const cards = grid.querySelectorAll('.trv-card');
+            let count = 0;
+
+            cards.forEach(function (card) {
+                const stars = parseInt(card.getAttribute('data-stars'), 10) || 0;
+                const search = (card.getAttribute('data-search') || '').toLowerCase();
+
+                const matchesStars = currentStars === 0 || stars === currentStars;
+                const matchesQuery = currentQuery === '' || search.indexOf(currentQuery) !== -1;
+
+                if (matchesStars && matchesQuery) {
+                    card.style.display = '';
+                    count++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount) visibleCount.textContent = count;
+
+            if (emptyState) {
+                emptyState.style.display = count === 0 ? 'flex' : 'none';
+            }
+            if (grid) {
+                grid.style.display = count === 0 ? 'none' : '';
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                currentQuery = this.value.trim().toLowerCase();
+                applyFilters();
+            });
+        }
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.classList.remove('is-active'); });
+                chip.classList.add('is-active');
+                currentStars = parseInt(chip.getAttribute('data-stars'), 10) || 0;
+                applyFilters();
+            });
+        });
+    })();
+</script>

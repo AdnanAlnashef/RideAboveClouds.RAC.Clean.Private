@@ -1078,5 +1078,21 @@ window.RAC_I18N_EN = {
     "report_decision_label": "Decision",
     "report_decision_placeholder": "Enter your decision details here...",
     "report_decision_submit": "Save Decision",
-    "layout_nav_reports": "Report Management"
+    "layout_nav_reports": "Report Management",
+    "layout_nav_trip_reviews": "Trip Reviews",
+    "trip_review_index_title": "Trip Reviews",
+    "trip_review_index_subtitle": "Rider feedback & ratings across all trips",
+    "trip_review_stat_total": "Total Reviews",
+    "trip_review_stat_avg": "Average Rating",
+    "trip_review_stat_5star": "5-Star Reviews",
+    "trip_review_stat_1star": "1-Star Reviews",
+    "trip_review_distribution": "Rating Distribution",
+    "trip_review_search_placeholder": "Search by rider, trip type, comment…",
+    "trip_review_filter_all": "All",
+    "trip_review_no_comment": "No written comment provided.",
+    "trip_review_trip_id": "Trip",
+    "trip_review_no_match": "No reviews match your filters",
+    "trip_review_no_match_hint": "Try a different search term or star level.",
+    "trip_review_empty_title": "No Reviews Yet",
+    "trip_review_empty_hint": "Trip ratings submitted by riders will appear here."
 };
