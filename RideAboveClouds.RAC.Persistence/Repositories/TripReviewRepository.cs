@@ -16,7 +16,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.TripReviews
                 .Include(x => x.Subscriber)
                 .Include(x => x.Trip)
-                .Include(x => x.Trip.Track)
+                .Include(x => x.Trip).ThenInclude(x => x.Track).ThenInclude(x => x.StartingPoint)
+                .Include(x => x.Trip).ThenInclude(x => x.Track).ThenInclude(x => x.EndingPoint)
                 .ToListAsync();
         }
 
@@ -25,7 +26,8 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return await _context.TripReviews
                 .Include(x => x.Subscriber)
                 .Include(x => x.Trip)
-                .Include(x => x.Trip.Track)
+                .Include(x => x.Trip).ThenInclude(x => x.Track).ThenInclude(x => x.StartingPoint)
+                .Include(x => x.Trip).ThenInclude(x => x.Track).ThenInclude(x => x.EndingPoint)
                 .FirstOrDefaultAsync(x => x.Id == tripReviewId);
         }
     }

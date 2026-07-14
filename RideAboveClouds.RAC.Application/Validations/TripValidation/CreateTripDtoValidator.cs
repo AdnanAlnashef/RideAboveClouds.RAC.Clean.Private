@@ -18,7 +18,8 @@ namespace RideAboveClouds.RAC.Application.Validations.TripValidation
             }
 
             RuleFor(x => x.DateTime)
-                .NotEmpty().WithMessage("DateTime is required");
+                .NotEmpty().WithMessage("Date and time are required.")
+                .GreaterThan(DateTime.Now).WithMessage("The date and time must be later than the current date and time.");
 
             RuleFor(x => x.OrginatorId)
                 .GreaterThan(0).WithMessage("OrginatorId must be valid");
