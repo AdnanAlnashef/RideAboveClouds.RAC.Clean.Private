@@ -50,6 +50,15 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _tripService.GetTripByIdAsync(id));
         }
 
+        [HttpGet("completed-by-rider/{riderId}")]
+        [SwaggerOperation(OperationId = "GetCompletedTripsByRider")]
+        [ProducesResponseType(typeof(List<TripDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<List<TripDto>>> GetCompletedTripsByRider([FromRoute] int riderId)
+        {
+            return Ok(await _tripService.GetCompletedTripsByRiderIdAsync(riderId));
+        }
+
         [Authorize(Roles = "Administrator,SuperAdmin,Supervisor,Company")]
         [HttpPost]
         [ProducesResponseType(201)]

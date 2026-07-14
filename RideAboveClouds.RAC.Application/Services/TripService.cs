@@ -280,5 +280,22 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             return tripsDto;
         }
+
+        public async Task<List<TripDto>> GetCompletedTripsByRiderIdAsync(int riderId)
+        {
+            var rider = await _userRepository.GetByIdAsync(riderId);
+
+            if (rider is null)
+                throw new NotFoundException("This rider was not found.", riderId);
+
+            var trips = await _tripRepository.GetCompletedTripsByRiderIdAsync(riderId);
+
+            var tripsDto = _mapper.Map<List<TripDto>>(trips);
+
+            foreach (var trip in tripsDto)
+                trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            return tripsDto;
+        }
     }
 }

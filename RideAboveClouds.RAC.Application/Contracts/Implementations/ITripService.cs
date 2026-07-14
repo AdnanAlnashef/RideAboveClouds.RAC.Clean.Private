@@ -13,5 +13,6 @@ namespace RideAboveClouds.RAC.Application.Contracts.Implementations
         Task ChangeStatusTripAsync(int id, bool status);
         Task<List<TripDto>> GetAllFreeAcceptedTripsAsync(int? governorateId = null);
         Task<List<TripDto>> GetAllPaidAcceptedTripsAsync(int? governorateId = null);
+        Task<List<TripDto>> GetCompletedTripsByRiderIdAsync(int riderId);
     }
 }

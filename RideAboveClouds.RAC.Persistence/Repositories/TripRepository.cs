@@ -39,6 +39,21 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
             return trips;
         }
 
+        public async Task<List<Trip>> GetCompletedTripsByRiderIdAsync(int riderId)
+        {
+            var trips = await _context.Trips
+                .Include(x => x.Track).ThenInclude(x => x.StartingPoint)
+                .Include(x => x.Track).ThenInclude(x => x.EndingPoint)
+                .Include(x => x.User)
+                .Where(t => t.DateTime < DateTime.UtcNow
+                            && t.Status == true
+                            && _context.SubscriptionTrips.Any(s => s.SubscriberId == riderId && s.TripId == t.Id))
+                .OrderByDescending(t => t.DateTime)
+                .ToListAsync();
+
+            return trips;
+        }
+
         public async Task<List<Trip>> GetAllTripsWithDetailsAsync()
         {
             var trips = await _context.Trips.Include(x => x.Track).Include(x => x.User).ToListAsync();
