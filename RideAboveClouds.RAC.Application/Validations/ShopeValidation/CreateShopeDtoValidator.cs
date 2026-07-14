@@ -40,7 +40,8 @@ namespace RideAboveClouds.RAC.Application.Validations.ShopeValidation
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MaximumLength(20).WithMessage("Phone number is too long.")
-                .MinimumLength(8).WithMessage("Phone number must be at least 8 characters long.")
+                .MinimumLength(8).WithMessage("Phone number must be at least 8 digits long.")
+                .Matches(@"^[0-9]+$").WithMessage("Phone number must contain only digits (0-9).")
                 .MustAsync(PhoneNumberIsExist).WithMessage("Phone number already exists.");
         }
 

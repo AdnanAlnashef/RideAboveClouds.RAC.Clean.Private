@@ -257,11 +257,11 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var tripsDto = _mapper.Map<List<TripDto>>(trips);
 
-            if (governorateId is not null)
-                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
-
             foreach (var trip in tripsDto)
                 trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            if (governorateId is not null)
+                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
 
             return tripsDto;
         }
@@ -272,11 +272,11 @@ namespace RideAboveClouds.RAC.Identity.Services
 
             var tripsDto = _mapper.Map<List<TripDto>>(trips);
 
-            if (governorateId is not null)
-                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
-
             foreach (var trip in tripsDto)
                 trip.User = await _userService.GetUserByIdAsync(trip.User.ApplicationUserId);
+
+            if (governorateId is not null)
+                tripsDto = tripsDto.Where(tripsDto => tripsDto.User.GovernorateId == governorateId).ToList();
 
             return tripsDto;
         }

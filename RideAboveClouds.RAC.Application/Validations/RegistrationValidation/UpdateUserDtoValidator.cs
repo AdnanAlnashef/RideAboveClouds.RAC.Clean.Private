@@ -45,16 +45,21 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 
             RuleFor(x => x.NationalId)
                 .NotEmpty().WithMessage("National Id is required.")
-                .Length(11).WithMessage("National Id must be 11 char")
-                .MustAsync(NationalIsExist).WithMessage("National Id was exists.");
+                .Length(11).WithMessage("National Id must be exactly 11 digits.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("National Id must contain only digits (0-9).")
+                .MustAsync(NationalIsExist)
+                .WithMessage("National Id already exists.");
 
             RuleFor(x => x.GovernorateId)
                 .NotEmpty().WithMessage("Gevernorate is required.");
 
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
-                .MinimumLength(9).WithMessage("Phone number must be 9 number or more.")
-                .MaximumLength(20).WithMessage("Phone number is too long.");
+                .MinimumLength(9).WithMessage("Phone number must be at least 9 digits.")
+                .MaximumLength(20).WithMessage("Phone number must not exceed 20 digits.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("Phone number must contain only digits (0-9).");
         }
 
         private async Task<bool> NationalIsExist(UpdateUserDto dto, string nationalId, CancellationToken token)

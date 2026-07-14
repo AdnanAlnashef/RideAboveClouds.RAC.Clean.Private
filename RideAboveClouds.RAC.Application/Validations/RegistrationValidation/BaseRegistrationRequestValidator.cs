@@ -45,8 +45,11 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 
             RuleFor(x => x.NationalId)
                 .NotEmpty().WithMessage("National Id is required.")
-                .Length(11).WithMessage("National Id must be 11 char")
-                .MustAsync(NationalIsExist).WithMessage("National Id was exists.");
+                .Length(11).WithMessage("National Id must be exactly 11 digits.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("National Id must contain only digits (0-9).")
+                .MustAsync(NationalIsExist)
+                .WithMessage("National Id already exists.");
 
             RuleFor(x => x.GovernorateId)
                 .NotEmpty().WithMessage("Gevernorate is required.");

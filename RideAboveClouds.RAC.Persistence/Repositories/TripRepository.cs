@@ -33,7 +33,10 @@ namespace RideAboveClouds.RAC.Persistence.Repositories
 
         public async Task<List<Trip>> GetAllPaidAcceptedTripsAsync()
         {
-            var trips = await _context.Trips.Include(x => x.Track).Include(x => x.User)
+            var trips = await _context.Trips
+                .Include(x => x.Track).ThenInclude(x => x.StartingPoint)
+                .Include(x => x.Track).ThenInclude(x => x.EndingPoint)
+                .Include(x => x.User)
                 .Where(t => t.TripType == TripType.Paid && t.Status == true).ToListAsync();
 
             return trips;

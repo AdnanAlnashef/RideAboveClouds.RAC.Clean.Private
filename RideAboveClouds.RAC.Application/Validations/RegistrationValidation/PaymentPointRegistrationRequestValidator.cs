@@ -25,9 +25,11 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
-                .MaximumLength(20)
-                .WithMessage("Phone number is too long.")
-                .MustAsync(PhoneNumberIsExist).WithMessage("Phone number was exists.");
+                .MaximumLength(20).WithMessage("Phone number is too long.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("Phone number must contain only digits (0-9).")
+                .MustAsync(PhoneNumberIsExist)
+                .WithMessage("Phone number already exists.");
 
             RuleFor(x => x.CommissionRate)
                 .NotEmpty().WithMessage("Commission rate is required.")

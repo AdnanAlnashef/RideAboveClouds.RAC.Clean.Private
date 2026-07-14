@@ -25,7 +25,10 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
 
             RuleFor(c => c.OfficialNumber)
                 .NotEmpty().WithMessage("Official number is required.")
-                .MustAsync(OfficialNumberIsExist).WithMessage("Official number was exists.");
+                .Matches(@"^[0-9]+$")
+                .WithMessage("Official number must contain only digits (0-9).")
+                .MustAsync(OfficialNumberIsExist)
+                .WithMessage("Official number already exists.");
 
             RuleFor(c => c.Address)
                 .NotEmpty().WithMessage("Address is required.")
@@ -33,10 +36,14 @@ namespace RideAboveClouds.RAC.Application.Validations.RegistrationValidation
                 .MinimumLength(15).WithMessage("Minimum length is for address 15 char.");
 
             RuleFor(c => c.TaxNumber)
-                .NotEmpty().WithMessage("Tax Number is required.");
+                .NotEmpty().WithMessage("Tax number is required.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("Tax number must contain only digits (0-9).");
 
             RuleFor(c => c.CommercialRegistrationNumber)
-                .NotEmpty().WithMessage("Commercial registration number is required.");
+                .NotEmpty().WithMessage("Commercial registration number is required.")
+                .Matches(@"^[0-9]+$")
+                .WithMessage("Commercial registration number must contain only digits (0-9).");
         }
 
         private async Task<bool> OfficialNumberIsExist(string number, CancellationToken token)
