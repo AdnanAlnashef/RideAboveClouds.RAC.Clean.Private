@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -18,6 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _tripReviewService = tripReviewService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<TripReviewDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<TripReviewDto>>> GetAll()
@@ -25,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _tripReviewService.GetAllTripReviewsAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(TripReviewDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<TripReviewDto>> Get([FromRoute] int id)
@@ -32,6 +35,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _tripReviewService.GetTripReviewByIdAsync(id));
         }
 
+        [Authorize(Roles = "Rider")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -42,6 +46,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, tripReview);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Rider")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -53,6 +58,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Rider")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

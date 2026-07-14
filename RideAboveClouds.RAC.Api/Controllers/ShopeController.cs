@@ -7,6 +7,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class ShopeController : ControllerBase
@@ -19,7 +20,6 @@ namespace RideAboveClouds.RAC.Api.Controllers
         }
 
         [Authorize]
-        [CheckAccountStatus]
         [HttpGet]
         [ProducesResponseType(typeof(List<ShopeDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<ShopeDto>>> GetAll()
@@ -43,6 +43,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _shopeService.GetShopeByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -54,6 +55,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(code);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -65,6 +67,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

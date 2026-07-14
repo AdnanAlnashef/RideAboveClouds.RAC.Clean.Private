@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.Services.Layout;
@@ -6,7 +7,7 @@ using RideAboveClouds.RAC.DashBord.ViewModels;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
-    //[AuthorizeRole("SuperAdmin", "Administrator", "Supervisor")]
+    [AuthorizeRole("SuperAdmin", "Administrator", "Supervisor", "PaymentPoint", "Company")]
     public class DashBordController : Controller
     {
         private readonly IClient _client;

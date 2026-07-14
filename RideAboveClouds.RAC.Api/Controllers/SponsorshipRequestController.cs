@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -17,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _sponsorshipRequestService = sponsorshipRequestService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Company")]
         [HttpGet]
         [ProducesResponseType(typeof(List<SponsorshipRequestDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<SponsorshipRequestDto>>> GetAll()
@@ -24,6 +26,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _sponsorshipRequestService.GetAllSponsorshipRequestsAsync());
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Company")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(SponsorshipRequestDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<SponsorshipRequestDto>> Get([FromRoute] int id)
@@ -31,6 +34,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _sponsorshipRequestService.GetSponsorshipRequestByIdAsync(id));
         }
 
+        [Authorize(Roles = "Company,Administrator,SuperAdmin")]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -41,6 +45,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, sponsorshipRequest);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -52,6 +57,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -62,6 +68,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPatch("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -73,6 +80,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,PaymentPoint")]
         [HttpPatch("{id}/payment-status")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]

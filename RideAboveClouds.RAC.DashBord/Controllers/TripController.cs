@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
+    [AuthorizeRole("SuperAdmin", "Administrator", "Supervisor", "Company")]
     public class TripController : Controller
     {
         private readonly IClient _client;

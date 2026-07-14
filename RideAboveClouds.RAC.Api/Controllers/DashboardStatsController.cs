@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.Contracts.Identity;
@@ -6,6 +7,7 @@ using RideAboveClouds.RAC.Application.DTOs.DashboardDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class DashboardStatsController : ControllerBase
@@ -22,6 +24,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _userRepository = userRepository;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet("admin")]
         [ProducesResponseType(typeof(AdminDashboardStatsDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<AdminDashboardStatsDto>> GetAdminStats()
@@ -29,6 +32,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _dashboardStatsService.GetAdminStatsAsync());
         }
 
+        [Authorize(Roles = "Supervisor,Administrator,SuperAdmin")]
         [HttpGet("supervisor/{applicationUserId}")]
         [ProducesResponseType(typeof(SupervisorDashboardStatsDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<SupervisorDashboardStatsDto>> GetSupervisorStats([FromRoute] string applicationUserId)
@@ -40,6 +44,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _dashboardStatsService.GetSupervisorStatsAsync(user.Id));
         }
 
+        [Authorize(Roles = "PaymentPoint,Administrator,SuperAdmin")]
         [HttpGet("payment-point/{applicationUserId}")]
         [ProducesResponseType(typeof(PaymentPointDashboardStatsDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<PaymentPointDashboardStatsDto>> GetPaymentPointStats([FromRoute] string applicationUserId)
@@ -51,6 +56,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _dashboardStatsService.GetPaymentPointStatsAsync(user.Id));
         }
 
+        [Authorize(Roles = "Company,Administrator,SuperAdmin")]
         [HttpGet("company/{applicationUserId}")]
         [ProducesResponseType(typeof(CompanyDashboardStatsDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<CompanyDashboardStatsDto>> GetCompanyStats([FromRoute] string applicationUserId)

@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
-    //[AuthorizeRole("Administrator")]
+    [AuthorizeRole("SuperAdmin", "Administrator")]
     public class UserController : Controller
     {
         private readonly IClient _client;

@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
 using RideAboveClouds.RAC.Application.DTOs.ReportingDecisionDtos;
 
 namespace RideAboveClouds.RAC.Api.Controllers
 {
+    [CheckAccountStatus]
+    [Authorize(Roles = "Administrator,SuperAdmin")]
     [Route("api/[controller]")]
     [ApiController]
     public class ReportingDecisionController : ControllerBase

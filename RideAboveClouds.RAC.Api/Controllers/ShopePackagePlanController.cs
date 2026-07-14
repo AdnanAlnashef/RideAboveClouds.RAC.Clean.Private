@@ -19,6 +19,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _shopePackagePlanService = shopePackagePlanService;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(List<ShopePackagePlanDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<ShopePackagePlanDto>> GetAll()
@@ -26,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _shopePackagePlanService.GetAllShopePackagePlansAsync());
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ShopePackagePlanDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ShopePackagePlanDto>> Get([FromRoute] int id)

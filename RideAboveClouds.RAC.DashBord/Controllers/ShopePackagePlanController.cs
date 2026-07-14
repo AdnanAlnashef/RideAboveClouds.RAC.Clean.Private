@@ -1,10 +1,12 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
+    [AuthorizeRole("SuperAdmin", "Administrator")]
     public class ShopePackagePlanController : Controller
     {
         private readonly IClient _client;

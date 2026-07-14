@@ -1,10 +1,12 @@
 ﻿using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
+    [AuthorizeRole("SuperAdmin", "Administrator", "Supervisor", "Company")]
     public class TrackController : Controller
     {
         private readonly IClient _client;

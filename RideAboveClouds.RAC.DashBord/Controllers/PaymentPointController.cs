@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
+    [AuthorizeRole("SuperAdmin", "Administrator")]
     public class PaymentPointController : Controller
     {
         private readonly IClient _client;

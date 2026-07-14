@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -17,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _reportService = reportService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet]
         [ProducesResponseType(typeof(List<ReportDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<ReportDto>>> GetAll()
@@ -25,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(reports);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ReportDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ReportDto>> Get([FromRoute] int id)
@@ -33,6 +36,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(report);
         }
 
+        [Authorize]
         [HttpPost]
         [ProducesResponseType(201)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
@@ -43,6 +47,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, report);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), 400)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -54,6 +59,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

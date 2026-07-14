@@ -13,7 +13,10 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
             CreateMap<PaymentPoint, PaymentPointDto>().ReverseMap();
             CreateMap<PaymentPoint, CreatePaymentPointDto>().ReverseMap();
             CreateMap<PaymentPoint, UpdatePaymentPointDto>().ReverseMap();
-            CreateMap<PaymentPointRegistrationRequest, CreatePaymentPointDto>().ReverseMap();
+            CreateMap<PaymentPointRegistrationRequest, CreatePaymentPointDto>()
+                .ForMember(d => d.ChashPointName, opt => opt.MapFrom(s => s.CashPointName))
+                .ReverseMap()
+                .ForMember(d => d.CashPointName, opt => opt.MapFrom(s => s.ChashPointName));
             CreateMap<PaymentPointDto, User>().ReverseMap();
             CreateMap<PaymentPointDto, UserDto>().ReverseMap();
             CreateMap<UpdatePaymentPointDto, User>()

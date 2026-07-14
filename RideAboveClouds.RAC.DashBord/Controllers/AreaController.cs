@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using RideAboveClouds.RAC.DashBord.Attributes;
 using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using System.Linq;
@@ -6,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace RideAboveClouds.RAC.DashBord.Controllers
 {
+    [AuthorizeRole("SuperAdmin", "Administrator")]
     public class AreaController : Controller
     {
         private readonly IClient _client;

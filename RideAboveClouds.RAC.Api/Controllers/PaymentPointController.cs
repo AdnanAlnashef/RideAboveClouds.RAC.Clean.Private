@@ -27,6 +27,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetAllPaymentPointsAsync());
         }
 
+        [Authorize]
         [HttpGet("all-by-governorate/{governorateId}")]
         [SwaggerOperation(OperationId = "GetAllByGovernorate")]
         [ProducesResponseType(typeof(List<PaymentPointDto>), StatusCodes.Status200OK)]
@@ -35,6 +36,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _paymentPointService.GetAllPaymentPointsByGovernorateAsync(governorateId));
         }
 
+        [Authorize]
         [HttpGet("active/by-governorate/{governorateId:int}")]
         [SwaggerOperation(OperationId = "GetActivePaymentPointsByGovernorate")]
         [ProducesResponseType(typeof(List<PaymentPointDto>), StatusCodes.Status200OK)]

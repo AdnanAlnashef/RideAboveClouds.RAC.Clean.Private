@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.Api.Middleware.Models;
 using RideAboveClouds.RAC.Application.Contracts.Implementations;
@@ -17,6 +18,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             _banRiderRequestService = banRiderRequestService;
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor")]
         [HttpGet]
         [ProducesResponseType(typeof(List<BanRiderRequestDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<BanRiderRequestDto>>> GetAll()
@@ -24,6 +26,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _banRiderRequestService.GetAllBanRequestsAsync());
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin,Supervisor")]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(BanRiderRequestDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -32,6 +35,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return Ok(await _banRiderRequestService.GetBanRequestByIdAsync(id));
         }
 
+        [Authorize(Roles = "Supervisor")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -42,6 +46,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return CreatedAtAction(nameof(Get), new { id }, requestDto);
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpPut]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
@@ -53,6 +58,7 @@ namespace RideAboveClouds.RAC.Api.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Administrator,SuperAdmin")]
         [HttpDelete("{id}")]
         [ProducesResponseType(typeof(CustomValidationProblemDetails), StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

@@ -12,9 +12,18 @@ namespace RideAboveClouds.RAC.Application.MappingProfiles
         {
             CreateMap<CompanyRegistrationRequest, SponsoringCompany>().ReverseMap();
             CreateMap<CompanyRegistrationRequest, SponsoringCompanyDto>().ReverseMap();
-            CreateMap<PaymentPointRegistrationRequest, PaymentPoint>().ReverseMap();
-            CreateMap<PaymentPointRegistrationRequest, PaymentPointDto>().ReverseMap();
-            CreateMap<CreatePaymentPointDto, PaymentPointRegistrationRequest>().ReverseMap();
+            CreateMap<PaymentPointRegistrationRequest, PaymentPoint>()
+                .ForMember(d => d.ChashPointName, opt => opt.MapFrom(s => s.CashPointName))
+                .ReverseMap()
+                .ForMember(d => d.CashPointName, opt => opt.MapFrom(s => s.ChashPointName));
+            CreateMap<PaymentPointRegistrationRequest, PaymentPointDto>()
+                .ForMember(d => d.ChashPointName, opt => opt.MapFrom(s => s.CashPointName))
+                .ReverseMap()
+                .ForMember(d => d.CashPointName, opt => opt.MapFrom(s => s.ChashPointName));
+            CreateMap<CreatePaymentPointDto, PaymentPointRegistrationRequest>()
+                .ForMember(d => d.CashPointName, opt => opt.MapFrom(s => s.ChashPointName))
+                .ReverseMap()
+                .ForMember(d => d.ChashPointName, opt => opt.MapFrom(s => s.CashPointName));
         }
     }
 }

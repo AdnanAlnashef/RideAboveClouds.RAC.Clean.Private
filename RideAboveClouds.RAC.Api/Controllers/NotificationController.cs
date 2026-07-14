@@ -6,6 +6,7 @@ using RideAboveClouds.RAC.Application.DTOs.NotificationDtos;
 namespace RideAboveClouds.RAC.Api.Controllers
 {
     [Authorize]
+    [CheckAccountStatus]
     [Route("api/[controller]")]
     [ApiController]
     public class NotificationController : ControllerBase
