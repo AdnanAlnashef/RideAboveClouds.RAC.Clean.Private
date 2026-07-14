@@ -513,233 +513,258 @@ html[data-theme="light"] .submit-btn {
         color: #34d399;
     }
 
-.location-picker-open {
-    overflow: hidden;
-}
-
-.location-picker-overlay {
-    position: absolute;
+/* ════════════════════════════════════════
+   MAP MODAL — same structure/API as AddPaymentPoint
+   Register is a standalone auth page (Layout = null), so the overlay
+   anchors to the FULL viewport (no sidebar/topbar insets to exclude).
+   ════════════════════════════════════════ */
+.map-modal-overlay {
+    display: none;
+    position: fixed;
     inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background: rgba(2, 6, 15, .88);
-    opacity: 0;
-    transition: opacity .18s ease;
+    background: rgba(0,0,0,0.75);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+    animation: overlayIn 0.2s ease;
 }
 
-    .location-picker-overlay[hidden] {
-        display: none;
+@keyframes overlayIn {
+    from {
+        opacity: 0;
     }
 
-    .location-picker-overlay.is-open {
+    to {
         opacity: 1;
     }
-
-.location-picker-dialog {
-    width: min(760px, 100%);
-    background: var(--color-surface, #161B22);
-    border: 1px solid var(--color-border, #30363D);
-    border-radius: 22px;
-    box-shadow: 0 30px 90px rgba(0,0,0,.55);
-    transform: translateY(12px) scale(.985);
-    transition: transform .22s ease;
 }
 
-.location-picker-overlay.is-open .location-picker-dialog {
-    transform: none;
-}
-
-.location-picker-header {
+.map-modal-overlay.open {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 22px;
-    border-bottom: 1px solid var(--color-border, #30363D);
 }
 
-.location-picker-heading {
+.map-modal {
+    position: relative; /* explicit containing block for the map & its panes */
+    background: #0f1929;
+    border: 1px solid rgba(244,63,94,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    width: min(780px, 94vw);
+    max-height: calc(100vh - 48px);
     display: flex;
-    align-items: center;
-    gap: 14px;
-    text-align: start;
+    flex-direction: column;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 40px rgba(244,63,94,0.1);
+    animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
 }
 
-.location-picker-icon {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    flex: 0 0 auto;
-    color: var(--color-primary, #4A8CFF);
-    background: rgba(74,140,255,.12);
-    border: 1px solid rgba(74,140,255,.25);
-    border-radius: 12px;
-    font-size: 18px;
-}
-
-.location-picker-heading h2 {
-    margin: 0 0 4px;
-    color: var(--color-text-1, #E6EDF3);
-    font-size: 17px;
-}
-
-.location-picker-heading p {
-    margin: 0;
-    color: var(--color-text-2, #8B949E);
-    font-size: 12px;
-}
-
-.location-picker-close {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--color-border, #30363D);
-    border-radius: 10px;
-    background: var(--color-surface-alt, #21262D);
-    color: var(--color-text-2, #8B949E);
-    cursor: pointer;
-}
-
-.location-picker-tip {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 22px;
-    color: var(--color-primary, #4A8CFF);
-    background: rgba(74,140,255,.07);
-    font-size: 12px;
-}
-
-.location-picker-map {
-    height: 340px;
-    width: 100%;
-    background: #d8e2eb;
-}
-
-.registration-map-marker {
-    width: 44px;
-    height: 48px;
-}
-
-    .registration-map-marker svg {
-        display: block;
-        width: 44px;
-        height: 48px;
-        filter: drop-shadow(0 4px 10px rgba(239,68,68,.5));
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.88) translateY(20px);
     }
 
-.location-picker-footer {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.map-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #0e1523, #0f1929);
+    border-bottom: 1px solid var(--color-border, #1a2540);
+}
+
+.map-modal-header-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(74,140,255,0.15);
+    border: 1px solid rgba(244,63,94,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.map-modal-header h3 {
+    margin: 0;
+    color: var(--color-text-1, #E6EDF3);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.map-modal-header p {
+    margin: 2px 0 0;
+    color: var(--color-text-2, #8B949E);
+    font-size: 11.5px;
+}
+
+.map-modal-close {
+    margin-left: auto;
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    color: #f87171;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+    .map-modal-close:hover {
+        background: rgba(239,68,68,0.22);
+        border-color: rgba(239,68,68,0.5);
+        transform: scale(1.08);
+    }
+
+.map-modal-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    background: rgba(244,63,94,0.05);
+    border-bottom: 1px solid rgba(244,63,94,0.12);
+    font-size: 12px;
+    color: var(--color-text-2, #8B949E);
+}
+
+/* ── #map-leaflet: contains the Leaflet map instance ──
+   Fixes applied here:
+   1) position:relative + overflow:hidden + isolation so the map/tiles
+      can never visually escape this box (previous "overflowing outside
+      the widget" bug).
+   2) Explicit sizing for .leaflet-tile / any <img> inside the map so a
+      project-wide reset like `img { max-width:100%; height:auto }`
+      cannot shrink/stretch tiles unevenly (the "fragmented / gapped
+      tiles" bug seen after fix #1 was applied). Leaflet tiles are
+      always 256×256 source images positioned with a CSS transform, so
+      we restore their true size and let Leaflet handle positioning. */
+#map-leaflet {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 320px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+    #map-leaflet .leaflet-container {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        background: #0f1929;
+    }
+
+    /*#map-leaflet .leaflet-pane,
+    #map-leaflet .leaflet-tile-pane,
+    #map-leaflet .leaflet-map-pane {
+        overflow: hidden;
+    }*/
+
+    /* Critical: restore true tile dimensions against any global img reset */
+    /*#map-leaflet img {
+        max-width: none !important;
+    }*/
+
+        #map-leaflet img.leaflet-tile,
+        #map-leaflet .leaflet-tile-container img {
+            max-width: none !important;
+            max-height: none !important;
+            width: 256px !important;
+            height: 256px !important;
+            box-sizing: content-box !important;
+        }
+
+.map-modal-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    padding: 16px 22px;
-    border-top: 1px solid var(--color-border, #30363D);
+    padding: 14px 20px;
+    background: #0b1120;
+    border-top: 1px solid rgba(74,140,255,0.15);
 }
 
-.location-picker-coordinates {
+.map-coords-preview {
     display: flex;
-    gap: 18px;
+    gap: 16px;
+    font-size: 12px;
     color: var(--color-text-2, #8B949E);
-    font: 500 11px 'DM Mono', monospace;
+    font-family: 'DM Mono', monospace;
 }
 
-    .location-picker-coordinates strong {
+    .map-coords-preview strong {
         color: var(--color-text-1, #E6EDF3);
         font-weight: 500;
     }
 
-.location-picker-actions {
-    display: flex;
-    gap: 10px;
-}
-
-    .location-picker-actions button {
-        border-radius: 10px;
-        padding: 10px 17px;
-        font: 700 12px var(--display, 'Syne', sans-serif);
-        cursor: pointer;
-    }
-
-.location-picker-cancel {
-    border: 1px solid var(--color-border, #30363D);
-    background: transparent;
-    color: var(--color-text-2, #8B949E);
-}
-
-.location-picker-done {
+.map-confirm-btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    border: 0;
-    background: linear-gradient(135deg, var(--color-primary, #4A8CFF), #2563eb);
-    color: #fff;
-    box-shadow: 0 5px 16px rgba(37,99,235,.28);
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--color-primary, #4A8CFF), var(--color-primary-dark, #6BA3FF));
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.25s ease;
 }
 
-    .location-picker-done:disabled {
-        opacity: .42;
+    .map-confirm-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(74,140,255,0.4);
+    }
+
+    .map-confirm-btn:active {
+        transform: scale(0.97);
+    }
+
+    .map-confirm-btn:disabled {
+        opacity: 0.45;
         cursor: not-allowed;
+        transform: none;
         box-shadow: none;
     }
 
-.location-picker-dialog .leaflet-control-zoom a {
+/* Leaflet controls theming inside the modal */
+.map-modal .leaflet-control-zoom a {
     background: var(--color-surface, #161B22);
     color: var(--color-text-1, #E6EDF3);
     border-color: var(--color-border, #30363D);
 }
 
-html[data-theme="dark"] .location-picker-map {
-    background: #2d3741;
-}
-
-    html[data-theme="dark"] .location-picker-map .leaflet-tile-pane {
-        filter: brightness(.85) saturate(.9) hue-rotate(5deg);
-    }
-
-html[data-theme="light"] .location-picker-map {
-    background: #e8ecf0;
-}
-
-html[data-theme="light"] .location-picker-dialog .leaflet-control-zoom a {
+html[data-theme="light"] .map-modal .leaflet-control-zoom a {
     background: #fff;
     color: #333;
     border-color: #ccc;
 }
 
-@media (max-width: 620px) {
-    .location-picker-overlay {
-        padding: 10px;
+@media (max-width: 600px) {
+    .map-modal-overlay {
+        padding: 12px;
     }
 
-    .location-picker-dialog {
-        border-radius: 17px;
+    .map-modal {
+        width: 98vw;
+        border-radius: 14px;
     }
 
-    .location-picker-header {
-        padding: 16px;
-    }
-
-    .location-picker-tip {
-        padding-inline: 16px;
-    }
-
-    .location-picker-map {
-        height: 280px;
-    }
-
-    .location-picker-footer {
-        align-items: stretch;
-        flex-direction: column;
-        padding: 14px 16px;
-    }
-
-    .location-picker-actions {
-        justify-content: flex-end;
-    }
-
-    .location-picker-coordinates {
-        justify-content: space-between;
+    #map-leaflet {
+        min-height: 260px;
     }
 }

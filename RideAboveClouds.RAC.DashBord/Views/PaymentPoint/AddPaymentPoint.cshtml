@@ -5,6 +5,7 @@
 }
 <partial name="_RacSessionAlert" />
 @section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="~/css/views/PaymentPoint/AddPaymentPoint.css" asp-append-version="true" />
 }
 
@@ -555,6 +556,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
     <script>
         // ── Password toggle ──
@@ -613,71 +615,84 @@
         // ══════════════════════════════════════════
         let leafletMap      = null;
         let leafletMarker   = null;
+        let roseIcon        = null;
         let tempLat         = null;
         let tempLng         = null;
 
+        // ── Build the rose pin icon once ──
+        function buildRoseIcon() {
+            return L.divIcon({
+                className: '',
+                html: '<div style="width:30px;height:30px;background:linear-gradient(135deg,#f43f5e,#fb7185);border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 15px rgba(244,63,94,0.5);"></div>',
+                iconSize:   [30, 30],
+                iconAnchor: [15, 30],
+                popupAnchor:[0, -30]
+            });
+        }
+
+        function initLeafletMap() {
+            // Default center: Egypt
+            const defaultLat = 26.8206;
+            const defaultLng = 30.8025;
+
+            leafletMap = L.map('map-leaflet', { zoomControl: true }).setView([defaultLat, defaultLng], 6);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(leafletMap);
+
+            roseIcon = buildRoseIcon();
+
+            // If fields already have values, place marker there
+            const existingLng = parseFloat(document.getElementById('longitudeField').value);
+            const existingLat = parseFloat(document.getElementById('latitudeField').value);
+
+            if (!isNaN(existingLat) && !isNaN(existingLng)) {
+                leafletMarker = L.marker([existingLat, existingLng], { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                leafletMap.setView([existingLat, existingLng], 14);
+                tempLat = existingLat;
+                tempLng = existingLng;
+                updatePreview(existingLat, existingLng);
+                document.getElementById('confirmMapBtn').disabled = false;
+                leafletMarker.on('dragend', onMarkerDrag);
+            }
+
+            // Click to place / move marker
+            leafletMap.on('click', function (e) {
+                tempLat = e.latlng.lat;
+                tempLng = e.latlng.lng;
+
+                if (leafletMarker) {
+                    leafletMarker.setLatLng(e.latlng);
+                } else {
+                    leafletMarker = L.marker(e.latlng, { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                    leafletMarker.on('dragend', onMarkerDrag);
+                }
+
+                updatePreview(tempLat, tempLng);
+                document.getElementById('confirmMapBtn').disabled = false;
+            });
+        }
+
         function openMapModal() {
-            document.getElementById('mapOverlay').classList.add('open');
+            const overlay = document.getElementById('mapOverlay');
+            overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
 
-            // init map only once
+            // Wait one frame so the overlay/layout is committed before Leaflet measures
             setTimeout(function () {
                 if (!leafletMap) {
-                    // Default center: Egypt
-                    const defaultLat = 26.8206;
-                    const defaultLng = 30.8025;
-
-                    leafletMap = L.map('map-leaflet').setView([defaultLat, defaultLng], 6);
-
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '© OpenStreetMap contributors',
-                        maxZoom: 19
-                    }).addTo(leafletMap);
-
-                    // Custom rose-colored icon
-                    const roseIcon = L.divIcon({
-                        className: '',
-                        html: '<div style="width:30px;height:30px;background:linear-gradient(135deg,#f43f5e,#fb7185);border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 15px rgba(244,63,94,0.5);"></div>',
-                        iconSize:   [30, 30],
-                        iconAnchor: [15, 30],
-                        popupAnchor:[0, -30]
-                    });
-
-                    // If fields already have values, place marker there
-                    const existingLng = parseFloat(document.getElementById('longitudeField').value);
-                    const existingLat = parseFloat(document.getElementById('latitudeField').value);
-
-                    if (!isNaN(existingLat) && !isNaN(existingLng)) {
-                        leafletMarker = L.marker([existingLat, existingLng], { icon: roseIcon, draggable: true }).addTo(leafletMap);
-                        leafletMap.setView([existingLat, existingLng], 14);
-                        tempLat = existingLat;
-                        tempLng = existingLng;
-                        updatePreview(existingLat, existingLng);
-                        document.getElementById('confirmMapBtn').disabled = false;
-                        leafletMarker.on('dragend', onMarkerDrag);
-                    }
-
-                    // Click to place / move marker
-                    leafletMap.on('click', function (e) {
-                        tempLat = e.latlng.lat;
-                        tempLng = e.latlng.lng;
-
-                        if (leafletMarker) {
-                            leafletMarker.setLatLng(e.latlng);
-                        } else {
-                            leafletMarker = L.marker(e.latlng, { icon: roseIcon, draggable: true }).addTo(leafletMap);
-                            leafletMarker.on('dragend', onMarkerDrag);
-                        }
-
-                        updatePreview(tempLat, tempLng);
-                        document.getElementById('confirmMapBtn').disabled = false;
-                    });
-
+                    initLeafletMap();
                 } else {
-                    // already inited — just invalidate size in case modal was hidden
-                    setTimeout(function () { leafletMap.invalidateSize(); }, 100);
+                    leafletMap.invalidateSize();
                 }
-            }, 50);
+
+                // Once the modal's entrance animation (0.3s) finishes, force a re-measure
+                setTimeout(function () {
+                    if (leafletMap) leafletMap.invalidateSize();
+                }, 350);
+            }, 100);
         }
 
         function onMarkerDrag(e) {

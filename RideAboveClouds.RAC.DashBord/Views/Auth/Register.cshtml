@@ -11,8 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIINfQ3ynhK3MZqQinS7oZ9jZpD4U6zx8E=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="~/css/views/Auth/Register.css" asp-append-version="true" />
 </head>
 <body class="rac-auth-page">
@@ -219,7 +218,7 @@
                     <div class="form-group coordinate-field">
                         <div class="coordinate-label-row">
                             <label class="form-label" data-i18n="label_longitude">Longitude</label>
-                            <button class="map-picker-trigger" id="openLocationPicker" type="button" aria-haspopup="dialog" aria-controls="locationPickerDialog">
+                            <button class="map-picker-trigger" id="openLocationPicker" type="button" onclick="openMapModal()">
                                 <i class="fas fa-map-location-dot" aria-hidden="true"></i>
                                 <span data-i18n="register_choose_on_map">Choose on map</span>
                             </button>
@@ -422,44 +421,51 @@
             </form>
         </div>
 
-        <div class="location-picker-overlay" id="locationPickerOverlay" hidden>
-            <section class="location-picker-dialog" id="locationPickerDialog" role="dialog" aria-modal="true" aria-labelledby="locationPickerTitle">
-                <header class="location-picker-header">
-                    <div class="location-picker-heading">
-                        <span class="location-picker-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
-                        <div>
-                            <h2 id="locationPickerTitle" data-i18n="payment_point_modal_pick_location_map">Pick Location on Map</h2>
-                            <p data-i18n="payment_point_modal_click_to_set">Click any point on the map to set payment point coordinates</p>
-                        </div>
-                    </div>
-                    <button class="location-picker-close" id="closeLocationPicker" type="button" aria-label="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-                </header>
-                <div class="location-picker-tip">
-                    <i class="fas fa-circle-info" aria-hidden="true"></i>
-                    <span data-i18n="payment_point_modal_click_place_pin">Click on the map to place the pin — you can drag it after placing</span>
+        </div>
+
+    <!-- ══════════════════════════════════════════
+         MAP MODAL  (same structure/API as AddPaymentPoint.cshtml)
+         Lives OUTSIDE .register-card so the card's cardIn transform can't
+         become a containing block — the modal centers on the viewport.
+    ══════════════════════════════════════════ -->
+    <div class="map-modal-overlay" id="mapOverlay">
+        <div class="map-modal">
+
+            <div class="map-modal-header">
+                <div class="map-modal-header-icon" style="display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-map-location-dot" style="color:var(--color-primary,#4A8CFF);font-size:16px;"></i>
                 </div>
-                <div id="registrationLocationMap" class="location-picker-map"></div>
-                <footer class="location-picker-footer">
-                    <div class="location-picker-coordinates">
-                        <span>LAT <strong id="locationPreviewLat">—</strong></span>
-                        <span>LNG <strong id="locationPreviewLng">—</strong></span>
-                    </div>
-                    <div class="location-picker-actions">
-                        <button class="location-picker-cancel" id="cancelLocationPicker" type="button" data-i18n="common_cancel">Cancel</button>
-                        <button class="location-picker-done" id="confirmLocationPicker" type="button" disabled>
-                            <i class="fas fa-check" aria-hidden="true"></i>
-                            <span data-i18n="register_location_done">Done</span>
-                        </button>
-                    </div>
-                </footer>
-            </section>
+                <div>
+                    <h3 data-i18n="payment_point_modal_pick_location_map">Pick Location on Map</h3>
+                    <p data-i18n="payment_point_modal_click_to_set">Click any point on the map to set payment point coordinates</p>
+                </div>
+                <button class="map-modal-close" onclick="closeMapModal()" type="button"><i class="fas fa-xmark"></i></button>
+            </div>
+
+            <div class="map-modal-info-bar">
+                <i class="fas fa-location-dot" style="color:var(--color-primary,#4A8CFF);"></i>
+                <span data-i18n="payment_point_modal_click_place_pin">Click on the map to place the pin — you can drag it after placing</span>
+            </div>
+
+            <div id="map-leaflet"></div>
+
+            <div class="map-modal-footer">
+                <div class="map-coords-preview">
+                    <div><span data-i18n="payment_point_modal_lng">LNG</span>: <strong id="previewLng">—</strong></div>
+                    <div><span data-i18n="payment_point_modal_lat">LAT</span>: <strong id="previewLat">—</strong></div>
+                </div>
+                <button class="map-confirm-btn" id="confirmMapBtn" onclick="confirmLocation()" type="button" disabled>
+                    <i class="fas fa-check"></i>
+                    <span data-i18n="payment_point_modal_confirm_location">Confirm Location</span>
+                </button>
+            </div>
+
         </div>
     </div>
 
     <partial name="_I18nPartial" />
     <script src="~/js/layout-theme.js" asp-append-version="true"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
     <script>
         // Tab switching logic for cards
@@ -492,96 +498,143 @@
             });
         });
 
-        (() => {
-            const overlay = document.getElementById('locationPickerOverlay');
-            const openButton = document.getElementById('openLocationPicker');
-            const closeButton = document.getElementById('closeLocationPicker');
-            const cancelButton = document.getElementById('cancelLocationPicker');
-            const confirmButton = document.getElementById('confirmLocationPicker');
-            const latitudeInput = document.getElementById('paymentLatitude');
+        // ══════════════════════════════════════════
+        //  MAP PICKER — Leaflet.js
+        //  Mirrors AddPaymentPoint.cshtml: openMapModal / closeMapModal /
+        //  confirmLocation / initLeafletMap with the double invalidateSize
+        //  pattern (100ms + 350ms) that finally fixes fragmented tiles.
+        // ══════════════════════════════════════════
+        let leafletMap      = null;
+        let leafletMarker   = null;
+        let roseIcon        = null;
+        let tempLat         = null;
+        let tempLng         = null;
+
+        // ── Build the rose pin icon once ──
+        function buildRoseIcon() {
+            return L.divIcon({
+                className: '',
+                html: '<div style="width:30px;height:30px;background:linear-gradient(135deg,#f43f5e,#fb7185);border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 15px rgba(244,63,94,0.5);"></div>',
+                iconSize:   [30, 30],
+                iconAnchor: [15, 30],
+                popupAnchor:[0, -30]
+            });
+        }
+
+        function initLeafletMap() {
+            // Default center: Damascus (Register is a public auth page)
+            const defaultLat = 33.5138;
+            const defaultLng = 36.2765;
+
+            leafletMap = L.map('map-leaflet', { zoomControl: true }).setView([defaultLat, defaultLng], 7);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '\u00A9 OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(leafletMap);
+
+            roseIcon = buildRoseIcon();
+
+            // If the hidden inputs already hold coords, drop a marker there
+            const latitudeInput  = document.getElementById('paymentLatitude');
             const longitudeInput = document.getElementById('paymentLongitude');
-            const status = document.getElementById('locationSelectionStatus');
-            let map;
-            let marker;
-            let pendingLocation;
+            const existingLat = parseFloat(latitudeInput.value);
+            const existingLng = parseFloat(longitudeInput.value);
 
-            const markerIcon = L.divIcon({
-                className: 'registration-map-marker',
-                html: '<svg viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 0C13.2 0 6 7.2 6 16c0 12 16 32 16 32s16-20 16-32c0-8.8-7.2-16-16-16zm0 22c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z" fill="#ef4444"/><circle cx="22" cy="16" r="5" fill="#fff"/></svg>',
-                iconSize: [44, 48],
-                iconAnchor: [22, 48]
-            });
-
-            function updatePreview(lat, lng) {
-                pendingLocation = { lat, lng };
-                document.getElementById('locationPreviewLat').textContent = lat.toFixed(6);
-                document.getElementById('locationPreviewLng').textContent = lng.toFixed(6);
-                confirmButton.disabled = false;
+            if (!isNaN(existingLat) && !isNaN(existingLng) && existingLat !== 0 && existingLng !== 0) {
+                leafletMarker = L.marker([existingLat, existingLng], { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                leafletMap.setView([existingLat, existingLng], 14);
+                tempLat = existingLat;
+                tempLng = existingLng;
+                updatePreview(existingLat, existingLng);
+                document.getElementById('confirmMapBtn').disabled = false;
+                leafletMarker.on('dragend', onMarkerDrag);
             }
 
-            function placeMarker(latlng) {
-                if (marker) marker.setLatLng(latlng);
-                else {
-                    marker = L.marker(latlng, { icon: markerIcon, draggable: true }).addTo(map);
-                    marker.on('dragend', event => {
-                        const position = event.target.getLatLng();
-                        updatePreview(position.lat, position.lng);
-                    });
+            // Click to place / move marker
+            leafletMap.on('click', function (e) {
+                tempLat = e.latlng.lat;
+                tempLng = e.latlng.lng;
+
+                if (leafletMarker) {
+                    leafletMarker.setLatLng(e.latlng);
+                } else {
+                    leafletMarker = L.marker(e.latlng, { icon: roseIcon, draggable: true }).addTo(leafletMap);
+                    leafletMarker.on('dragend', onMarkerDrag);
                 }
-                updatePreview(latlng.lat, latlng.lng);
-            }
 
-            function openPicker() {
-                overlay.hidden = false;
-                document.body.classList.add('location-picker-open');
-                requestAnimationFrame(() => overlay.classList.add('is-open'));
-                setTimeout(() => {
-                    if (!map) {
-                        const savedLat = parseFloat(latitudeInput.value);
-                        const savedLng = parseFloat(longitudeInput.value);
-                        const hasSavedLocation = Number.isFinite(savedLat) && Number.isFinite(savedLng);
-                        map = L.map('registrationLocationMap', { zoomControl: true }).setView(
-                            hasSavedLocation ? [savedLat, savedLng] : [33.5138, 36.2765],
-                            hasSavedLocation ? 15 : 7
-                        );
-                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            attribution: '&copy; OpenStreetMap contributors',
-                            maxZoom: 19,
-                            crossOrigin: true
-                        }).addTo(map);
-                        map.on('click', event => placeMarker(event.latlng));
-                        if (hasSavedLocation) placeMarker(L.latLng(savedLat, savedLng));
-                    }
-                    map.invalidateSize();
-                    closeButton.focus();
-                }, 150);
-            }
-
-            function closePicker() {
-                overlay.classList.remove('is-open');
-                document.body.classList.remove('location-picker-open');
-                setTimeout(() => { overlay.hidden = true; }, 180);
-                openButton.focus();
-            }
-
-            openButton.addEventListener('click', openPicker);
-            closeButton.addEventListener('click', closePicker);
-            cancelButton.addEventListener('click', closePicker);
-            overlay.addEventListener('click', event => { if (event.target === overlay) closePicker(); });
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && !overlay.hidden) closePicker();
+                updatePreview(tempLat, tempLng);
+                document.getElementById('confirmMapBtn').disabled = false;
             });
-            confirmButton.addEventListener('click', () => {
-                if (!pendingLocation) return;
-                latitudeInput.value = pendingLocation.lat.toFixed(6);
-                longitudeInput.value = pendingLocation.lng.toFixed(6);
-                status.classList.add('has-location');
-                status.innerHTML = `<i class="fas fa-circle-check" aria-hidden="true"></i><span>${pendingLocation.lat.toFixed(6)}, ${pendingLocation.lng.toFixed(6)}</span>`;
-                latitudeInput.dispatchEvent(new Event('change', { bubbles: true }));
-                longitudeInput.dispatchEvent(new Event('change', { bubbles: true }));
-                closePicker();
-            });
-        })();
+        }
+
+        function openMapModal() {
+            const overlay = document.getElementById('mapOverlay');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            // Wait one frame so the overlay layout is committed before Leaflet measures
+            setTimeout(function () {
+                if (!leafletMap) {
+                    initLeafletMap();
+                } else {
+                    leafletMap.invalidateSize();
+                }
+
+                // Once the modal's entrance animation (0.3s) finishes, force a re-measure
+                setTimeout(function () {
+                    if (leafletMap) leafletMap.invalidateSize();
+                }, 350);
+            }, 100);
+        }
+
+        function onMarkerDrag(e) {
+            const pos = e.target.getLatLng();
+            tempLat   = pos.lat;
+            tempLng   = pos.lng;
+            updatePreview(tempLat, tempLng);
+        }
+
+        function updatePreview(lat, lng) {
+            document.getElementById('previewLat').textContent = lat.toFixed(6);
+            document.getElementById('previewLng').textContent = lng.toFixed(6);
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function confirmLocation() {
+            if (tempLat === null || tempLng === null) return;
+
+            const latitudeInput  = document.getElementById('paymentLatitude');
+            const longitudeInput = document.getElementById('paymentLongitude');
+            latitudeInput.value  = tempLat.toFixed(6);
+            longitudeInput.value = tempLng.toFixed(6);
+
+            // Live status strip under the field
+            const status = document.getElementById('locationSelectionStatus');
+            status.classList.add('has-location');
+            status.innerHTML = '<i class="fas fa-circle-check" aria-hidden="true"></i><span>' +
+                               tempLat.toFixed(6) + ', ' + tempLng.toFixed(6) + '</span>';
+
+            // Let the readonly inputs react (validation, etc.)
+            latitudeInput.dispatchEvent(new Event('change', { bubbles: true }));
+            longitudeInput.dispatchEvent(new Event('change', { bubbles: true }));
+
+            closeMapModal();
+        }
+
+        // Close on overlay click (outside the modal box)
+        document.getElementById('mapOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeMapModal();
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMapModal();
+        });
     </script>
 </body>
 </html>
