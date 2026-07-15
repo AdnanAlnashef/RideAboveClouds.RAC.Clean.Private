@@ -118,7 +118,7 @@
 
                             <td>@trip.TripType.ToString()</td>
 
-                            <td>@trip.User.UserName</td>
+                            <td>@(trip.User?.UserName ?? "—")</td>
 
                             <td>@trip.TrackId</td>
 

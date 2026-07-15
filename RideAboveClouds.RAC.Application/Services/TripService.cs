@@ -168,7 +168,18 @@ namespace RideAboveClouds.RAC.Identity.Services
 
         public async Task UpdateTripAsync(UpdateTripDto dto)
         {
-            var tripValidator = new UpdateTripDtoValidator();
+            var user = await _userRepository.GetByIdAsync(dto.OriginatorId);
+
+            if (user is null)
+                throw new NotFoundException("This orginitor was not found.", dto.OriginatorId);
+
+            // Determine whether the originator is a sponsoring company so that
+            // validation (Cost) and trip invariants (Cost = 0 / TripType = Free)
+            // match the behaviour of AddTripAsync.
+            var companyEntity = await _sponsoringCompanyRepository.GetCompanyWithDetailsByUserIdAsync(user.Id);
+            var isCompany = companyEntity != null;
+
+            var tripValidator = new UpdateTripDtoValidator(isCompany);
             var validationResult = await tripValidator.ValidateAsync(dto);
 
             if (validationResult.Errors.Any())
@@ -179,14 +190,21 @@ namespace RideAboveClouds.RAC.Identity.Services
             if (trip == null)
                 throw new NotFoundException("This trip not found.", dto.Id);
 
-            var user = await _userRepository.GetByIdAsync(dto.OriginatorId);
-
-            if (user is null)
-                throw new NotFoundException("This orginitor was not found.", dto.OriginatorId);
-
             var userDto = await _userService.GetUserByIdAsync(user.ApplicationUserId);
 
             _mapper.Map(dto, trip);
+
+            // Keep trip type/cost in sync with the originator's nature, exactly
+            // as done at creation time in AddTripAsync.
+            if (isCompany)
+            {
+                trip.TripType = TripType.Free;
+                trip.Cost = 0;
+            }
+            else
+            {
+                trip.TripType = TripType.Paid;
+            }
 
             var admin = await _userService.GetAdminByGovernorateAsync(userDto.GovernorateId);
             var adminDomain = await _userRepository.GetUserByApplicationUserIdAsync(admin.ApplicationUserId);

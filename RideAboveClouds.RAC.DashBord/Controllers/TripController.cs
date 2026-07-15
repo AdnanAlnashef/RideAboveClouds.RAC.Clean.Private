@@ -20,7 +20,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         public async Task<IActionResult> Index()
         {
             var trips = await _client.TripAllAsync();
-            var users = await _client.UserAllAsync();
 
             var role = _tokenHelper.GetRole();
             var isSupervisor = role == "Supervisor" || role == "Company";
@@ -36,12 +35,6 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 }
             }
 
-            foreach (var trip in trips)
-            {
-                trip.User = users.FirstOrDefault(u => u.Id == trip.OrginatorId);
-            }
-
-            // Filter trips by Governorate if role is Supervisor or Administrator
             if (currentUser != null)
             {
                 trips = trips.Where(t => t.User != null && t.User.GovernorateId == currentUser.GovernorateId).ToList();
@@ -71,7 +64,15 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpGet]
         public async Task<IActionResult> EditTrip(int id)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
+            var role = _tokenHelper.GetRole();
+            var isSupervisor = role == "Supervisor" || role == "Company";
+            var isCompany = role == "Company";
+            var isAdmin = role == "Administrator" || role == "SuperAdmin";
+
+            ViewBag.IsSupervisor = isSupervisor;
+            ViewBag.IsCompany = isCompany;
+            ViewBag.IsAdmin = isAdmin;
+
             var trip = await _client.TripGETAsync(id);
 
             if (isSupervisor)
@@ -83,16 +84,17 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 }
             }
 
-            var role = _tokenHelper.GetRole();
-            if (role == "Administrator" || role == "SuperAdmin")
+            if (isAdmin)
             {
                 var supervisors = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
                 var companies = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Company");
                 ViewBag.Users = supervisors.Concat(companies).ToList();
+                ViewBag.CompanyUserIds = companies.Select(u => u.Id).ToList();
             }
             else
             {
                 ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
+                ViewBag.CompanyUserIds = new List<int>();
             }
 
             ViewBag.Tracks = await _client.TrackAllAsync();
@@ -115,7 +117,15 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
         [HttpPost]
         public async Task<IActionResult> EditTrip(UpdateTripDto trip)
         {
-            var isSupervisor = _tokenHelper.GetRole() == "Supervisor" || _tokenHelper.GetRole() == "Company";
+            var role = _tokenHelper.GetRole();
+            var isSupervisor = role == "Supervisor" || role == "Company";
+            var isCompany = role == "Company";
+            var isAdmin = role == "Administrator" || role == "SuperAdmin";
+
+            ViewBag.IsSupervisor = isSupervisor;
+            ViewBag.IsCompany = isCompany;
+            ViewBag.IsAdmin = isAdmin;
+
             if (isSupervisor)
             {
                 var currentUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
@@ -128,16 +138,17 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
                 trip.Status = false;
             }
 
-            var role = _tokenHelper.GetRole();
-            if (role == "Administrator" || role == "SuperAdmin")
+            if (isAdmin)
             {
                 var supervisors = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
                 var companies = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Company");
                 ViewBag.Users = supervisors.Concat(companies).ToList();
+                ViewBag.CompanyUserIds = companies.Select(u => u.Id).ToList();
             }
             else
             {
                 ViewBag.Users = await _client.GetAllUsersByGovernorateAsync(_tokenHelper.GetUserId(), "Supervisor");
+                ViewBag.CompanyUserIds = new List<int>();
             }
 
             ViewBag.Tracks = await _client.TrackAllAsync();

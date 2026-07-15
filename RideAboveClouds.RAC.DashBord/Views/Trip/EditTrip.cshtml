@@ -2,6 +2,11 @@
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+
+    var isSupervisor = ViewBag.IsSupervisor == true;
+    var isCompany    = ViewBag.IsCompany == true;
+    var isAdmin      = ViewBag.IsAdmin == true;
+    var isSponsored  = string.Equals(Model.TripType, "Free", StringComparison.OrdinalIgnoreCase);
 }
 
 <partial name="_RacSessionAlert" />
@@ -62,19 +67,26 @@
                 </div>
 
                 <!-- COST -->
-                <div class="form-group">
-                    <label asp-for="Cost">
-                        <span class="lbl-icon"><i class="fa-solid fa-dollar-sign"></i></span> <span data-i18n="label_cost">Cost ($)</span>
-                    </label>
-                    <input asp-for="Cost"
-                           type="number"
-                           step="0.01"
-                           min="0"
-                           class="form-control"
-                           data-i18n-placeholder="trip_placeholder_cost"
-                           placeholder="Enter trip cost" />
-                    <span asp-validation-for="Cost" class="field-validation-error"></span>
-                </div>
+                @if (isCompany)
+                {
+                    <input type="hidden" asp-for="Cost" value="0" />
+                }
+                else
+                {
+                    <div class="form-group">
+                        <label asp-for="Cost">
+                            <span class="lbl-icon"><i class="fa-solid fa-dollar-sign"></i></span> <span data-i18n="label_cost">Cost ($)</span>
+                        </label>
+                        <input asp-for="Cost"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control"
+                               data-i18n-placeholder="trip_placeholder_cost"
+                               placeholder="Enter trip cost" />
+                        <span asp-validation-for="Cost" class="field-validation-error"></span>
+                    </div>
+                }
 
                 <!-- DATE & TIME -->
                 <div class="form-group">
@@ -88,19 +100,26 @@
                 </div>
 
                 <!-- STATUS -->
-                <div class="toggle-group">
-                    <label>
-                        <span class="lbl-icon"><i class="fa-solid fa-bolt"></i></span> <span data-i18n="trip_create_ride_status">Trip Status</span>
-                    </label>
-                    <div class="toggle-wrapper">
-                        <label class="switch">
-                            <input asp-for="Status" type="checkbox" />
-                            <span class="slider"></span>
+                @if (isSupervisor)
+                {
+                    <input type="hidden" asp-for="Status" value="false" />
+                }
+                else
+                {
+                    <div class="toggle-group">
+                        <label>
+                            <span class="lbl-icon"><i class="fa-solid fa-bolt"></i></span> <span data-i18n="trip_create_ride_status">Trip Status</span>
                         </label>
-                        <span class="toggle-label" data-i18n="trip_toggle_active_label">Trip is active and available</span>
-                        <span class="toggle-status" id="statusBadge" data-i18n="common_inactive">Inactive</span>
+                        <div class="toggle-wrapper">
+                            <label class="switch">
+                                <input asp-for="Status" type="checkbox" />
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label" data-i18n="trip_toggle_active_label">Trip is active and available</span>
+                            <span class="toggle-status" id="statusBadge" data-i18n="common_inactive">Inactive</span>
+                        </div>
                     </div>
-                </div>
+                }
 
                 <!-- ── ASSIGNMENTS ── -->
                 <div class="section-label">
@@ -109,31 +128,70 @@
                 </div>
 
                 <!-- ORIGINATOR ID -->
-                <div class="form-group">
-                    <label asp-for="OriginatorId">
-                        <span class="lbl-icon"><i class="fa-solid fa-user"></i></span> <span data-i18n="label_originator">Originator</span>
-                    </label>
-                    <div class="select-wrapper has-value" id="originatorWrapper">
-                        <select asp-for="OriginatorId"
-                                class="form-control"
-                                id="originatorSelect"
-                                onchange="handleSelectChange('originatorWrapper','originatorSelect','originatorBadge')">
-                            @foreach (var user in ViewBag.Users)
-                            {
-                                <option value="@user.Id">@user.UserName</option>
-                            }
-                        </select>
-                        <div class="select-arrow">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                 stroke="currentColor" stroke-width="2.5"
-                                 stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9" />
-                            </svg>
+                @if (isSupervisor)
+                {
+                    <input type="hidden" asp-for="OriginatorId" />
+                }
+                else
+                {
+                    <div class="form-group">
+                        <label asp-for="OriginatorId">
+                            <span class="lbl-icon"><i class="fa-solid fa-user"></i></span> <span data-i18n="label_originator">Originator</span>
+                        </label>
+                        <div class="select-wrapper has-value" id="originatorWrapper">
+                            <select asp-for="OriginatorId"
+                                    class="form-control"
+                                    id="originatorSelect"
+                                    onchange="handleSelectChange('originatorWrapper','originatorSelect','originatorBadge'); updateSponsorshipVisibility();">
+                                @foreach (var user in ViewBag.Users)
+                                {
+                                    <option value="@user.Id">@user.UserName</option>
+                                }
+                            </select>
+                            <div class="select-arrow">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.5"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </div>
+                            <span class="select-badge" id="originatorBadge" data-i18n="common_selected">Selected</span>
                         </div>
-                        <span class="select-badge" id="originatorBadge" data-i18n="common_selected">Selected</span>
+                        <span asp-validation-for="OriginatorId" class="field-validation-error"></span>
                     </div>
-                    <span asp-validation-for="OriginatorId" class="field-validation-error"></span>
-                </div>
+                }
+
+                <!-- SPONSORED TRIP INFO (read-only) -->
+                @if (isAdmin)
+                {
+                    <div class="form-group sponsored-info-group" id="sponsorshipInfoGroup" style="display: @(isSponsored ? "flex" : "none"); grid-column: 1 / -1;">
+                        <div class="sponsored-info">
+                            <div class="sponsored-info-icon"><i class="fa-solid fa-award"></i></div>
+                            <div class="sponsored-info-body">
+                                <div class="sponsored-info-title">
+                                    <span data-i18n="trip_label_sponsorship_level">Sponsorship Level</span>
+                                    <span class="sponsored-info-tag" data-i18n="trip_type_free">Sponsored</span>
+                                </div>
+                                <span class="sponsored-info-text" data-i18n="trip_edit_sponsored_info">This is a sponsored trip. The sponsorship level was set when the trip was created and cannot be modified here.</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (isCompany && isSponsored)
+                {
+                    <div class="form-group sponsored-info-group" style="display: flex; grid-column: 1 / -1;">
+                        <div class="sponsored-info">
+                            <div class="sponsored-info-icon"><i class="fa-solid fa-award"></i></div>
+                            <div class="sponsored-info-body">
+                                <div class="sponsored-info-title">
+                                    <span data-i18n="trip_label_sponsorship_level">Sponsorship Level</span>
+                                    <span class="sponsored-info-tag" data-i18n="trip_type_free">Sponsored</span>
+                                </div>
+                                <span class="sponsored-info-text" data-i18n="trip_edit_sponsored_info">This is a sponsored trip. The sponsorship level was set when the trip was created and cannot be modified here.</span>
+                            </div>
+                        </div>
+                    </div>
+                }
 
                 <!-- TRACK ID -->
                 <div class="form-group">
@@ -144,10 +202,10 @@
                         <select asp-for="TrackId"
                                 class="form-control"
                                 id="trackSelect"
-                                onchange="handleSelectChange('trackWrapper','trackSelect','trackBadge')">
+                                onchange="handleSelectChange('trackWrapper','trackSelect','trackBadge');">
                             @foreach (var track in ViewBag.Tracks)
                             {
-                                <option value="@track.Id">@track.Id</option>
+                                <option value="@track.Id" data-distance="@track.TotalDistance">@track.Id</option>
                             }
                         </select>
                         <div class="select-arrow">
@@ -200,8 +258,9 @@
 
         // ── Status toggle label ──
         (function () {
-            const checkbox    = document.querySelector('input[name="Status"]');
+            const checkbox    = document.querySelector('input[name="Status"][type="checkbox"]');
             const statusBadge = document.getElementById('statusBadge');
+            if (!checkbox || !statusBadge) return;
 
             function sync() {
                 statusBadge.textContent = checkbox.checked ? RacI18n.t('common_active') : RacI18n.t('common_inactive');
@@ -211,5 +270,33 @@
             sync();
             document.addEventListener('rac:i18n-updated', sync);
         })();
+
+        // ── Sponsored trip info visibility (admin only) ──
+        // For admins, the sponsored info card is shown/hidden based on whether
+        // the currently selected originator is a sponsoring company user.
+        const companyUserIds = @Html.Raw(Json.Serialize(ViewBag.CompanyUserIds ?? new List<int>()));
+        const isCompanyUser  = @(isCompany ? "true" : "false");
+
+        function updateSponsorshipVisibility() {
+            const sponsorshipInfoGroup = document.getElementById('sponsorshipInfoGroup');
+            if (!sponsorshipInfoGroup) return;
+
+            let shouldShow = isCompanyUser;
+            if (!shouldShow) {
+                const originatorSelect = document.getElementById('originatorSelect');
+                if (originatorSelect) {
+                    const selectedVal = parseInt(originatorSelect.value);
+                    if (companyUserIds.includes(selectedVal)) {
+                        shouldShow = true;
+                    }
+                }
+            }
+
+            sponsorshipInfoGroup.style.display = shouldShow ? 'flex' : 'none';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            updateSponsorshipVisibility();
+        });
     </script>
 }

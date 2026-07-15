@@ -2,6 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_DashBordLayout.cshtml";
+    var isGovernorateLocked = ViewBag.IsGovernorateLocked == true;
 }
 <partial name="_RacSessionAlert" />
 @section Styles {
@@ -370,11 +371,22 @@
                             <label asp-for="GovernorateId">
                                 <span class="lbl-icon" style="display: inline-flex; align-items: center; justify-content: center;">
                                     <svg width="11" height="11" style="stroke: currentColor; fill: none; color: var(--accent-rose-light);"><use href="#ico-map" /></svg>
-                                </span> 
+                                </span>
                                 Governorate
+                                @if (isGovernorateLocked)
+                                {
+                                    <span class="gov-lock-badge">
+                                        <svg width="9" height="9" style="stroke: currentColor; fill: none;"><use href="#ico-lock" /></svg>
+                                        <span data-i18n="payment_point_governorate_locked">Your Governorate</span>
+                                    </span>
+                                }
                             </label>
-                            <div class="select-wrapper">
-                                <select asp-for="GovernorateId" class="form-control">
+                            <div class="select-wrapper @(isGovernorateLocked ? "locked" : "")">
+                                @if (isGovernorateLocked)
+                                {
+                                    <input type="hidden" asp-for="GovernorateId" />
+                                }
+                                <select asp-for="GovernorateId" class="form-control" disabled="@(isGovernorateLocked ? "disabled" : null)">
                                     @foreach (var gov in ViewBag.Governorates)
                                     {
                                         <option value="@gov.Id">@gov.Name</option>

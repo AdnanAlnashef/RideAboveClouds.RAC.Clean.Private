@@ -558,6 +558,87 @@
     }
 
 /* ════════════════════════════════════════
+   SPONSORED TRIP INFO (read-only)
+   ════════════════════════════════════════ */
+    .sponsored-info-group {
+        grid-column: 1 / -1;
+    }
+
+    .sponsored-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        width: 100%;
+        box-sizing: border-box;
+        background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(251,191,36,0.04));
+        border: 1px solid rgba(245,158,11,0.25);
+        border-radius: 12px;
+        padding: 16px 18px;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .sponsored-info-icon {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(245,158,11,0.20), rgba(251,191,36,0.10));
+        border: 1px solid rgba(245,158,11,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: var(--accent-amber);
+    }
+
+    .sponsored-info-body {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+    }
+
+    .sponsored-info-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-light);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .sponsored-info-tag {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 20px;
+        background: rgba(245,158,11,0.15);
+        border: 1px solid rgba(245,158,11,0.3);
+        color: var(--accent-amber);
+    }
+
+    .sponsored-info-text {
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    html[data-theme="light"] .sponsored-info {
+        background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(251,191,36,0.03));
+        border-color: rgba(245,158,11,0.2);
+    }
+
+    html[data-theme="light"] .sponsored-info-title {
+        color: #1f2937;
+    }
+
+    html[data-theme="light"] .sponsored-info-text {
+        color: #6b7280;
+    }
+
+/* ════════════════════════════════════════
    LIGHT THEME OVERRIDES (Sleek & Premium)
    ════════════════════════════════════════ */
 html[data-theme="light"] .btn-cancel {

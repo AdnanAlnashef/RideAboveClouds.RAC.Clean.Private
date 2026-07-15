@@ -355,6 +355,39 @@
         box-shadow: 0 0 0 4px rgba(244,63,94,0.14);
     }
 
+    /* ── Locked (region-scoped) governorate select ── */
+    .select-wrapper.locked select.form-control {
+        cursor: not-allowed;
+        opacity: 0.7;
+        background: var(--color-surface-alt);
+    }
+
+    .select-wrapper.locked .select-arrow {
+        opacity: 0.5;
+        background: rgba(0,0,0,0.04);
+    }
+
+    .gov-lock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        margin-inline-start: 8px;
+        padding: 2px 8px;
+        border-radius: 20px;
+        background: rgba(244,63,94,0.10);
+        border: 1px solid rgba(244,63,94,0.25);
+        color: var(--accent-rose-light);
+        white-space: nowrap;
+    }
+
+    html[data-theme="light"] .gov-lock-badge {
+        background: rgba(244,63,94,0.08);
+        color: #be123c;
+    }
+
     /* ── MAP PICKER ── */
     .map-picker-row {
         display: flex;

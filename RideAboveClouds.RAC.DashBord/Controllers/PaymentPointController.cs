@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RideAboveClouds.RAC.DashBord.Attributes;
+using RideAboveClouds.RAC.DashBord.Helpers;
 using RideAboveClouds.RAC.DashBord.Services.Base;
 using RideAboveClouds.RAC.DashBord.ViewModels;
 
@@ -9,10 +10,12 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
     public class PaymentPointController : Controller
     {
         private readonly IClient _client;
+        private readonly TokenHelper _tokenHelper;
 
-        public PaymentPointController(IClient client)
+        public PaymentPointController(IClient client, TokenHelper tokenHelper)
         {
             _client = client;
+            _tokenHelper = tokenHelper;
         }
 
         public async Task<IActionResult> Index(string? id = null)
@@ -30,14 +33,51 @@ namespace RideAboveClouds.RAC.DashBord.Controllers
 
         public async Task<IActionResult> AddPaymentPoint()
         {
-            ViewBag.Governorates = await _client.GovernorateAllAsync();
-            return View();
+            var governorates = await _client.GovernorateAllAsync();
+            var model = new CreatePaymentPointVM();
+            var role = _tokenHelper.GetRole();
+
+            // A regional Administrator is scoped to their own governorate, so the
+            // governorate selector must only offer theirs (and be pre-selected).
+            // SuperAdmin remains global and may choose any governorate.
+            if (role == "Administrator")
+            {
+                var adminUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                governorates = governorates.Where(g => g.Id == adminUser.GovernorateId).ToList();
+                model.GovernorateId = adminUser.GovernorateId;
+                ViewBag.IsGovernorateLocked = true;
+            }
+            else
+            {
+                ViewBag.IsGovernorateLocked = false;
+            }
+
+            ViewBag.Governorates = governorates;
+            return View(model);
         }
 
         [HttpPost]
         public async Task<IActionResult> AddPaymentPoint(CreatePaymentPointVM paymentPoint)
         {
-            ViewBag.Governorates = await _client.GovernorateAllAsync();
+            var role = _tokenHelper.GetRole();
+            var governorates = await _client.GovernorateAllAsync();
+
+            // Defense-in-depth: a regional Administrator can only create points in
+            // their own governorate. Ignore any GovernorateId submitted by the
+            // client and force it to the admin's governorate.
+            if (role == "Administrator")
+            {
+                var adminUser = await _client.GetByApplicationUserIdAsync(_tokenHelper.GetUserId());
+                paymentPoint.GovernorateId = adminUser.GovernorateId;
+                governorates = governorates.Where(g => g.Id == adminUser.GovernorateId).ToList();
+                ViewBag.IsGovernorateLocked = true;
+            }
+            else
+            {
+                ViewBag.IsGovernorateLocked = false;
+            }
+
+            ViewBag.Governorates = governorates;
             var paymentPointDto = new CreatePaymentPointDto
             {
                 FirstName = paymentPoint.FirstName,
